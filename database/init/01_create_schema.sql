@@ -35,8 +35,6 @@ CREATE TABLE sdgs (
     id INTEGER PRIMARY KEY, -- 1 bis 17
     title VARCHAR(200) NOT NULL, -- "Bezahlbare und saubere Energie"
     description TEXT, -- Kurzbeschreibung des Ziels
-    icon_url VARCHAR(500),
-    color_code VARCHAR(7) -- Der offizielle Hex-Code des SDGs für das UI
 );
 
 CREATE TABLE module_details (
