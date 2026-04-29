@@ -9,7 +9,6 @@ CREATE TABLE modules (
     
     -- SDG Campus Spezifika
     sdg_id INTEGER CHECK (sdg_id BETWEEN 1 AND 17), -- Das primäre SDG (1-17)
-    additional_sdgs INTEGER[], -- Falls ein Kurs mehrere SDGs abdeckt
     
     -- Kurs-Metadaten
     course_type VARCHAR(50), -- "Einführung", "Grundlage", "Vertiefung", "Challenge"
@@ -17,16 +16,13 @@ CREATE TABLE modules (
     origin_university VARCHAR(100), -- z.B. "TU Hamburg", "RWTH Aachen"
     
     ects_credits DECIMAL(3,1) NOT NULL, -- Oft auch halbe Punkte möglich
-    language VARCHAR(50) DEFAULT 'deutsch',
     lecturer VARCHAR(250), -- Modulverantwortliche
     
     -- Workload & Zeit
-    workload_total_hours INTEGER,
-    estimated_duration VARCHAR(100), -- "ca. 30 Stunden" oder "1 Semester"
+    workload_total_hours VARCHAR(50),
     
     -- Links & Metadaten
     course_url VARCHAR(500), -- Link zur Lernplattform (moodle/sdg-campus)
-    image_url VARCHAR(500), -- Für die Kachelansicht im Chatbot
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
