@@ -1,0 +1,29 @@
+/* Weiches Scrollen für den Nachrichten-Container */
+#ai-messages-container {
+    scroll-behavior: smooth;
+    /* Ein hübscher, subtiler Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #003f74 #f4f6f8;
+}
+
+/* Eine kleine Einblend-Animation für neue Nachrichten */
+.ai-message {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Entfernt den hässlichen Rand, wenn man auf das Eingabefeld klickt */
+#ai-chat-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 63, 116, 0.25);
+    border-color: #003f74;
+}

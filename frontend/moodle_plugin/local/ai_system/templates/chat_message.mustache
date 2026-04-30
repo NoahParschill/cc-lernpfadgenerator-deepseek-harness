@@ -1,0 +1,10 @@
+<div class="ai-message ai-message-{{role}} mb-3 d-flex align-items-start {{#isuser}}flex-row-reverse{{/isuser}}">
+    <div class="{{^isuser}}mr-3{{/isuser}}{{#isuser}}ml-3{{/isuser}} text-white rounded-circle d-flex align-items-center justify-content-center" 
+         style="width: 40px; height: 40px; background-color: {{#isuser}}#6c757d{{/isuser}}{{^isuser}}#003f74{{/isuser}}; flex-shrink: 0;">
+        <i class="fa {{#isuser}}fa-user{{/isuser}}{{^isuser}}fa-robot{{/isuser}}"></i>
+    </div>
+    <div class="p-3 border rounded shadow-sm" 
+         style="max-width: 85%; background-color: {{#isuser}}#e2e3e5{{/isuser}}{{^isuser}}#ffffff{{/isuser}};">
+        {{{content}}}
+    </div>
+</div>
