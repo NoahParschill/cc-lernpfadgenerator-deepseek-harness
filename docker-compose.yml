@@ -1,27 +1,59 @@
 services:
-  mariadb:
-    image: 'mariadb:10.6'
+   db:
+    image: postgres:15-alpine
+    container_name: sdg_database
     environment:
-      - MARIADB_USER=moodleuser
-      - MARIADB_PASSWORD=moodlepassword
-      - MARIADB_DATABASE=moodle
-      - MARIADB_ROOT_PASSWORD=rootpassword
-    volumes:
-      - 'mariadb_data:/var/lib/mysql'
-
-  moodle:
-    build: .
+      POSTGRES_USER: sdg_user
+      POSTGRES_PASSWORD: sdg_password
+      POSTGRES_DB: sdg_campus
     ports:
-      - '8080:80'
-    depends_on:
-      - mariadb
+      - "5432:5432"
     volumes:
-      # Speicherplatz für Datei-Uploads
-      - 'moodle_data:/var/www/moodledata'
-      # HIER IST IHR PLUGIN! Sicher injiziert.
-      - ./moodle_plugin/local/ai_system:/var/www/html/local/ai_system
+      # Hier ist die Magie: Docker führt alle .sql Dateien aus database/init alphabetisch aus
+      - ./database/init:/docker-entrypoint-initdb.d
+      # Persistenter Speicher, damit Daten nach einem Neustart nicht weg sind
+      - postgres_data:/var/lib/postgresql/data
+
+    backend:
+      build: 
+        context: ./backend
+        dockerfile: Dockerfile
+      container_name: mcp_backend
+      environment:
+        # Der Hostname ist hier "db" (Name des Services oben), nicht localhost!
+        DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+      ports:
+        - "8000:8000"
+      depends_on:
+        - db
+      volumes:
+        # Verbindet deinen lokalen src-Ordner mit dem Container (Live-Reload beim Coden)
+        - ./backend/src:/app/src
+
+    mariadb:
+      image: 'mariadb:10.6'
+      environment:
+        - MARIADB_USER=moodleuser
+        - MARIADB_PASSWORD=moodlepassword
+        - MARIADB_DATABASE=moodle
+        - MARIADB_ROOT_PASSWORD=rootpassword
+      volumes:
+        - 'mariadb_data:/var/lib/mysql'
+
+    moodle:
+      build: .
+      ports:
+        - '8080:80'
+      depends_on:
+        - mariadb
+      volumes:
+        # Speicherplatz für Datei-Uploads
+        - 'moodle_data:/var/www/moodledata'
+        # HIER IST IHR PLUGIN! Sicher injiziert.
+        - ./moodle_plugin/local/ai_system:/var/www/html/local/ai_system
 
 volumes:
+  postgres_data:
   mariadb_data:
     driver: local
   moodle_data:
