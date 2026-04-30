@@ -3,7 +3,7 @@ from ..db_manager import get_db_cursor
 def list_all_sdgs():
     """Gibt eine Liste aller 17 Sustainable Development Goals zurück."""
     with get_db_cursor() as cur:
-        cur.execute("SELECT id, title, description FROM sdgs ORDER BY id ASC")[cite: 1]
+        cur.execute("SELECT id, title, description FROM sdgs ORDER BY id ASC")
         return cur.fetchall()
 
 def get_modules_by_sdg(sdg_id: int):

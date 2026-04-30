@@ -3,7 +3,7 @@ from ..db_manager import get_db_cursor
 def list_certificates():
     """Listet alle verfügbaren Zertifikate und deren benötigte ECTS auf."""
     with get_db_cursor() as cur:
-        cur.execute("SELECT id, name, required_ects, description FROM certificates")[cite: 1]
+        cur.execute("SELECT id, name, required_ects, description FROM certificates")
         return cur.fetchall()
 
 def get_certificate_structure(cert_id: int):
