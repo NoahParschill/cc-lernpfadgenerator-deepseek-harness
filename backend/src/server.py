@@ -18,4 +18,4 @@ mcp.tool()(get_certificate_structure)
 if __name__ == "__main__":
     # 'sse' (Server-Sent Events) erlaubt LM Studio den Zugriff via URL
     # host="0.0.0.0" ist wichtig, damit der Docker-Container Anfragen von außen annimmt
-    mcp.run(transport='sse', host="0.0.0.0", port=8000)
+    mcp.run(transport='sse')

@@ -19,6 +19,8 @@ services:
     container_name: mcp_backend
     environment:
       DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+      HOST: 0.0.0.0
+      PORT: 8000
     ports:
       - "8000:8000"
     depends_on:
