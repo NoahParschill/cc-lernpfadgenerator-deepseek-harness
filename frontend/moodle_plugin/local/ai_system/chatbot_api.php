@@ -1,4 +1,5 @@
 <?php
+// Pfad: frontend/moodle_plugin/local/ai_system/chatbot_api.php
 namespace local_ai_system\external;
 
 defined('MOODLE_INTERNAL') || die();
@@ -25,13 +26,13 @@ class chatbot_api extends external_api {
             'message'    => $message
         ]);
 
-        // Hier rufen wir den Client auf, der mit Python spricht
-        $client = new api_client();
-        $response = $client->send_to_python($params['session_id'], $params['message']);
+        // Aufruf des KI-Clients, der mit LM Studio spricht
+        $client = new \api_client();
+        $response_text = $client->send_to_ai($params['message']);
 
         return [
-            'message' => $response['message'],
-            'session_id' => $response['session_id']
+            'message'    => $response_text,
+            'session_id' => $params['session_id']
         ];
     }
 

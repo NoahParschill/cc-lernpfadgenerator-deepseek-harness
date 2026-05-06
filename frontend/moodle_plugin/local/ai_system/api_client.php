@@ -1,46 +1,45 @@
 <?php
-namespace local_ai_system\external;
-
-defined('MOODLE_INTERNAL') || die();
+// Pfad: frontend/moodle_plugin/local/ai_system/api_client.php[cite: 1]
 
 class api_client {
-    // Die URL Ihres lokalen Python-Backends (Docker-Netzwerk oder localhost)
-    private $python_url = 'http://host.docker.internal:8001/chat'; 
+    private $baseUrl = 'http://host.docker.internal:1234/v1'; 
 
-    public function send_to_python($session_id, $message) {
-        global $USER;
-        $userid = isset($USER->id) ? $USER->id : 0;
+    public function send_to_ai($message) {
+        $url = $this->baseUrl . '/chat/completions';
+        $ch = curl_init($url);
+        
+        $data = [
+            "model" => "gemma",
+            "messages" => [
+                ["role" => "user", "content" => $message]
+            ],
+            "temperature" => 0.7
+        ];
 
-        $payload = json_encode([
-            'session_id' => $session_id,
-            'user_id'    => $userid,
-            'message'    => $message
-        ]);
-
-        $ch = curl_init($this->python_url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'Content-Type: application/json',
-            'Content-Length: ' . strlen($payload)
-        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        
+        // WICHTIG: Erhöhte Timeouts für Netzwerk-Tunnel
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30); // 30 Sek für den Verbindungsaufbau
+        curl_setopt($ch, CURLOPT_TIMEOUT, 180000000);        // 180 Sek (3 Min) für die gesamte Antwort
 
-        $result = curl_exec($ch);
-        $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        if ($httpcode !== 200 || !$result) {
-            return [
-                'message' => "Entschuldigung, das KI-Backend ist derzeit nicht erreichbar. Bitte überprüfe, ob der Python-Server läuft.",
-                'session_id' => $session_id
-            ];
+        $response = curl_exec($ch);
+        
+        if (curl_errno($ch)) {
+            $error = curl_error($ch);
+            curl_close($ch);
+            return "Fehler nach Wartezeit: " . $error;
         }
 
-        $decoded = json_decode($result, true);
-        return [
-            'message' => $decoded['message'] ?? 'Fehler beim Lesen der KI-Antwort.',
-            'session_id' => $decoded['session_id'] ?? $session_id
-        ];
+        $result = json_decode($response, true);
+        curl_close($ch);
+
+        if (isset($result['choices'][0]['message']['content'])) {
+            return $result['choices'][0]['message']['content'];
+        } else {
+            return "KI hat den Prozess gestartet (Token sichtbar), aber die Antwort war leer.";
+        }
     }
 }
