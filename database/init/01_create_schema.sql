@@ -2,6 +2,9 @@
 -- Schema für Module-Management System
 -- =========================================
 -- Haupttabelle mit kompakten Modulinformationen
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 CREATE TABLE modules (
     id SERIAL PRIMARY KEY,
     module_code VARCHAR(50) NOT NULL UNIQUE, -- Oft IDs wie "SDG7-V1"
@@ -15,7 +18,7 @@ CREATE TABLE modules (
     delivery_format VARCHAR(100), -- "Online - Selbstlernangebot", "Synchron", "Blended-Learning"
     origin_university VARCHAR(100), -- z.B. "TU Hamburg", "RWTH Aachen"
     
-    ects_credits DECIMAL(3,1) NOT NULL, -- Oft auch halbe Punkte möglich
+    ects_credits DECIMAL(3,1), -- Geändert auf optional, da ETC-Challenge null hat
     lecturer VARCHAR(250), -- Modulverantwortliche
     
     -- Workload & Zeit
@@ -30,7 +33,7 @@ CREATE TABLE modules (
 CREATE TABLE sdgs (
     id INTEGER PRIMARY KEY, -- 1 bis 17
     title VARCHAR(200) NOT NULL, -- "Bezahlbare und saubere Energie"
-    description TEXT, -- Kurzbeschreibung des Ziels
+    description TEXT -- Kurzbeschreibung des Ziels
 );
 
 CREATE TABLE module_details (
@@ -73,39 +76,3 @@ CREATE INDEX idx_modules_course_type ON modules(course_type);
 CREATE INDEX idx_modules_university ON modules(origin_university);
 -- Volltextsuche für Modulnamen und Beschreibungen
 CREATE INDEX idx_modules_name_trgm ON modules USING gin (module_name gin_trgm_ops);
-
--- =========================================
--- Kommentare für die Tabelle modules
--- =========================================
-COMMENT ON TABLE modules IS 'Zentrale Tabelle für Lernangebote des SDG-Campus';
-COMMENT ON COLUMN modules.module_code IS 'Eindeutiger Identifikator, z.B. SDG7-G1 für SDG 7 Grundlage 1';
-COMMENT ON COLUMN modules.sdg_id IS 'Primäres Nachhaltigkeitsziel (1-17), dem der Kurs zugeordnet ist';
-COMMENT ON COLUMN modules.additional_sdgs IS 'Array weiterer betroffener SDGs für interdisziplinäre Kurse';
-COMMENT ON COLUMN modules.course_type IS 'Klassifizierung: Einführung, Grundlage, Vertiefung oder Challenge';
-COMMENT ON COLUMN modules.origin_university IS 'Partnerhochschule, die den Kurs bereitstellt (z.B. TUHH, RWTH)';
-COMMENT ON COLUMN modules.delivery_format IS 'Lehrform, z.B. Online-Selbststudium oder hybride Angebote';
-
--- =========================================
--- Kommentare für die Tabelle sdgs
--- =========================================
-COMMENT ON TABLE sdgs IS 'Referenztabelle der 17 Sustainable Development Goals der UN';
-COMMENT ON COLUMN sdgs.color_code IS 'Offizieller Hex-Farbcode des SDGs für UI-Konsistenz';
-
--- =========================================
--- Kommentare für die Tabelle module_details
--- =========================================
-COMMENT ON TABLE module_details IS 'Ausführliche Texte und Metadaten für die Kursanalyse (Lazy Loading)';
-COMMENT ON COLUMN module_details.learning_outcomes IS 'Detaillierte Auflistung der Lernziele (Was/Womit/Wozu)';
-COMMENT ON COLUMN module_details.competencies IS 'T-Shape Kompetenzen: fachlich, methodisch, sozial und persönlich';
-COMMENT ON COLUMN module_details.is_certificate_eligible IS 'Gibt an, ob der Kurs für ein offizielles Zertifikat angerechnet werden kann';
-
--- =========================================
--- Kommentare für die Tabelle certificates
--- =========================================
-COMMENT ON TABLE certificates IS 'Übergeordnete Zertifikate, die durch Kombination von Kursen erlangt werden';
-COMMENT ON COLUMN certificates.required_ects IS 'Mindestanzahl an ECTS, die für dieses Zertifikat gesammelt werden müssen';
-
--- =========================================
--- Kommentare für die Verknüpfung
--- =========================================
-COMMENT ON TABLE certificate_modules IS 'Zuordnungstabelle: Welche Kurse sind für welches Zertifikat anrechenbar';

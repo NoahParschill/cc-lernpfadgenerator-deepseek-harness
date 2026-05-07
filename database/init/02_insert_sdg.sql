@@ -1,4 +1,4 @@
-INSERT INTO sdgs (id, title, color_code) VALUES
+INSERT INTO sdgs (id, title) VALUES
 (1, 'Keine Armut'),
 (2, 'Kein Hunger'),
 (3, 'Gesundheit und Wohlergehen'),

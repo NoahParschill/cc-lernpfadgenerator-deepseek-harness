@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "MCP Backend for SDG Campus"
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi",
     "mcp",                 # Das offizielle Anthropic MCP SDK (FastMCP)
     "psycopg[binary,pool]",# Der beste und modernste PostgreSQL-Treiber für Python
     "pydantic",            # Für saubere Datenstrukturen

@@ -1,4 +1,7 @@
+version: '3.8'
+
 services:
+  # PostgreSQL für deine SDG-Tools
   db:
     image: postgres:15-alpine
     container_name: sdg_database
@@ -11,23 +14,30 @@ services:
     volumes:
       - ./database/init:/docker-entrypoint-initdb.d
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ai_system_net
 
+  # Dein Python-Backend (FastAPI)
   backend:
     build: 
       context: ./backend
       dockerfile: Dockerfile
     container_name: mcp_backend
     environment:
+      # Wir nutzen 'db' als Hostname, da dies der Dienstname oben ist
       DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
       HOST: 0.0.0.0
-      PORT: 8000
+      PORT: 5000 
     ports:
-      - "8000:8000"
+      - "5000:5000" # Mappings auf 5000 korrigiert (passend zur api_client.php)
     depends_on:
       - db
     volumes:
       - ./backend/src:/app/src
+    networks:
+      - ai_system_net
 
+  # MariaDB für Moodle
   mariadb:
     image: 'mariadb:10.6'
     container_name: moodle_db
@@ -38,7 +48,10 @@ services:
       - MARIADB_ROOT_PASSWORD=rootpassword
     volumes:
       - 'mariadb_data:/var/lib/mysql'
+    networks:
+      - ai_system_net
 
+  # Moodle App
   moodle:
     build: .
     container_name: moodle_app
@@ -51,7 +64,15 @@ services:
     volumes:
       - 'moodle_data:/var/www/moodledata'
       - 'moodle_html:/var/www/html'
+      # Dein Plugin-Pfad
       - ./frontend/moodle_plugin/local/ai_system:/var/www/html/local/ai_system
+    networks:
+      - ai_system_net
+
+# Explizite Definition des Netzwerks für alle Dienste
+networks:
+  ai_system_net:
+    driver: bridge
 
 volumes:
   postgres_data:

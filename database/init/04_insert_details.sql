@@ -786,7 +786,7 @@ INSERT INTO module_details (
     '1. PV-Anlagen-Überblick; 2. Solarzellen und -module (Stromerzeugung aus Licht); 3. Wechselrichter; 4. Netzanbindung (Normen und Rechtsvorschriften); 5. Batterie- und Speichersysteme; 6. Ertragsberechnung und Wirtschaftlichkeitsbetrachtung; 7. Steuerrechtliche Behandlung von PV-Anlagen.', 
     'Quiz (Aktivierende Fragen und Aufgaben am Ende jeder Lektion)', 
     true, 
-    'Online-Studienbuch (in den meisten Universitätsbibliotheken verfügbar)', 
+    ARRAY['Online-Studienbuch (in den meisten Universitätsbibliotheken verfügbar)'],
     'Studierende mit Grundkenntnissen der SDGs (Vertiefungsniveau)'
 );
 
