@@ -21,3 +21,4 @@ def get_certificate_structure(cert_id: int):
         """
         cur.execute(sql, (cert_id,))
         return cur.fetchall()
+    

@@ -8,13 +8,19 @@ class api_client {
         $url = $this->baseUrl . '/chat/completions';
         $ch = curl_init($url);
         
-        $data = [
-            "model" => "gemma",
-            "messages" => [
-                ["role" => "user", "content" => $message]
-            ],
-            "temperature" => 0.7
-        ];
+    $data = [
+    "model" => "gemma",
+    "messages" => [
+        [
+            "role" => "system", 
+            "content" => "Du bist ein Studienberater. Du MUSST für Informationen über Kurse, 
+                          ECTS oder SDGs die verfügbaren Tools nutzen. Antworte niemals 
+                          ohne vorherige Suche in der Datenbank."
+        ],
+        ["role" => "user", "content" => $message]
+    ],
+    "temperature" => 0.0 // Wichtig: 0.0 verhindert, dass die KI 'kreativ' rät 
+    ];
 
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
