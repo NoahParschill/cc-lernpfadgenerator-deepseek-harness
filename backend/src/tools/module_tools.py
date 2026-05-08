@@ -10,7 +10,6 @@ def search_modules(query: str):
             SELECT id, module_code, module_name, origin_university, ects_credits 
             FROM modules 
             WHERE module_name ILIKE %s OR module_code ILIKE %s
-            LIMIT 10
         """
         search_term = f"%{query}%"
         cur.execute(sql, (search_term, search_term))

@@ -8,21 +8,34 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Any, Dict
 
-# Jetzt klappen die Importe sauber
+# Vorhandene Tools importieren
 from tools.module_tools import search_modules, get_module_full_details
 from tools.sdg_tools import list_all_sdgs, get_modules_by_sdg
-from tools.cert_tools import list_certificates, get_certificate_structure
+
+# KORREKTUR: Alle Zertifikats-Tools vollständig importieren
+from tools.cert_tools import (
+    list_certificates, 
+    get_certificate_structure,
+    search_certificates,
+    get_certificates_by_module,
+    check_certificate_progress
+)
 
 app = FastAPI(title="SDG-Campus Tool Server")
 
-# Mapping der Tool-Namen auf die echten Funktionen
+# KORREKTUR: Alle importierten Tools in das Dictionary eintragen
+# Nur Tools, die hier gelistet sind, können von der KI über PHP aufgerufen werden!
 TOOLS = {
     "search_modules": search_modules,
     "get_module_full_details": get_module_full_details,
     "list_all_sdgs": list_all_sdgs,
     "get_modules_by_sdg": get_modules_by_sdg,
     "list_certificates": list_certificates,
-    "get_certificate_structure": get_certificate_structure
+    "get_certificate_structure": get_certificate_structure,
+    # --- NEUE ZERTIFIKATS TOOLS ---
+    "search_certificates": search_certificates,
+    "get_certificates_by_module": get_certificates_by_module,
+    "check_certificate_progress": check_certificate_progress
 }
 
 class ToolCall(BaseModel):
