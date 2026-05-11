@@ -1,0 +1,181 @@
+# CC Lernpfadgenerator — Logische Fehler & Probleme
+> Datum: 2026-05-11 | Reviewer: Claw
+
+---
+
+## 1. Hardcodierter Mistral-API-Key (Sicherheitskritisch)
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php` Zeile ~8
+```php
+private $apiKey = 'REDACTED_DEEPSEEKHARNESS';
+```
+Der API-Key ist fest im Quellcode eingebettet. Jeder mit Zugriff auf den Code (GitHub, Docker-Image, etc.) kann ihn auslesen. → Sollte in eine Umgebungsvariable oder Moodle-Config ausgelagert werden.
+
+---
+
+## 2. Fehlende Tool-Definitionen: 2 von 9 Tools fehlen im PHP-Frontend
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php`
+
+Das Backend (`server.py`) stellt 9 Tools bereit:
+- `search_modules` ✅
+- `get_module_full_details` ✅
+- `list_all_sdgs` ❌ **fehlt in PHP**
+- `get_modules_by_sdg` ❌ **fehlt in PHP**
+- `list_certificates` ✅
+- `get_certificate_structure` ✅
+- `search_certificates` ✅
+- `get_certificates_by_module` ✅
+- `check_certificate_progress` ✅
+
+Der AI-Assistent kann über die `get_tools_definition()` nicht auf `list_all_sdgs` und `get_modules_by_sdg` zugreifen. Anfragen zu "Welche SDGs gibt es?" oder "Welche Module gehören zu SDG 7?" werden ignoriert oder ohne Daten beantwortet.
+
+---
+
+## 3. Inkonsistenter System-Prompt zwischen sync und Streaming
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php`
+
+- `send_to_ai()` hat einen ausformulierten deutschen System-Prompt mit Regeln (Rechnenschaft, FAKTEN-TREUE, Einschränkungen, Antwort-Format).
+- `send_to_ai_stream()` hat einen kurzen englischen Prompt: `"Du bist der offizielle SDG Campus Berater. Antworte in der Sprache des Nutzers. Dokumentiere Tool-Calls."`
+
+Der Streaming-Modus fehlt:
+- Der Verweis auf die SDG-Datenbank
+- Die Anweisung, niemals IDs/ECTS zu erfinden
+- Die Einschränkung, nur SDG-Campus-Fragen zu beantworten
+- Das Antwortformat mit Markdown und Tool-Call-Dokumentation
+
+→ Das Streaming kann qualitativ andere (schlechtere) Antworten liefern als der Sync-Modus.
+
+---
+
+## 4. Moodle-External-API + SSE-Streaming ist problematisch
+**Datei:** `frontend/moodle_plugin/local/ai_system/chatbot_api.php`
+
+Die Funktion `send_message_stream()` wird als `external_api` registriert, schreibt aber SSE-Header und terminiert mit `exit`. Moodle's External API Framework erwartet einen strukturierten JSON-Rückgabewert. `exit` bricht den Moodle-Response-Handler ab. Zudem:
+- Das Rückgabeformat `external_single_structure` ist leer → Moodle lehnt das möglicherweise ab
+- Moodle Web Services unterstützen kein Server-Sent Events nativ
+
+---
+
+## 5. DB-Schema-Pfad stimmt nicht mit Plugin-Name überein
+**Datei:** `frontend/moodle_plugin/local/ai_system/db/install.xml`
+```xml
+<XMLDB PATH="local/ai_mcp_chatbot/db" ...>
+```
+Das Plugin-Verzeichnis heißt `local/ai_system`, aber der XMLDB-Pfad ist `local/ai_mcp_chatbot`. Falls Moodle das bei der Installation ausliest, kann es zu Konflikten kommen. (Moodle nutzt das Verzeichnis zum Registrieren, aber der Pfad in der XML-Datei sollte konsistent sein.)
+
+---
+
+## 6. Inkonsistente Passwörter in docker-compose.yml
+**Datei:** `docker-compose.yml`
+
+PostgreSQL (`db` Service) hat:
+```yaml
+POSTGRES_PASSWORD: ***
+```
+Der Python-Backend-Fallback in `db_manager.py` nutzt:
+```python
+"postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus"
+```
+Wenn `***` im docker-compose nicht wirklich `sdg_password` ist, schlägt die Verbindung fehl. → Passwort muss konsistent sein oder komplett auf Umgebungsvariablen umgestellt werden.
+
+---
+
+## 7. `workload_total_hours` als VARCHAR statt NUMERIC
+**Datei:** `database/init/01_create_schema.sql`
+```sql
+workload_total_hours VARCHAR(50)
+```
+Die Spalte ist als VARCHAR definiert, aber in `03_insert_modules.sql` werden gemischte Formate eingefügt:
+- `"90.0"` (numerisch)
+- `"25-30 h"` (Bereich mit Einheit)
+- `"60"` (ohne Dezimalstelle)
+
+→ Kein einheitliches Format, keine numerischen Vergleiche/Aggregationen möglich. ECTS-Berechnungen basierend auf Workload wären fehleranfällig.
+
+---
+
+## 8. Inkonsistente Einheiten bei ECTS-Werten
+**Datei:** `database/init/03_insert_modules.sql`
+
+Module 21 (`SDG7-V-GHCE`) hat `ects_credits: 1.0` aber `workload_total_hours: '25-30 h'`. Module 37 (`SDG7-G-BSE`) hat `workload_total_hours: '60'` ohne Einheit. Das Schema erlaubt beliebige String-Werte — kein Standardisiertes Format.
+
+---
+
+## 9. `module_details` nur für 10 von 37 Modulen befüllt
+**Datei:** `database/init/04_insert_details.sql`
+
+Es gibt 37 Module, aber `04_insert_details.sql` fügt nur Details für Module 1–10 ein (die Datei ist beim 10. Eintrag abgeschnitten). Module 11–37 haben keine Details. Das `get_module_full_details`-Tool gibt bei diesen Modulen nur `NULL`-Werte für abstract, learning_outcomes, competencies etc. zurück.
+
+---
+
+## 10. `workload_total_hours` erlaubt NULL, aber nicht dokumentiert
+**Schema:** `workload_total_hours VARCHAR(50)` ohne `NOT NULL`-Constraint. Im Kommentar steht "Geändert auf optional". Module wie `SDG7-G-ETC` haben tatsächlich `NULL` für Arbeitszeit — das ist eventuell beabsichtigt, aber `check_certificate_progress` rechnet nicht mit fehlenden Workload-Werten.
+
+---
+
+## 11. Fehlende `Dockerfile` im Backend-Verzeichnis
+**Pfad:** `backend/Dockerfile` — Die `docker-compose.yml` referenziert `build: Dockerfile` im `./backend/`-Kontext. Das File existiert, aber sein Inhalt wurde nicht geprüft. Falls es kein passendes Basis-Image für Python 3.11 + FastAPI + Uvicorn nutzt, schlägt der Build fehl. → Muss geprüft werden.
+
+---
+
+## 12. Inkonsistente UI-Sprache / Branding
+- **Moodle-Widget:** `Modulpfadgenerator` (Header), Deutsch
+- **Standalone-Seite:** `SDG Campus AI Assistant` (englischer Titel)
+- **Standalone-Seite** nutzt eigenes CSS (`style.css`), abweichend vom Moodle-Widget
+→ Unterschiedliches Look-and-Feel je nach Einstiegspunkt.
+
+---
+
+## 13. Kein HTML-Escaping in `index.php` Chat-Ausgabe
+**Datei:** `frontend/moodle_plugin/local/ai_system/index.php`
+
+Die KI-Antwort wird per `marked.parse()` clientseitig als Markdown gerendert, aber nicht gegen XSS gesäubert. Falls die KI (oder ein manipuliertes Tool-Resultat) `<script>`-Tags einschleust, wird der Code ausgeführt. → Content-Security-Policy und/oder Sanitization erforderlich.
+
+---
+
+## 14. `send_to_ai_stream` setzt `exit` nach Moodle-Response
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php`
+
+Der `exit`-Befehl in `send_to_ai_stream()` (SSE-Modus) beendet den PHP-Prozess, bevor Moodle den normalen Response-Cycle abschließen kann. Das kann zu unvollständigen Log-Einträgen fehlender Moodle-Session-Updates führen.
+
+---
+
+## 15. `projektstruktur.txt` hat Encoding-Probleme
+**Datei:** `projektstruktur.txt`
+
+Beim Lesen sind kyrillische/spezielle Zeichen aufgetreten (`"A"`, `"u"` etc.), die auf eine falsche Zeichenkodierung hindeuten. Die Datei scheint UTF-8 mit BOM oder einer anderen Kodierung gespeichert zu sein.
+
+---
+
+## 16. Keine Fehlerbehandlung in `db_manager.py` bei DB-Verbindungsfehlern
+**Datei:** `backend/src/db_manager.py`
+
+Wenn der PostgreSQL-Container noch nicht bereit ist (z.B. beim Start), wirft `ConnectionPool` einen Fehler, der nicht abgefangen wird. → Graceful-Start oder Retry-Logik fehlt.
+
+---
+
+## 17. `list_certificates` gibt generell alle Zertifikate zurück
+**Tatsächlich kein Fehler, aber:** Es gibt nur ein Zertifikat ("SDG Campus Zertifikat: Nachhaltige Entwicklung"). Für Erweiterbarkeit ist das Design OK, aber das Schema erlaubt es, Module zu Zertifikaten hinzuzufügen, ohne die `required_ects` dynamisch pro Modul zu gewichten. → Jede Modul-ECTS wird gleichwertig gezählt, obwohl das Curriculum unterschiedliche Gewichtungen haben könnte.
+
+---
+
+## Zusammenfassung
+
+| # | Fehler | Schwere | Datei |
+|---|--------|---------|-------|
+| 1 | Hardcodierter API-Key | 🔴 Kritisch | `api_client.php` |
+| 2 | 2 Tools fehlen in PHP | 🟠 Hoch | `api_client.php` |
+| 3 | Inkonsistenter System-Prompt | 🟠 Hoch | `api_client.php` |
+| 4 | SSE + Moodle External API | 🟠 Hoch | `chatbot_api.php` |
+| 5 | XMLDB-Pfad ≠ Plugin-Name | 🟡 Mittel | `install.xml` |
+| 6 | Inkonsistente Passwörter | 🟡 Mittel | `docker-compose.yml` |
+| 7 | VARCHAR statt NUMERIC | 🟡 Mittel | `01_create_schema.sql` |
+| 8 | Inkonsistente Einheiten | 🟡 Mittel | `03_insert_modules.sql` |
+| 9 | 27/37 Module ohne Details | 🟡 Mittel | `04_insert_details.sql` |
+| 10 | NULL-Workload unbehandelt | 🟡 Mittel | `03_insert_modules.sql` |
+| 11 | Backend-Dockerfile unbekannt | 🟡 Mittel | `backend/Dockerfile` |
+| 12 | Inkonsistentes Branding | 🟢 Niedrig | Frontend |
+| 13 | XSS-Risiko | 🟠 Hoch | `index.php` |
+| 14 | Ungewolltes `exit` | 🟡 Mittel | `api_client.php` |
+| 15 | Encoding-Fehler | 🟢 Niedrig | `projektstruktur.txt` |
+| 16 | Keine DB-Fehlerbehandlung | 🟡 Mittel | `db_manager.py` |
+| 17 | Gleichgewichtete ECTS | 🟢 Niedrig | Design |
