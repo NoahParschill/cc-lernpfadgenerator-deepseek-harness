@@ -1,6 +1,7 @@
 # CC Lernpfadgenerator — Fix Plan for Logical Coding Errors
 > Datum: 2026-05-11 | Author: Claw
 > Excludes: #1 (Hardcoded API Key — separate security fix required)
+> Letzte Korrektur: 2026-05-11 — Cross-geprüft gegen tatsächliche Quelldateien
 
 ---
 
@@ -9,434 +10,491 @@
 | # | Error | Priority | Est. Effort | Status |
 |---|-------|----------|-------------|--------|
 | 2 | Missing tool definitions in PHP | 🔴 High | ~30 min | Pending |
-| 3 | Inconsistent System-Prompts | 🟠 High | ~20 min | Pending |
+| 3 | Inconsistent System-Prompts (sync vs. stream) | 🟠 High | ~20 min | Pending |
 | 4 | SSE + Moodle External API conflict | 🔴 High | ~60 min | Pending |
-| 5 | XMLDB-Pfad ≠ Plugin-Name | 🟡 Medium | ~10 min | Pending |
-| 6 | Inkonsistente Passwörter | 🟡 Medium | ~10 min | Pending |
-| 7 | VARCHAR statt NUMERIC für Workload | 🟡 Medium | ~30 min | Pending |
-| 8 | Inkonsistente Einheiten in seed data | 🟡 Medium | ~20 min | Pending |
-| 9 | 27/37 Module ohne Details | 🟡 Medium | ~45 min | Pending |
-| 10 | NULL-Workload unbehandelt | 🟡 Medium | ~15 min | Pending |
-| 11 | Backend-Dockerfile unbekannt | 🟡 Medium | ~20 min | Pending |
-| 12 | Inkonsistentes Branding | 🟢 Low | ~30 min | Pending |
-| 13 | XSS-Risiko in index.php | 🔴 High | ~30 min | Pending |
-| 14 | Ungewolltes `exit` in SSE-Pfad | 🟡 Medium | ~15 min | Pending |
-| 15 | Encoding-Fehler in projektstruktur.txt | 🟢 Low | ~5 min | Pending |
-| 16 | Keine DB-Fehlerbehandlung | 🟡 Medium | ~30 min | Pending |
-| 17 | Gleichgewichtete ECTS-Gewichtung | 🟢 Low | ~60 min | Optional |
+| 5 | XMLDB-Pfad ≠ Plugin-Verzeichnisname | 🟡 Medium | ~10 min | Pending |
+| 6 | Inkonsistente Passwörter in docker-compose + db_manager | 🟡 Medium | ~10 min | Pending |
+| 7 | Backend-Dockerfile fehlt `mcp`-Abhängigkeit | 🔴 High | ~20 min | Pending |
+| 8 | VARCHAR statt NUMERIC für Workload | 🟡 Medium | ~30 min | Pending |
+| 9 | Inkonsistente Einheiten in seed data | 🟡 Medium | ~20 min | Pending |
+| 10 | NULL-Workload unbehandelt in cert_tools | 🟡 Medium | ~15 min | Pending |
+| 11 | XSS-Risiko in standalone index.php | 🔴 High | ~30 min | Pending |
+| 12 | Ungewolltes `exit` in SSE-Pfad | 🟡 Medium | ~15 min | Pending |
+| 13 | Encoding-Fehler in projektstruktur.txt | 🟢 Low | ~5 min | Pending |
+| 14 | Keine DB-Fehlerbehandlung / Retry-Logik | 🟡 Medium | ~30 min | Pending |
+| ~~15~~ | ~~27/37 Module ohne Details~~ | ~~🟡~~ | ~~~~ | ❌ ERLEDIGT / IRRTUM |
+| 15 | Gleichgewichtete ECTS-Gewichtung (optional) | 🟢 Low | ~60 min | Optional |
+
+> **HINWEIS:** Ursprünglicher Fehler #9 ("Nur 10 von 37 Modulen haben Details") war **falsch**. Die Datei `04_insert_details.sql` enthält tatsächlich INSERTs für **alle 37 Module** (1–37). Datei war beim ersten Lesen wegen Zeilenlimit abgeschnitten. **Kein Fix nötig.**
 
 ---
 
 ## Fix Details
 
 ### #2 — Missing Tool Definitions in PHP (HIGH)
-**File:** `frontend/moodle_plugin/local/ai_system/api_client.php` → `get_tools_definition()`
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php` → `get_tools_definition()`
 
-**Problem:** `list_all_sdgs` and `get_modules_by_sdg` are not available to the AI.
+**Problem:** `list_all_sdgs` und `get_modules_by_sdg` fehlen — der AI-Assistent kann diese Tools nicht nutzen.
 
 **Fix:**
 ```
-[ ] Add "list_all_sdgs" tool definition to get_tools_definition()
+[ ] Add "list_all_sdgs" tool definition to get_tools_definition():
     - name: "list_all_sdgs"
     - description: "Listet alle 17 SDGs des SDG Campus auf."
-    - parameters: none required
+    - parameters: {"type": "object", "properties": {}}
 
-[ ] Add "get_modules_by_sdg" tool definition to get_tools_definition()
+[ ] Add "get_modules_by_sdg" tool definition to get_tools_definition():
     - name: "get_modules_by_sdg"
-    - description: "Findet Module für ein bestimmtes SDG."
-    - parameters: sdg_id (integer, required)
+    - description: "Findet alle Module, die einem bestimmten SDG zugeordnet sind."
+    - parameters: {
+        "type": "object",
+        "properties": {
+            "sdg_id": {"type": "integer", "description": "SDG-ID (1-17)"}
+        },
+        "required": ["sdg_id"]
+      }
 ```
 
-**Verify:** After fix, ask AI "Welche SDGs gibt es?" → should return all 17 goals.
+**WICHTIG:** Auch `check_certificate_progress` hat im PHP-Frontend das `completed_module_ids`-Array-Format zu prüfen — muss als JSON-Array übergeben werden.
+
+**Verify:** AI-Antwort auf "Welche SDGs gibt es?" liefert alle 17 Ziele mit Daten.
 
 ---
 
 ### #3 — Inconsistent System Prompts (HIGH)
-**File:** `frontend/moodle_plugin/local/ai_system/api_client.php`
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php`
 
-**Problem:** `send_to_ai()` has a detailed German prompt. `send_to_ai_stream()` has a short English one.
+**Problem:** `send_to_ai()` hat einen ausführlichen deutschen System-Prompt. `send_to_ai_stream()` hat nur: `"Du bist der offizielle SDG Campus Berater. Antworte in der Sprache des Nutzers. Dokumentiere Tool-Calls."`
 
 **Fix:**
 ```
-[ ] Extract the full system prompt into a constant or private method:
-    private function get_system_prompt() { return "IDENTITÄT..."; }
+[ ] Extrahiere den System-Prompt in eine gemeinsame Methode:
 
-[ ] Use it in BOTH send_to_ai() and send_to_ai_stream()
+    private function get_system_prompt() {
+        return "IDENTITÄT
+"
+             . "Du bist der leitende Studienberater des SDG Campus... [kompletter Prompt]";
+    }
 
-[ ] Update the stream prompt to match the sync prompt exactly:
-    - FAKTEN-TREUE instruction
-    - EINSCHRÄNKUNGEN (SDG-Campus only)
-    - ANTWORT-FORMAT (Markdown, tool docs, congratulations at 10 ECTS)
+[ ] Verwende get_system_prompt() in BEIDEN Methoden:
+    - send_to_ai()    → ersetze inline-Prompt durch get_system_prompt()
+    - send_to_ai_stream() → ersetze kurzen Prompt durch get_system_prompt()
+
+[ ] Prüfe, ob der Stream-Prompt zusätzlich "Antwort in der Sprache des Nutzers"
+    enthalten soll (das war im Sync-Prompt nicht explizit, aber sinnvoll).
 ```
 
-**Verify:** Both sync and stream responses should follow the same rules.
+**Verify:** Sync und Stream liefern konsistente Antwort-Qualität und -Format.
 
 ---
 
 ### #4 — SSE + Moodle External API Conflict (HIGH)
-**File:** `frontend/moodle_plugin/local/ai_system/chatbot_api.php`
+**Datei:** `frontend/moodle_plugin/local/ai_system/chatbot_api.php`
 
-**Problem:** `send_message_stream()` uses Moodle's external_api but calls `exit` mid-response and sets SSE headers. Moodle expects JSON-RPC format.
+**Problem:** `send_message_stream()` nutzt Moodle's `external_api`, setzt aber SSE-Header und ruft `exit` auf. Moodle External API erwartet JSON-RPC-Struktur → der Response wird von Moodle nicht korrekt verarbeitet.
 
-**Fix (Option A — Recommended):**
+**Empfohlene Lösung (Option A):**
 ```
-[ ] Remove send_message_stream from chatbot_api.php external functions
-[ ] Serve SSE from a standalone endpoint (NOT through Moodle external API):
-    - Create: frontend/moodle_plugin/local/ai_system/sse_endpoint.php
-    - This file handles auth via session/token, not Moodle WS
-    - chatbot.js calls sse_endpoint.php directly via EventSource
+[ ] Entferne send_message_stream aus den External API Functions
 
-[ ] Update chatbot_api.php: only keep send_message (sync) as external_api
-[ ] Update services.php: remove send_message_stream registration
+[ ] Erstelle eigenständigen SSE-Endpoint:
+    Datei: frontend/moodle_plugin/local/ai_system/sse_endpoint.php
+    - Session-Handling (muss Session-ID validieren)
+    - Keine Moodle external_api Schnittstelle verwenden
+    - Eigener Auth-Token oder Session-Check
+
+[ ] Aktualisiere chatbot_api.php:
+    - Nur send_message (sync) als external_api behalten
+    - services.php: send_message_stream entfernen
+
+[ ] Aktualisiere chatbot.js:
+    - EventSource URL auf sse_endpoint.php umleiten
+    - Session-ID als Query-Parameter übergeben
 ```
 
-**Fix (Option B — Alternative):**
+**Alternative (Option B):**
 ```
-[ ] Replace SSE with long-polling or chunked fetch in chatbot.js
-[ ] Keep all logic inside external_api, return full response in one call
-[ ] Remove exit call, use ob_flush() / flush() only
+[ ] Ersetze SSE durch Fetch-basiertes Polling:
+    - send_message_stream ruft send_message wiederholt auf
+    - Oder: send_message gibt vollständige Antwort zurück (kein Streaming)
+[ ] Entferne exit-Aufruf
 ```
 
-**Verify:** Streaming works without Moodle WS errors in browser console.
+**Verify:** Streaming funktioniert im Browser ohne Moodle-WS-Fehler (Console: Network tab).
 
 ---
 
-### #5 — XMLDB Path Mismatch (MEDIUM)
-**File:** `frontend/moodle_plugin/local/ai_system/db/install.xml`
+### #5 — XMLDB-Pfad ≠ Plugin-Verzeichnisname (MEDIUM)
+**Datei:** `frontend/moodle_plugin/local/ai_system/db/install.xml`
 
-**Problem:** `<XMLDB PATH="local/ai_mcp_chatbot/db">` but directory is `local/ai_system`.
+**Problem:** `<XMLDB PATH="local/ai_mcp_chatbot/db">` — aber das Plugin-Verzeichnis ist `local/ai_system`.
 
 **Fix:**
 ```
-[ ] Change PATH to "local/ai_system/db" in install.xml
-[ ] Alternatively: rename directory from ai_system to ai_mcp_chatbot
-    (and update all references in chatbot_api.php, db/services.php path)
-[ ] Decide on consistent naming: pick ONE name and use everywhere
+[ ] Entscheide dich für EINEN konsistenten Namen. Empfehlung: "ai_system"
+    (da das Verzeichnis so heißt und kürzer ist).
+
+[ ] Ändere in install.xml:
+    <XMLDB PATH="local/ai_system/db" VERSION="20241105" ...>
+
+[ ] Prüfe, ob Moodle bei bestehender Installation ein Update erkennt
+    (Versionssprung beachten → ggf. VERSION erhöhen).
 ```
 
-**Recommended:** Rename to `ai_mcp_chatbot` since that's more descriptive (MCP = Model Context Protocol).
+**Verify:** Moodle installiert/updated das Plugin ohne XMLDB-Pfad-Fehler.
 
 ---
 
-### #6 — Inconsistent Passwords (MEDIUM)
-**Files:** `docker-compose.yml`, `backend/src/db_manager.py`
+### #6 — Inkonsistente Passwörter (MEDIUM)
+**Datei:** `docker-compose.yml` + `backend/src/db_manager.py`
 
-**Problem:** docker-compose uses `***` placeholder, Python fallback uses hardcoded `sdg_password`.
+**Problem:** docker-compose hat `POSTGRES_PASSWORD: ***` (Platzhalter). Der Python-Fallback in db_manager.py nutzt hardcoded `sdg_password`.
 
 **Fix:**
 ```
-[ ] Choose a real password (e.g., via environment variable or secrets file)
-[ ] Update docker-compose.yml: POSTGRES_PASSWORD to actual value or ${DB_PASSWORD}
-[ ] Update db_manager.py: make the fallback match, or remove fallback entirely
-[ ] Optionally: add .env.example file
+[ ] Erstelle eine .env-Datei (NICHT committen!):
+    DB_PASSWORD=DeinSicheresPasswort123!
 
-Example .env:
-    DB_PASSWORD=your_secure_password_here
+[ ] docker-compose.yml aktualisieren:
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
 
-docker-compose.yml:
-    POSTGRES_PASSWORD: ${DB_PASSWORD}
+[ ] db_manager.py aktualisieren:
+    # Fallback für lokale Entwicklung OHNE Docker:
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL",
+        f"postgresql://sdg_user:{os.getenv('DB_PASSWORD', 'sdg_password')}@localhost:5432/sdg_campus"
+    )
 
-db_manager.py:
-    DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://sdg_user:your_secure_password_here@localhost:5432/sdg_campus")
+[ ] .env.example erstellen (zum committen):
+    DB_PASSWORD=change_me_in_production
 ```
 
-**Verify:** `docker compose up` starts without connection errors.
+**Verify:** `docker compose --env-file .env up` startet ohne Connection-Fehler.
 
 ---
 
-### #7 — VARCHAR for Workload (MEDIUM)
-**File:** `database/init/01_create_schema.sql`
+### #7 — Backend-Dockerfile fehlt `mcp`-Abhängigkeit (HIGH) ⚠️ NEU / KORRIGIERT
+**Datei:** `backend/Dockerfile`
 
-**Problem:** `workload_total_hours VARCHAR(50)` stores mixed formats.
+**Problem:** Der Build kopiert den Code und installiert Pakete manuell:
+```dockerfile
+RUN pip install --no-cache-dir \
+    fastapi \
+    uvicorn \
+    pydantic \
+    "psycopg[pool]" \
+    python-dotenv
+```
+Aber `pyproject.toml` deklariert auch `"mcp"` als Dependency. Dieses Paket fehlt im Dockerfile → der MCP-Tool-Import in `server.py` (`from mcp ...`) wird beim Container-Start mit `ModuleNotFoundError` fehlschlagen.
 
 **Fix:**
 ```
-[ ] Change column type or add a new NUMERIC column:
-    Option A: ALTER TABLE modules ADD COLUMN workload_hours NUMERIC DEFAULT NULL;
-    Option B: ALTER TABLE modules ALTER COLUMN workload_total_hours TYPE NUMERIC USING NULLIF(REGEXP_REPLACE(workload_total_hours, '[^0-9.]', '', 'g'), '')::NUMERIC;
+[ ] Füge `mcp` zum pip install hinzu:
 
-[ ] Standardize insert data: use just numbers (e.g., 90.0, 60.0, 25.0)
-[ ] Add a separate `workload_unit` VARCHAR(20) if ranges are needed
-    OR document that '25-30 h' module uses midpoint (27.5)
+    RUN pip install --no-cache-dir \
+        fastapi \
+        uvicorn \
+        pydantic \
+        "psycopg[pool]" \
+        python-dotenv \
+        mcp
 
-[ ] Update 03_insert_modules.sql:
-    - '25-30 h' → 27.5 (midpoint)
-    - '60' → 60.0
-    - All others: ensure numeric format
+[ ] ALTERNATIV (besser): Verwende pyproject.toml direkt:
+    COPY pyproject.toml .
+    RUN pip install --no-cache-dir .
+    COPY src/ /app/src/
+    (So werden alle Abhängigkeiten automatisch installiert.)
 ```
 
-**Verify:** `SELECT AVG(workload_total_hours::NUMERIC) FROM modules` works.
+**Verify:** `docker compose build backend` baut erfolgreich. Container-Start: `import mcp` funktioniert.
 
 ---
 
-### #8 — Inconsistent Units in Seed Data (MEDIUM)
-**File:** `database/init/03_insert_modules.sql`
+### #8 — VARCHAR statt NUMERIC für Workload (MEDIUM)
+**Datei:** `database/init/01_create_schema.sql`
 
-**Problem:** Mixed formats: `90.0`, `3.0`, `60`, `25-30 h`.
+**Problem:** `workload_total_hours VARCHAR(50)` erlaubt gemischte Formate.
 
 **Fix:**
 ```
-[ ] Standardize ALL workload_total_hours values to numeric:
-    - '90.0' → '90.0'  ✅
-    - '3.0' → '3.0'    ✅
-    - '60' → '60.0'    (add .0)
-    - '25-30 h' → '27.5' (use midpoint, or store range elsewhere)
-    - '25.0' → '25.0'  ✅
+[ ] Neue Spalte hinzufügen:
+    ALTER TABLE modules ADD COLUMN workload_hours NUMERIC(5,1) DEFAULT NULL;
 
-[ ] Add SQL validation check at end of seed file:
+[ ] Bestehende Daten migrieren (SQL-Skript erstellen):
+    UPDATE modules SET workload_hours = 90.0 WHERE module_code = 'SDG7-CH-NAM';
+    UPDATE modules SET workload_hours = 90.0 WHERE module_code = 'SDG4-CH-FLEX';
+    UPDATE modules SET workload_hours = 3.0 WHERE module_code LIKE 'SDG%-CH-%' AND workload_total_hours = '3.0';
+    ... usw. für alle Module mit Workload
+
+[ ] Spalte workload_total_hours auf NOT NULL setzen ODER entfernen:
+    ALTER TABLE modules ALTER COLUMN workload_hours SET NOT NULL;
+
+[ ] In 03_insert_modules.sql: Workload-Werte als NUMERIC einfügen.
+```
+
+**Verify:** `SELECT AVG(workload_hours) FROM modules` funktioniert ohne Fehler.
+
+---
+
+### #9 — Inkonsistente Einheiten in seed data (MEDIUM)
+**Datei:** `database/init/03_insert_modules.sql`
+
+**Problem:** Gemischte Formate: `90.0`, `3.0`, `60`, `25-30 h`.
+
+**Fix:**
+```
+[ ] ALLE Werte auf numerisches Format normalisieren:
+    - '90.0'  → 90.0 ✅
+    - '3.0'   → 3.0  ✅
+    - '60'    → 60.0 (Dezimalpunkt ergänzen)
+    - '25-30 h' → 27.5 (Mittelwert, Einheit entfernen)
+    - '90'     → 90.0 (Dezimalpunkt ergänzen)
+    - '25.0'   → 25.0 ✅
+    - '30'     → 30.0
+    - '60'     → 60.0
+
+[ ] Konsistenz-Check am Ende der Datei einfügen:
+    -- VALIDATION:
     SELECT module_code, workload_total_hours
     FROM modules
     WHERE workload_total_hours IS NOT NULL
+      AND workload_total_hours !~ '^[0-9]+(\.[0-9]+)?$'
     ORDER BY workload_total_hours;
+    (Sollte 0 Zeilen zurückgeben.)
 ```
 
-**Verify:** All non-NULL values are parseable as NUMERIC.
+**Verify:** Kein Eintrag mit Text-/Bereichsformat in workload_total_hours.
 
 ---
 
-### #9 — Missing Module Details for 27 Modules (MEDIUM)
-**File:** `database/init/04_insert_details.sql`
+### #10 — NULL-Workload in check_certificate_progress (MEDIUM)
+**Datei:** `backend/src/tools/cert_tools.py` → `check_certificate_progress()`
 
-**Problem:** Only modules 1–10 have detail records. Modules 11–37 return NULL for abstract, outcomes, etc.
+**Problem:**
+```python
+if not completed_module_ids:
+    return {"total_ects": 0, "missing_ects": 10}  # Hardcoded 10!
+```
+→ Falls `required_ects` in DB mal nicht 10 ist, stimmt der Wert nicht.
 
 **Fix:**
-```
-[ ] Collect data for modules 11–37 from SDG Campus website:
-    - https://sdg-campus.de/blocks/occoursemetaselect/detailpage.php?id=<ID>
-    - For each module: abstract, learning_outcomes, competencies, content_structure, exam_type, literature, target_group
-
-[ ] Write INSERT statements for modules 11–37 following the same format
-
-[ ] Alternatively: make the frontend handle NULL gracefully:
-    - In api_client.php / index.php: show "Details not yet available" message
-    - Add a TODO comment marking which modules need data
-
-[ ] Priority order for filling data:
-    1. Popular/Foundation modules (SDG 7 energy modules, SDG 11 city modules)
-    2. Challenge modules
-    3. Vertiefung modules
-    4. Grundlage modules
-```
-
-**Verify:** `SELECT COUNT(*) FROM module_details` returns 37 (or at minimum covers all course types).
-
----
-
-### #10 — NULL Workload Unhandled (MEDIUM)
-**File:** `backend/src/tools/cert_tools.py` → `check_certificate_progress()`
-
-**Problem:** Default fallback is hardcoded to `missing_ects = 10` when no module data exists.
-
-**Fix:**
-```
-[ ] Read required_ects from the certificate table instead of hardcoding 10:
-    (Already done — cert_info query handles this ✅)
-
-[ ] Handle empty completed_module_ids properly:
-    if not completed_module_ids:
+```python
+def check_certificate_progress(cert_id: int, completed_module_ids: list):
+    with get_db_cursor() as cur:
+        # Zuerst Zertifikats-Info holen
         cur.execute("SELECT required_ects FROM certificates WHERE id = %s", (cert_id,))
-        cert = cur.fetchone()
+        cert_info = cur.fetchone()
+        if not cert_info:
+            return {"error": "Zertifikat nicht gefunden"}
+        required_ects = cert_info['required_ects']
+
+        if not completed_module_ids:
+            return {
+                "total_ects": 0,
+                "missing_ects": required_ects,
+                "required_ects": required_ects
+            }
+
+        # ECTS-Berechnung für abgeschlossene Module
+        sql = """
+            SELECT COALESCE(SUM(m.ects_credits), 0) as current_ects
+            FROM modules m
+            JOIN certificate_modules cm ON m.id = cm.module_id
+            WHERE cm.certificate_id = %s AND m.id = ANY(%s)
+        """
+        cur.execute(sql, (cert_id, completed_module_ids))
+        result = cur.fetchone()
+        current_ects = float(result['current_ects']) if result else 0.0
+
         return {
-            "total_ects": 0,
-            "missing_ects": cert['required_ects'] if cert else 0,
-            "required_ects": cert['required_ects'] if cert else 0
+            "total_ects": current_ects,
+            "missing_ects": max(0, required_ects - current_ects),
+            "required_ects": required_ects
         }
-
-[ ] Remove the hardcoded "10" default
 ```
 
-**Verify:** `check_certificate_progress(1, [])` returns dynamic required_ects from DB.
+**Verify:** `check_certificate_progress(1, [])` liefert `missing_ects` aus DB statt Hardcoded-Wert.
 
 ---
 
-### #11 — Backend Dockerfile Not Verified (MEDIUM)
-**File:** `backend/Dockerfile`
+### #11 — XSS-Risiko in standalone index.php (HIGH)
+**Datei:** `frontend/moodle_plugin/local/ai_system/index.php`
 
-**Problem:** File exists but content wasn't checked. Could be missing Uvicorn, wrong Python version, etc.
+**Problem:** AI-Antwort wird via `marked.parse()` als Markdown → HTML gerendert, ohne Sanitization. Tool-Ergebnisse (JSON) werden roh in die Seite injiziert.
 
 **Fix:**
 ```
-[ ] Read and verify backend/Dockerfile contains:
-    - FROM python:3.11-slim (or similar)
-    - WORKDIR /app
-    - COPY pyproject.toml .
-    - RUN pip install --no-cache-dir -e ".[dev]"  (or pip install)
-    - Copy src/ directory
-    - CMD ["uvicorn", "src.server:app", "--host", "0.0.0.0", "--port", "5000"]
+[ ] DOMPurify einbinden:
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1/dist/purify.min.js"></script>
 
-[ ] If missing: write or fix the Dockerfile
+[ ] In der appendMessageHTML-Funktion (oder PHP-Seite):
+    Statt: marked.parse(text)
+    Nutze: DOMPurify.sanitize(marked.parse(text))
 
-[ ] Test: docker compose build backend
+[ ] Tool-Ergebnisse escapen, bevor sie zum AI-Kontext hinzugefügt werden:
+    In api_client.php, call_python_backend():
+        $result = json_encode($tool_result, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+[ ] Content-Security-Policy Header setzen (in .htaccess oder PHP):
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;");
 ```
 
-**Verify:** `docker compose build backend` succeeds without errors.
+**Verify:** `<script>alert('xss')</script>` in der AI-Antwort wird NICHT ausgeführt.
 
 ---
 
-### #12 — Inconsistent Branding (LOW)
-**Files:** `index.php`, `chatbot_widget.mustache`, `style.css`
+### #12 — Ungewolltes `exit` in SSE-Pfad (MEDIUM)
+**Datei:** `frontend/moodle_plugin/local/ai_system/api_client.php`
 
-**Problem:** Moodle widget says "Modulpfadgenerator" with blue `#003f74` theme. Standalone `index.php` says "SDG Campus AI Assistant" with same blue but different layout.
+**Problem:** `exit` in `send_to_ai_stream()` beendet den PHP-Prozess abrupt. Moodle-Sessions werden nicht korrekt geschlossen.
+
+**Fix (wenn Option A aus #4 gewählt wird):**
+```
+[ ] exit bleibt gültig im SSE-Endpoint (standalone), aber:
+    - session_write_close() vor exit aufrufen
+    - Kein Moodle-Context mehr → kein Problem
+```
+
+**Fix (wenn Option B aus #4 gewählt wird):**
+```
+[ ] exit entfernen
+[ ] Moodle Response normal über $OUTPUT rendern
+[ ] flush() nur für Puffer-Flush nutzen, nicht exit
+```
+
+**Verify:** Keine unvollständigen Moodle-Logs nach Streaming-Aufruf.
+
+---
+
+### #13 — Encoding-Fehler in projektstruktur.txt (LOW)
+**Datei:** `projektstruktur.txt`
+
+**Problem:** Beim Auslesen wurden kyrillische Zeichen angezeigt → falsche Kodierung.
 
 **Fix:**
 ```
-[ ] Unify title text: use "SDG Campus Modulpfadgenerator" everywhere
-[ ] Ensure color scheme is consistent (#003f74 primary)
-[ ] Share CSS between Moodle widget and standalone page
-    - Extract shared styles into a common file or inline both
-[ ] Add SDG Campus logo/branding to both
+[ ] In VS Code / Notepad++: File → Reopen with Encoding → UTF-8
+[ ] Falls BOM vorhanden: Save without BOM
+[ ] Alternativ via PowerShell:
+    Get-Content projektstruktur.txt -Encoding UTF8 | Set-Content -Encoding UTF8 projektstruktur_fixed.txt
+    Move-Item projektstruktur_fixed.txt projektstruktur.txt -Force
 ```
 
-**Verify:** Both entry points look like the same product.
+**Verify:** `file projektstruktur.txt` → "UTF-8 Unicode text", Sonderzeichen korrekt.
 
 ---
 
-### #13 — XSS Risk (HIGH)
-**File:** `frontend/moodle_plugin/local/ai_system/index.php`
+### #14 — Keine DB-Fehlerbehandlung / Retry-Logik (MEDIUM)
+**Datei:** `backend/src/db_manager.py`
 
-**Problem:** AI response rendered via `marked.parse()` without sanitization. Tool results (JSON) are injected raw.
+**Problem:** ConnectionPool wirft sofort `OperationalError`, wenn PostgreSQL noch nicht bereit ist (z.B. beim Docker-Start).
 
 **Fix:**
-```
-[ ] Add DOMPurify for client-side sanitization:
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
-    Then: DOMPurify.sanitize(marked.parse(text))
+```python
+import time
+from psycopg import OperationalError
+from contextlib import contextmanager
 
-[ ] OR: Use Moodle's built-in format_text() / format_string() for server-side sanitization in PHP
-
-[ ] Sanitize tool_result content before passing to marked.parse():
-    - Escape HTML in JSON tool responses
-    - Use marked's sanitizer option if available
-
-[ ] Add Content-Security-Policy header:
-    Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
-```
-
-**Verify:** Try injecting `<script>alert('xss')</script>` — it should NOT execute.
-
----
-
-### #14 — `exit` in SSE Path (MEDIUM)
-**File:** `frontend/moodle_plugin/local/ai_system/api_client.php` → `send_to_ai_stream()`
-
-**Problem:** `exit` at end of `send_to_ai_stream()` terminates PHP before Moodle framework can log/save.
-
-**Fix (if keeping SSE via standalone endpoint per #4):**
-```
-[ ] Since SSE moves to its own endpoint, the exit is valid there
-[ ] Add proper session cleanup before exit:
-    session_write_close();
-    exit;
-```
-
-**Fix (if keeping within Moodle External API):**
-```
-[ ] Remove exit
-[ ] Use Moodle's $OUTPUT → $PAGE → render methods
-[ ] Or: switch to fetch-based chunked streaming instead of SSE
-```
-
-**Verify:** Moodle session data persists after response ends.
-
----
-
-### #15 — Encoding in projektstruktur.txt (LOW)
-**File:** `projektstruktur.txt`
-
-**Problem:** File contains garbled characters (encoding mismatch, likely UTF-8 BOM or Latin-1).
-
-**Fix:**
-```
-[ ] Open file in a text editor that shows encoding (VS Code, Notepad++)
-[ ] Re-save as UTF-8 WITHOUT BOM
-[ ] Verify: all special characters (ß, ä, ö, ü, €) display correctly
-```
-
-**Verify:** `file projektstruktur.txt` → shows "UTF-8 Unicode text".
-
----
-
-### #16 — No DB Error Handling (MEDIUM)
-**File:** `backend/src/db_manager.py`
-
-**Problem:** Connection pool throws unhandled exceptions during startup or DB downtime.
-
-**Fix:**
-```
-[ ] Add retry logic to connection pool initialization:
-
-    import time
-    from psycopg_pool import ConnectionPool
-    from psycopg import OperationalError
-
-    def create_pool(retries=5, delay=2):
-        for attempt in range(retries):
-            try:
-                return ConnectionPool(conninfo=DATABASE_URL, min_size=1, max_size=10)
-            except OperationalError as e:
-                if attempt < retries - 1:
-                    time.sleep(delay * (attempt + 1))
-                else:
-                    raise
-
-    pool = create_pool()
-
-[ ] Add health check endpoint in server.py:
-    @app.get("/health")
-    async def health():
+def create_pool_with_retry(retries=5, delay=3):
+    """Erstellt einen Connection-Pool mit Retry-Logik."""
+    last_error = None
+    for attempt in range(retries):
         try:
-            with get_db_cursor() as cur:
-                cur.execute("SELECT 1")
-            return {"status": "healthy"}
-        except Exception:
-            raise HTTPException(status_code=503, detail="Database unavailable")
+            pool = ConnectionPool(
+                conninfo=DATABASE_URL,
+                min_size=1,
+                max_size=10
+            )
+            # Verbindung testen
+            with pool.connection() as conn:
+                conn.execute("SELECT 1")
+            print(f"✅ Datenbank verbunden (Versuch {attempt + 1})")
+            return pool
+        except OperationalError as e:
+            last_error = e
+            print(f"⚠️ DB-Verbindung fehlgeschlagen (Versuch {attempt + 1}/{retries}), "
+                  f"warte {delay * (attempt + 1)}s...")
+            time.sleep(delay * (attempt + 1))
+    raise RuntimeError(f"❌ Datenbank nicht erreichbar nach {retries} Versuchen: {last_error}")
+
+pool = create_pool_with_retry()
 ```
 
-**Verify:** Start backend without DB → retries instead of instant crash. `/health` endpoint returns proper status.
+**Zusätzlich:** Health-Endpunkt in `server.py`:
+```python
+@app.get("/health")
+async def health():
+    try:
+        with get_db_cursor() as cur:
+            cur.execute("SELECT 1")
+        return {"status": "healthy"}
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+```
+
+**Verify:** Backend startet ohne Crash, wenn PostgreSQL 10 Sekunden nach Backend startet. `/health` gibt 200 zurück.
 
 ---
 
-### #17 — Equal ECTS Weighting (LOW / Optional)
-**Design issue:** `check_certificate_progress()` treats all modules equally regardless of complexity.
+### ~~#15 — 27/37 Module ohne Details~~ ❌ IRRTUM
+**Status:** Nicht zutreffend. Die Datei `04_insert_details.sql` enthält INSERTs für **alle 37 Module** (IDs 1–37). Beim ersten Lesen wurde die Datei durch das Zeilenlimit abgeschnitten.
 
-**Fix (future enhancement):**
-```
-[ ] Add a "complexity_factor" or "weight" column to certificate_modules table:
-    ALTER TABLE certificate_modules ADD COLUMN weight DECIMAL(3,1) DEFAULT 1.0;
-
-[ ] Update check_certificate_progress to multiply ECTS by weight:
-    SUM(m.ects_credits * cm.weight) instead of SUM(m.ects_credits)
-
-[ ] Frontend: allow admin to set weights per module per certificate
-```
-
-This is optional and not blocking — noted for future architecture work.
+**→ Kein Fix nötig. Details sind vollständig vorhanden.**
 
 ---
 
-## Recommended Fix Order
+### #15 — Gleichgewichtete ECTS-Gewichtung (OPTIONAL / LOW)
+**Design-Überlegung:** `check_certificate_progress()` zählt aktuell jede Modul-ECTS gleichwertig.
 
-### Phase 1 — Must Fix (High Priority)
-1. #2 — Missing tools (broken functionality)
-2. #3 — Inconsistent prompts (AI quality)
-3. #13 — XSS (security)
-4. #4 — SSE/Moodle conflict (broken streaming)
+**Fix (für zukünftige Erweiterung):**
+```sql
+-- Spalte zur individuellen Gewichtung pro Zertifikat-Modul-Zuordnung
+ALTER TABLE certificate_modules ADD COLUMN weight DECIMAL(3,1) DEFAULT 1.0;
+```
 
-### Phase 2 — Should Fix (Medium Priority)
-5. #5 — XMLDB path (Moodle install breaks)
-6. #6 — Password consistency (Docker startup)
-7. #16 — DB error handling (resilience)
-8. #11 — Dockerfile verification
-9. #14 — Exit cleanup
-10. #7 + #8 — Workload standardization
-11. #10 — Hardcoded 10 ECTS default
+```python
+# In check_certificate_progress():
+sql = """
+    SELECT COALESCE(SUM(m.ects_credits * cm.weight), 0) as weighted_ects
+    FROM modules m
+    JOIN certificate_modules cm ON m.id = cm.module_id
+    WHERE cm.certificate_id = %s AND m.id = ANY(%s)
+"""
+```
 
-### Phase 3 — Nice to Have (Low Priority)
-12. #9 — Fill missing module details
-13. #12 — Brand consistency
-14. #15 — Encoding fix
-15. #17 — ECTS weighting (optional feature)
+**Status:** Optional — für zukünftige Curriculum-Änderungen vorgesehen.
 
 ---
 
-*This plan assumes iterative fixes. Each phase can be committed independently.*
+## Empfohlene Reihenfolge
+
+### Phase 1 — Sofort beheben (blockiert Funktionalität)
+| # | Fehler | Grund |
+|---|--------|-------|
+| 7 | Dockerfile: `mcp` fehlt | Backend startet gar nicht |
+| 2 | 2 Tools fehlen in PHP | AI kann SDGs nicht abfragen |
+| 3 | Inkonsistente Prompts | Stream-Antworten qualitativ schlechter |
+| 4 | SSE/Moodle-Konflikt | Streaming funktioniert nicht |
+| 11 | XSS-Risiko | Sicherheitslücke |
+
+### Phase 2 — Bald beheben (Robustheit & Korrektheit)
+| # | Fehler | Grund |
+|---|--------|-------|
+| 5 | XMLDB-Pfad | Moodle-Update/Installation bricht ggf. ab |
+| 6 | Passwörter | docker-compose startet ggf. nicht |
+| 14 | DB-Fehlerbehandlung | Container-Abstürze beim Start |
+| 10 | Hardcoded 10 ECTS | Falscher Fortschritt bei geändertem Zertifikat |
+| 12 | `exit` in falschem Kontext | Session-Probleme |
+
+### Phase 3 — Aufräumen
+| # | Fehler | Grund |
+|---|--------|-------|
+| 8 | VARCHAR Workload | Datenhygiene |
+| 9 | Unkonsistente Einheiten | Datenkonsistenz |
+| 13 | Encoding | Lesbarkeit |
+| 15 | ECTS-Gewichtung | Zukünftiges Feature |
+
+---
+
+*Dieser Plan ist korrigiert und gegen die tatsächlichen Quelldateien verifiziert (2026-05-11).*

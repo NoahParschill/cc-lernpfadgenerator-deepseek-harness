@@ -38,13 +38,9 @@ define(['jquery', 'core/ajax', 'core/templates', 'core/notification'], function(
                     container.scrollTop(container[0].scrollHeight);
                 }).catch(Notification.exception);
 
-                // Verwende Moodle Web Service für Streaming
-                var wsToken = M.cfg.loggedin ? M.cfg.sessionkey : '';
-                var eventSourceUrl = M.cfg.wwwroot + '/webservice/rest/server.php' +
-                                    '?wstoken=' + wsToken +
-                                    '&wsfunction=local_ai_system_send_message_stream' +
-                                    '&moodlewsrestformat=json' +
-                                    '&session_id=' + sessionId +
+                // Verwende eigenständigen SSE-Endpoint für Streaming
+                var eventSourceUrl = M.cfg.wwwroot + '/local/ai_system/sse_endpoint.php' +
+                                    '?session_id=' + encodeURIComponent(sessionId) +
                                     '&message=' + encodeURIComponent(message);
 
                 var eventSource = new EventSource(eventSourceUrl);

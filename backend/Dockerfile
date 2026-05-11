@@ -14,7 +14,8 @@ RUN pip install --no-cache-dir \
     uvicorn \
     pydantic \
     "psycopg[pool]" \
-    python-dotenv
+    python-dotenv \
+    mcp
 
 # Quellcode kopieren [cite: 9]
 COPY src/ /app/src/

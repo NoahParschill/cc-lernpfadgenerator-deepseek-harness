@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     <title>SDG Campus AI Assistant</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
     <style>
         :root {
             --sidebar-bg: #202123;
@@ -378,7 +379,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
         msgDiv.className = `message ${isBot ? 'bot-message' : 'user-message'}`;
         
         // Markdown Rendering für Bot, einfacher Text für User
-        const formattedContent = isBot ? marked.parse(text) : text.replace(/\n/g, '<br>');
+        const formattedContent = isBot ? DOMPurify.sanitize(marked.parse(text)) : text.replace(/\n/g, '<br>');
         
         msgDiv.innerHTML = `
             <div class="avatar ${isBot ? 'bot-avatar' : 'user-avatar'}">

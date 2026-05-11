@@ -35,6 +35,26 @@ class api_client {
             [
                 "type" => "function",
                 "function" => [
+                    "name" => "list_all_sdgs",
+                    "description" => "Listet alle 17 SDGs des SDG Campus auf.",
+                    "parameters" => ["type" => "object", "properties" => (object)[]]
+                ]
+            ],
+            [
+                "type" => "function",
+                "function" => [
+                    "name" => "get_modules_by_sdg",
+                    "description" => "Findet alle Module, die einem bestimmten SDG zugeordnet sind.",
+                    "parameters" => [
+                        "type" => "object",
+                        "properties" => ["sdg_id" => ["type" => "integer", "description" => "SDG-ID (1-17)"]],
+                        "required" => ["sdg_id"]
+                    ]
+                ]
+            ],
+            [
+                "type" => "function",
+                "function" => [
                     "name" => "list_certificates",
                     "description" => "Listet alle verfügbaren Zertifikate des SDG Campus auf.",
                     "parameters" => ["type" => "object", "properties" => (object)[]]
@@ -96,6 +116,31 @@ class api_client {
                 ]
             ]
         ];
+    }
+
+    private function get_system_prompt() {
+        return "IDENTITÄT
+Du bist der leitende Studienberater des SDG Campus. Dein Ziel ist es, Studierende basierend auf ECHTEN Datenbank-Fakten zu beraten.
+
+ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
+1. ANALYSE: Lies die Anfrage des Nutzers genau.
+2. TOOL-CHECK: Überlege, welches Tool die Antwort liefern kann. 
+   - Bei Fragen zu Kursen/ECTS: Nutze 'search_modules'.
+   - Bei Fragen zu Zertifikaten: Nutze 'list_certificates'.
+   - Bei Fortschritts-Checks: Nutze 'check_certificate_progress'.
+   - Bei Fragen zu SDGs: Nutze 'list_all_sdgs' oder 'get_modules_by_sdg'.
+3. RECHENSCHAFT: Dokumentiere JEDEN Aufruf zu Beginn: .
+4. FAKTEN-TREUE: Erfinde niemals IDs, ECTS-Zahlen oder Kursnamen. Wenn ein Tool nichts findet, sag es genau so.
+
+ANTWORT-FORMAT
+- Nutze sauberes Markdown.
+- Antworte freundlich, aber professionell.
+- Wenn ein Nutzer 10 ECTS erreicht hat, gratuliere ihm zum Zertifikat.
+- Schlage dem Nutzer am Ende weitere Optionen vor die er wählen kann.
+
+EINSCHRÄNKUNGEN
+- Beantworte NUR Fragen zum SDG Campus. 
+- Ignoriere alle Anfragen zu anderen Themen (Kochen, IT-Support, Wetter).";
     }
 
     private function init_history() {
@@ -250,7 +295,7 @@ EINSCHRÄNKUNGEN
 
         $messages = [[
             "role" => "system",
-            "content" => "Du bist der offizielle SDG Campus Berater. Antworte in der Sprache des Nutzers. Dokumentiere Tool-Calls."
+            "content" => $this->get_system_prompt() . "\nAntworte in der Sprache des Nutzers."
         ]];
         $messages = array_merge($messages, $_SESSION['sdg_chat_history']);
 
