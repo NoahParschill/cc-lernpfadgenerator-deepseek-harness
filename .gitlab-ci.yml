@@ -1,20 +1,16 @@
-image: python:3.11
-
 stages:
   - lint
   - test
-  - docker-test
   - deploy
 
-# --- Lint: PHP Syntax ---
 php-lint:
   stage: lint
-  image: php:8.1-cli
-  script: find frontend -name "*.php" -exec php -l {} \; | grep -v "No syntax errors" && exit 1 || true
+  script:
+    - echo "=== PHP Lint ==="
+    - Get-ChildItem frontend -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- Lint: File System ---
 file-check:
   stage: lint
   script:
@@ -23,92 +19,41 @@ file-check:
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- Test: DB Connection ---
-connection-tests:
-  stage: test
-  services:
-    - name: postgres:15-alpine
-      alias: db
-  variables:
-    POSTGRES_USER: sdg_user
-    POSTGRES_PASSWORD: sdg_password
-    POSTGRES_DB: sdg_campus
-    DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
-  before_script:
-    - apt-get update -qq && apt-get install -y -qq postgresql-client > /dev/null 2>&1
-    - pip install -q -r tests/requirements.txt
-    - |
-      for i in $(seq 1 30); do
-        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -c "SELECT 1" > /dev/null 2>&1 && break
-        echo "Waiting for DB ($i/30)..."
-        sleep 2
-      done
-    - |
-      for f in database/init/*.sql; do
-        echo " -> $f"
-        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -f "$f" > /dev/null 2>&1
-      done
-  script:
-    - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
-    - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=short
-  needs: ["php-lint", "file-check"]
-
-# --- Test: Mistral API (fast, kein Docker) ---
 mistral-api-check:
   stage: test
   script:
-    - pip install -q pytest requests
+    - pip install pytest requests
     - python -m pytest tests/test_connections.py::TestMistralAPI -v --tb=short
   variables:
     MISTRAL_API_KEY: $MISTRAL_API_KEY
   needs: ["php-lint", "file-check"]
 
-# --- Docker Integration (optional, nur mit Runner) ---
 docker-integration:
-  stage: docker-test
-  image: docker:latest
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: ""
-    BACKEND_URL: http://backend:5000
-    DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
-  before_script:
-    - apk add --no-cache docker-compose python3 py3-pip postgresql-client > /dev/null 2>&1
-    - pip install -q -r tests/requirements.txt --break-system-packages 2>/dev/null || pip install -q -r tests/requirements.txt
-    - docker info
+  stage: test
   script:
-    - echo "Starting Docker Compose..."
-    - docker-compose up -d --build db
-    - |
-      for i in $(seq 1 30); do
-        docker exec sdg_database pg_isready -U sdg_user > /dev/null 2>&1 && break
-        echo "Waiting for PostgreSQL ($i/30)..."
-        sleep 2
-      done
-    - |
-      for f in database/init/*.sql; do
-        docker exec -i sdg_database psql -U sdg_user -d sdg_campus < "$f" > /dev/null 2>&1
-      done
-    - docker-compose up -d --build backend
-    - |
-      for i in $(seq 1 15); do
-        curl -s http://backend:5000/health > /dev/null 2>&1 && break
-        echo "Waiting for Backend ($i/15)..."
-        sleep 2
-      done
+    - echo "=== Docker Compose starten ==="
+    - docker-compose -f docker-compose.yml up -d --build
+    - echo "=== Warten auf Services ==="
+    - Start-Sleep -Seconds 20
+    - docker ps --format "table {{.Names}}\t{{.Status}}"
+    - pip install -r tests/requirements.txt
+    - echo "=== Backend-Tests ==="
     - python -m pytest tests/test_connections.py::TestBackend -v --tb=short
+    - echo "=== E2E-Tests ==="
     - python -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short
-    - docker logs mcp_backend --tail 20 2>&1 || true
+    - echo "=== Moodle-Tests ==="
+    - python -m pytest tests/test_connections.py::TestMoodleFrontend -v --tb=short
+    - echo "=== DB-Direkttest ==="
+    - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=long
   after_script:
-    - docker-compose down -v > /dev/null 2>&1 || true
-  allow_failure: true
-  only:
-    - main
+    - docker-compose -f docker-compose.yml down -v
+  variables:
+    BACKEND_URL: http://localhost:5000
+    MOODLE_URL: http://localhost:8080
+    DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
+    MISTRAL_API_KEY: $MISTRAL_API_KEY
+  needs: ["php-lint", "file-check"]
 
-# --- MkDocs Deploy ---
 pages:
   stage: deploy
   script:
@@ -117,5 +62,5 @@ pages:
   artifacts:
     paths:
       - public
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
