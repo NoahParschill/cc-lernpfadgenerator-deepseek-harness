@@ -101,7 +101,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .ai-fab-tooltip { position: absolute; bottom: 75px; right: 0; background: #fff; color: #003f74; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; font-size: .9rem; font-weight: 500; pointer-events: none; transition: opacity .3s; }
 
 /* ─── Chat Overlay (Slide-in) ─── */
-.chat-overlay { position: fixed; top: 0; right: 0; width: 60vw; max-width: 900px; min-width: 380px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); transition: transform .35s cubic-bezier(.4,0,.2,1), visibility .35s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
+.chat-overlay { position: fixed; top: 0; right: 0; width: 80vw; max-width: 1200px; min-width: 380px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); transition: transform .35s cubic-bezier(.4,0,.2,1), visibility .35s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
 .chat-inner { display: flex; height: 100%; width: 100%; overflow: hidden; }
 .chat-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .chat-overlay.open { transform: translateX(0); visibility: visible; }
