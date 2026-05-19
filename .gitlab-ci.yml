@@ -5,36 +5,28 @@ stages:
   - test
   - deploy
 
-# --- Lint: PHP-Syntax + Code-Qualitaet ---
+# --- PHP Syntax Check ---
 php-lint:
   stage: lint
   image: php:8.1-cli
-  script:
-    - echo "=== PHP Lint: Frontend ==="
-    - 'find frontend -name "*.php" -exec php -l {} \; 2>&1 | { grep -i error && exit 1 || true; }'
+  script: find frontend -name "*.php" -exec php -l {} \; | grep -v "No syntax errors" && exit 1 || true
   variables:
     GIT_STRATEGY: fetch
   rules:
-    - changes:
-        - backend/src/**/*.php
-        - frontend/**/*.php
+    - if: $CI_PIPELINE_SOURCE == "push"
 
+# --- File System Checks ---
 file-check:
   stage: lint
   script:
     - pip install pytest
-    - echo "=== Pruefe kritische Dateien ==="
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
   variables:
     GIT_STRATEGY: fetch
   rules:
-    - changes:
-        - backend/**/*
-        - frontend/**/*
-        - database/**/*
-        - docs/**/*
+    - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- Test: Unit-Tests + Verbindungstests ---
+# --- Database Connection Tests ---
 connection-tests:
   stage: test
   services:
@@ -46,20 +38,26 @@ connection-tests:
     POSTGRES_DB: sdg_campus
     DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
   before_script:
-    - apt-get update && apt-get install -y postgresql-client > /dev/null 2>&1 || true
-    - pip install -r tests/requirements.txt
-    - 'for i in $(seq 1 30); do PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -c "SELECT 1" 2>/dev/null && break; echo "Warte auf DB... ($i)"; sleep 2; done'
-    - echo "=== Initialisiere DB ==="
-    - 'for f in database/init/*.sql; do echo "  -> $f"; PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -f "$f" 2>&1; done'
+    - apt-get update -qq && apt-get install -y -qq postgresql-client > /dev/null 2>&1 || true
+    - pip install -q -r tests/requirements.txt
+    - |
+      for i in $(seq 1 30); do
+        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -c "SELECT 1" > /dev/null 2>&1 && break
+        echo "Waiting for DB ($i/30)..."
+        sleep 2
+      done
+    - |
+      for f in database/init/*.sql; do
+        echo " -> $f"
+        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -f "$f" > /dev/null 2>&1
+      done
   script:
-    - echo "=== Dateisystem-Tests ==="
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
-    - echo "=== DB-Direktverbindungs-Test ==="
     - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=short
-  variables:
-    GIT_STRATEGY: fetch
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- Integration: Backend + Moodle (benoetigt Docker Compose) ---
+# --- Integration Tests (Docker Compose, only on main) ---
 integration-tests:
   stage: test
   image: docker:latest
@@ -69,39 +67,44 @@ integration-tests:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_DRIVER: overlay2
     DOCKER_TLS_CERTDIR: ""
-  before_script:
-    - apk add --no-cache docker-compose python3 py3-pip postgresql-client > /dev/null 2>&1 || true
-    - pip install -r tests/requirements.txt --break-system-packages > /dev/null 2>&1 || pip install -r tests/requirements.txt > /dev/null 2>&1 || true
-    - docker info
-  script:
-    - echo "=== Docker Compose starten ==="
-    - docker-compose up -d --build db backend
-    - sleep 10
-    - docker ps --format "table {{.Names}}\t{{.Status}}"
-    - echo "=== Warte auf PostgreSQL ==="
-    - 'for i in $(seq 1 20); do docker exec sdg_database pg_isready -U sdg_user && break; sleep 2; done'
-    - echo "=== Initialisiere DB ==="
-    - 'for f in database/init/*.sql; do docker exec -i sdg_database psql -U sdg_user -d sdg_campus < $f 2>&1; done'
-    - echo "=== Backend starten ==="
-    - docker-compose up -d backend
-    - sleep 5
-    - echo "=== Verbindungstests ==="
-    - python -m pytest tests/test_connections.py::TestBackend -v --tb=short
-    - python -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short
-    - echo "=== Logs bei Fehlschlag ==="
-    - docker logs mcp_backend --tail 20 2>&1 || true
-  after_script:
-    - docker-compose down -v 2>/dev/null || true
-  variables:
     BACKEND_URL: http://backend:5000
     DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
-    GIT_STRATEGY: fetch
+  before_script:
+    - apk add --no-cache docker-compose python3 py3-pip postgresql-client > /dev/null 2>&1 || true
+    - pip install -q -r tests/requirements.txt --break-system-packages 2>/dev/null || pip install -q -r tests/requirements.txt
+    - docker info
+  script:
+    - echo "Starting Docker Compose..."
+    - docker-compose up -d --build db
+    - |
+      for i in $(seq 1 30); do
+        docker exec sdg_database pg_isready -U sdg_user > /dev/null 2>&1 && break
+        echo "Waiting for PostgreSQL ($i/30)..."
+        sleep 2
+      done
+    - |
+      for f in database/init/*.sql; do
+        echo " -> $f"
+        docker exec -i sdg_database psql -U sdg_user -d sdg_campus < "$f" > /dev/null 2>&1
+      done
+    - docker-compose up -d --build backend
+    - |
+      for i in $(seq 1 15); do
+        curl -s http://backend:5000/health > /dev/null 2>&1 && break
+        echo "Waiting for Backend ($i/15)..."
+        sleep 2
+      done
+    - python -m pytest tests/test_connections.py::TestBackend -v --tb=short
+    - python -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short
+    - docker logs mcp_backend --tail 20 2>&1 || true
+  after_script:
+    - docker-compose down -v > /dev/null 2>&1 || true
   needs: []
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-    - if: '$CI_MERGE_REQUEST_IID'
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_MERGE_REQUEST_IID
 
-# --- Deploy: MkDocs (unveraendert) ---
+# --- MkDocs Deploy ---
 pages:
   stage: deploy
   script:
@@ -111,4 +114,4 @@ pages:
     paths:
       - public
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: $CI_COMMIT_BRANCH == "main"
