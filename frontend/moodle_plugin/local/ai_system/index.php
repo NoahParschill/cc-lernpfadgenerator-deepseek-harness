@@ -101,8 +101,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .ai-fab-tooltip { position: absolute; bottom: 75px; right: 0; background: #fff; color: #003f74; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; font-size: .9rem; font-weight: 500; pointer-events: none; transition: opacity .3s; }
 
 /* ─── Chat Overlay (Slide-in) ─── */
-.chat-overlay { position: fixed; top: 0; right: -520px; width: 500px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); display: flex; flex-direction: column; transition: right .35s cubic-bezier(.4,0,.2,1); }
-.chat-overlay.open { right: 0; }
+.chat-overlay { position: fixed; top: 0; right: 0; width: 500px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.4,0,.2,1); transform: translateX(calc(100% + 50px)); }
+.chat-overlay.open { transform: translateX(0); }
 .chat-overlay-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: #003f74; color: #fff; }
 .chat-overlay-header h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
 .chat-overlay-header .close-btn { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
@@ -145,7 +145,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .sidebar-toggle { background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer; padding:4px 8px; }
 
 @media (max-width:1200px) {
-  .chat-overlay { width: 100%; right: -100%; }
+  .chat-overlay { width: 100%; }
   .chat-sidebar { width: 200px; left: -200px; }
   .welcome-grid { flex-direction: column; gap: 30px; }
   .welcome-grid h2 { min-width: auto; }
