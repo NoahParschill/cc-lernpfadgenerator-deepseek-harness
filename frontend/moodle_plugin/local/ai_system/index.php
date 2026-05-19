@@ -359,7 +359,12 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 <!-- ═══ CHAT BACKDROP + FAB + OVERLAY ═══ -->
 <div class="chat-backdrop" id="chatBackdrop" onclick="closeChat()"></div>
 
-<div class="ai-fab" id="aiFab" onclick="openChat()">
+<div class="ai-pointer" id="aiPointer">
+  <div class="ai-pointer-text"><span class="sparkle">&#x2728;</span> Hey! Klick mich! <span class="sparkle">&#x2728;</span></div>
+  <div class="ai-pointer-arrow">&#x1F447;</div>
+</div>
+
+<div class="ai-fab" id="aiFab" onclick="openChat(); hidePointer();">
   <div class="ai-fab-tooltip" id="aiFabTooltip">Fragen? Klick mich!</div>
   <button class="ai-fab-btn"><i class="fa fa-robot"></i></button>
 </div>
@@ -447,6 +452,8 @@ function saveToStorage() { localStorage.setItem('ai_chats', JSON.stringify(chats
 function toggleSidebar() {
   document.getElementById('chatSidebar').classList.toggle('open');
 }
+
+function hidePointer() { var p=document.getElementById('aiPointer'); if(p&&p.style){p.style.transition='opacity .5s,transform .5s';p.style.opacity='0';p.style.transform='scale(0) rotate(180deg)';} }
 
 function openChat() {
   document.getElementById('chatOverlay').classList.add('open');
