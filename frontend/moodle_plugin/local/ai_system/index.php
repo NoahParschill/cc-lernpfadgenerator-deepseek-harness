@@ -154,8 +154,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 
 
 /* --- Chat Sidebar --- */
-.chat-sidebar { position: absolute; top: 0; left: -240px; width: 240px; height: 100%; background: #202123; color: #fff; z-index: 10; transition: left .3s; display: flex; flex-direction: column; padding: 10px; }
-.chat-sidebar.open { left: 0; }
+.chat-sidebar { position: absolute; top: 0; left: 0; width: 240px; height: 100%; background: #202123; color: #fff; z-index: 10; transition: transform .3s; display: flex; flex-direction: column; padding: 10px; transform: translateX(-100%); }
+.chat-sidebar.open { transform: translateX(0); }
 .chat-sidebar-header { display: flex; align-items: center; gap: 6px; margin-bottom: 15px; }
 .chat-sidebar-header .new-chat-btn { flex:1; background: none; border: 1px solid #4d4d4f; color: #fff; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: .85rem; display:flex; align-items:center; justify-content:center; gap:6px; }
 .chat-sidebar-header .new-chat-btn:hover { background: #2a2b32; }
