@@ -127,10 +127,10 @@ class TestFileSystem:
             "api_client.php enthaelt noch den alten hardcodierten Key!"
 
     def test_api_client_model_is_mistral_large(self):
-        """Prueft, dass das Modell auf mistral-large-latest gesetzt ist."""
+        """Prueft, dass das Modell auf open-mistral-nemo gesetzt ist."""
         content = (FRONTEND_DIR / "api_client.php").read_text(encoding="utf-8")
-        assert "mistral-large-latest" in content, \
-            "api_client.php sollte mistral-large-latest verwenden (nicht small)"
+        assert "open-mistral-nemo" in content, \
+            "api_client.php sollte open-mistral-nemo verwenden (nicht small)"
 
 
 # ==========================================================================
@@ -266,7 +266,7 @@ class TestBackend:
 class TestMistralAPI:
     """Prueft, ob der Mistral-API-Key gueltig ist und Tool Calling funktioniert."""
 
-    MODEL = "mistral-large-latest"
+    MODEL = "open-mistral-nemo"
 
     def test_api_key_exists(self):
         assert MISTRAL_API_KEY, "MISTRAL_API_KEY ist nicht gesetzt!"
