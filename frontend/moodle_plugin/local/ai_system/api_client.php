@@ -12,7 +12,7 @@ class api_client {
         }
     }
 
-    private $modelName = 'open-mistral-nemo';
+    private $modelName = 'mistral-large-latest';
     private $maxHistory = 10;
     private static $cachedTools = null;
     private static $cachedContext = null;
