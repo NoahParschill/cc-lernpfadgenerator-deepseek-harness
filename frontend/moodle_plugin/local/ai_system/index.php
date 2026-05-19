@@ -101,7 +101,9 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .ai-fab-tooltip { position: absolute; bottom: 75px; right: 0; background: #fff; color: #003f74; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; font-size: .9rem; font-weight: 500; pointer-events: none; transition: opacity .3s; }
 
 /* ─── Chat Overlay (Slide-in) ─── */
-.chat-overlay { position: fixed; top: 0; right: 0; width: 60vw; max-width: 900px; min-width: 380px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.4,0,.2,1), visibility .35s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
+.chat-overlay { position: fixed; top: 0; right: 0; width: 60vw; max-width: 900px; min-width: 380px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); transition: transform .35s cubic-bezier(.4,0,.2,1), visibility .35s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
+.chat-inner { display: flex; height: 100%; width: 100%; overflow: hidden; }
+.chat-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .chat-overlay.open { transform: translateX(0); visibility: visible; }
 .chat-overlay-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #fff; color: #222; border-bottom: 1px solid #e8eaed; flex-shrink: 0; }
 .chat-overlay-header h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #222; }
@@ -154,8 +156,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 
 
 /* --- Chat Sidebar --- */
-.chat-sidebar { position: absolute; top: 0; left: 0; width: 240px; height: 100%; background: #202123; color: #fff; z-index: 10; transition: transform .3s; display: flex; flex-direction: column; padding: 10px; transform: translateX(-100%); }
-.chat-sidebar.open { transform: translateX(0); }
+.chat-sidebar { width: 0; overflow: hidden; background: #202123; color: #fff; display: flex; flex-direction: column; padding: 0; transition: width .3s; flex-shrink: 0; }
+.chat-sidebar.open { width: 240px; padding: 10px; }
 .chat-sidebar-header { display: flex; align-items: center; gap: 6px; margin-bottom: 15px; }
 .chat-sidebar-header .new-chat-btn { flex:1; background: none; border: 1px solid #4d4d4f; color: #fff; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: .85rem; display:flex; align-items:center; justify-content:center; gap:6px; }
 .chat-sidebar-header .new-chat-btn:hover { background: #2a2b32; }
@@ -370,23 +372,26 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 </div>
 
 <div class="chat-overlay" id="chatOverlay">
-  <div class="chat-sidebar" id="chatSidebar">
-    <div class="chat-sidebar-header">
-      <button class="new-chat-btn" onclick="newChat()"><i class="fa fa-plus"></i> Neuer Chat</button>
-      <button class="close-sidebar-btn" onclick="toggleSidebar()">&times;</button>
+  <div class="chat-inner">
+    <div class="chat-sidebar" id="chatSidebar">
+      <div class="chat-sidebar-header">
+        <button class="new-chat-btn" onclick="newChat()"><i class="fa fa-plus"></i> Neuer Chat</button>
+        <button class="close-sidebar-btn" onclick="toggleSidebar()">&times;</button>
+      </div>
+      <div class="chat-sidebar-list" id="chatList"></div>
     </div>
-    <div class="chat-sidebar-list" id="chatList"></div>
-  </div>
-
-  <div class="chat-overlay-header">
-    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
-    <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
-    <button class="close-btn" onclick="closeChat()">&times;</button>
-  </div>
-  <div class="chat-overlay-body" id="chatBox"></div>
-  <div class="chat-overlay-input">
-    <input type="text" id="userInput" placeholder="Stelle eine Frage zum Studium..." autocomplete="off">
-    <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+    <div class="chat-main">
+      <div class="chat-overlay-header">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
+        <button class="close-btn" onclick="closeChat()">&times;</button>
+      </div>
+      <div class="chat-overlay-body" id="chatBox"></div>
+      <div class="chat-overlay-input">
+        <input type="text" id="userInput" placeholder="Stelle eine Frage zum Studium..." autocomplete="off">
+        <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+      </div>
+    </div>
   </div>
 </div>
 
