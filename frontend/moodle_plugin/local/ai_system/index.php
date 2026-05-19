@@ -16,488 +16,410 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     } catch (\Exception $e) {
         error_log('AI API error: ' . $e->getMessage());
         http_response_code(500);
-        echo json_encode(['reply' => 'Fehler: Der Assistent ist momentan nicht verfügbar.']);
+        echo json_encode(['reply' => 'Fehler: Der Assistent ist momentan nicht verfuegbar.']);
     }
     exit;
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SDG Campus AI Assistant</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-    <style>
-        :root {
-            --sidebar-bg: #202123;
-            --sidebar-hover: #2a2b32;
-            --main-bg: #f0f2f5;
-            --primary-blue: #003f74;
-            --sdg-header-bg: #ffffff;
-            --text-main: #343541;
-            --border-color: #d9d9e3;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDG Campus – KI Studienberater</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; background: #f4f7f6; line-height: 1.6; }
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--main-bg);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
+/* ─── Navbar ─── */
+.navbar { display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 70px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1); position: sticky; top: 0; z-index: 100; }
+.navbar .logo { height: 40px; }
+.navbar .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+.navbar .nav-links a { text-decoration: none; color: #003f74; font-weight: 500; font-size: .95rem; }
+.navbar .nav-links a:hover { text-decoration: underline; }
+.navbar .user-btn { display: flex; align-items: center; gap: 8px; }
+.navbar .user-btn img { width: 35px; height: 35px; border-radius: 50%; }
 
-        /* SDG CAMPUS HEADER */
-        .sdg-header {
-            width: 100%;
-            height: 70px;
-            background-color: var(--sdg-header-bg);
-            display: flex;
-            align-items: center;
-            padding: 0 5%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 1000;
-            box-sizing: border-box;
-        }
+/* ─── Sections ─── */
+.section { width: 100%; max-width: 1130px; margin: 0 auto; padding: 40px 15px; }
+.section-title { font-size: 2.8rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; color: #222; }
+.section-sub { font-size: 1.05rem; color: #555; max-width: 600px; }
 
-        .sdg-header a {
-            text-decoration: none;
-            color: var(--primary-blue);
-            font-weight: bold;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+/* ─── Hero ─── */
+.hero { width: 100%; height: 500px; background: url('https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/header_SDG-Campus.jpg') center/auto 100% no-repeat; display: flex; align-items: flex-end; }
+.hero h1 { font-size: 4rem; color: #fff; font-weight: 700; margin: 0 0 40px max(calc((100% - 1130px)/2), 15px); text-shadow: 0 2px 8px rgba(0,0,0,.4); }
 
-        .page-content {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+/* ─── Welcome (2-col) ─── */
+.welcome-grid { display: flex; gap: 120px; align-items: flex-start; }
+.welcome-grid h2 { min-width: 300px; font-size: 1.8rem; }
+.welcome-grid p { max-width: 520px; color: #555; }
 
-        /* CHAT-POPUP (60% Breite) */
-        .app-container {
-            display: flex;
-            width: 60%;
-            height: 85vh;
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-        }
+/* ─── SDG Course Grid ─── */
+.sdg-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin: 30px 0; }
+.sdg-card { width: 520px; height: 265px; border-radius: 0; overflow: hidden; position: relative; text-decoration: none; color: #fff; display: block; background-size: cover; background-position: center; }
+.sdg-card .icon { position: absolute; bottom: 15px; left: 15px; width: 65px; height: 65px; }
+.sdg-card.tall { height: 560px; }
+.sdg-card .label { position: absolute; bottom: 15px; left: 95px; font-weight: 600; font-size: .95rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.sdg-card.big-panel { height: 265px; width: 100%; max-width: 520px; display: inline-flex; }
 
-        /* SIDEBAR */
-        aside {
-            width: 240px;
-            background-color: var(--sidebar-bg);
-            color: white;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            flex-shrink: 0;
-        }
+/* ─── CTA Section ─── */
+.cta-section { background: #e6e6e6; padding: 50px 0; }
+.cta-section .section-title { font-size: 1.8rem; }
+.cta-section .btn { display: inline-block; background: #1b2915; color: #fff; padding: 12px 28px; font-size: 1.15rem; text-decoration: none; margin-top: 15px; border-radius: 4px; }
+.cta-section .btn:hover { opacity: .9; }
 
-        .new-chat-btn {
-            border: 1px solid #4d4d4f;
-            border-radius: 6px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-        }
+/* ─── Student image ─── */
+.student-img { width: 100%; max-width: 1130px; display: block; margin: 0 auto; }
 
-        .new-chat-btn:hover { background-color: var(--sidebar-hover); }
+/* ─── Course type boxes ─── */
+.course-type-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 30px 0; }
+.course-type-box { width: 250px; height: 250px; padding: 15px; display: flex; flex-direction: column; justify-content: flex-start; }
+.course-type-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.course-type-box p { font-size: .85rem; line-height: 1.4; }
 
-        .chat-history-list {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+/* ─── Challenge cards ─── */
+.challenge-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 30px 0; }
+.challenge-card { width: 250px; min-height: 300px; position: relative; }
+.challenge-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.challenge-card h3 { margin: 10px; font-size: .95rem; }
+.challenge-card p { margin: 10px; font-size: .85rem; }
+.challenge-card .btn { display: inline-block; margin: 0 10px 10px; font-size: .85rem; background: #000; color: #fff; border: none; padding: 8px 16px; text-decoration: none; border-radius: 4px; }
 
-        .history-item {
-            padding: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.85rem;
-            color: #ececf1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            position: relative;
-        }
+/* ─── Partner universities ─── */
+.partner-logos { max-width: 930px; margin: 40px auto; text-align: center; }
+.partner-logos h3 { margin-bottom: 30px; }
+.partner-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 30px; margin: 15px 0; }
+.partner-row img { max-height: 70px; }
 
-        .history-item:hover { background-color: var(--sidebar-hover); }
-        .history-item.active { background-color: #343541; }
+/* ─── Floating AI Button ─── */
+.ai-fab { position: fixed; bottom: 30px; right: 30px; z-index: 9999; cursor: pointer; }
+.ai-fab-btn { width: 65px; height: 65px; border-radius: 50%; background: #003f74; color: #fff; border: none; font-size: 1.6rem; box-shadow: 0 6px 20px rgba(0,63,116,.35); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s; }
+.ai-fab-btn:hover { transform: scale(1.08); }
+.ai-fab-tooltip { position: absolute; bottom: 75px; right: 0; background: #fff; color: #003f74; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; font-size: .9rem; font-weight: 500; pointer-events: none; transition: opacity .3s; }
 
-        .delete-chat {
-            position: absolute;
-            right: 8px;
-            display: none;
-            color: #8e8ea0;
-        }
+/* ─── Chat Overlay (Slide-in) ─── */
+.chat-overlay { position: fixed; top: 0; right: -520px; width: 500px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -6px 0 30px rgba(0,0,0,.12); display: flex; flex-direction: column; transition: right .35s cubic-bezier(.4,0,.2,1); }
+.chat-overlay.open { right: 0; }
+.chat-overlay-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: #003f74; color: #fff; }
+.chat-overlay-header h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.chat-overlay-header .close-btn { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
+.chat-overlay-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.chat-overlay-input { display: flex; padding: 16px 20px; border-top: 1px solid #eee; background: #fff; }
+.chat-overlay-input input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 24px; outline: none; font-size: .95rem; }
+.chat-overlay-input button { width: 42px; height: 42px; border-radius: 50%; background: #003f74; color: #fff; border: none; margin-left: 10px; cursor: pointer; }
 
-        .history-item:hover .delete-chat { display: block; }
+/* ─── Chat-Backdrop ─── */
+.chat-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,.3); z-index: 9999; display: none; }
+.chat-backdrop.open { display: block; }
 
-        /* HAUPT-CHAT-BEREICH */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: #fff;
-            position: relative;
-        }
+/* ─── Chat messages ─── */
+.chat-msg { display: flex; gap: 10px; max-width: 90%; }
+.chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.chat-msg .avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; color: #fff; flex-shrink: 0; }
+.chat-msg .avatar.bot { background: #003f74; }
+.chat-msg .avatar.user { background: #5436da; }
+.chat-msg .bubble { padding: 10px 14px; border-radius: 12px; font-size: .9rem; line-height: 1.5; word-wrap: break-word; }
+.chat-msg.bot .bubble { background: #f0f2f5; border: 1px solid #e0e0e0; }
+.chat-msg.user .bubble { background: #003f74; color: #fff; border-bottom-right-radius: 2px; }
+.chat-msg.bot .bubble p { margin: 0 0 6px; }
+.chat-msg.bot .bubble ul { margin: 4px 0; padding-left: 18px; }
+.chat-msg.bot .bubble code { background: #e0e0e0; padding: 1px 4px; border-radius: 3px; font-size: .85rem; }
+.chat-msg.bot .bubble pre { background: #2d2d2d; color: #f8f8f2; padding: 12px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
 
-        #chat-box {
-            flex: 1;
-            overflow-y: auto;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            background-color: #ffffff;
-        }
-
-        /* NACHRICHTEN & MARKDOWN STYLING */
-        .message {
-            display: flex;
-            gap: 15px;
-            padding: 20px;
-            border-radius: 8px;
-            width: 100%;
-            box-sizing: border-box;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .user-message { background-color: #ffffff; }
-        .bot-message { background-color: #f8f9fa; border: 1px solid #e9ecef; }
-
-        .avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 0.8rem;
-        }
-
-        .user-avatar { background-color: #5436da; color: white; }
-        .bot-avatar { background-color: var(--primary-blue); color: white; }
-
-        /* Inhalts-Styling für gerenderte Markdown-Elemente */
-        .content { 
-            line-height: 1.6; 
-            font-size: 0.95rem; 
-            word-wrap: break-word; 
-            color: var(--text-main);
-            width: 100%;
-        }
-
-        .content h1, .content h2, .content h3 { margin-top: 0; color: var(--primary-blue); }
-        .content p { margin: 0 0 10px 0; }
-        .content ul, .content ol { padding-left: 20px; margin-bottom: 10px; }
-        .content code { 
-            background: #e9ecef; 
-            padding: 2px 5px; 
-            border-radius: 4px; 
-            font-family: monospace; 
-        }
-        .content pre { 
-            background: #2d2d2d; 
-            color: #f8f8f2; 
-            padding: 15px; 
-            border-radius: 8px; 
-            overflow-x: auto; 
-        }
-        .content table { 
-            border-collapse: collapse; 
-            width: 100%; 
-            margin-bottom: 10px; 
-        }
-        .content th, .content td { 
-            border: 1px solid #dee2e6; 
-            padding: 8px; 
-            text-align: left; 
-        }
-        .content th { background-color: #f1f3f5; }
-
-        /* INPUT AREA */
-        .input-container {
-            padding: 25px;
-            border-top: 1px solid #eee;
-            background: white;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-        }
-
-        #user-input {
-            width: 100%;
-            padding: 14px 50px 14px 16px;
-            border: none;
-            outline: none;
-            font-size: 1rem;
-            background: transparent;
-        }
-
-        #send-btn {
-            position: absolute;
-            right: 10px;
-            background: var(--primary-blue);
-            color: white;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        #send-btn:active { transform: scale(0.95); }
-
-        @media (max-width: 1200px) {
-            .app-container { width: 95%; height: 90vh; }
-        }
-    </style>
+@media (max-width:1200px) {
+  .chat-overlay { width: 100%; right: -100%; }
+  .welcome-grid { flex-direction: column; gap: 30px; }
+  .welcome-grid h2 { min-width: auto; }
+  .hero h1 { font-size: 2.5rem; margin-left: 15px; }
+  .section-title { font-size: 2rem; }
+  .sdg-card { width: 100%; height: 220px; }
+  .sdg-card.tall { height: 460px; }
+}
+</style>
 </head>
 <body>
 
-    <header class="sdg-header">
-        <a href="https://sdg-campus.de/" target="_blank">
-            <i class="fa fa-graduation-cap"></i> SDG Campus
-        </a>
-    </header>
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <a href="/"><img src="https://sdg-campus.de/pluginfile.php/1/theme_boost_union/logocompact/300x300/1771877002/SDG-Campus-Logo-Beta.png" alt="SDG Campus" class="logo"></a>
+  <ul class="nav-links">
+    <li><a href="/my/">Dashboard</a></li>
+    <li><a href="/my/courses.php">Meine Kurse</a></li>
+    <li><a href="/course/view.php?id=155">Alle Kurse</a></li>
+    <li class="user-btn"><img src="https://sdg-campus.de/pluginfile.php/592/user/icon/sdg_boost_union/f2?rev=141425" alt=""><span>User</span></li>
+  </ul>
+</nav>
 
-    <div class="page-content">
-        <div class="app-container">
-            <aside>
-                <div class="new-chat-btn" onclick="startNewChat()">
-                    <i class="fa fa-plus"></i> Neuer Chat
-                </div>
-                <div class="chat-history-list" id="history-list"></div>
-            </aside>
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <h1>Lerne, die Welt zu gestalten</h1>
+</section>
 
-            <main>
-                <div id="chat-box"></div>
-                
-                <div class="input-container">
-                    <form id="chat-form" class="input-wrapper">
-                        <input type="text" id="user-input" placeholder="Stellen Sie eine Frage zum Studium..." autocomplete="off" required>
-                        <button type="submit" id="send-btn"><i class="fa fa-paper-plane"></i></button>
-                    </form>
-                </div>
-            </main>
-        </div>
+<!-- ═══ WELCOME ═══ -->
+<section class="section welcome-grid">
+  <h2 class="section-title">Deine Lernplattform f&uuml;r <br>nachhaltiges Wissen</h2>
+  <div>
+    <p>Lerne die Nachhaltigkeitsziele der UN kennen und erfahre alles &uuml;ber Technologien, die uns helfen, diesen Zielen n&auml;her zu kommen.
+    Belege unsere Online-Kurse und lerne zeit- und ortsunabh&auml;ngig. Es besteht sogar die M&ouml;glichkeit, die Kurse f&uuml;r Studieng&auml;nge anrechnen zu lassen.</p>
+  </div>
+</section>
+
+<!-- ═══ KURSANGEBOT ═══ -->
+<section class="section">
+  <h2 class="section-title">Unser Kursangebot rund um eine nachhaltige Zukunft</h2>
+  <p class="section-sub">W&auml;hle aus einer Vielzahl an Lernangeboten zu den wichtigsten Themen unserer Zeit. Die Nachhaltigkeitsziele (SDGs) dienen dabei als Orientierung.</p>
+</section>
+
+<section class="section">
+  <div class="sdg-grid">
+    <a href="/course/view.php?id=92" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg7.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-07.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=101" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg4_pic.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-04.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=140" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg9_pic.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-09.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=102" class="sdg-card tall" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg11_pic.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-11.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=194" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg6_pic.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-06.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=152" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg1_pic.jpg);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-01.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=247" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg13_pic.png);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-13.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=241" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg3_pic.png);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-03.jpg" class="icon" alt="">
+    </a>
+    <a href="/course/view.php?id=245" class="sdg-card" style="background-image:url(https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/sdg14_pic.png);">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/SDG-icon-DE-14.jpg" class="icon" alt="">
+    </a>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="section">
+    <h2 class="section-title">Du wei&szlig;t noch nicht, welches SDG Dich besonders interessiert?</h2>
+    <p>Hier gelangst Du zu allen Kursen, die es auf dem SDG Campus derzeit gibt.</p>
+    <a href="/course/view.php?id=155" class="btn">Alle Kurse &rsaquo;</a>
+  </div>
+</section>
+
+<!-- ═══ STUDENT IMAGE ═══ -->
+<img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/students.jpg" alt="Studenten auf dem SDG Campus" class="student-img">
+
+<!-- ═══ SO FUNKTIONIERT'S ═══ -->
+<section class="section">
+  <div class="welcome-grid">
+    <h2 class="section-title">So funktioniert<br> das Lernen auf dem<br> SDG Campus</h2>
+    <div>
+      <p>Dein Lernerlebnis kannst Du mit dem &uuml;bergreifenden Einf&uuml;hrungskurs starten oder Du f&auml;ngst gleich in einem SDG Deiner Wahl mit dem Grundlagenkurs an. In jedem SDG kannst Du aus den Vertiefungskursen diejenigen w&auml;hlen, die Dich interessieren. Der gro&szlig;e Vorteil dieser Kurse ist, dass Du Dir neues Wissen aneignen (oder altes vertiefen) kannst zu einem Zeitpunkt und in einem Tempo, die f&uuml;r Dich passen.</p>
+      <p>Challenges finden in hybrider oder in Pr&auml;senzform statt und bringen Lernende unterschiedlicher Hochschulen und Disziplinen zusammen. Gemeinsam mit anderen entwirfst Du L&ouml;sungsvorschl&auml;ge f&uuml;r reale Herausforderungen im Zusammenhang mit den Nachhaltigkeitszielen.</p>
+      <a href="/course/view.php?id=66" class="btn" style="display:inline-block;background:#1b2915;color:#fff;padding:12px 28px;font-size:1.15rem;text-decoration:none;margin-top:20px;border-radius:4px;">Erfahre mehr &rsaquo;</a>
     </div>
+  </div>
+</section>
+
+<!-- ═══ COURSE TYPE GRID ═══ -->
+<section class="section">
+  <div class="course-type-grid">
+    <div class="course-type-box" style="background:#FF643C;color:#fff;">
+      <h3>Einf&uuml;hrungskurs Nachhaltigkeit und Technologie</h3>
+      <p>Lerne die Bedeutung von Nachhaltigkeit, Technologie und den Nachhaltigkeitszielen kennen.</p>
+    </div>
+    <div class="course-type-box" style="background:#0A7307;color:#fff;">
+      <h3>Grundlagenkurse</h3>
+      <p>Verschaffe Dir einen &Uuml;berblick &uuml;ber die spezifischen SDGs und L&ouml;sungsans&auml;tze.</p>
+    </div>
+    <div class="course-type-box" style="background:#D9FFD8;color:#222;">
+      <h3>Vertiefungskurse</h3>
+      <p>Lerne technologiebasierte L&ouml;sungsans&auml;tze zur Erreichung der SDGs kennen.</p>
+    </div>
+    <div class="course-type-box" style="background:#D8FD56;color:#222;">
+      <h3>Challenges</h3>
+      <p>Begegne den Herausforderungen von heute und gestalte in interdisziplin&auml;ren Gruppen die Zukunft von morgen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEIL DEINES STUDIUMS ═══ -->
+<section class="section">
+  <div class="welcome-grid">
+    <h2 class="section-title">Der SDG-Campus als Teil Deines Studiums</h2>
+    <div>
+      <p>F&uuml;r die erfolgreiche Teilnahme an Kursen des SDG-Campus erh&auml;ltst Du eine Leistungsbescheinigung im Wert von 1-3 ECTS (je nach Kursart und Arbeitsaufwand).</p>
+      <p>F&uuml;r das erfolgreiche Absolvieren eines Lernpfades auf dem SDG-Campus kannst Du ein Hochschulzertifikat (das auf dieser Lernplattform auch als Certificate of Basic Studies bezeichnet wird) erhalten.</p>
+      <a href="/course/view.php?id=65" class="btn" style="display:inline-block;background:#1b2915;color:#fff;padding:12px 28px;font-size:1.15rem;text-decoration:none;margin-top:20px;border-radius:4px;">Erfahre mehr &rsaquo;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHALLENGES ═══ -->
+<section class="section">
+  <div class="welcome-grid">
+    <h2 class="section-title">Challenges</h2>
+    <div>
+      <p>Arbeite gemeinsam mit Studierenden anderer Hochschulen und Fachrichtungen an spannenden Challenges rund um die Nachhaltigkeitsziele. Entwickelt gemeinsam innovative L&ouml;sungen f&uuml;r reale Herausforderungen und leistet so einen Beitrag zu einer nachhaltigeren Zukunft.</p>
+    </div>
+  </div>
+  <div class="challenge-grid">
+    <div class="challenge-card" style="background:#FF643C;">
+      <img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/creative.jpg" alt="">
+      <h3>Challenge - Collaborative Ideation</h3>
+      <p>SDG 4 - Hochwertige Bildung<br>30.04.2026 &ndash; 02.07.2026</p>
+      <a href="/blocks/occoursemetaselect/detailpage.php?id=242" class="btn">Erfahre mehr &rsaquo;</a>
+    </div>
+    <div class="challenge-card" style="background:#D9FFD8;">
+      <img src="https://sdg-campus.de/pluginfile.php/18933/block_html/content/rene-molenkamp--7gkAcVeJ5U-unsplash.jpg" alt="">
+      <h3>Flexibilisierung des Studiums</h3>
+      <p>SDG 4 - Hochwertige Bildung<br>13.04.2026 &ndash; 13.07.2026</p>
+      <a href="/blocks/occoursemetaselect/detailpage.php?id=309" class="btn">Erfahre mehr &rsaquo;</a>
+    </div>
+    <div class="challenge-card" style="background:#D8FD56;">
+      <img src="https://sdg-campus.de/pluginfile.php/18933/block_html/content/LV%20NamGer%20Banner%20MOODLE.jpg" alt="">
+      <h3>Namibia &amp; Germany: Green Hydrogen</h3>
+      <p>SDG 7 - Bezahlbare Energie<br>28.04.2026 &ndash; 07.07.2026</p>
+      <a href="https://sdg-campus.de/blocks/occoursemetaselect/detailpage.php?id=310" class="btn">Erfahre mehr &rsaquo;</a>
+    </div>
+    <div class="challenge-card" style="background:#0A7307;color:#fff;">
+      <img src="https://sdg-campus.de/pluginfile.php/18933/block_html/content/SDG_CampusGr%C3%BCn.jpg" alt="">
+      <h3>Campus Gr&uuml;n</h3>
+      <p>SDG 11 - Nachhaltige St&auml;dte<br>15.04.2026 &ndash; 15.07.2026</p>
+      <a href="/blocks/occoursemetaselect/detailpage.php?id=307" class="btn">Erfahre mehr &rsaquo;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNER UNIVERSITIES ═══ -->
+<section class="partner-logos">
+  <h3>Der SDG Campus bietet Dir Lernangebote dieser Universit&auml;ten</h3>
+  <div class="partner-row">
+    <a href="https://www.tuhh.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/tuhh.png" alt="TUHH"></a>
+    <a href="https://www.hcu-hamburg.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/hcu.png" alt="HCU"></a>
+    <a href="https://www.uni-weimar.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/weimar.png" alt="Bauhaus-Uni Weimar"></a>
+  </div>
+  <div class="partner-row">
+    <a href="https://www.tum.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/tum.png" alt="TUM"></a>
+    <a href="https://www.uni-stuttgart.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/stuttgart.png" alt="Uni Stuttgart"></a>
+    <a href="https://www.uni-hannover.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/luh.png" alt="LUH"></a>
+  </div>
+  <div class="partner-row">
+    <a href="https://tu-dresden.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/9331/block_html/content/TUD_Logos_final_RGB_TUD_Logo_horizontal_schwarz_de.png" alt="TUD" style="max-height:65px;"></a>
+    <a href="https://www.rwth-aachen.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/rwthaachen.png" alt="RWTH"></a>
+  </div>
+</section>
+
+<!-- ═══ CHAT BACKDROP + FAB + OVERLAY ═══ -->
+<div class="chat-backdrop" id="chatBackdrop" onclick="closeChat()"></div>
+
+<div class="ai-fab" id="aiFab" onclick="openChat()">
+  <div class="ai-fab-tooltip" id="aiFabTooltip">Fragen? Klick mich!</div>
+  <button class="ai-fab-btn"><i class="fa fa-robot"></i></button>
+</div>
+
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-overlay-header">
+    <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
+    <button class="close-btn" onclick="closeChat()">&times;</button>
+  </div>
+  <div class="chat-overlay-body" id="chatBox"></div>
+  <div class="chat-overlay-input">
+    <input type="text" id="userInput" placeholder="Stelle eine Frage zum Studium..." autocomplete="off">
+    <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+  </div>
+</div>
 
 <script>
-    // --- Konfiguration ---
-    marked.setOptions({ breaks: true, gfm: true });
+marked.setOptions({breaks:true,gfm:true});
 
-    const chatForm = document.getElementById('chat-form');
-    const userInput = document.getElementById('user-input');
-    const chatBox = document.getElementById('chat-box');
-    const historyList = document.getElementById('history-list');
+let currentChatId = 'chat_' + Date.now();
+let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
+let currentMessages = [];
+const chatBox = document.getElementById('chatBox');
+const userInput = document.getElementById('userInput');
 
-    let currentChatId = null;
-    let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
-    const isLoggedIn = typeof M !== 'undefined' && M.cfg && M.cfg.userId > 0;
+// Tooltip ausblenden nach 5s
+setTimeout(function(){ var t = document.getElementById('aiFabTooltip'); if(t) t.style.opacity='0'; }, 5000);
 
-    // --- Moodle WS Helper ---
-    async function moodleCall(method, args) {
-        if (!isLoggedIn) return null;
-        const sesskey = M.cfg.sesskey;
-        const url = M.cfg.wwwroot + '/lib/ajax/service.php?sesskey=' + sesskey;
-        try {
-            const resp = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify([{ methodname: method, args: args }])
-            });
-            const data = await resp.json();
-            if (data[0] && data[0].error) { console.error(method + ':', data[0].error); return null; }
-            return data[0] ? data[0].data : null;
-        } catch(e) { console.error(method + ' failed:', e); return null; }
+function openChat() {
+  document.getElementById('chatOverlay').classList.add('open');
+  document.getElementById('chatBackdrop').classList.add('open');
+  if(currentMessages.length === 0) addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('open');
+  document.getElementById('chatBackdrop').classList.remove('open');
+}
+
+function addBotMsg(text) {
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble">'+DOMPurify.sanitize(marked.parse(text))+'</div>';
+  chatBox.appendChild(div);
+}
+
+function addUserMsg(text) {
+  const div = document.createElement('div');
+  div.className = 'chat-msg user';
+  div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+text.replace(/\n/g,'<br>')+'</div>';
+  chatBox.appendChild(div);
+}
+
+function saveToStorage() { localStorage.setItem('ai_chats', JSON.stringify(chats)); }
+
+function sendMessage() {
+  const msg = userInput.value.trim();
+  if(!msg) return;
+  userInput.value = '';
+  addUserMsg(msg);
+  currentMessages.push({role:'user',content:msg});
+
+  let chat = chats.find(c => c.id === currentChatId);
+  if(!chat) {
+    chat = {id:currentChatId, title:msg.substring(0,25)+(msg.length>25?'...':''), messages:[]};
+    chats.unshift(chat);
+  }
+  chat.messages.push({role:'user',content:msg});
+  saveToStorage();
+
+  // SSE
+  const botDiv = document.createElement('div');
+  botDiv.className = 'chat-msg bot';
+  botDiv.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"></div>';
+  chatBox.appendChild(botDiv);
+  const contentDiv = botDiv.querySelector('.bubble');
+  let fullResponse = '';
+
+  const es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  es.onmessage = function(e) {
+    if(e.data === '[DONE]') {
+      es.close();
+      chat.messages.push({role:'assistant',content:fullResponse});
+      currentMessages.push({role:'assistant',content:fullResponse});
+      saveToStorage();
+      return;
     }
+    try {
+      const d = JSON.parse(e.data);
+      if(d.error) { contentDiv.innerHTML = '<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; es.close(); return; }
+      if(d.content) { fullResponse += d.content; contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse)); chatBox.scrollTop = chatBox.scrollHeight; }
+    } catch(e) { console.error('SSE err',e); }
+  };
+  es.onerror = function() { es.close(); if(!fullResponse) contentDiv.innerHTML = 'Fehler: Verbindung zum Server fehlgeschlagen.'; };
+}
 
-    // --- Init ---
-    async function init() {
-        if (isLoggedIn) {
-            const dbData = await moodleCall('local_ai_system_load_chat_list', {});
-            if (dbData && dbData.chats) {
-                // Merge DB-Chats in localStorage (lokale Chats haben Vorrang)
-                const localIds = new Set(chats.map(c => c.id));
-                for (const dbChat of dbData.chats) {
-                    if (!localIds.has(dbChat.id)) {
-                        const dbHistory = await moodleCall('local_ai_system_load_chat_history', { session_id: dbChat.id });
-                        const msgs = (dbHistory && dbHistory.messages) ? dbHistory.messages : [];
-                        chats.push({ id: dbChat.id, title: dbChat.title, messages: msgs });
-                    }
-                }
-                saveToStorage();
-            }
-        }
-        renderHistory();
-        if (chats.length > 0) {
-            loadChat(chats[0].id);
-        } else {
-            startNewChat();
-        }
-    }
-
-    function startNewChat() {
-        currentChatId = 'chat_' + Date.now();
-        const newChat = { id: currentChatId, title: 'Neuer Chat', messages: [] };
-        chats.unshift(newChat);
-        saveToStorage();
-        renderHistory();
-        chatBox.innerHTML = '';
-        appendMessageHTML('assistant', 'Willkommen beim SDG Campus Assistenten! Wie kann ich Ihnen heute helfen?');
-    }
-
-    function saveToStorage() { localStorage.setItem('ai_chats', JSON.stringify(chats)); }
-
-    function renderHistory() {
-        historyList.innerHTML = '';
-        chats.forEach(chat => {
-            const item = document.createElement('div');
-            item.className = 'history-item ' + (chat.id === currentChatId ? 'active' : '');
-            item.innerHTML = '<i class="fa-regular fa-comment"></i><span>' + chat.title + '</span><i class="fa fa-trash delete-chat" onclick="deleteChat(event, \'' + chat.id + '\')"></i>';
-            item.onclick = function() { loadChat(chat.id); };
-            historyList.appendChild(item);
-        });
-    }
-
-    function loadChat(id) {
-        currentChatId = id;
-        const chat = chats.find(c => c.id === id);
-        chatBox.innerHTML = '';
-        if (!chat || chat.messages.length === 0) {
-            appendMessageHTML('assistant', 'Willkommen beim SDG Campus Assistenten!');
-        } else {
-            chat.messages.forEach(function(msg) { appendMessageHTML(msg.role, msg.content); });
-        }
-        renderHistory();
-    }
-
-    function deleteChat(event, id) {
-        event.stopPropagation();
-        chats = chats.filter(function(c) { return c.id !== id; });
-        saveToStorage();
-        // Bei eingeloggten Nutzern: auch aus Moodle-DB loeschen
-        if (isLoggedIn) moodleCall('local_ai_system_delete_chat', { session_id: id });
-        if (currentChatId === id) startNewChat();
-        else renderHistory();
-    }
-
-    function appendMessageHTML(role, text) {
-        const isBot = role === 'assistant';
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'message ' + (isBot ? 'bot-message' : 'user-message');
-        const formattedContent = isBot ? DOMPurify.sanitize(marked.parse(text)) : text.replace(/\n/g, '<br>');
-        msgDiv.innerHTML = '<div class="avatar ' + (isBot ? 'bot-avatar' : 'user-avatar') + '"><i class="fa ' + (isBot ? 'fa-robot' : 'fa-user') + '"></i></div><div class="content">' + formattedContent + '</div>';
-        chatBox.appendChild(msgDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    chatForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const message = userInput.value.trim();
-        if (!message) return;
-
-        appendMessageHTML('user', message);
-        const chat = chats.find(function(c) { return c.id === currentChatId; });
-        if (chat && chat.messages.length === 0) {
-            chat.title = message.substring(0, 25) + (message.length > 25 ? '...' : '');
-        }
-
-        chat.messages.push({ role: 'user', content: message });
-        userInput.value = '';
-        saveToStorage();
-        // Bei eingeloggten Nutzern: User-Nachricht sofort in DB speichern
-        if (isLoggedIn) moodleCall('local_ai_system_save_message', { session_id: currentChatId, role: 'user', content: message });
-
-        // Bot-Nachrichten-Container vorbereiten
-        const botMsgDiv = document.createElement('div');
-        botMsgDiv.className = 'message bot-message';
-        botMsgDiv.innerHTML = '<div class="avatar bot-avatar"><i class="fa fa-robot"></i></div><div class="content"></div>';
-        const contentDiv = botMsgDiv.querySelector('.content');
-        chatBox.appendChild(botMsgDiv);
-
-        let fullResponse = '';
-
-        // SSE-Verbindung
-        const eventSourceUrl = 'sse_endpoint.php?session_id=' + encodeURIComponent(currentChatId) + '&message=' + encodeURIComponent(message);
-        const eventSource = new EventSource(eventSourceUrl);
-
-        eventSource.onmessage = function(e) {
-            if (e.data === '[DONE]') {
-                eventSource.close();
-                chat.messages.push({ role: 'assistant', content: fullResponse });
-                saveToStorage();
-                // Bei eingeloggten Nutzern: Assistant-Nachricht in DB speichern
-                // (der SSE-Endpoint speichert bereits, aber zusaetzlich ueber WS fuer Redundanz)
-                if (isLoggedIn && fullResponse) {
-                    moodleCall('local_ai_system_save_message', { session_id: currentChatId, role: 'assistant', content: fullResponse });
-                }
-                renderHistory();
-                return;
-            }
-
-            try {
-                const data = JSON.parse(e.data);
-                if (data.error) {
-                    contentDiv.innerHTML = '<span style="color:red;">Fehler: ' + DOMPurify.sanitize(data.error) + '</span>';
-                    eventSource.close();
-                    return;
-                }
-                if (data.content) {
-                    fullResponse += data.content;
-                    contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse));
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                }
-            } catch (err) {
-                console.error('Streaming-Fehler:', err);
-            }
-        };
-
-        eventSource.onerror = function() {
-            eventSource.close();
-            if (!fullResponse) {
-                contentDiv.innerHTML = 'Fehler: Verbindung zum Server fehlgeschlagen.';
-            }
-        };
-    });
-
-    init();
+userInput.addEventListener('keydown', function(e) { if(e.key === 'Enter') sendMessage(); });
 </script>
-
 </body>
 </html>
