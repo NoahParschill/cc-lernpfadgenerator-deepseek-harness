@@ -1,32 +1,56 @@
-# Contribution Guidelines (Entwickler-Richtlinien)
-
-Vielen Dank, dass du an der Weiterentwicklung des **KI Modulpfadgenerators** für den SDG Campus mitwirkst! Um eine hohe Codequalität und Wartbarkeit zu garantieren, halten wir uns strikt an folgende Standards.
+# Contribution Guidelines
 
 ---
 
-## 🛠 Code- und Designstandards
+## 🛠 Standards
 
-### 1. Python (Backend)
-* **PEP 8 Konformität:** Der gesamte Python-Code in `./backend/src` muss den offiziellen PEP 8 Guidelines entsprechen.
-* **Typisierung:** Nutze konsequent Pydantic-Modelle für API-Payloads und deklariere alle Funktionsargumente mit statischen Typen (z. B. `module_id: int`).
-* **Pool-Management:** Schließe niemals Verbindungen manuell. Nutze ausschließlich die in `db_manager.py` definierten Kontextmanager `with get_db_cursor() as cur:`, da diese die Verbindungen sicher in den `ConnectionPool` zurückführen.
+### Python (Backend)
+- PEP 8 Konformität
+- Typisierte Funktionsargumente (`module_id: int`)
+- Nur `with get_db_cursor() as cur:` für DB-Zugriffe
 
-### 2. PHP & Moodle (Frontend)
-* **Moodle-Konformität:** Alle PHP-Klassen müssen den Moodle-Sicherheitsstandards entsprechen (z. B. Prüfung auf `defined('MOODLE_INTERNAL') || die();`).
-* **Session-Handhabung:** Der Chatverlauf wird in `sdg_chat_history` innerhalb der PHP-Session verwaltet. Der Verlauf wird über die Methode `trim_history()` automatisch auf maximal 10 Nachrichten begrenzt.
-* **Secrets:** API-Keys und Passwörter niemals im Code ablegen. Ausschließlich über Umgebungsvariablen beziehen (`getenv()`).
+### PHP & Moodle (Frontend)
+- `defined('MOODLE_INTERNAL') || die();` am Anfang jeder Moodle-Datei
+- API-Keys NIE hardcoded – nur via `getenv('MISTRAL_API_KEY')`
+- Chat-History per `session_id` organisieren, nicht flach
 
-### 3. JavaScript & UI
-* **Asynchrones AMD-Modul:** Das Frontend-Skript `chatbot.js` ist als Moodle-AMD-Modul gekapselt. Nutze kein pures, globales JavaScript.
-* **Sicherheit:** Alle über Server-Sent Events (`EventSource`) empfangenen Textdaten des Typs `data.content` müssen vor dem Einfügen in das DOM zwingend mittels `DOMPurify.sanitize(marked.parse(text))` bereinigt werden, um Cross-Site-Scripting (XSS) effektiv zu verhindern.
+### JavaScript & UI
+- `marked.js` + `DOMPurify` für sicheres Markdown-Rendering
+- Chat-Nachrichten in `localStorage` via `JSON.stringify`
+- SSE-Verbindung via `EventSource` für Live-Streaming
+- Neues Feature → Doku aktualisieren
 
 ---
 
-## 🔄 Git Workflow & Merge Requests
+## 🔄 Git Workflow
 
-1.  **Branch erstellen:** Erstelle für jedes Feature oder Bugfix einen eigenen Branch basierend auf dem aktuellen `main`-Branch:
-    ```bash
-    git checkout -b feature/neues-datenbank-tool
-    ```
-2.  **Verantwortungsvoll Committen:** Schreibe aussagekräftige, deutsche Commit-Nachrichten.
-3.  **Merge Request (MR):** Reiche einen MR im GitLab-Repository ein. Beschreibe exakt, was geändert wurde und teste das Zusammenspiel mit Docker Compose lokal vor der Abgabe.
+```bash
+git checkout -b feature/mein-feature
+# ... Änderungen ...
+git add .
+git commit -m "kurze beschreibung der änderungen"
+git push origin feature/mein-feature
+```
+
+### Commit-Nachrichten (ohne Prefix)
+```
+feat: neues feature
+fix: bug fix
+chore: cleanup / tooling
+docs: documentation update
+```
+
+### Autocommit-Skill
+Der Skill `gitlab-autocommit` (in `SKILL.md`) führt bei Aufforderung aus:
+1. `/docs` auf Aktualität prüfen
+2. Tests ausführen
+3. Bei Erfolg: commit + push
+
+---
+
+## 🔐 Secrets
+
+- `.env` in `.gitignore` – nie committed
+- `docker-compose.yml` nutzt `${MISTRAL_API_KEY}` als Referenz
+- `api_client.php` liest via `getenv()`
+- CI-Variable `MISTRAL_API_KEY` in GitLab Settings setzen (masked)

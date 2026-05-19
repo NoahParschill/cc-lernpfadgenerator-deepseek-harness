@@ -1,12 +1,10 @@
 # 🏗️ Architektur
 
-Der KI Modulpfadgenerator setzt auf eine entkoppelte, hochperformante Multi-Tier-Architektur. Statt klassischen, statischen REST-Schnittstellen für jede Entität nutzt das System einen **AI Agent / Tool-Server Ansatz** via Mistral Tool Calling.
+Der KI Modulpfadgenerator setzt auf eine entkoppelte, hochperformante Multi-Tier-Architektur mit einem **AI Agent / Tool-Server Ansatz** via Mistral Tool Calling.
 
 ---
 
 ## 🔧 Systemkomponenten & Datenfluss
-
-Der Datenfluss ist vollständig asynchron und unterstützt Live-Streaming (SSE) vom Sprachmodell bis in den Browser des Studierenden:
 
 ```mermaid
 flowchart TD
@@ -24,42 +22,67 @@ flowchart TD
 
 ---
 
-### 1. Frontend (Moodle Plugin)
+### 1. Frontend – Die Chat-Oberfläche
 
-* **Schnittstelle:** Integriert sich nativ via `lib.php` in die globale Navigation von Moodle.
-* **Chat-Orchestrator (`api_client.php`):** Verwaltet die Konversationen mit dem Modell `mistral-large-latest`. Er definiert die System-Prompts, lädt die Plattform-Kontextdatei `context.md` einmalig pro Chat-Session und stellt der KI die JSON-Schemas der verfügbaren Datenbank-Tools bereit.
-* **Kontext-System (`context.md`):** Markdown-Datei mit kompaktem SDG-Campus-Plattformwissen (Kursarten, Zertifikate, FAQ, KI-Regeln). Wird statisch gecached und bei jeder Session-Initialisierung einmalig in den System-Prompt injiziert.
-* **API-Key-Sicherheit:** Der Mistral-API-Key wird ausschließlich über die `.env`-Datei bereitgestellt (via `docker-compose.yml` → `getenv()`). Keine hartcodierten Secrets im Code.
-* **Streaming-Endpoint (`sse_endpoint.php` & `chatbot.js`):** Implementiert eine native Server-Sent-Events (SSE) Verbindung. Das JavaScript-Modul rendert eingehende Fragmente live als HTML (mithilfe von `marked.js` und `DOMPurify`).
-* **Test-Suite (`tests/`):** 42 automatisierte Verbindungstests (Dateisystem, PHP-Syntax, Backend, Mistral API, Moodle, E2E). Werden via `.gitlab-ci.yml` automatisch bei jedem Push ausgeführt.
+| Komponente | Beschreibung |
+|-----------|-------------|
+| **`index.php`** | SDG-Campus Landingpage + Floating AI Button + Chat-Overlay. Enthält komplette Startseite (Hero, SDG-Kurskarten, Partner-Unis, Challenges) und das Chat-Interface als Overlay. |
+| **`api_client.php`** | Chat-Orchestrator. Verwaltet Konversationen mit `mistral-large-latest`, definiert System-Prompts, lädt `context.md` und stellt die 9 Tools bereit. Speichert Chat-History per `session_id`. |
+| **`sse_endpoint.php`** | SSE-Streaming-Endpoint. Nimmt `session_id`, `message` und optional `history` (JSON) entgegen. Lädt Kontext aus URL-Parameter, ruft Mistral auf, streamt Antwort. |
+| **`context.md`** | Plattform-Kontext. Kompaktes SDG-Campus-Wissen (Kursarten, Zertifikate, FAQ, KI-Regeln). Wird einmalig pro Session in den System-Prompt injiziert. |
+| **`chatbot_api.php`** | Moodle Web Service. Definiert WS-Funktionen: `send_message`, `load_chat_list`, `load_chat_history`, `save_message`, `delete_chat`. |
+| **`chat_history.php`** | Moodle-DB-Helfer. Liest/schreibt `local_ai_mcp_messages` für eingeloggte Nutzer. |
+| **`style.css`** | Chat-Widget-Styling. |
+| **`lib.php`** | Moodle-Navigation. Fügt Menüpunkt "KI Modulpfadgenerator" hinzu. |
+
+**Chat-Features im Detail:**
+- **Floating AI Button:** Fixierter Button rechts unten (`position: fixed`), öffnet Chat-Overlay.
+- **Animated Pointer:** Wackelnder Pfeil mit "Hey! Klick mich!" – verschwindet nach Klick.
+- **Chat-Overlay:** Slide-in von rechts via CSS `transform: translateX()`. 60vw breit, max 900px.
+- **Chat-Sidebar:** Rechts im Overlay über ☰-Button. Zeigt alle Chats aus `localStorage`. Wechseln, löschen, neu anlegen.
+- **Per-Chat-Kontext:** Beim Senden werden die letzten 10 Nachrichten als `history`-Parameter mitgesendet. Der Bot kann Folgefragen beantworten.
+- **Markdown-Rendering:** Bot-Antworten werden mit `marked.js` gerendert und mit `DOMPurify` gesäubert. Tabellen, Code-Blöcke, Blockquotes, Überschriften – alles formatiert.
+- **Autoscroll:** Chat-Body scrollt automatisch bei neuen Nachrichten nach unten (`chatBox.scrollTop = chatBox.scrollHeight`).
+- **Weißes Theme:** Header weiß mit schwarzem Text, schwarze UI-Elemente, rote Pfeil-Akzente.
+- **Responsive:** Breite passt sich an (60vw Desktop, 100% mobil). Sidebar klappt ein.
 
 ### 2. Backend (FastAPI Tool-Server)
 
-* **Framework:** FastAPI, lauscht intern auf Port 5000.
-* **Zentraler Endpoint (`/execute`):** Nimmt ein ToolCall-Modell (Funktionsname und Argument-Dictionary) entgegen und ruft die entsprechende Python-Logik dynamisch auf.
-* **Datenbank-Treiber (`db_manager.py`):** Nutzt den modernen `psycopg` (v3) Treiber mit einem integrierten `ConnectionPool` (`min_size=1`, `max_size=10`), um Latenzen bei Datenbankanfragen zu minimieren.
+| Komponente | Beschreibung |
+|-----------|-------------|
+| **`server.py`** | FastAPI-Server auf Port 5000. Einziger Endpoint: `POST /execute`. 9 registrierte Python-Tools. |
+| **`db_manager.py`** | PostgreSQL-Connection-Pool (`psycopg` v3). Retry-Logic mit Backoff. Env-konfigurierbar. |
+| **`tools/module_tools.py`** | `search_modules`, `get_module_full_details` – Fuzzy-Suche und Detailabfrage. |
+| **`tools/sdg_tools.py`** | `list_all_sdgs`, `get_modules_by_sdg` – SDG-Listen und -Zuordnung. |
+| **`tools/cert_tools.py`** | `list_certificates`, `get_certificate_structure`, `search_certificates`, `get_certificates_by_module`, `check_certificate_progress` – Zertifikats-Management. |
 
 ### 3. Datenbank (PostgreSQL)
 
-* **Speicherort:** Speichert alle Entitäten des SDG Campus (Module, Details, SDGs, Zertifikate).
-* **Fuzzy-Textsuche:** Nutzt die PostgreSQL-Erweiterung `pg_trgm` (Trigramme) über einen GIN-Index (`idx_modules_name_trgm`) auf der Tabelle `modules`, um fehlertolerante Suchen zu ermöglichen.
+- **5 Kerntabellen:** `modules` (37 Kurse), `sdgs` (17 SDGs), `module_details` (pädagogische Vertiefungen), `certificates` (1 Zertifikat), `certificate_modules` (n:m-Verknüpfung).
+- **Fuzzy-Suche:** `pg_trgm`-Extension mit GIN-Index für fehlertolerante Modulsuche.
 
 ---
 
-## 🗃️ Relationales Datenbankschema
+## 🔐 API-Key-Sicherheit
 
-Das relationale PostgreSQL-Schema ist in fünf Kerntabellen strukturiert:
-
-* **`modules`:** Enthält Metadaten zu den Kursen (`module_code`, `module_name`, `ects_credits`, `origin_university`, `course_type`, `delivery_format`).
-* **`sdgs`:** Listet die 17 Sustainable Development Goals mit ID, Titel und Beschreibungen.
-* **`module_details`:** Hält pädagogische Vertiefungen bereit (`abstract`, `learning_outcomes`, Kompetenz-Arrays, `exam_type`). Über einen Fremdschlüssel mit `ON DELETE CASCADE` an `modules` gekoppelt.
-* **`certificates`:** Definiert Zertifikate (z. B. das Zertifikat Nachhaltige Entwicklung, benötigte ECTS: 10).
-* **`certificate_modules`:** Eine n:m-Verknüpfungstabelle, die festlegt, welche Module für welche Zertifikate anrechenbar sind.
+1. Key in `.env`-Datei (nicht im Repository – `.gitignore` blockt `.env`)
+2. `docker-compose.yml` liest `${MISTRAL_API_KEY}` aus `.env`
+3. `api_client.php` holt Key via `getenv('MISTRAL_API_KEY')`
+4. In Docker-Container injiziert
 
 ---
 
-## 💾 Moodle-Seitige Speicherung (`install.xml`)
+## 🧪 Test-Suite (`tests/`)
 
-Zusätzlich legt das Moodle-Plugin bei der Installation eine performante Tabelle namens `local_ai_mcp_messages` in der Moodle-Datenbank (MariaDB) an. 
+42 Tests in 6 Klassen:
 
-Sie speichert den persistenten Verlauf (`session_id`, `role`, `content`, `timecreated`) mit einem dedizierten Index (`session_idx`) für sekundenschnelles Laden vergangener Chats.
+| Test | Was wird geprüft |
+|------|-----------------|
+| `TestFileSystem` | Alle Projektdateien existieren, kein Hardcoded-Key, Modellname |
+| `TestPHPSyntax` | PHP-Lint für alle PHP-Dateien |
+| `TestBackend` | FastAPI-Health, Tool-Calls (SDGs, Module, Zertifikate), 404-Handling |
+| `TestMistralAPI` | API-Key gültig, Chat-Call, Tool-Calling |
+| `TestMoodleFrontend` | index.php erreichbar, context.md ausgeliefert |
+| `TestEndToEnd` | Backend-zu-DB, Zertifikatsberechnung |
+
+Automatisch via `.gitlab-ci.yml` in der GitLab Pipeline bei jedem Push.

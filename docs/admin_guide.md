@@ -1,90 +1,72 @@
 # 📘 Admin Guide
-Moodle-Plugin & DB-Verwaltung
 
-Als Administrator verwaltest du das Zusammenspiel des KI-Plugins im Moodle-Ökosystem und überwachst die Integrität der Moduldatenbank.
+Moodle-Plugin, DB-Verwaltung & Troubleshooting.
 
 ---
 
 ## 🔌 Moodle-Plugin Administration
 
-### 🚀 Erste Installation & Aktivierung
-Da der Pfad `./frontend/moodle_plugin/local/ai_system` via `docker-compose.yml` direkt in das Moodle-Verzeichnis gemountet wird, erkennt Moodle das Plugin beim ersten Aufruf automatisch.
+### Installation & Aktivierung
+1. Moodle als Administrator aufrufen (`http://localhost:8080`)
+2. Plugin wird automatisch erkannt (via Docker-Volume-Mount)
+3. Datenbank-Upgrade durchführen → Tabelle `local_ai_mcp_messages` wird angelegt
+4. Menüpunkt **"KI Modulpfadgenerator"** erscheint in der Boost Sidebar
 
-1. Melde dich in Moodle als **Administrator** an (`http://localhost:8080`).
-2. Moodle meldet direkt: *"Neue Plugins erfordern Ihre Aufmerksamkeit"*.
-3. Führe das **Datenbank-Upgrade** von Moodle durch. Dadurch wird die Tabelle `local_ai_mcp_messages` in der MariaDB angelegt.
-4. Nach erfolgreicher Installation ist der Menüpunkt **"KI Modulpfadgenerator"** dank `lib.php` sofort in der globalen Navigation (Boost Sidebar) für alle Nutzer sichtbar.
-
-### 🧹 Caches leeren (Bei UI- oder Template-Änderungen)
-Wenn du Anpassungen an den Mustache-Templates (`chat_message.mustache`, `chatbot_widget.mustache`) oder an der `style.css` vornimmst, musst du den Moodle-Cache purgen:
-
-* 📂 **Navigiere zu:** `Website-Administration` > `Entwicklung` > `Caches löschen`
+### Caches leeren (bei UI-Änderungen)
+- Moodle: Website-Administration → Entwicklung → Caches löschen
+- Oder Docker: `docker-compose restart moodle` (bei PHP-Datei-Änderungen)
 
 ---
 
 ## 🗃 Datenbank-Wartung (PostgreSQL)
 
-Da die PostgreSQL-Datenbank in einem separaten Container läuft, kannst du administrative SQL-Befehle direkt über Docker ausführen.
-
-### 1. Live-Backup der SDG-Campus-Datenbank erstellen
 ```bash
-docker exec -t sdg_database pg_dump -U sdg_user -d sdg_campus > backup_sdg_campus.sql
-```
+# Backup
+docker exec -t sdg_database pg_dump -U sdg_user -d sdg_campus > backup.sql
 
-### 2. Backup wieder einspielen
-```bash
-docker exec -i sdg_database psql -U sdg_user -d sdg_campus < backup_sdg_campus.sql
-```
+# Restore
+docker exec -i sdg_database psql -U sdg_user -d sdg_campus < backup.sql
 
-### 3. Neue Module manuell hinzufügen
-Falls ein neues Modul auf dem SDG Campus veröffentlicht wird, muss es zwingend in `modules` und `module_details` eingetragen werden, damit die KI es finden kann:
-
-```sql
-INSERT INTO modules (module_code, module_name, sdg_id, course_type, delivery_format, ects_credits, origin_university) 
-VALUES ('SDG13-V-NEU', 'Klimawandel Vertiefung', 13, 'Vertiefung', 'Online', 2.0, 'TH Köln');
+# Neues Modul hinzufügen
+docker exec -i sdg_database psql -U sdg_user -d sdg_campus -c "
+INSERT INTO modules (module_code, module_name, sdg_id, course_type, ects_credits, origin_university)
+VALUES ('SDG13-V-NEU', 'Klimawandel Vertiefung', 13, 'Vertiefung', 2.0, 'TH Köln');"
 ```
 
 ---
 
-## 🐛 Troubleshooting & Log-Analyse
+## 🐛 Troubleshooting
 
-> ❌ **Problem:** KI antwortet, lädt aber keine Kursdaten
->
-> * **Ursache:** Das FastAPI-Backend ist nicht erreichbar oder die Funktionsnamen in PHP und Python sind asynchron.
-> * **Prüfung:** Kontrolliere die Docker-Logs des Backends:
->   ```bash
->   docker logs mcp_backend
->   ```
-> * **Aktion:** Überprüfe in `server.py`, ob das Tool im `TOOLS`-Dictionary registriert ist.
+### Chatbot antwortet nicht
+```
+docker logs moodle_app | grep "Mistral API"
+```
+→ **429 Rate Limit:** Modell in `api_client.php` wechseln oder neuen API-Key in `.env` hinterlegen
+→ **Backend down:** `docker logs mcp_backend` prüfen
+
+### Schwarzer Balken (Sidebar) sichtbar
+- `Strg+F5` (Hard Refresh) → Browser-Cache leeren
+- Container neustarten: `docker-compose restart moodle`
+
+### Schwarze Leiste am rechten Rand
+- Alte CSS-Version mit `right: -520px` → Fix mit `transform: translateX()` und `visibility: hidden`
+- Commit `9d072fc` oder neuer sichergestellt
+
+### Pipeline schlägt fehl
+- `MISTRAL_API_KEY` muss in GitLab CI/CD Variables gesetzt sein (masked)
+- Docker-Runner muss online sein (Settings → CI/CD → Runners)
+- Bei Shell-Executor: PowerShell-Syntax statt Bash
 
 ---
 
-> ❌ **Problem:** Fehlermeldung bezüglich "max_input_vars" in Moodle
->
-> * **Lösung:** Das Dockerfile erhöht diesen Wert bereits automatisch via `moodle.ini` auf 5000, um komplexe Einstellungsseiten zu unterstützen. Überprüfe bei manuellen Installationen die `php.ini`.
-
-> ❌ **Problem:** KI antwortet mit "Service tier capacity exceeded" (HTTP 429)
->
-> * **Ursache:** Der Mistral-API-Key hat sein Free-Tier-Kontingent für `mistral-small-latest` aufgebraucht.
-> * **Prüfung:** `docker logs moodle_app 2>&1 | grep "429"`
-> * **Lösung:** In `api_client.php` auf `mistral-large-latest` umstellen oder in der `.env`-Datei einen neuen API-Key hinterlegen und Container neustarten.
-
-## 🧪 Automatisierte Tests & CI/CD
-
-Das Projekt enthält eine Test-Suite (`tests/`) mit 42 automatisierten Verbindungstests. Ausführung lokal:
+## 🧪 Test-Suite ausführen
 
 ```bash
-# Dateisystem-Tests (kein Docker nötig)
-python -m pytest tests/ -k TestFileSystem -v
-
-# Alle Tests (benötigt laufende Umgebung)
-$env:BACKEND_URL="http://localhost:5000"
+# Lokal (Dateisystem + Backend + Mistral)
 $env:MISTRAL_API_KEY="dein-key"
-python -m pytest tests/ -v
+$env:BACKEND_URL="http://localhost:5000"
+python -m pytest tests/ -v -k "not TestPHP"
+
+# Nur Dateisystem
+python -m pytest tests/ -k TestFileSystem -v
 ```
-
-In GitLab wird bei jedem Push automatisch die Pipeline ausgeführt.
-
-> ❌ **Problem:** GitLab CI schlägt mit "MISTRAL_API_KEY ist nicht gesetzt" fehl
->
-> * **Lösung:** In GitLab unter Settings → CI/CD → Variables den Key `MISTRAL_API_KEY` als Masked Variable anlegen.

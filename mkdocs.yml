@@ -1,6 +1,6 @@
 site_name: "Lernpfadgenerator Documentation"
 site_description: "Comprehensive documentation for the Lernpfadgenerator project"
-site_url: "https://<your-username>.gitlab.io/cc-lernpfadgenerator"
+site_url: "https://annaginter.gitlab.io/cc-lernpfadgenerator"
 
 theme:
   name: material

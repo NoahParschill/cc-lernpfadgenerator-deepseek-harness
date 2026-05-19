@@ -1,31 +1,54 @@
-# Leitfaden zur Systemnutzung
-
-Dieser Leitfaden beschreibt die konkreten Workflows für Studierende und Administratoren innerhalb der Benutzeroberfläche des KI Modulpfadgenerators.
+# Usage Guide – Workflows
 
 ---
 
-## 🎓 Workflows für Studierende
+## 🎓 Studierende
 
-### 1. Neuen Chat starten & Verlauf einsehen
-* Auf der linken Seite des Modulpfads findest du die **Sidebar** mit deiner persönlichen Chat-Historie.
-* Über den Button **"+ Neuer Chat"** kannst du jederzeit eine frische Konversation beginnen.
-* Vergangene Unterhaltungen werden persistent in der Moodle-Datenbank gespeichert und sind auch nach einem Logout sofort wieder einsatzbereit.
+### Neuen Chat starten
+1. Seite öffnen → **Floating Button** (Roboter-Icon, unten rechts) klicken
+2. Sidebar über **☰** öffnen → **"Neuer Chat"** klicken
+3. Frage eingeben → `Enter` drücken
 
-### 2. Live-Streaming-Antworten nutzen
-* Die Textgenerierung erfolgt block- und abschnittsweise in Echtzeit (Server-Sent Events).
-* Du musst nicht warten, bis die KI die komplette Antwort fertiggestellt hat, sondern kannst bereits während des Schreibprozesses mitlesen.
-* Am Ende jeder Beratung schlägt dir die KI automatisch sinnvolle Folge-Optionen vor (z. B. tiefergehende Kursdetails oder passende Zertifikats-Strukturen).
+### Chat wechseln
+- Sidebar öffnen (☰) → auf einen bestehenden Chat klicken
+- Der Bot hat den Kontext der letzten 10 Nachrichten
+
+### Chat löschen
+- Sidebar öffnen → Hover über Chat → Mülleimer-Icon klicken
+
+### Antworten verstehen
+- Bot-Antworten sind **Markdown-formatiert**:
+  - **Fett** und *kursiv* für Hervorhebungen
+  - Tabellen für SDG-Listen und Module
+  - Code-Blöcke (`dark theme`) für technische Details
+  - Blockquotes für Zitate
+- **Autoscroll:** Neue Nachrichten scrollen automatisch ans Ende
 
 ---
 
-## 🛠 Workflows für Administratoren
+## 🛠 Administratoren
 
-### Statusüberwachung des Gesamtsystems
-Wenn Studierende Performance-Probleme melden oder der Chatbot nicht wie gewohnt reagiert, gehe folgende Kontrollkette durch:
+### System prüfen
+```bash
+# Backend-Health
+curl http://localhost:5000/health
 
-1.  **Verbindungstest Moodle -> Backend:**
-    Prüfe in den Moodle-Plugin-Logs, ob die cURL-Anfragen an `http://backend:5000/execute` fehlerfrei durchgehen.
-2.  **Verlauf zurücksetzen:**
-    Falls sich eine KI-Session aufgrund unvorhergesehener Eingaben in einer Schleife verfangen hat, kann der Nutzer im Browser einen neuen Chat starten. Dadurch wird das in `api_client.php` definierte Array `$_SESSION['sdg_chat_history']` geleert und zurückgesetzt.
-3.  **Fuzzy-Suche überprüfen:**
-    Sollten Suchbegriffe überhaupt keine Ergebnisse liefern, vergewissere dich im PostgreSQL-Container, ob die Erweiterung `pg_trgm` aktiv ist (`CREATE EXTENSION IF NOT EXISTS pg_trgm;` auf der Datenbank `sdg_campus`).
+# Logs
+docker logs mcp_backend --tail 20
+docker logs moodle_app 2>&1 | grep "Mistral API"
+
+# Container-Status
+docker ps --format "table {{.Names}}\t{{.Status}}"
+```
+
+### Bei Problemen
+1. **Bot antwortet nicht:** `.env` prüfen, `docker-compose restart moodle`
+2. **429 Rate Limit:** Modell in `api_client.php` wechseln, API-Key prüfen
+3. **Pipeline fehlschlag:** Runner-Status in GitLab prüfen, `MISTRAL_API_KEY` als CI-Variable setzen
+4. **Docker-Container tot:** `docker-compose up -d --build`
+
+### Git-Operationen per Skill
+Das `gitlab-autocommit`-Skill (siehe `SKILL.md`) führt automatisch aus:
+1. Doku prüfen → Code-Änderungen in `/docs` spiegeln
+2. Tests laufen lassen → bei Fehlschlag Abbruch
+3. Commit + Push mit User `noah.parschill`
