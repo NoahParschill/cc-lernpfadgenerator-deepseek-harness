@@ -47,25 +47,26 @@ def get_certificates_by_module(module_id: int):
 
 def check_certificate_progress(cert_id: int, completed_module_ids: list):
     """Berechnet die bereits gesammelten ECTS für ein Zertifikat."""
-    if not completed_module_ids:
-        return {"total_ects": 0, "missing_ects": 10} # Default aus Tabelle 05
-
     with get_db_cursor() as cur:
-        sql = """
-            SELECT SUM(m.ects_credits) as current_ects
-            FROM modules m
-            JOIN certificate_modules cm ON m.id = cm.module_id
-            WHERE cm.certificate_id = %s AND m.id = ANY(%s)
-        """
-        cur.execute(sql, (cert_id, completed_module_ids))
-        result = cur.fetchone()
-        current_ects = result['current_ects'] if result and result['current_ects'] else 0
-
-        # Hole die benötigten ECTS für das Zertifikat
-        cur.execute("SELECT required_ects FROM certificates WHERE id = %s", (cert_id,))
-        cert_info = cur.fetchone()
-        required_ects = cert_info['required_ects'] if cert_info else 10
-
+        # Single query: fetch required_ects + current sum in one round-trip
+        cur.execute("""
+            SELECT 
+                c.required_ects,
+                COALESCE(SUM(m.ects_credits) FILTER (WHERE m.id = ANY(%s)), 0) as current_ects
+            FROM certificates c
+            LEFT JOIN certificate_modules cm ON c.id = cm.certificate_id
+            LEFT JOIN modules m ON cm.module_id = m.id
+            WHERE c.id = %s
+            GROUP BY c.required_ects
+        """, (completed_module_ids if completed_module_ids else [], cert_id))
+        
+        row = cur.fetchone()
+        if not row:
+            return {"total_ects": 0, "missing_ects": 0, "required_ects": 0, "error": "Certificate not found"}
+        
+        current_ects = float(row['current_ects'] or 0)
+        required_ects = row['required_ects']
+        
         return {
             "total_ects": current_ects,
             "missing_ects": max(0, required_ects - current_ects),

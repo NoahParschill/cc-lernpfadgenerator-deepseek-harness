@@ -1,0 +1,12 @@
+image: python:3.9
+
+pages:
+  stage: deploy
+  script:
+    - pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin
+    - mkdocs build --site-dir public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main  # Deploy only when changes are pushed to the main branch

@@ -1,0 +1,29 @@
+site_name: "Lernpfadgenerator Documentation"
+site_description: "Comprehensive documentation for the Lernpfadgenerator project"
+site_url: "https://<your-username>.gitlab.io/cc-lernpfadgenerator"
+
+theme:
+  name: material
+  palette:
+    primary: blue
+    accent: light blue
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+  - mermaid2  # For diagrams
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

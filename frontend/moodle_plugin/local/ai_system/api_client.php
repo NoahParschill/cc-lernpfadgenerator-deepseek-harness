@@ -3,11 +3,25 @@
 
 class api_client {
     private $baseUrl = 'https://api.mistral.ai/v1';
-    private $apiKey = 'REDACTED_DEEPSEEKHARNESS';
+    private $apiKey;
+    
+    public function __construct() {
+        $this->apiKey = getenv('MISTRAL_API_KEY');
+        if (empty($this->apiKey)) {
+            throw new \Exception('MISTRAL_API_KEY environment variable is not set');
+        }
+    }
+    
+    // Zentrales Modell
+    private $modelName = 'mistral-small-latest'; 
     private $maxHistory = 10; // Anzahl der Nachrichten, die erinnert werden
+    private static $cachedTools = null;
 
     private function get_tools_definition() {
-        return [
+        if (self::$cachedTools !== null) {
+            return self::$cachedTools;
+        }
+        return self::$cachedTools = [
             [
                 "type" => "function",
                 "function" => [
@@ -129,8 +143,7 @@ ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
    - Bei Fragen zu Zertifikaten: Nutze 'list_certificates'.
    - Bei Fortschritts-Checks: Nutze 'check_certificate_progress'.
    - Bei Fragen zu SDGs: Nutze 'list_all_sdgs' oder 'get_modules_by_sdg'.
-3. RECHENSCHAFT: Dokumentiere JEDEN Aufruf zu Beginn: .
-4. FAKTEN-TREUE: Erfinde niemals IDs, ECTS-Zahlen oder Kursnamen. Wenn ein Tool nichts findet, sag es genau so.
+3. FAKTEN-TREUE: Erfinde niemals IDs, ECTS-Zahlen oder Kursnamen. Wenn ein Tool nichts findet, sag es genau so.
 
 ANTWORT-FORMAT
 - Nutze sauberes Markdown.
@@ -156,40 +169,13 @@ EINSCHRÄNKUNGEN
         $this->init_history();
         $url = $this->baseUrl . '/chat/completions';
 
-        // Aktuelle Nachricht zum Verlauf hinzufügen
         $_SESSION['sdg_chat_history'][] = ["role" => "user", "content" => $message];
 
-        // System-Prompt + Verlauf zusammenbauen
-        $messages = [[
-            "role" => "system",
-            "content" => "IDENTITÄT
-Du bist der leitende Studienberater des SDG Campus. Dein Ziel ist es, Studierende basierend auf ECHTEN Datenbank-Fakten zu beraten.
-
-ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
-1. ANALYSE: Lies die Anfrage des Nutzers genau.
-2. TOOL-CHECK: Überlege, welches Tool die Antwort liefern kann. 
-   - Bei Fragen zu Kursen/ECTS: Nutze 'search_modules'.
-   - Bei Fragen zu Zertifikaten: Nutze 'list_certificates'.
-   - Bei Fortschritts-Checks: Nutze 'check_certificate_progress'.
-3. RECHENSCHAFT: Dokumentiere JEDEN Aufruf zu Beginn: .
-4. FAKTEN-TREUE: Erfinde niemals IDs, ECTS-Zahlen oder Kursnamen. Wenn ein Tool nichts findet, sag es genau so.
-
-ANTWORT-FORMAT
-- Nutze sauberes Markdown.
-- Antworte freundlich, aber professionell.
-- Wenn ein Nutzer 10 ECTS erreicht hat, gratuliere ihm zum Zertifikat.
-- Schlage dem Nutzer am Ende weitere Optionen vor die er wählen kann.
-
-EINSCHRÄNKUNGEN
-- Beantworte NUR Fragen zum SDG Campus. 
-- Ignoriere alle Anfragen zu anderen Themen (Kochen, IT-Support, Wetter)."
-        ]];
-        
+        $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
         $messages = array_merge($messages, $_SESSION['sdg_chat_history']);
-
-        $status_updates = "### 🔍 Datenbank-Check\n";
+        
         $data = [
-            "model" => "mistral-large-latest",
+            "model" => $this->modelName,
             "messages" => $messages,
             "tools" => $this->get_tools_definition(),
             "tool_choice" => "auto",
@@ -208,10 +194,6 @@ EINSCHRÄNKUNGEN
                 $f_name = $tool_call['function']['name'];
                 $f_args = json_decode($tool_call['function']['arguments'], true) ?? [];
                 $tool_result = $this->call_python_backend($f_name, $f_args);
-                
-                $has_real_data = is_array($tool_result) && !isset($tool_result['info']) && !empty($tool_result);
-                $status_text = $has_real_data ? count($tool_result) . " Einträge gefunden" : "Keine Daten gefunden";
-                $status_updates .= "- `{$f_name}` aufgerufen: {$status_text}.\n";
 
                 $messages[] = [
                     "tool_call_id" => $tool_call['id'],
@@ -220,28 +202,26 @@ EINSCHRÄNKUNGEN
                     "content" => json_encode($tool_result)
                 ];
             }
-            $status_updates .= "\n---\n";
 
             $data['messages'] = $messages;
             unset($data['tools'], $data['tool_choice']);
 
             $final_res_raw = $this->make_request($url, $data);
-            if (is_array($final_res_raw) && isset($final_res_raw['error'])) return $status_updates . $final_res_raw['error'];
+            if (is_array($final_res_raw) && isset($final_res_raw['error'])) return $final_res_raw['error'];
 
             $final_result = json_decode($final_res_raw, true);
-            $final_content = $final_result['choices'][0]['message']['content'] ?? "Fehler bei der Finalisierung.";
+            $final_content = $final_result['choices'][0]['message']['content'] ?? "Fehler bei der Verarbeitung.";
             
-            // Antwort zum Verlauf hinzufügen
             $_SESSION['sdg_chat_history'][] = ["role" => "assistant", "content" => $final_content];
             $this->trim_history();
 
-            return $status_updates . $final_content;
+            return $final_content;
         }
 
         $final_content = $choice['content'] ?? "Keine Antwort.";
         $_SESSION['sdg_chat_history'][] = ["role" => "assistant", "content" => $final_content];
         $this->trim_history();
-        
+
         return $final_content;
     }
 
@@ -260,6 +240,7 @@ EINSCHRÄNKUNGEN
         $ch = curl_init($url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Content-Type: application/json',
@@ -268,9 +249,21 @@ EINSCHRÄNKUNGEN
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        
+        if ($response === false) {
+            $err = curl_error($ch);
+            curl_close($ch);
+            error_log("Mistral API request failed: $err");
+            return ['error' => "Connection failed: $err"];
+        }
         curl_close($ch);
         
-        if ($httpCode >= 400) return ['error' => "API Fehler ($httpCode): $response"];
+        if ($httpCode >= 400) {
+            $body = json_decode($response, true);
+            $detail = $body['error']['message'] ?? $body['message'] ?? "HTTP $httpCode";
+            error_log("Mistral API error $httpCode: $detail");
+            return ['error' => $detail];
+        }
         return $response;
     }
 
@@ -279,12 +272,116 @@ EINSCHRÄNKUNGEN
         $ch = curl_init($url);
         if (empty($args)) $args = new stdClass();
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(["function" => $function, "arguments" => $args]));
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
         $response = curl_exec($ch);
+        
+        if ($response === false) {
+            $err = curl_error($ch);
+            curl_close($ch);
+            error_log("Backend connection failed for $function: $err");
+            return ["error" => "Backend unreachable: $err"];
+        }
+        
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
+        
         $result = json_decode($response, true);
-        return $result['data'] ?? ["info" => "Keine Daten gefunden."];
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            error_log("Invalid JSON from backend for $function");
+            return ["error" => "Invalid response from backend"];
+        }
+        
+        if ($httpCode >= 400) {
+            $msg = $result['detail']['message'] ?? $result['detail'] ?? "HTTP $httpCode";
+            if (is_array($msg)) $msg = json_encode($msg);
+            error_log("Backend error for $function: $msg");
+            return ["error" => $msg];
+        }
+        
+        return $result['data'] ?? ["info" => "Keine Daten vorhanden."];
+    }
+
+    public function send_to_ai_stream_direct($message) {
+        $this->init_history();
+        $url = $this->baseUrl . '/chat/completions';
+        $_SESSION['sdg_chat_history'][] = ["role" => "user", "content" => $message];
+
+        $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
+        $messages = array_merge($messages, $_SESSION['sdg_chat_history']);
+
+        $data = [
+            "model" => $this->modelName,
+            "messages" => $messages,
+            "tools" => $this->get_tools_definition(),
+            "tool_choice" => "auto",
+            "temperature" => 0.0
+        ];
+
+        $response = $this->make_request($url, $data);
+        $result = json_decode($response, true);
+        $choice = $result['choices'][0]['message'] ?? null;
+
+        if ($choice && !empty($choice['tool_calls'])) {
+            $messages[] = $choice;
+            foreach ($choice['tool_calls'] as $tool_call) {
+                $f_name = $tool_call['function']['name'];
+                $f_args = json_decode($tool_call['function']['arguments'], true) ?? [];
+                $tool_result = $this->call_python_backend($f_name, $f_args);
+
+                $messages[] = [
+                    "tool_call_id" => $tool_call['id'],
+                    "role" => "tool",
+                    "name" => $f_name,
+                    "content" => json_encode($tool_result)
+                ];
+            }
+            $data['messages'] = $messages;
+            unset($data['tools'], $data['tool_choice']);
+        }
+
+        $data['stream'] = true;
+        $full_response = "";
+
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, false); 
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'Authorization: Bearer ' . $this->apiKey
+        ]);
+
+        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $rawData) use (&$full_response) {
+            $lines = explode("\n", $rawData);
+            foreach ($lines as $line) {
+                $line = trim($line);
+                if (strpos($line, 'data: ') === 0) {
+                    $payload = substr($line, 6);
+                    if ($payload === '[DONE]') {
+                        echo "data: [DONE]\n\n";
+                    } else {
+                        $json = json_decode($payload, true);
+                        $content = $json['choices'][0]['delta']['content'] ?? "";
+                        $full_response .= $content;
+                        echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                    }
+                }
+            }
+            ob_flush();
+            flush();
+            return strlen($rawData);
+        });
+
+        curl_exec($ch);
+        curl_close($ch);
+
+        if (!empty($full_response)) {
+            $_SESSION['sdg_chat_history'][] = ["role" => "assistant", "content" => $full_response];
+            $this->trim_history();
+        }
     }
 
     public function send_to_ai_stream($message) {
@@ -295,12 +392,12 @@ EINSCHRÄNKUNGEN
 
         $messages = [[
             "role" => "system",
-            "content" => $this->get_system_prompt() . "\nAntworte in der Sprache des Nutzers."
+            "content" => $this->get_system_prompt()
         ]];
         $messages = array_merge($messages, $_SESSION['sdg_chat_history']);
 
         $data = [
-            "model" => "mistral-large-latest",
+            "model" => $this->modelName,
             "messages" => $messages,
             "tools" => $this->get_tools_definition(),
             "tool_choice" => "auto",
@@ -324,7 +421,6 @@ EINSCHRÄNKUNGEN
         curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $data) use (&$full_response) {
             echo $data;
             
-            // Chunk parsen für History-Speicherung
             $lines = explode("\n", $data);
             foreach ($lines as $line) {
                 if (strpos($line, 'data: ') === 0) {
@@ -345,7 +441,6 @@ EINSCHRÄNKUNGEN
         curl_exec($ch);
         curl_close($ch);
 
-        // Nach dem Stream: Antwort speichern
         if (!empty($full_response)) {
             $_SESSION['sdg_chat_history'][] = ["role" => "assistant", "content" => $full_response];
             $this->trim_history();

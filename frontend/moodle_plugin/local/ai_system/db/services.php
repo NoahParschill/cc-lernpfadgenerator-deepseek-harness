@@ -9,7 +9,7 @@ $functions = [
         'description' => 'Sendet eine Nachricht an das Python KI-Backend.',
         'type'        => 'write',
         'ajax'        => true,
-        'loginrequired' => false, // Erlaubt den Zugriff für Gäste!
+        'loginrequired' => false,
     ],
     'local_ai_system_send_message_stream' => [
         'classname'   => 'local_ai_system\external\chatbot_api',
@@ -17,7 +17,7 @@ $functions = [
         'classpath'   => 'local/ai_system/chatbot_api.php',
         'description' => 'Sendet eine Nachricht an das Python KI-Backend mit SSE-Streaming.',
         'type'        => 'write',
-        'ajax'        => false, // SSE verwendet keine AJAX
-        'loginrequired' => false, // Erlaubt den Zugriff für Gäste!
+        'ajax'        => false,
+        'loginrequired' => false,
     ]
-]
+];

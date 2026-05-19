@@ -1,7 +1,13 @@
 # Sammelt alle Tools aus den Unterdateien
 from .module_tools import search_modules, get_module_full_details
 from .sdg_tools import list_all_sdgs, get_modules_by_sdg
-from .cert_tools import list_certificates, get_certificate_structure
+from .cert_tools import (
+    list_certificates,
+    get_certificate_structure,
+    search_certificates,
+    get_certificates_by_module,
+    check_certificate_progress,
+)
 
 # Optional: Eine Liste definieren, was exportiert wird
 __all__ = [
@@ -10,5 +16,8 @@ __all__ = [
     "list_all_sdgs",
     "get_modules_by_sdg",
     "list_certificates",
-    "get_certificate_structure"
+    "get_certificate_structure",
+    "search_certificates",
+    "get_certificates_by_module",
+    "check_certificate_progress",
 ]

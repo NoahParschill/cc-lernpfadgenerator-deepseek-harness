@@ -4,9 +4,20 @@ require_once('api_client.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     $userMessage = trim($_POST['message']);
-    $client = new api_client();
-    $response = $client->send_to_ai($userMessage);
-    echo json_encode(['reply' => $response]);
+    if (mb_strlen($userMessage) > 4000) {
+        http_response_code(400);
+        echo json_encode(['reply' => 'Fehler: Nachricht zu lang (max. 4000 Zeichen).']);
+        exit;
+    }
+    try {
+        $client = new api_client();
+        $response = $client->send_to_ai($userMessage);
+        echo json_encode(['reply' => $response]);
+    } catch (\Exception $e) {
+        error_log('AI API error: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(['reply' => 'Fehler: Der Assistent ist momentan nicht verfügbar.']);
+    }
     exit;
 }
 ?>
@@ -393,43 +404,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     }
 
     chatForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const message = userInput.value.trim();
-        if (!message) return;
+    e.preventDefault();
+    const message = userInput.value.trim();
+    if (!message) return;
 
-        appendMessageHTML('user', message);
-        const chat = chats.find(c => c.id === currentChatId);
-        if (chat && chat.messages.length === 0) {
-            chat.title = message.substring(0, 25) + (message.length > 25 ? "..." : "");
-        }
-        
-        chat.messages.push({ role: 'user', content: message });
-        userInput.value = '';
-        saveToStorage();
+    // UI: Nutzer-Nachricht anzeigen
+    appendMessageHTML('user', message);
+    const chat = chats.find(c => c.id === currentChatId);
+    if (chat && chat.messages.length === 0) {
+        chat.title = message.substring(0, 25) + (message.length > 25 ? "..." : "");
+    }
+    
+    chat.messages.push({ role: 'user', content: message });
+    userInput.value = '';
+    saveToStorage();
 
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'message bot-message';
-        loadingDiv.innerHTML = '<div class="avatar bot-avatar"><i class="fa fa-circle-notch fa-spin"></i></div><div class="content">Suche Informationen...</div>';
-        chatBox.appendChild(loadingDiv);
+    // Bot-Nachrichten-Container vorbereiten
+    const botMsgDiv = document.createElement('div');
+    botMsgDiv.className = 'message bot-message';
+    botMsgDiv.innerHTML = `
+        <div class="avatar bot-avatar"><i class="fa fa-robot"></i></div>
+        <div class="content"></div>
+    `;
+    const contentDiv = botMsgDiv.querySelector('.content');
+    chatBox.appendChild(botMsgDiv);
 
-        fetch('index.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'message=' + encodeURIComponent(message)
-        })
-        .then(response => response.json())
-        .then(data => {
-            loadingDiv.remove();
-            appendMessageHTML('assistant', data.reply);
-            chat.messages.push({ role: 'assistant', content: data.reply });
+    let fullResponse = "";
+
+    // SSE-Verbindung starten
+    const eventSourceUrl = `sse_endpoint.php?session_id=${encodeURIComponent(currentChatId)}&message=${encodeURIComponent(message)}`;
+    const eventSource = new EventSource(eventSourceUrl);
+
+    eventSource.onmessage = function(e) {
+        // Ende-Signal
+        if (e.data === "[DONE]") {
+            eventSource.close();
+            chat.messages.push({ role: 'assistant', content: fullResponse });
             saveToStorage();
             renderHistory();
-        })
-        .catch(() => {
-            loadingDiv.remove();
-            appendMessageHTML('assistant', 'Fehler: Verbindung zum Server unterbrochen.');
-        });
-    });
+            return;
+        }
+
+        try {
+            const data = JSON.parse(e.data);
+            
+            if (data.error) {
+                contentDiv.innerHTML = `<span style="color:red;">Fehler: ${DOMPurify.sanitize(data.error)}</span>`;
+                eventSource.close();
+                return;
+            }
+
+            if (data.content) {
+                fullResponse += data.content;
+                contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse));
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        } catch (err) {
+            console.error("Streaming-Fehler:", err);
+        }
+    };
+
+    eventSource.onerror = function() {
+        eventSource.close();
+        if (!fullResponse) {
+            contentDiv.innerHTML = "Fehler: Verbindung zum Server fehlgeschlagen.";
+        }
+    };
+});
 
     init();
 </script>

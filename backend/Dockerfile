@@ -8,7 +8,8 @@ RUN apt-get update && apt-get install -y \
     gcc \
     && rm -rf /var/lib/apt/lists/*
 
-# Alle benötigten Python-Pakete inklusive python-dotenv
+# Python dependencies (cached layer, only invalidated when pyproject.toml changes)
+COPY pyproject.toml /app/
 RUN pip install --no-cache-dir \
     fastapi \
     uvicorn \

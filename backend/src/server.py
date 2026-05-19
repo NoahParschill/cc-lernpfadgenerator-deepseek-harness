@@ -1,5 +1,13 @@
 import os
 import sys
+import logging
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(name)s %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 # Fügt das aktuelle Verzeichnis (src) zum Python-Pfad hinzu
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -45,14 +53,33 @@ class ToolCall(BaseModel):
 @app.post("/execute")
 async def execute_tool(call: ToolCall):
     if call.function not in TOOLS:
+        logger.warning(f"Tool not found: {call.function}")
         raise HTTPException(status_code=404, detail=f"Tool {call.function} nicht gefunden")
     
     try:
-        # Führt die Python-Funktion mit den von der KI gelieferten Argumenten aus
+        logger.info(f"Executing tool: {call.function} with args: {call.arguments}")
         result = TOOLS[call.function](**call.arguments)
         return {"status": "success", "data": result}
+    except HTTPException:
+        raise  # Re-raise HTTP exceptions so they keep their status code
     except Exception as e:
-        return {"status": "error", "message": str(e)}
+        logger.error(f"Error executing {call.function}: {str(e)}", exc_info=True)
+        raise HTTPException(
+            status_code=500,
+            detail={"error": "internal_error", "message": str(e)}
+        )
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for Docker and monitoring."""
+    try:
+        from db_manager import get_db_cursor
+        with get_db_cursor() as cur:
+            cur.execute("SELECT 1")
+        return {"status": "healthy", "database": "connected"}
+    except Exception as e:
+        logger.error(f"Health check failed: {str(e)}")
+        raise HTTPException(status_code=503, detail={"status": "unhealthy", "error": str(e)})
 
 if __name__ == "__main__":
     import uvicorn

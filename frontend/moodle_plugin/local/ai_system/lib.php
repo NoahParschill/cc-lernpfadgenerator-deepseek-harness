@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 function local_ai_system_extend_navigation(global_navigation $nav) {
     // 1. Die URL zu unserer index.php
-    $url = new moodle_url('/local/ai_mcp_chatbot/index.php');
+    $url = new moodle_url('/local/ai_system/index.php');
     
     // 2. Den Menüpunkt (Node) erstellen
     $node = $nav->add(
