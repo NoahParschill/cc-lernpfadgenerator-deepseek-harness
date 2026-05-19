@@ -27,8 +27,11 @@ flowchart TD
 ### 1. Frontend (Moodle Plugin)
 
 * **Schnittstelle:** Integriert sich nativ via `lib.php` in die globale Navigation von Moodle.
-* **Chat-Orchestrator (`api_client.php`):** Verwaltet die Konversationen mit dem Modell `mistral-large-latest`. Er definiert die System-Prompts und stellt der KI die JSON-Schemas der verfügbaren Datenbank-Tools bereit.
+* **Chat-Orchestrator (`api_client.php`):** Verwaltet die Konversationen mit dem Modell `mistral-large-latest`. Er definiert die System-Prompts, lädt die Plattform-Kontextdatei `context.md` einmalig pro Chat-Session und stellt der KI die JSON-Schemas der verfügbaren Datenbank-Tools bereit.
+* **Kontext-System (`context.md`):** Markdown-Datei mit kompaktem SDG-Campus-Plattformwissen (Kursarten, Zertifikate, FAQ, KI-Regeln). Wird statisch gecached und bei jeder Session-Initialisierung einmalig in den System-Prompt injiziert.
+* **API-Key-Sicherheit:** Der Mistral-API-Key wird ausschließlich über die `.env`-Datei bereitgestellt (via `docker-compose.yml` → `getenv()`). Keine hartcodierten Secrets im Code.
 * **Streaming-Endpoint (`sse_endpoint.php` & `chatbot.js`):** Implementiert eine native Server-Sent-Events (SSE) Verbindung. Das JavaScript-Modul rendert eingehende Fragmente live als HTML (mithilfe von `marked.js` und `DOMPurify`).
+* **Test-Suite (`tests/`):** 42 automatisierte Verbindungstests (Dateisystem, PHP-Syntax, Backend, Mistral API, Moodle, E2E). Werden via `.gitlab-ci.yml` automatisch bei jedem Push ausgeführt.
 
 ### 2. Backend (FastAPI Tool-Server)
 

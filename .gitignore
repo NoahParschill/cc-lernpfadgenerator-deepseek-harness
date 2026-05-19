@@ -61,3 +61,4 @@ Thumbs.db
 # API Keys
 .env
 *.env
+__pycache__/

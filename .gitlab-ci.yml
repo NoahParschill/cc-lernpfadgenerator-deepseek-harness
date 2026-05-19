@@ -1,5 +1,123 @@
-image: python:3.9
+image: python:3.11
 
+stages:
+  - lint
+  - test
+  - deploy
+
+# ─── Lint: PHP-Syntax + Code-Qualität ────────────────────────────────────
+php-lint:
+  stage: lint
+  image: php:8.1-cli
+  script:
+    - echo "=== PHP Lint: Backend ==="
+    - find backend/src -name "*.php" -exec php -l {} \; 2>&1 | (! grep -i "error")
+    - echo "=== PHP Lint: Frontend ==="
+    - find frontend/moodle_plugin/local/ai_system -name "*.php" -exec php -l {} \; 2>&1 | (! grep -i "error")
+  variables:
+    GIT_STRATEGY: fetch
+  only:
+    changes:
+      - backend/src/**/*.php
+      - frontend/**/*.php
+
+file-check:
+  stage: lint
+  script:
+    - pip install pytest
+    - echo "=== Prüfe kritische Dateien ==="
+    - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
+  variables:
+    GIT_STRATEGY: fetch
+  only:
+    changes:
+      - backend/**/*
+      - frontend/**/*
+      - database/**/*
+      - docs/**/*
+
+# ─── Test: Unit-Tests + Verbindungstests ─────────────────────────────────
+connection-tests:
+  stage: test
+  services:
+    - name: postgres:15-alpine
+      alias: db
+    - name: docker:dind
+      alias: docker
+  variables:
+    POSTGRES_USER: sdg_user
+    POSTGRES_PASSWORD: sdg_password
+    POSTGRES_DB: sdg_campus
+    DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+    BACKEND_URL: http://backend:5000
+    # Nur Dateisystem-Tests (ohne laufendes Backend)
+    FF_NETWORK_PER_BUILD: "true"
+  before_script:
+    - apk add --no-cache postgresql-client 2>/dev/null || apt-get update && apt-get install -y postgresql-client 2>/dev/null || true
+    - pip install -r tests/requirements.txt
+    - |
+      echo "=== Warte auf PostgreSQL ==="
+      for i in $(seq 1 30); do
+        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -c "SELECT 1" 2>/dev/null && break
+        echo "Warte auf DB... ($i)"
+        sleep 2
+      done
+    - echo "=== Initialisiere DB ==="
+    - for f in database/init/*.sql; do
+        echo "  → $f";
+        PGPASSWORD=sdg_password psql -h db -U sdg_user -d sdg_campus -f "$f" 2>&1;
+      done
+  script:
+    - echo "=== Dateisystem-Tests ==="
+    - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
+    - echo "=== DB-Direktverbindungs-Test ==="
+    - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=short
+  variables:
+    GIT_STRATEGY: fetch
+
+# ─── Integration: Backend + Moodle (benötigt Docker Compose) ──────────────
+integration-tests:
+  stage: test
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache docker-compose 2>/dev/null || apt-get update && apt-get install -y docker-compose 2>/dev/null || true
+    - docker info
+  script:
+    - echo "=== Docker Compose starten ==="
+    - docker-compose up -d --build
+    - echo "=== Warte auf Services ==="
+    - sleep 15
+    - docker ps --format "table {{.Names}}\t{{.Status}}"
+    - echo "=== Verbindungstests ==="
+    - pip install -r tests/requirements.txt
+    - |
+      python -m pytest tests/test_connections.py \
+        -v --tb=short \
+        -k "not test_database_direct_connection" \
+        -x \
+        --override-ini="markers="
+    - echo "=== Logs bei Fehlschlag ==="
+    - docker logs mcp_backend --tail 20 2>&1 || true
+  after_script:
+    - docker-compose down -v 2>/dev/null || true
+  variables:
+    BACKEND_URL: http://backend:5000
+    MOODLE_URL: http://moodle:80
+    MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+    DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+    GIT_STRATEGY: fetch
+  only:
+    - main
+    - merge_requests
+  except:
+    - tags
+
+# ─── Deploy: MkDocs (unverändert) ────────────────────────────────────────
 pages:
   stage: deploy
   script:
@@ -9,4 +127,4 @@ pages:
     paths:
       - public
   only:
-    - main  # Deploy only when changes are pushed to the main branch
+    - main

@@ -18,6 +18,7 @@ Dieses System unterstützt Studierende dabei, maßgeschneiderte, KI-gestützte M
 ### 🧠 Technische Dokumentation
 * 🏗️ **[Architektur-Übersicht](./architecture.md)** – Detaillierter Einblick in das Zusammenspiel zwischen Moodle, Mistral Large (Tool Calling) und dem FastAPI-Tool-Server.
 * 🔌 **[API-Spezifikation](./api.md)** – Dokumentation des zentralen `/execute`-Endpoints und der 9 registrierten Python-Datenbanktools.
+* 🧪 **[Tests & CI/CD](../tests/test_connections.py)** – 42 automatisierte Verbindungstests, ausgeführt via GitLab CI Pipeline bei jedem Push.
 
 ---
 

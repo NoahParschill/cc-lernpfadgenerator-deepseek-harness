@@ -62,3 +62,29 @@ VALUES ('SDG13-V-NEU', 'Klimawandel Vertiefung', 13, 'Vertiefung', 'Online', 2.0
 > ❌ **Problem:** Fehlermeldung bezüglich "max_input_vars" in Moodle
 >
 > * **Lösung:** Das Dockerfile erhöht diesen Wert bereits automatisch via `moodle.ini` auf 5000, um komplexe Einstellungsseiten zu unterstützen. Überprüfe bei manuellen Installationen die `php.ini`.
+
+> ❌ **Problem:** KI antwortet mit "Service tier capacity exceeded" (HTTP 429)
+>
+> * **Ursache:** Der Mistral-API-Key hat sein Free-Tier-Kontingent für `mistral-small-latest` aufgebraucht.
+> * **Prüfung:** `docker logs moodle_app 2>&1 | grep "429"`
+> * **Lösung:** In `api_client.php` auf `mistral-large-latest` umstellen oder in der `.env`-Datei einen neuen API-Key hinterlegen und Container neustarten.
+
+## 🧪 Automatisierte Tests & CI/CD
+
+Das Projekt enthält eine Test-Suite (`tests/`) mit 42 automatisierten Verbindungstests. Ausführung lokal:
+
+```bash
+# Dateisystem-Tests (kein Docker nötig)
+python -m pytest tests/ -k TestFileSystem -v
+
+# Alle Tests (benötigt laufende Umgebung)
+$env:BACKEND_URL="http://localhost:5000"
+$env:MISTRAL_API_KEY="dein-key"
+python -m pytest tests/ -v
+```
+
+In GitLab wird bei jedem Push automatisch die Pipeline ausgeführt.
+
+> ❌ **Problem:** GitLab CI schlägt mit "MISTRAL_API_KEY ist nicht gesetzt" fehl
+>
+> * **Lösung:** In GitLab unter Settings → CI/CD → Variables den Key `MISTRAL_API_KEY` als Masked Variable anlegen.
