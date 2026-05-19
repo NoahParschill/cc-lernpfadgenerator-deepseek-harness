@@ -28,21 +28,18 @@ if (mb_strlen($message) > MAX_MESSAGE_LENGTH) {
 $message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 
 require_once(__DIR__ . '/api_client.php');
-require_once(__DIR__ . '/chat_history.php');
 
-// ─── Moodle-User: History aus DB laden + User-Nachricht speichern ───
-$isLoggedIn = is_moodle_user_logged_in();
-
-if ($isLoggedIn && $session_id !== '') {
-    // User-Nachricht sofort in DB speichern (anonym, nur session_id)
-    save_message_db($session_id, 'user', $message);
-
-    // Vorhandene History aus DB laden und in PHP-Session injecten
-    $dbHistory = load_chat_history($session_id);
-    if ($dbHistory !== null && !empty($dbHistory)) {
-        $client = new api_client();
-        $client->set_history($session_id, $dbHistory);
-        unset($client);
+// Moodle-DB-Speicherung (optional, fehlertolerant)
+if ($session_id !== '') {
+    @include_once(__DIR__ . '/chat_history.php');
+    if (function_exists('is_moodle_user_logged_in') && @is_moodle_user_logged_in()) {
+        @save_message_db($session_id, 'user', $message);
+        $dbHistory = @load_chat_history($session_id);
+        if ($dbHistory !== null && !empty($dbHistory)) {
+            $client = new api_client();
+            $client->set_history($session_id, $dbHistory);
+            unset($client);
+        }
     }
 }
 
@@ -50,4 +47,11 @@ if ($isLoggedIn && $session_id !== '') {
 session_write_close();
 
 $client = new api_client();
-$client->send_to_ai_stream_direct($message, $session_id);
+$full_response = $client->send_to_ai_stream_direct($message, $session_id);
+
+// Assistant-Antwort in DB speichern (wenn eingeloggt)
+if ($session_id !== '' && !empty($full_response)) {
+    if (function_exists('is_moodle_user_logged_in') && @is_moodle_user_logged_in()) {
+        @save_message_db($session_id, 'assistant', $full_response);
+    }
+}

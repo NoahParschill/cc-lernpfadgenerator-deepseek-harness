@@ -218,13 +218,8 @@ class api_client {
         if (!empty($full_response)) {
             $this->add_to_history($session_id, 'assistant', $full_response);
             $this->trim_history($session_id);
-
-            // Bei eingeloggten Moodle-Usern: in DB speichern
-            require_once(__DIR__ . '/chat_history.php');
-            if (is_moodle_user_logged_in()) {
-                save_message_db($session_id, 'assistant', $full_response);
-            }
         }
+        return $full_response;
     }
 
     // ─── Hilfsmethoden (unveraendert) ────────────────────────────────
