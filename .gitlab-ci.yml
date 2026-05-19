@@ -3,30 +3,27 @@ image: python:3.11
 stages:
   - lint
   - test
+  - docker-test
   - deploy
 
-# --- PHP Syntax Check ---
+# --- Lint: PHP Syntax ---
 php-lint:
   stage: lint
   image: php:8.1-cli
   script: find frontend -name "*.php" -exec php -l {} \; | grep -v "No syntax errors" && exit 1 || true
-  variables:
-    GIT_STRATEGY: fetch
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- File System Checks ---
+# --- Lint: File System ---
 file-check:
   stage: lint
   script:
     - pip install pytest
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
-  variables:
-    GIT_STRATEGY: fetch
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
 
-# --- Database Connection Tests ---
+# --- Test: DB Connection ---
 connection-tests:
   stage: test
   services:
@@ -38,7 +35,7 @@ connection-tests:
     POSTGRES_DB: sdg_campus
     DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
   before_script:
-    - apt-get update -qq && apt-get install -y -qq postgresql-client > /dev/null 2>&1 || true
+    - apt-get update -qq && apt-get install -y -qq postgresql-client > /dev/null 2>&1
     - pip install -q -r tests/requirements.txt
     - |
       for i in $(seq 1 30); do
@@ -54,12 +51,21 @@ connection-tests:
   script:
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
     - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=short
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
+  needs: ["php-lint", "file-check"]
 
-# --- Integration Tests (Docker Compose, only on main) ---
-integration-tests:
+# --- Test: Mistral API (fast, kein Docker) ---
+mistral-api-check:
   stage: test
+  script:
+    - pip install -q pytest requests
+    - python -m pytest tests/test_connections.py::TestMistralAPI -v --tb=short
+  variables:
+    MISTRAL_API_KEY: $MISTRAL_API_KEY
+  needs: ["php-lint", "file-check"]
+
+# --- Docker Integration (optional, nur mit Runner) ---
+docker-integration:
+  stage: docker-test
   image: docker:latest
   services:
     - docker:dind
@@ -70,7 +76,7 @@ integration-tests:
     BACKEND_URL: http://backend:5000
     DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
   before_script:
-    - apk add --no-cache docker-compose python3 py3-pip postgresql-client > /dev/null 2>&1 || true
+    - apk add --no-cache docker-compose python3 py3-pip postgresql-client > /dev/null 2>&1
     - pip install -q -r tests/requirements.txt --break-system-packages 2>/dev/null || pip install -q -r tests/requirements.txt
     - docker info
   script:
@@ -84,7 +90,6 @@ integration-tests:
       done
     - |
       for f in database/init/*.sql; do
-        echo " -> $f"
         docker exec -i sdg_database psql -U sdg_user -d sdg_campus < "$f" > /dev/null 2>&1
       done
     - docker-compose up -d --build backend
@@ -99,10 +104,9 @@ integration-tests:
     - docker logs mcp_backend --tail 20 2>&1 || true
   after_script:
     - docker-compose down -v > /dev/null 2>&1 || true
-  needs: []
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_MERGE_REQUEST_IID
+  allow_failure: true
+  only:
+    - main
 
 # --- MkDocs Deploy ---
 pages:
@@ -113,5 +117,5 @@ pages:
   artifacts:
     paths:
       - public
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+  only:
+    - main
