@@ -48,7 +48,7 @@ pages:
   stage: deploy
   script:
     - pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin
-    - mkdocs build --site-dir public
+    - python -m mkdocs build --site-dir public
   artifacts:
     paths:
       - public
