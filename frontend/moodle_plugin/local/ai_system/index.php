@@ -129,6 +129,22 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-msg.bot .bubble code { background: #e0e0e0; padding: 1px 4px; border-radius: 3px; font-size: .85rem; }
 .chat-msg.bot .bubble pre { background: #2d2d2d; color: #f8f8f2; padding: 12px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
 
+
+
+/* --- Chat Sidebar --- */
+.chat-sidebar { position: absolute; top: 0; left: -240px; width: 240px; height: 100%; background: #202123; color: #fff; z-index: 10; transition: left .3s; display: flex; flex-direction: column; padding: 10px; }
+.chat-sidebar.open { left: 0; }
+.chat-sidebar-header { display: flex; align-items: center; gap: 6px; margin-bottom: 15px; }
+.chat-sidebar-header .new-chat-btn { flex:1; background: none; border: 1px solid #4d4d4f; color: #fff; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: .85rem; display:flex; align-items:center; justify-content:center; gap:6px; }
+.chat-sidebar-header .new-chat-btn:hover { background: #2a2b32; }
+.chat-sidebar-header .close-sidebar-btn { background: none; border: none; color: #8e8ea0; font-size: 1.3rem; cursor: pointer; }
+.chat-sidebar-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:3px; }
+.chat-sidebar-list .chat-item { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: .8rem; color: #ececf1; display:flex; align-items:center; gap:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; }
+.chat-sidebar-list .chat-item:hover { background: #2a2b32; }
+.chat-sidebar-list .chat-item.active { background: #343541; }
+.chat-sidebar-list .chat-item .del { position:absolute; right:8px; display:none; color:#8e8ea0; font-size:.8rem; }
+.chat-sidebar-list .chat-item:hover .del { display:block; }
+
 @media (max-width:1200px) {
   .chat-overlay { width: 100%; right: -100%; }
   .welcome-grid { flex-direction: column; gap: 30px; }
@@ -327,7 +343,16 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 </div>
 
 <div class="chat-overlay" id="chatOverlay">
+  <div class="chat-sidebar" id="chatSidebar">
+    <div class="chat-sidebar-header">
+      <button class="new-chat-btn" onclick="newChat()"><i class="fa fa-plus"></i> Neuer Chat</button>
+      <button class="close-sidebar-btn" onclick="toggleSidebar()">&times;</button>
+    </div>
+    <div class="chat-sidebar-list" id="chatList"></div>
+  </div>
+
   <div class="chat-overlay-header">
+    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
     <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
     <button class="close-btn" onclick="closeChat()">&times;</button>
   </div>
@@ -341,85 +366,137 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 <script>
 marked.setOptions({breaks:true,gfm:true});
 
-let currentChatId = 'chat_' + Date.now();
+let currentChatId = null;
 let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
-let currentMessages = [];
 const chatBox = document.getElementById('chatBox');
 const userInput = document.getElementById('userInput');
 
-// Tooltip ausblenden nach 5s
-setTimeout(function(){ var t = document.getElementById('aiFabTooltip'); if(t) t.style.opacity='0'; }, 5000);
+setTimeout(function(){var t=document.getElementById('aiFabTooltip');if(t)t.style.opacity='0';},5000);
+
+function renderChatList() {
+  var list = document.getElementById('chatList');
+  list.innerHTML = '';
+  chats.forEach(function(chat) {
+    var item = document.createElement('div');
+    item.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
+    item.innerHTML = '<i class="fa-regular fa-comment"></i><span>' + chat.title + '</span><i class="fa fa-trash del" onclick="deleteChat(event,\'' + chat.id + '\')"></i>';
+    item.onclick = function() { loadChat(chat.id); };
+    list.appendChild(item);
+  });
+}
+
+function loadChatMessages(id) {
+  var chat = chats.find(function(c){return c.id===id;});
+  chatBox.innerHTML = '';
+  if(!chat || chat.messages.length===0) {
+    addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
+  } else {
+    chat.messages.forEach(function(msg){addMsg(msg.role,msg.content);});
+  }
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function loadChat(id) {
+  currentChatId = id;
+  loadChatMessages(id);
+  renderChatList();
+}
+
+function newChat() {
+  currentChatId = 'chat_' + Date.now();
+  var newChat = {id:currentChatId, title:'Neuer Chat', messages:[]};
+  chats.unshift(newChat);
+  saveToStorage();
+  renderChatList();
+  chatBox.innerHTML = '';
+  addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
+}
+
+function deleteChat(event,id) {
+  event.stopPropagation();
+  chats = chats.filter(function(c){return c.id!==id;});
+  saveToStorage();
+  if(currentChatId===id) newChat();
+  else renderChatList();
+}
+
+function saveToStorage() { localStorage.setItem('ai_chats', JSON.stringify(chats)); }
+
+function toggleSidebar() {
+  document.getElementById('chatSidebar').classList.toggle('open');
+}
 
 function openChat() {
   document.getElementById('chatOverlay').classList.add('open');
   document.getElementById('chatBackdrop').classList.add('open');
-  if(currentMessages.length === 0) addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
-  chatBox.scrollTop = chatBox.scrollHeight;
+  if(chats.length===0) newChat();
+  else if(!currentChatId) loadChat(chats[0].id);
+  else loadChatMessages(currentChatId);
 }
 
 function closeChat() {
   document.getElementById('chatOverlay').classList.remove('open');
   document.getElementById('chatBackdrop').classList.remove('open');
+  document.getElementById('chatSidebar').classList.remove('open');
 }
 
 function addBotMsg(text) {
-  const div = document.createElement('div');
+  var div = document.createElement('div');
   div.className = 'chat-msg bot';
   div.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble">'+DOMPurify.sanitize(marked.parse(text))+'</div>';
   chatBox.appendChild(div);
 }
 
 function addUserMsg(text) {
-  const div = document.createElement('div');
+  var div = document.createElement('div');
   div.className = 'chat-msg user';
   div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+text.replace(/\n/g,'<br>')+'</div>';
   chatBox.appendChild(div);
 }
 
-function saveToStorage() { localStorage.setItem('ai_chats', JSON.stringify(chats)); }
+function addMsg(role,text) {
+  if(role==='assistant') addBotMsg(text);
+  else addUserMsg(text);
+}
 
 function sendMessage() {
-  const msg = userInput.value.trim();
+  var msg = userInput.value.trim();
   if(!msg) return;
   userInput.value = '';
   addUserMsg(msg);
-  currentMessages.push({role:'user',content:msg});
 
-  let chat = chats.find(c => c.id === currentChatId);
-  if(!chat) {
-    chat = {id:currentChatId, title:msg.substring(0,25)+(msg.length>25?'...':''), messages:[]};
-    chats.unshift(chat);
-  }
+  var chat = chats.find(function(c){return c.id===currentChatId;});
+  if(!chat) { newChat(); chat = chats.find(function(c){return c.id===currentChatId;}); }
+  if(chat.messages.length===0) chat.title = msg.substring(0,25)+(msg.length>25?'...':'');
   chat.messages.push({role:'user',content:msg});
   saveToStorage();
+  renderChatList();
 
-  // SSE
-  const botDiv = document.createElement('div');
+  var botDiv = document.createElement('div');
   botDiv.className = 'chat-msg bot';
   botDiv.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"></div>';
   chatBox.appendChild(botDiv);
-  const contentDiv = botDiv.querySelector('.bubble');
-  let fullResponse = '';
+  var contentDiv = botDiv.querySelector('.bubble');
+  var fullResponse = '';
 
-  const es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  var es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
   es.onmessage = function(e) {
-    if(e.data === '[DONE]') {
+    if(e.data==='[DONE]') {
       es.close();
       chat.messages.push({role:'assistant',content:fullResponse});
-      currentMessages.push({role:'assistant',content:fullResponse});
       saveToStorage();
       return;
     }
     try {
-      const d = JSON.parse(e.data);
-      if(d.error) { contentDiv.innerHTML = '<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; es.close(); return; }
-      if(d.content) { fullResponse += d.content; contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse)); chatBox.scrollTop = chatBox.scrollHeight; }
+      var d = JSON.parse(e.data);
+      if(d.error) { contentDiv.innerHTML='<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; es.close(); return; }
+      if(d.content) { fullResponse+=d.content; contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(fullResponse)); chatBox.scrollTop=chatBox.scrollHeight; }
     } catch(e) { console.error('SSE err',e); }
   };
-  es.onerror = function() { es.close(); if(!fullResponse) contentDiv.innerHTML = 'Fehler: Verbindung zum Server fehlgeschlagen.'; };
+  es.onerror = function() { es.close(); if(!fullResponse) contentDiv.innerHTML='Fehler: Verbindung zum Server fehlgeschlagen.'; };
 }
 
-userInput.addEventListener('keydown', function(e) { if(e.key === 'Enter') sendMessage(); });
+userInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendMessage();});
 </script>
 </body>
 </html>
