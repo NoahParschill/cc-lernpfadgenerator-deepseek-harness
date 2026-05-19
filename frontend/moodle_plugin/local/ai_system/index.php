@@ -508,7 +508,17 @@ function sendMessage() {
   var contentDiv = botDiv.querySelector('.bubble');
   var fullResponse = '';
 
-  var es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  // Letzte 10 Nachrichten als Kontext mitschicken
+  var historyArr = [];
+  if(chat && chat.messages) {
+    var start = Math.max(0, chat.messages.length - 10);
+    for(var h=start; h<chat.messages.length; h++) {
+      historyArr.push({role: chat.messages[h].role, content: chat.messages[h].content});
+    }
+  }
+  var historyStr = historyArr.length > 1 ? encodeURIComponent(JSON.stringify(historyArr.slice(0,-1))) : '';
+
+  var es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg)+(historyStr?'&history='+historyStr:''));
   es.onmessage = function(e) {
     if(e.data==='[DONE]') {
       es.close();

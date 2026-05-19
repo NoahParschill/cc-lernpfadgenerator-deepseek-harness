@@ -29,6 +29,17 @@ $message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 
 require_once(__DIR__ . '/api_client.php');
 
+// Chat-History aus URL-Parameter laden (vom Frontend gesendet)
+$historyParam = $_GET['history'] ?? '';
+if ($historyParam !== '' && $session_id !== '') {
+    $decoded = json_decode(urldecode($historyParam), true);
+    if (is_array($decoded) && count($decoded) > 0) {
+        $client = new api_client();
+        $client->set_history($session_id, $decoded);
+        unset($client);
+    }
+}
+
 // Moodle-DB-Speicherung (optional, fehlertolerant)
 if ($session_id !== '') {
     @include_once(__DIR__ . '/chat_history.php');
