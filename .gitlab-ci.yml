@@ -8,16 +8,12 @@ php-lint:
   script:
     - echo "=== PHP Lint ==="
     - Get-ChildItem frontend -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
 
 file-check:
   stage: lint
   script:
     - pip install pytest
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
 
 mistral-api-check:
   stage: test
@@ -26,7 +22,6 @@ mistral-api-check:
     - python -m pytest tests/test_connections.py::TestMistralAPI -v --tb=short
   variables:
     MISTRAL_API_KEY: $MISTRAL_API_KEY
-  needs: ["php-lint", "file-check"]
 
 docker-integration:
   stage: test
@@ -37,13 +32,9 @@ docker-integration:
     - Start-Sleep -Seconds 20
     - docker ps --format "table {{.Names}}\t{{.Status}}"
     - pip install -r tests/requirements.txt
-    - echo "=== Backend-Tests ==="
     - python -m pytest tests/test_connections.py::TestBackend -v --tb=short
-    - echo "=== E2E-Tests ==="
     - python -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short
-    - echo "=== Moodle-Tests ==="
     - python -m pytest tests/test_connections.py::TestMoodleFrontend -v --tb=short
-    - echo "=== DB-Direkttest ==="
     - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=long
   after_script:
     - docker-compose -f docker-compose.yml down -v
@@ -52,7 +43,6 @@ docker-integration:
     MOODLE_URL: http://localhost:8080
     DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
     MISTRAL_API_KEY: $MISTRAL_API_KEY
-  needs: ["php-lint", "file-check"]
 
 pages:
   stage: deploy
