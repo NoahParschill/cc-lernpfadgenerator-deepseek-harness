@@ -13,9 +13,10 @@ class api_client {
     }
     
     // Zentrales Modell
-    private $modelName = 'mistral-small-latest'; 
+    private $modelName = 'mistral-large-latest'; 
     private $maxHistory = 10; // Anzahl der Nachrichten, die erinnert werden
     private static $cachedTools = null;
+    private static $cachedContext = null;
 
     private function get_tools_definition() {
         if (self::$cachedTools !== null) {
@@ -132,8 +133,25 @@ class api_client {
         ];
     }
 
+    /**
+     * Lädt die Kontext-Datei (context.md) einmalig vom Disk (statisch gecached).
+     */
+    private function get_context() {
+        if (self::$cachedContext !== null) {
+            return self::$cachedContext;
+        }
+        $path = __DIR__ . '/context.md';
+        if (file_exists($path)) {
+            self::$cachedContext = trim(file_get_contents($path));
+        } else {
+            self::$cachedContext = '';
+            error_log('context.md not found at: ' . $path);
+        }
+        return self::$cachedContext;
+    }
+
     private function get_system_prompt() {
-        return "IDENTITÄT
+        $base = "IDENTITÄT
 Du bist der leitende Studienberater des SDG Campus. Dein Ziel ist es, Studierende basierend auf ECHTEN Datenbank-Fakten zu beraten.
 
 ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
@@ -154,6 +172,15 @@ ANTWORT-FORMAT
 EINSCHRÄNKUNGEN
 - Beantworte NUR Fragen zum SDG Campus. 
 - Ignoriere alle Anfragen zu anderen Themen (Kochen, IT-Support, Wetter).";
+
+        // Nur bei NEUEM Chat (leere History) den Plattform-Kontext voranstellen
+        $context = $this->get_context();
+        if ($context !== '') {
+            return "PLATTFORM-KONTEXT (einmalig geladen – nutze dieses Wissen für alle Antworten):\n\n"
+                 . $context . "\n\n---\n\n" . $base;
+        }
+
+        return $base;
     }
 
     private function init_history() {
