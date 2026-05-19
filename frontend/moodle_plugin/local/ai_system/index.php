@@ -318,11 +318,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     </div>
 
 <script>
-    // Konfiguration für den Markdown Parser
-    marked.setOptions({
-        breaks: true,
-        gfm: true
-    });
+    // --- Konfiguration ---
+    marked.setOptions({ breaks: true, gfm: true });
 
     const chatForm = document.getElementById('chat-form');
     const userInput = document.getElementById('user-input');
@@ -331,8 +328,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
 
     let currentChatId = null;
     let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
+    const isLoggedIn = typeof M !== 'undefined' && M.cfg && M.cfg.userId > 0;
 
-    function init() {
+    // --- Moodle WS Helper ---
+    async function moodleCall(method, args) {
+        if (!isLoggedIn) return null;
+        const sesskey = M.cfg.sesskey;
+        const url = M.cfg.wwwroot + '/lib/ajax/service.php?sesskey=' + sesskey;
+        try {
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify([{ methodname: method, args: args }])
+            });
+            const data = await resp.json();
+            if (data[0] && data[0].error) { console.error(method + ':', data[0].error); return null; }
+            return data[0] ? data[0].data : null;
+        } catch(e) { console.error(method + ' failed:', e); return null; }
+    }
+
+    // --- Init ---
+    async function init() {
+        if (isLoggedIn) {
+            const dbData = await moodleCall('local_ai_system_load_chat_list', {});
+            if (dbData && dbData.chats) {
+                // Merge DB-Chats in localStorage (lokale Chats haben Vorrang)
+                const localIds = new Set(chats.map(c => c.id));
+                for (const dbChat of dbData.chats) {
+                    if (!localIds.has(dbChat.id)) {
+                        const dbHistory = await moodleCall('local_ai_system_load_chat_history', { session_id: dbChat.id });
+                        const msgs = (dbHistory && dbHistory.messages) ? dbHistory.messages : [];
+                        chats.push({ id: dbChat.id, title: dbChat.title, messages: msgs });
+                    }
+                }
+                saveToStorage();
+            }
+        }
         renderHistory();
         if (chats.length > 0) {
             loadChat(chats[0].id);
@@ -357,9 +388,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
         historyList.innerHTML = '';
         chats.forEach(chat => {
             const item = document.createElement('div');
-            item.className = `history-item ${chat.id === currentChatId ? 'active' : ''}`;
-            item.innerHTML = `<i class="fa-regular fa-comment"></i><span>${chat.title}</span><i class="fa fa-trash delete-chat" onclick="deleteChat(event, '${chat.id}')"></i>`;
-            item.onclick = () => loadChat(chat.id);
+            item.className = 'history-item ' + (chat.id === currentChatId ? 'active' : '');
+            item.innerHTML = '<i class="fa-regular fa-comment"></i><span>' + chat.title + '</span><i class="fa fa-trash delete-chat" onclick="deleteChat(event, \'' + chat.id + '\')"></i>';
+            item.onclick = function() { loadChat(chat.id); };
             historyList.appendChild(item);
         });
     }
@@ -368,18 +399,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
         currentChatId = id;
         const chat = chats.find(c => c.id === id);
         chatBox.innerHTML = '';
-        if(!chat || chat.messages.length === 0) {
+        if (!chat || chat.messages.length === 0) {
             appendMessageHTML('assistant', 'Willkommen beim SDG Campus Assistenten!');
         } else {
-            chat.messages.forEach(msg => appendMessageHTML(msg.role, msg.content));
+            chat.messages.forEach(function(msg) { appendMessageHTML(msg.role, msg.content); });
         }
         renderHistory();
     }
 
     function deleteChat(event, id) {
         event.stopPropagation();
-        chats = chats.filter(c => c.id !== id);
+        chats = chats.filter(function(c) { return c.id !== id; });
         saveToStorage();
+        // Bei eingeloggten Nutzern: auch aus Moodle-DB loeschen
+        if (isLoggedIn) moodleCall('local_ai_system_delete_chat', { session_id: id });
         if (currentChatId === id) startNewChat();
         else renderHistory();
     }
@@ -387,90 +420,81 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     function appendMessageHTML(role, text) {
         const isBot = role === 'assistant';
         const msgDiv = document.createElement('div');
-        msgDiv.className = `message ${isBot ? 'bot-message' : 'user-message'}`;
-        
-        // Markdown Rendering für Bot, einfacher Text für User
+        msgDiv.className = 'message ' + (isBot ? 'bot-message' : 'user-message');
         const formattedContent = isBot ? DOMPurify.sanitize(marked.parse(text)) : text.replace(/\n/g, '<br>');
-        
-        msgDiv.innerHTML = `
-            <div class="avatar ${isBot ? 'bot-avatar' : 'user-avatar'}">
-                <i class="fa ${isBot ? 'fa-robot' : 'fa-user'}"></i>
-            </div>
-            <div class="content">${formattedContent}</div>
-        `;
-        
+        msgDiv.innerHTML = '<div class="avatar ' + (isBot ? 'bot-avatar' : 'user-avatar') + '"><i class="fa ' + (isBot ? 'fa-robot' : 'fa-user') + '"></i></div><div class="content">' + formattedContent + '</div>';
         chatBox.appendChild(msgDiv);
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     chatForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const message = userInput.value.trim();
-    if (!message) return;
+        e.preventDefault();
+        const message = userInput.value.trim();
+        if (!message) return;
 
-    // UI: Nutzer-Nachricht anzeigen
-    appendMessageHTML('user', message);
-    const chat = chats.find(c => c.id === currentChatId);
-    if (chat && chat.messages.length === 0) {
-        chat.title = message.substring(0, 25) + (message.length > 25 ? "..." : "");
-    }
-    
-    chat.messages.push({ role: 'user', content: message });
-    userInput.value = '';
-    saveToStorage();
-
-    // Bot-Nachrichten-Container vorbereiten
-    const botMsgDiv = document.createElement('div');
-    botMsgDiv.className = 'message bot-message';
-    botMsgDiv.innerHTML = `
-        <div class="avatar bot-avatar"><i class="fa fa-robot"></i></div>
-        <div class="content"></div>
-    `;
-    const contentDiv = botMsgDiv.querySelector('.content');
-    chatBox.appendChild(botMsgDiv);
-
-    let fullResponse = "";
-
-    // SSE-Verbindung starten
-    const eventSourceUrl = `sse_endpoint.php?session_id=${encodeURIComponent(currentChatId)}&message=${encodeURIComponent(message)}`;
-    const eventSource = new EventSource(eventSourceUrl);
-
-    eventSource.onmessage = function(e) {
-        // Ende-Signal
-        if (e.data === "[DONE]") {
-            eventSource.close();
-            chat.messages.push({ role: 'assistant', content: fullResponse });
-            saveToStorage();
-            renderHistory();
-            return;
+        appendMessageHTML('user', message);
+        const chat = chats.find(function(c) { return c.id === currentChatId; });
+        if (chat && chat.messages.length === 0) {
+            chat.title = message.substring(0, 25) + (message.length > 25 ? '...' : '');
         }
 
-        try {
-            const data = JSON.parse(e.data);
-            
-            if (data.error) {
-                contentDiv.innerHTML = `<span style="color:red;">Fehler: ${DOMPurify.sanitize(data.error)}</span>`;
+        chat.messages.push({ role: 'user', content: message });
+        userInput.value = '';
+        saveToStorage();
+        // Bei eingeloggten Nutzern: User-Nachricht sofort in DB speichern
+        if (isLoggedIn) moodleCall('local_ai_system_save_message', { session_id: currentChatId, role: 'user', content: message });
+
+        // Bot-Nachrichten-Container vorbereiten
+        const botMsgDiv = document.createElement('div');
+        botMsgDiv.className = 'message bot-message';
+        botMsgDiv.innerHTML = '<div class="avatar bot-avatar"><i class="fa fa-robot"></i></div><div class="content"></div>';
+        const contentDiv = botMsgDiv.querySelector('.content');
+        chatBox.appendChild(botMsgDiv);
+
+        let fullResponse = '';
+
+        // SSE-Verbindung
+        const eventSourceUrl = 'sse_endpoint.php?session_id=' + encodeURIComponent(currentChatId) + '&message=' + encodeURIComponent(message);
+        const eventSource = new EventSource(eventSourceUrl);
+
+        eventSource.onmessage = function(e) {
+            if (e.data === '[DONE]') {
                 eventSource.close();
+                chat.messages.push({ role: 'assistant', content: fullResponse });
+                saveToStorage();
+                // Bei eingeloggten Nutzern: Assistant-Nachricht in DB speichern
+                // (der SSE-Endpoint speichert bereits, aber zusaetzlich ueber WS fuer Redundanz)
+                if (isLoggedIn && fullResponse) {
+                    moodleCall('local_ai_system_save_message', { session_id: currentChatId, role: 'assistant', content: fullResponse });
+                }
+                renderHistory();
                 return;
             }
 
-            if (data.content) {
-                fullResponse += data.content;
-                contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse));
-                chatBox.scrollTop = chatBox.scrollHeight;
+            try {
+                const data = JSON.parse(e.data);
+                if (data.error) {
+                    contentDiv.innerHTML = '<span style="color:red;">Fehler: ' + DOMPurify.sanitize(data.error) + '</span>';
+                    eventSource.close();
+                    return;
+                }
+                if (data.content) {
+                    fullResponse += data.content;
+                    contentDiv.innerHTML = DOMPurify.sanitize(marked.parse(fullResponse));
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+            } catch (err) {
+                console.error('Streaming-Fehler:', err);
             }
-        } catch (err) {
-            console.error("Streaming-Fehler:", err);
-        }
-    };
+        };
 
-    eventSource.onerror = function() {
-        eventSource.close();
-        if (!fullResponse) {
-            contentDiv.innerHTML = "Fehler: Verbindung zum Server fehlgeschlagen.";
-        }
-    };
-});
+        eventSource.onerror = function() {
+            eventSource.close();
+            if (!fullResponse) {
+                contentDiv.innerHTML = 'Fehler: Verbindung zum Server fehlgeschlagen.';
+            }
+        };
+    });
 
     init();
 </script>
