@@ -804,10 +804,10 @@ function sendMessage() {
           var o = fullResponse.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
           if (o) renderOptions(o[1], botDiv);
         }
-        // PDF-Button anzeigen wenn Tool-Ergebnis erkannt
+        // PDF-Download-Button im Chat anzeigen wenn Tool-Ergebnis erkannt
         if (fullResponse.indexOf('Lernplan erstellt') > -1 || fullResponse.indexOf('PDF-Button') > -1) {
           if (!currentCertId) currentCertId = 1;
-          document.getElementById('pdfDownloadBtn').style.display = '';
+          renderPdfButtonInChat(botDiv, currentCertId);
         }
         chatBox.scrollTop=chatBox.scrollHeight;
       }
@@ -838,7 +838,7 @@ function showPdfButton(certId, completedIds) {
 // ─── Clickable Chat Options ───
 function renderOptions(optText, parentEl) {
   var lines = optText.split('\n');
-  if (parentEl.querySelector('.chat-options')) return; // bereits gerendert
+  if (parentEl.querySelector('.chat-options')) return;
   var optDiv = document.createElement('div');
   optDiv.className = 'chat-options';
   var count = 0;
@@ -857,6 +857,19 @@ function renderOptions(optText, parentEl) {
     count++;
   });
   if (count > 0) parentEl.appendChild(optDiv);
+}
+
+function renderPdfButtonInChat(parentEl, certId) {
+  if (parentEl.querySelector('.chat-option.pdf-dl')) return;
+  currentCertId = certId;
+  var btn = document.createElement('div');
+  btn.className = 'chat-option pdf-dl';
+  btn.innerHTML = '<div class="opt-box" style="background:#FF643C;border-color:#FF643C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">⬇</div><span><strong>Lernplan als PDF herunterladen</strong></span>';
+  btn.onclick = function() { downloadPlanPdf(); };
+  var wrap = document.createElement('div');
+  wrap.className = 'chat-options';
+  wrap.appendChild(btn);
+  parentEl.appendChild(wrap);
 }
 
 function clickOption(action, label) {
@@ -883,12 +896,16 @@ addBotMsg = function(text) {
   // PDF-Button anzeigen bei Tool-Ergebnis-Hinweisen
   if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || 
       text.indexOf('pdfDownloadBtn') > -1 || text.indexOf('Lernplan erstellt') > -1) {
-    if (!currentCertId) currentCertId = 1; // Default-Zertifikat annehmen
-    document.getElementById('pdfDownloadBtn').style.display = '';
+    if (!currentCertId) currentCertId = 1;
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot) renderPdfButtonInChat(lastBot, currentCertId);
   }
   // Wenn die KI einen PDF-Download empfiehlt, Button zeigen
   if (text.indexOf('PDF') > -1 || text.indexOf('Lernplan') > -1 || text.indexOf('lernplan') > -1) {
-    if (currentCertId) document.getElementById('pdfDownloadBtn').style.display = '';
+    if (currentCertId) {
+      var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+      if (lastBot) renderPdfButtonInChat(lastBot, currentCertId);
+    }
   }
   origAddBotMsg(text);
   
