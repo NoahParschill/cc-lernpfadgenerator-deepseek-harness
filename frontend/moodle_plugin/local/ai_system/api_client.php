@@ -69,8 +69,6 @@ WICHTIGE REGELN
         }
         return $base;
     }
-        return $base;
-    }
 
     // ─── Per-Chat Session History ────────────────────────────────────
 
