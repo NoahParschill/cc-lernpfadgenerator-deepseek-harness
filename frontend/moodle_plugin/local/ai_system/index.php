@@ -189,7 +189,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 
 /* ─── Chat messages ─── */
 .chat-msg { display: flex; gap: 12px; max-width: 100%; width: 100%; margin-bottom: 6px; animation: msgIn .3s ease-out; }
-@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
 .chat-msg .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; color: #fff; flex-shrink: 0; }
 .chat-msg .avatar.bot { background: linear-gradient(135deg, #555, #777); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
@@ -222,7 +221,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-msg.bot .bubble img { max-width: 100%; border-radius: 10px; margin: 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
 /* ─── Chat Options (klickbare Buttons) ─── */
-.chat-options { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; width: 100%; flex: 0 0 100%; }
+.chat-options { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .chat-option { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #fff; border: 1px solid #e0e3e6; border-radius: 10px; cursor: pointer; font-size: .88rem; color: #1d1d1f; transition: all .15s; }
 .chat-option:hover { background: #f3f5f7; border-color: #FF643C; }
 .chat-option:active { transform: scale(.97); }
@@ -838,7 +837,9 @@ function showPdfButton(certId, completedIds) {
 // ─── Clickable Chat Options ───
 function renderOptions(optText, parentEl) {
   var lines = optText.split('\n');
-  if (parentEl.querySelector('.chat-options')) return;
+  var bubble = parentEl.querySelector('.bubble');
+  if (!bubble) return;
+  if (bubble.querySelector('.chat-options')) return;
   var optDiv = document.createElement('div');
   optDiv.className = 'chat-options';
   var count = 0;
@@ -856,11 +857,13 @@ function renderOptions(optText, parentEl) {
     optDiv.appendChild(btn);
     count++;
   });
-  if (count > 0) parentEl.appendChild(optDiv);
+  if (count > 0) bubble.appendChild(optDiv);
 }
 
 function renderPdfButtonInChat(parentEl, certId) {
-  if (parentEl.querySelector('.chat-option.pdf-dl')) return;
+  var bubble = parentEl.querySelector('.bubble');
+  if (!bubble) return;
+  if (bubble.querySelector('.chat-option.pdf-dl')) return;
   currentCertId = certId;
   var btn = document.createElement('div');
   btn.className = 'chat-option pdf-dl';
@@ -869,12 +872,11 @@ function renderPdfButtonInChat(parentEl, certId) {
   var wrap = document.createElement('div');
   wrap.className = 'chat-options';
   wrap.appendChild(btn);
-  // PDF-Button immer VOR den anderen Optionen einfügen
-  var firstOpt = parentEl.querySelector('.chat-options');
+  var firstOpt = bubble.querySelector('.chat-options');
   if (firstOpt) {
-    parentEl.insertBefore(wrap, firstOpt);
+    bubble.insertBefore(wrap, firstOpt);
   } else {
-    parentEl.appendChild(wrap);
+    bubble.appendChild(wrap);
   }
 }
 
