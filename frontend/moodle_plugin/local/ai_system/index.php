@@ -586,6 +586,9 @@ const userInput = document.getElementById('userInput');
 var fabClicked = false;
 var blinkInterval = null;
 var activeStream = null;
+var activeStreamContent = '';
+var activeStreamBotDiv = null;
+var mouthInterval = null;
 
 function startFab() {
   // Pointer nach 2s einblenden
@@ -645,6 +648,8 @@ function loadChat(id) {
 
 function newChat() {
   currentChatId = 'chat_' + Date.now();
+  // Alten Stream abbrechen falls noch aktiv
+  if (activeStream) { activeStream.close(); activeStream = null; robotMouthStop(); }
   var newChat = {id:currentChatId, title:'Neuer Chat', messages:[]};
   chats.unshift(newChat);
   saveToStorage();
@@ -671,6 +676,12 @@ function openChat() {
   document.getElementById('chatOverlay').classList.add('open');
   document.getElementById('chatBackdrop').classList.add('open');
   document.getElementById('chatSidebar').classList.remove('open');
+  // Bei aktivem Stream: DOM nicht neu laden (sonst verschwindet die live-Nachricht)
+  if (activeStream) {
+    chatBox.scrollTop = chatBox.scrollHeight;
+    robotMouthStop(); // Mund aus, Chat ist offen
+    return;
+  }
   if(chats.length===0) newChat();
   else if(!currentChatId) loadChat(chats[0].id);
   else loadChatMessages(currentChatId);
@@ -681,6 +692,8 @@ function closeChat() {
   document.getElementById('chatOverlay').classList.remove('open');
   document.getElementById('chatBackdrop').classList.remove('open');
   document.getElementById('chatSidebar').classList.remove('open');
+  // Mund-Bewegung starten wenn noch Stream aktiv
+  if (activeStream) robotMouthStart();
 }
 
 function addBotMsg(text) {
@@ -688,6 +701,31 @@ function addBotMsg(text) {
   div.className = 'chat-msg bot';
   div.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble">'+DOMPurify.sanitize(marked.parse(text))+'</div>';
   chatBox.appendChild(div);
+}
+
+// ─── FAB-Roboter-Mund (Bender-Style) ───
+function robotMouthStart() {
+  robotMouthStop(); // alten Interval killen
+  mouthInterval = setInterval(function(){
+    var mouth = document.getElementById('mouthOpenOverlay');
+    if (!mouth) return;
+    // Zufällige Mundhöhe zwischen 4 und 16 (Bender-artig)
+    var h = 4 + Math.floor(Math.random() * 13);
+    mouth.setAttribute('height', h);
+    mouth.setAttribute('y', 46 - h);
+  }, 120);
+}
+
+function robotMouthStop() {
+  if (mouthInterval) {
+    clearInterval(mouthInterval);
+    mouthInterval = null;
+  }
+  var mouth = document.getElementById('mouthOpenOverlay');
+  if (mouth) {
+    mouth.setAttribute('height', 0);
+    mouth.setAttribute('y', 34);
+  }
 }
 
 function addUserMsg(text) {
@@ -727,19 +765,24 @@ function sendMessage() {
 
   // History wird serverseitig aus PHP-Session geladen – kein GET-Geschwafel
   activeStream = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  activeStreamContent = '';
+  activeStreamBotDiv = botDiv;
+  robotMouthStart(); // Mund-animation starten
   activeStream.onmessage = function(e) {
     if(e.data==='[DONE]') {
       activeStream.close();
       activeStream = null;
+      robotMouthStop();
       chat.messages.push({role:'assistant',content:fullResponse});
       saveToStorage();
       return;
     }
     try {
       var d = JSON.parse(e.data);
-      if(d.error) { contentDiv.innerHTML='<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; activeStream.close(); activeStream = null; return; }
+      if(d.error) { contentDiv.innerHTML='<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; activeStream.close(); activeStream = null; robotMouthStop(); return; }
       if(d.content) {
         fullResponse+=d.content;
+        activeStreamContent = fullResponse;
         contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(fullResponse));
         chatBox.scrollTop=chatBox.scrollHeight;
       }
@@ -747,6 +790,7 @@ function sendMessage() {
   };
   activeStream.onerror = function() { 
     if (activeStream) { activeStream.close(); activeStream = null; }
+    robotMouthStop();
     if(!fullResponse) contentDiv.innerHTML='Fehler: Verbindung zum Server fehlgeschlagen.'; 
   };
 }
