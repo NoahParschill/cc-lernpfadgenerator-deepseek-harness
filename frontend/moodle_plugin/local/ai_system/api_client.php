@@ -154,7 +154,8 @@ PROMPT;
                 $jsonArgs = trim($matches[2][$i]);
                 $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
                 $toolResult = json_encode($this->call_python_backend($funcName, $args));
-                $messages[] = ["role" => "tool", "name" => $funcName, "content" => $toolResult];
+                // Mistral/ki.connect.nrw unterstützt role:"tool" nicht — als User-Nachricht formatieren
+                $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolResult"];
             }
             $data['messages'] = $messages;
             $raw = $this->make_request($this->baseUrl . '/chat/completions', $data);
@@ -169,70 +170,21 @@ PROMPT;
     }
 
     // ─── SSE-Streaming (Haupt-Chat) ──────────────────────────────────
-
     public function send_to_ai_stream($message, $session_id = 'default') {
-        $this->init_session($session_id);
-        $this->add_to_history($session_id, 'user', $message);
-        $history = $this->get_history($session_id);
+        // Nutze send_to_ai fürs Tool-Calling (funktioniert zuverlässig)
+        $full_response = $this->send_to_ai($message, $session_id);
 
-        $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
-        $messages = array_merge($messages, $history);
-
-        $data = [
-            "model" => $this->modelName, "messages" => $messages,
-            "temperature" => 0.0
-        ];
-
-        $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
-        if (isset($response['error'])) {
-            echo "data: " . json_encode(["error" => $response['error']]) . "\n\n";
-            echo "data: [DONE]\n\n";
-            return;
-        }
-        $result = json_decode($response, true);
-        $content = $result['choices'][0]['message']['content'] ?? "";
-
-        // [TOOL_CALLS]-Muster erkennen und ausführen (Text-basiert)
-        $maxLoops = 5;
-        while (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
-            $messages[] = ["role" => "assistant", "content" => $content];
-            foreach ($matches[0] as $i => $fullMatch) {
-                $funcName = $matches[1][$i];
-                $jsonArgs = trim($matches[2][$i]);
-                $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
-                $toolResult = json_encode($this->call_python_backend($funcName, $args));
-                $messages[] = ["role" => "tool", "name" => $funcName, "content" => $toolResult];
-            }
-            $data['messages'] = $messages;
-            $raw = $this->make_request($this->baseUrl . '/chat/completions', $data);
-            if (is_array($raw) && isset($raw['error'])) {
-                echo "data: " . json_encode(["error" => $raw['error']]) . "\n\n";
-                echo "data: [DONE]\n\n";
-                return;
-            }
-            $final = json_decode($raw, true);
-            $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
-        }
-
-        // Content als SSE-Events streamen
-        $full_response = $content;
-        $sent = "";
-        $words = preg_split('/(?<=\s)/u', $content);
+        // Ergebnis Wort für Wort per SSE streamen
+        $words = preg_split('/(?<=\s)/u', $full_response);
         foreach ($words as $word) {
-            $sent .= $word;
             echo "data: " . json_encode(["content" => $word]) . "\n\n";
             if (ob_get_level()) ob_flush();
             flush();
-            usleep(20000); // 20ms zwischen Wörtern = flüssiges Lese-Tempo
+            usleep(20000);
         }
         echo "data: [DONE]\n\n";
         if (ob_get_level()) ob_flush();
         flush();
-
-        if (!empty($full_response)) {
-            $this->add_to_history($session_id, 'assistant', $full_response);
-            $this->trim_history($session_id);
-        }
         return $full_response;
     }
 
