@@ -585,6 +585,7 @@ const userInput = document.getElementById('userInput');
 // ─── Lustige Sprüche für den FAB ───
 var fabClicked = false;
 var blinkInterval = null;
+var activeStream = null;
 
 function startFab() {
   // Pointer nach 2s einblenden
@@ -704,6 +705,8 @@ function addMsg(role,text) {
 function sendMessage() {
   var msg = userInput.value.trim();
   if(!msg) return;
+  // Alten Stream abbrechen falls noch aktiv
+  if (activeStream) { activeStream.close(); activeStream = null; }
   userInput.value = '';
   addUserMsg(msg);
 
@@ -723,17 +726,18 @@ function sendMessage() {
   chatBox.scrollTop = chatBox.scrollHeight;
 
   // History wird serverseitig aus PHP-Session geladen – kein GET-Geschwafel
-  var es = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
-  es.onmessage = function(e) {
+  activeStream = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  activeStream.onmessage = function(e) {
     if(e.data==='[DONE]') {
-      es.close();
+      activeStream.close();
+      activeStream = null;
       chat.messages.push({role:'assistant',content:fullResponse});
       saveToStorage();
       return;
     }
     try {
       var d = JSON.parse(e.data);
-      if(d.error) { contentDiv.innerHTML='<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; es.close(); return; }
+      if(d.error) { contentDiv.innerHTML='<span style="color:red;">Fehler: '+DOMPurify.sanitize(d.error)+'</span>'; activeStream.close(); activeStream = null; return; }
       if(d.content) {
         fullResponse+=d.content;
         contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(fullResponse));
@@ -741,7 +745,10 @@ function sendMessage() {
       }
     } catch(e) { console.error('SSE err',e); }
   };
-  es.onerror = function() { es.close(); if(!fullResponse) contentDiv.innerHTML='Fehler: Verbindung zum Server fehlgeschlagen.'; };
+  activeStream.onerror = function() { 
+    if (activeStream) { activeStream.close(); activeStream = null; }
+    if(!fullResponse) contentDiv.innerHTML='Fehler: Verbindung zum Server fehlgeschlagen.'; 
+  };
 }
 
 userInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendMessage();});
