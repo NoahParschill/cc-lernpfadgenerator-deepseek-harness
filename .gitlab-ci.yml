@@ -22,8 +22,8 @@ external-api-check:
     - python -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short
   variables:
     API_KEY: "sk-placeholder"
-    API_BASE_URL: https://api.deepseek.com/v1
-    API_MODEL: deepseek-chat
+    API_BASE_URL: https://chat.kiconnect.nrw/api/v1
+    API_MODEL: mistral-small-4-119b-2603
 
 docker-integration:
   stage: test

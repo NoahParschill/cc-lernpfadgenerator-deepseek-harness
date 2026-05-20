@@ -278,14 +278,18 @@ class TestBackend:
 # 4. MISTRAL API
 # ==========================================================================
 
+API_KEY = os.getenv("API_KEY", "") or os.getenv("MISTRAL_API_KEY", "")
+API_BASE_URL = os.getenv("API_BASE_URL", "https://chat.kiconnect.nrw/api/v1")
+API_MODEL = os.getenv("API_MODEL", "mistral-small-4-119b-2603")
+
 class TestExternalAPI:
     """
     Prueft, ob die externe Chat-Completion API (OpenAI-kompatibel) erreichbar ist.
 
     Konfigurierbar via Umgebungsvariablen:
       API_KEY      - der API-Key (Fallback: MISTRAL_API_KEY)
-      API_BASE_URL - Basis-URL, Default: https://api.mistral.ai/v1
-      API_MODEL    - Modellname,  Default: mistral-large-latest
+      API_BASE_URL - Basis-URL, Default: https://chat.kiconnect.nrw/api/v1
+      API_MODEL    - Modellname,  Default: mistral-small-4-119b-2603
     """
 
     def test_api_key_exists(self):
