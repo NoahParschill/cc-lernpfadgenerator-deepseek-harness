@@ -46,7 +46,8 @@ class api_client {
 
     private function get_system_prompt() {
         $context = $this->get_context();
-        $base = "DU BIST EIN KI-STUDIENBERATER FÜR DEN SDG CAMPUS
+        $base = <<<'PROMPT'
+DU BIST EIN KI-STUDIENBERATER FÜR DEN SDG CAMPUS
 
 AUFGABE
 Du hilfst Studierenden dabei, passende Module und Zertifikate im SDG-Campus zu finden. Der SDG-Campus bietet Online-Kurse zu den 17 UN-Nachhaltigkeitszielen (SDGs).
@@ -74,7 +75,8 @@ WICHTIGE REGELN
 - Erfinde nichts — nutze IMMER die Tools für aktuelle Daten.
 - Wenn du dir unsicher bist, sage es ehrlich.
 - Gib keine Rechtsberatung oder akademische Garantien.
-- Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen.";
+- Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen.
+PROMPT;
 
         if (!empty($context)) {
             $base .= "\n\nKONTEXTINFORMATIONEN ZUM SDG CAMPUS\n$context";
@@ -161,10 +163,6 @@ WICHTIGE REGELN
             $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
         }
 
-        $this->add_to_history($session_id, 'assistant', $content);
-        $this->trim_history($session_id);
-        return $content;
-    }
         $this->add_to_history($session_id, 'assistant', $content);
         $this->trim_history($session_id);
         return $content;
