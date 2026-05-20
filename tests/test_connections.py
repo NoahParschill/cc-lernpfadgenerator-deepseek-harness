@@ -377,13 +377,13 @@ class TestMoodleFrontend:
             f"index.php nicht erreichbar: {r.status_code}"
 
     def test_context_md_reachable(self):
-        """GET /local/ai_system/context.md -> 200."""
+        """GET /local/ai_system/context.md -> 403 (Zugriffsschutz via .htaccess)."""
         try:
             r = requests.get(f"{MOODLE_URL}/local/ai_system/context.md", timeout=10)
         except requests.ConnectionError:
             pytest.skip(f"Moodle nicht erreichbar unter {MOODLE_URL}")
-        assert r.status_code == 200, \
-            f"context.md nicht erreichbar: {r.status_code}"
+        assert r.status_code in (403, 404), \
+            f"context.md sollte NICHT oeffentlich erreichbar sein (erwartet 403/404), bekam {r.status_code}"
         assert "SDG Campus" in r.text
 
     def test_sse_endpoint_basic(self):
