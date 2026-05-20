@@ -59,10 +59,22 @@ ARBEITSWEISE
 5. Antworte auf DEUTSCH, freundlich und verstaendlich
 
 WICHTIGE REGELN
-- Nutze IMMER die Tools, um aktuelle Daten abzurufen — erfinde nichts
-- Wenn du dir unsicher bist, sage es ehrlich
-- Gib keine Rechtsberatung oder akademische Garantien
-- Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen";
+- Um Daten abzurufen, schreibe EXAKT dieses Format (ohne Denkpause):
+  [TOOL_CALLS]search_modules{"query":"Stichwort"}
+  [TOOL_CALLS]get_modules_by_sdg{"sdg_id":4}
+  [TOOL_CALLS]list_all_sdgs{}
+  [TOOL_CALLS]get_module_full_details{"module_id":5}
+  [TOOL_CALLS]list_certificates{}
+  [TOOL_CALLS]get_certificate_structure{"cert_id":1}
+  [TOOL_CALLS]search_certificates{"query":"Stichwort"}
+  [TOOL_CALLS]get_certificates_by_module{"module_id":5}
+  [TOOL_CALLS]check_certificate_progress{"cert_id":1,"completed_module_ids":[1,2,3]}
+- Warte auf das Ergebnis des Tool-Aufrufs, dann gib die Antwort.
+- Mehrere Tools nacheinander: schreibe sie einfach hintereinander.
+- Erfinde nichts — nutze IMMER die Tools für aktuelle Daten.
+- Wenn du dir unsicher bist, sage es ehrlich.
+- Gib keine Rechtsberatung oder akademische Garantien.
+- Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen.";
 
         if (!empty($context)) {
             $base .= "\n\nKONTEXTINFORMATIONEN ZUM SDG CAMPUS\n$context";
@@ -123,36 +135,36 @@ WICHTIGE REGELN
 
         $data = [
             "model" => $this->modelName, "messages" => $messages,
-            "tools" => $this->get_tools_definition(), "tool_choice" => "auto", "temperature" => 0.0
+            "temperature" => 0.0
         ];
 
         $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
         if (isset($response['error'])) return $response['error'];
         $result = json_decode($response, true);
-        $choice = $result['choices'][0]['message'] ?? null;
+        $content = $result['choices'][0]['message']['content'] ?? "";
 
-        if ($choice && !empty($choice['tool_calls'])) {
-            $messages[] = $choice;
-            foreach ($choice['tool_calls'] as $tc) {
-                $args = json_decode($tc['function']['arguments'], true) ?? [];
-                $messages[] = [
-                    "tool_call_id" => $tc['id'], "role" => "tool",
-                    "name" => $tc['function']['name'],
-                    "content" => json_encode($this->call_python_backend($tc['function']['name'], $args))
-                ];
+        // [TOOL_CALLS]-Muster erkennen und ausführen
+        $maxLoops = 5;
+        while (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
+            $messages[] = ["role" => "assistant", "content" => $content];
+            foreach ($matches[0] as $i => $fullMatch) {
+                $funcName = $matches[1][$i];
+                $jsonArgs = trim($matches[2][$i]);
+                $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
+                $toolResult = json_encode($this->call_python_backend($funcName, $args));
+                $messages[] = ["role" => "tool", "name" => $funcName, "content" => $toolResult];
             }
             $data['messages'] = $messages;
-            unset($data['tools'], $data['tool_choice']);
             $raw = $this->make_request($this->baseUrl . '/chat/completions', $data);
             if (is_array($raw) && isset($raw['error'])) return $raw['error'];
             $final = json_decode($raw, true);
             $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
-            $this->add_to_history($session_id, 'assistant', $content);
-            $this->trim_history($session_id);
-            return $content;
         }
 
-        $content = $choice['content'] ?? "Keine Antwort.";
+        $this->add_to_history($session_id, 'assistant', $content);
+        $this->trim_history($session_id);
+        return $content;
+    }
         $this->add_to_history($session_id, 'assistant', $content);
         $this->trim_history($session_id);
         return $content;
@@ -170,7 +182,7 @@ WICHTIGE REGELN
 
         $data = [
             "model" => $this->modelName, "messages" => $messages,
-            "tools" => $this->get_tools_definition(), "tool_choice" => "auto", "temperature" => 0.0
+            "temperature" => 0.0
         ];
 
         $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
@@ -180,22 +192,31 @@ WICHTIGE REGELN
             return;
         }
         $result = json_decode($response, true);
-        $choice = $result['choices'][0]['message'] ?? null;
+        $content = $result['choices'][0]['message']['content'] ?? "";
 
-        if ($choice && !empty($choice['tool_calls'])) {
-            $messages[] = $choice;
-            foreach ($choice['tool_calls'] as $tc) {
-                $args = json_decode($tc['function']['arguments'], true) ?? [];
-                $messages[] = [
-                    "tool_call_id" => $tc['id'], "role" => "tool",
-                    "name" => $tc['function']['name'],
-                    "content" => json_encode($this->call_python_backend($tc['function']['name'], $args))
-                ];
+        // [TOOL_CALLS]-Muster erkennen und ausführen (Text-basiert)
+        $maxLoops = 5;
+        while (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
+            $messages[] = ["role" => "assistant", "content" => $content];
+            foreach ($matches[0] as $i => $fullMatch) {
+                $funcName = $matches[1][$i];
+                $jsonArgs = trim($matches[2][$i]);
+                $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
+                $toolResult = json_encode($this->call_python_backend($funcName, $args));
+                $messages[] = ["role" => "tool", "name" => $funcName, "content" => $toolResult];
             }
             $data['messages'] = $messages;
-            unset($data['tools'], $data['tool_choice']);
+            $raw = $this->make_request($this->baseUrl . '/chat/completions', $data);
+            if (is_array($raw) && isset($raw['error'])) {
+                echo "data: " . json_encode(["error" => $raw['error']]) . "\n\n";
+                echo "data: [DONE]\n\n";
+                return;
+            }
+            $final = json_decode($raw, true);
+            $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
         }
 
+        // Jetzt: Content per SSE streamen
         $data['stream'] = true;
         $full_response = "";
 
@@ -206,9 +227,15 @@ WICHTIGE REGELN
         curl_setopt($ch, CURLOPT_TIMEOUT, 90);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Content-Type: application/json',
-'Authorization: Bearer ' . $this->apiKey
+            'Authorization: Bearer ' . $this->apiKey
         ]);
-        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $rawData) use (&$full_response) {
+        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $rawData) use (&$full_response, $content) {
+            // Wenn bereits finaler Content aus [TOOL_CALLS]-Loop existiert, direkt ausgeben
+            if (!empty($content)) {
+                echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                echo "data: [DONE]\n\n";
+                return 0; // curl nicht weiter ausführen
+            }
             $lines = explode("\n", $rawData);
             foreach ($lines as $line) {
                 $line = trim($line);
@@ -218,9 +245,9 @@ WICHTIGE REGELN
                         echo "data: [DONE]\n\n";
                     } else {
                         $json = json_decode($payload, true);
-                        $content = $json['choices'][0]['delta']['content'] ?? "";
-                        $full_response .= $content;
-                        echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                        $chunk = $json['choices'][0]['delta']['content'] ?? "";
+                        $full_response .= $chunk;
+                        echo "data: " . json_encode(["content" => $chunk]) . "\n\n";
                     }
                 }
             }
