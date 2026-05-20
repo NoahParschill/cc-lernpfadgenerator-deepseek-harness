@@ -672,6 +672,7 @@ function openChat() {
 }
 
 function closeChat() {
+  fabClicked = false;
   document.getElementById('chatOverlay').classList.remove('open');
   document.getElementById('chatBackdrop').classList.remove('open');
   document.getElementById('chatSidebar').classList.remove('open');
