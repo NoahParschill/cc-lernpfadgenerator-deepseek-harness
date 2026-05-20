@@ -869,7 +869,13 @@ function renderPdfButtonInChat(parentEl, certId) {
   var wrap = document.createElement('div');
   wrap.className = 'chat-options';
   wrap.appendChild(btn);
-  parentEl.appendChild(wrap);
+  // PDF-Button immer VOR den anderen Optionen einfügen
+  var firstOpt = parentEl.querySelector('.chat-options');
+  if (firstOpt) {
+    parentEl.insertBefore(wrap, firstOpt);
+  } else {
+    parentEl.appendChild(wrap);
+  }
 }
 
 function clickOption(action, label) {
