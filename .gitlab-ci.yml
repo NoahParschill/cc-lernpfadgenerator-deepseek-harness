@@ -21,7 +21,6 @@ external-api-check:
     - pip install pytest requests
     - python -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short
   variables:
-    API_KEY: "sk-placeholder"
     API_BASE_URL: https://chat.kiconnect.nrw/api/v1
     API_MODEL: mistral-small-4-119b-2603
 
@@ -44,7 +43,6 @@ docker-integration:
     BACKEND_URL: http://localhost:5000
     MOODLE_URL: http://localhost:8080
     DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
-    API_KEY: "sk-placeholder"
 
 pages:
   stage: deploy
