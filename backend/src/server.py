@@ -12,9 +12,14 @@ logger = logging.getLogger(__name__)
 # Fügt das aktuelle Verzeichnis (src) zum Python-Pfad hinzu
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Any, Dict
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 
 # Vorhandene Tools importieren
 from tools.module_tools import search_modules, get_module_full_details
@@ -29,7 +34,33 @@ from tools.cert_tools import (
     check_certificate_progress
 )
 
+limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="SDG-Campus Tool Server")
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# ─── CORS ──────────────────────────────────────────────────────────
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://sdg-campus.de",
+        "http://localhost:8080",
+    ],
+    allow_credentials=True,
+    allow_methods=["POST", "GET"],
+    allow_headers=["Content-Type", "Authorization"],
+)
+
+# ─── Security Headers Middleware ───────────────────────────────────
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 # KORREKTUR: Alle importierten Tools in das Dictionary eintragen
 # Nur Tools, die hier gelistet sind, können von der KI über PHP aufgerufen werden!
@@ -51,7 +82,8 @@ class ToolCall(BaseModel):
     arguments: Dict[str, Any]
 
 @app.post("/execute")
-async def execute_tool(call: ToolCall):
+@limiter.limit("30/minute")
+async def execute_tool(request: Request, call: ToolCall):
     if call.function not in TOOLS:
         logger.warning(f"Tool not found: {call.function}")
         raise HTTPException(status_code=404, detail=f"Tool {call.function} nicht gefunden")
@@ -70,7 +102,8 @@ async def execute_tool(call: ToolCall):
         )
 
 @app.get("/health")
-async def health_check():
+@limiter.limit("10/minute")
+async def health_check(request: Request):
     """Health check endpoint for Docker and monitoring."""
     try:
         from db_manager import get_db_cursor

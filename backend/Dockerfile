@@ -16,7 +16,8 @@ RUN pip install --no-cache-dir \
     pydantic \
     "psycopg[pool]" \
     python-dotenv \
-    mcp
+    mcp \
+    slowapi
 
 # Quellcode kopieren [cite: 9]
 COPY src/ /app/src/

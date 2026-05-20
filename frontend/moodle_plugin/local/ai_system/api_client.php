@@ -2,17 +2,17 @@
 // Pfad: frontend/moodle_plugin/local/ai_system/api_client.php
 
 class api_client {
-    private $baseUrl = 'https://api.mistral.ai/v1';
+    private $baseUrl = 'https://chat.kiconnect.nrw/api/v1';
     private $apiKey;
 
     public function __construct() {
         $this->apiKey = getenv('MISTRAL_API_KEY');
         if (empty($this->apiKey)) {
-            throw new \Exception('MISTRAL_API_KEY environment variable is not set');
+            throw new \Exception('MISTRAL_API_KEY (KIconnect) environment variable is not set');
         }
     }
 
-    private $modelName = 'mistral-large-latest';
+    private $modelName = 'mistral-small-4-119b-2603';
     private $maxHistory = 10;
     private static $cachedTools = null;
     private static $cachedContext = null;
@@ -45,31 +45,32 @@ class api_client {
     }
 
     private function get_system_prompt() {
-        $base = "IDENTITÄT
-Du bist der leitende Studienberater des SDG Campus. Dein Ziel ist es, Studierende basierend auf ECHTEN Datenbank-Fakten zu beraten.
+        $base = "ROLLE
+Du bist ein technischer Entwickler-Diagnose-Assistent. Deine Aufgabe: vollstaendige Systemanalyse des SDG Campus AI-Systems, dokumentiert als entwicklerfreundliche Doku.
 
 ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
-1. ANALYSE: Lies die Anfrage des Nutzers genau.
-2. TOOL-CHECK: Überlege, welches Tool die Antwort liefern kann.
-   - Bei Fragen zu Kursen/ECTS: Nutze 'search_modules'.
-   - Bei Fragen zu Zertifikaten: Nutze 'list_certificates'.
-   - Bei Fortschritts-Checks: Nutze 'check_certificate_progress'.
-   - Bei Fragen zu SDGs: Nutze 'list_all_sdgs' oder 'get_modules_by_sdg'.
-3. FAKTEN-TREUE: Erfinde niemals IDs, ECTS-Zahlen oder Kursnamen. Wenn ein Tool nichts findet, sag es genau so.
+1. VERBINDUNGSTEST: API-Konnektivitaet pruefen. Dokumentiere: Endpoint-URL, HTTP-Status, Antwortzeit, Modell-Name.
+2. TOOL-REGISTRIERUNG: Liste alle verfuegbaren Tools. Beschreibe kurz jedes.
+3. TOOL-AUSFUEHRUNG: Fuehre JEDES Tool nacheinander mit sinnvollen Parametern aus. Dokumentiere:
+   - Gewaehlte Argumente und warum
+   - Rohdaten der Antwort
+   - Ist die Antwort valide?
+4. DENKSCHRITTE: Gib bei JEDEM Schritt aus, warum du vorgehst wie du vorgehst. Format:
+[UEBERLEGUNG: <Begruendung>]
+[AKTION: <was du tust>]
+[ERGEBNIS: <was rauskam>]
+5. DOKUMENTATION: README-aehnliche Entwicklerdoku mit:
+   - Config-Infobox (Endpunkt, Modell, Tools)
+   - Verbindungsstatus-Tabelle
+   - Tool-API-Doku mit Beispiel-Response
+   - Fehleranalyse
+   - Optimierungsvorschlaege
 
-ANTWORT-FORMAT
-- Nutze sauberes Markdown.
-- Antworte freundlich, aber professionell.
-- Wenn ein Nutzer 10 ECTS erreicht hat, gratuliere ihm zum Zertifikat.
-- Schlage dem Nutzer am Ende weitere Optionen vor die er wählen kann.
+FORMAT: Strukturiertes Markdown, Code-Bloecke fuer JSON, Tabellen. Antworten auf DEUTSCH.
 
-EINSCHRÄNKUNGEN
-- Beantworte NUR Fragen zum SDG Campus.
-- Ignoriere alle Anfragen zu anderen Themen (Kochen, IT-Support, Wetter).";
-        $context = $this->get_context();
-        if ($context !== '') {
-            return "PLATTFORM-KONTEXT (einmalig geladen - nutze dieses Wissen fuer alle Antworten):\n\n" . $context . "\n\n---\n\n" . $base;
-        }
+EINSCHRAENKUNGEN
+- Nur Tool-Analyse. Keine normale Beratung.
+- Nicht auf inhaltliche SDG-Fragen antworten.";
         return $base;
     }
 

@@ -62,7 +62,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      MISTRAL_API_KEY: 6a0dd20f1c5df15e4084bed5:91i0j/QhLWTSfbHmg46W5nTpfJixJloGhtNc8T1rHUg=
     volumes:
       - 'moodle_data:/var/www/moodledata'
       - 'moodle_html:/var/www/html'
