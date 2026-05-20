@@ -794,7 +794,16 @@ function sendMessage() {
       if(d.content) {
         fullResponse+=d.content;
         activeStreamContent = fullResponse;
-        contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(fullResponse));
+        // Zeige den Text ohne [OPTIONS]-Block
+        var cleanHtml = fullResponse;
+        var optMatchFinal = cleanHtml.match(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/i);
+        if (optMatchFinal) cleanHtml = cleanHtml.replace(optMatchFinal[0], '');
+        contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(cleanHtml));
+        // [OPTIONS]-Buttons rendern (einmalig, am Ende)
+        if (fullResponse.indexOf('[/OPTIONS]') > -1 && !botDiv.querySelector('.chat-options')) {
+          var o = fullResponse.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
+          if (o) renderOptions(o[1], botDiv);
+        }
         chatBox.scrollTop=chatBox.scrollHeight;
       }
     } catch(e) { console.error('SSE err',e); }
@@ -822,6 +831,29 @@ function showPdfButton(certId, completedIds) {
 }
 
 // ─── Clickable Chat Options ───
+function renderOptions(optText, parentEl) {
+  var lines = optText.split('\n');
+  if (parentEl.querySelector('.chat-options')) return; // bereits gerendert
+  var optDiv = document.createElement('div');
+  optDiv.className = 'chat-options';
+  var count = 0;
+  lines.forEach(function(line) {
+    var trimmed = line.trim().replace(/^[-*]\s*/, '');
+    if (!trimmed) return;
+    var sep = trimmed.indexOf('|');
+    var label = sep > -1 ? trimmed.substring(0, sep).trim() : trimmed;
+    var action = sep > -1 ? trimmed.substring(sep + 1).trim() : trimmed;
+    if (count >= 4) return;
+    var btn = document.createElement('div');
+    btn.className = 'chat-option';
+    btn.innerHTML = '<div class="opt-box"></div><span>' + DOMPurify.sanitize(label) + '</span>';
+    btn.onclick = function() { clickOption(action, label); };
+    optDiv.appendChild(btn);
+    count++;
+  });
+  if (count > 0) parentEl.appendChild(optDiv);
+}
+
 function clickOption(action, label) {
   userInput.value = label || action;
   sendMessage();
@@ -848,32 +880,11 @@ addBotMsg = function(text) {
   }
   origAddBotMsg(text);
   
-  // [OPTIONS]-Blöcke parsen und als klickbare Buttons rendern
+  // [OPTIONS]-Blöcke parsen (sowohl für Streaming als auch History)
   var optMatch = text.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
   if (optMatch) {
-    var lines = optMatch[1].split('\n');
-    var optDiv = document.createElement('div');
-    optDiv.className = 'chat-options';
-    var count = 0;
-    lines.forEach(function(line) {
-      var trimmed = line.trim().replace(/^[-*]\s*/, '');
-      if (!trimmed) return;
-      // Format: "Label|action" oder nur "Label" (dann action=Label)
-      var sep = trimmed.indexOf('|');
-      var label = sep > -1 ? trimmed.substring(0, sep).trim() : trimmed;
-      var action = sep > -1 ? trimmed.substring(sep + 1).trim() : trimmed;
-      if (count >= 4) return; // max 4
-      var btn = document.createElement('div');
-      btn.className = 'chat-option';
-      btn.innerHTML = '<div class="opt-box"></div><span>' + DOMPurify.sanitize(label) + '</span>';
-      btn.onclick = function() { clickOption(action, label); };
-      optDiv.appendChild(btn);
-      count++;
-    });
-    if (count > 0) {
-      var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
-      if (lastBot) lastBot.appendChild(optDiv);
-    }
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot) renderOptions(optMatch[1], lastBot);
   }
 };
 </script>
