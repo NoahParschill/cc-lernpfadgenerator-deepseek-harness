@@ -33,6 +33,7 @@ from tools.cert_tools import (
     get_certificates_by_module,
     check_certificate_progress
 )
+from tools.pdf_tools import generate_plan_pdf
 
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="SDG-Campus Tool Server")
@@ -74,7 +75,8 @@ TOOLS = {
     # --- NEUE ZERTIFIKATS TOOLS ---
     "search_certificates": search_certificates,
     "get_certificates_by_module": get_certificates_by_module,
-    "check_certificate_progress": check_certificate_progress
+    "check_certificate_progress": check_certificate_progress,
+    "generate_plan_pdf": generate_plan_pdf
 }
 
 class ToolCall(BaseModel):
@@ -113,6 +115,23 @@ async def health_check(request: Request):
     except Exception as e:
         logger.error(f"Health check failed: {str(e)}")
         raise HTTPException(status_code=503, detail={"status": "unhealthy", "error": str(e)})
+
+@app.get("/download-plan")
+@limiter.limit("10/minute")
+async def download_plan(request: Request, cert_id: int, completed: str = ""):
+    """PDF-Lernplan als Download."""
+    from fastapi.responses import Response
+    import base64
+    completed_ids = [int(x) for x in completed.split(",") if x.strip().isdigit()] if completed else []
+    result = generate_plan_pdf(cert_id, completed_ids)
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    pdf_bytes = base64.b64decode(result["base64"])
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{result["filename"]}"'}
+    )
 
 if __name__ == "__main__":
     import uvicorn

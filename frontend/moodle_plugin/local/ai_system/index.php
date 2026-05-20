@@ -569,6 +569,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
       <div class="chat-overlay-input">
         <input type="text" id="userInput" placeholder="Stelle eine Frage zum Studium..." autocomplete="off">
         <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+        <button id="pdfDownloadBtn" onclick="downloadPlanPdf()" title="Lernplan als PDF" style="display:none;"><i class="fa fa-file-pdf"></i></button>
       </div>
     </div>
   </div>
@@ -578,6 +579,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 marked.setOptions({breaks:true,gfm:true});
 
 let currentChatId = null;
+let currentCertId = null;
+let currentCompletedIds = [];
 let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
 const chatBox = document.getElementById('chatBox');
 const userInput = document.getElementById('userInput');
@@ -796,6 +799,35 @@ function sendMessage() {
 }
 
 userInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendMessage();});
+
+// ─── PDF-Lernplan Download ───
+function downloadPlanPdf() {
+  if (!currentCertId) return;
+  var ids = currentCompletedIds.join(',');
+  window.open('/local/ai_system/download_plan.php?cert_id='+currentCertId+'&completed='+ids);
+}
+
+function showPdfButton(certId, completedIds) {
+  currentCertId = certId;
+  currentCompletedIds = completedIds || [];
+  document.getElementById('pdfDownloadBtn').style.display = '';
+}
+
+// Nachrichten auf Zertifikats-Referenzen scannen (nach jedem neuen Bot-Text)
+var origAddBotMsg = addBotMsg;
+addBotMsg = function(text) {
+  // Zertifikats-ID aus Tool-Ergebnis oder Antwort extrahieren
+  var m = text.match(/Zertifikat.*?ID\s*[:#]?\s*(\d+)|cert_id[=:]\s*(\d+)|\[CERT:(\d+)\]/i);
+  if (m) {
+    var id = parseInt(m[1] || m[2] || m[3]);
+    if (id > 0) showPdfButton(id, []);
+  }
+  // Wenn die KI einen PDF-Download empfiehlt, Button zeigen
+  if (text.indexOf('PDF') > -1 || text.indexOf('Lernplan') > -1 || text.indexOf('lernplan') > -1) {
+    if (currentCertId) document.getElementById('pdfDownloadBtn').style.display = '';
+  }
+  origAddBotMsg(text);
+};
 </script>
 </body>
 </html>

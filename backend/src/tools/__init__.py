@@ -8,8 +8,8 @@ from .cert_tools import (
     get_certificates_by_module,
     check_certificate_progress,
 )
+from .pdf_tools import generate_plan_pdf
 
-# Optional: Eine Liste definieren, was exportiert wird
 __all__ = [
     "search_modules",
     "get_module_full_details",
@@ -20,4 +20,5 @@ __all__ = [
     "search_certificates",
     "get_certificates_by_module",
     "check_certificate_progress",
+    "generate_plan_pdf",
 ]

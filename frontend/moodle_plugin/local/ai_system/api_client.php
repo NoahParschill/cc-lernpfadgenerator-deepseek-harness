@@ -70,6 +70,8 @@ WICHTIGE REGELN
   [TOOL_CALLS]search_certificates{"query":"Stichwort"}
   [TOOL_CALLS]get_certificates_by_module{"module_id":5}
   [TOOL_CALLS]check_certificate_progress{"cert_id":1,"completed_module_ids":[1,2,3]}
+  [TOOL_CALLS]generate_plan_pdf{"cert_id":1}
+  [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":[1,2,3],"email":"noah@example.com"}
 - Warte auf das Ergebnis des Tool-Aufrufs, dann gib die Antwort.
 - Mehrere Tools nacheinander: schreibe sie einfach hintereinander.
 - Erfinde nichts — nutze IMMER die Tools für aktuelle Daten.

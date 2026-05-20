@@ -1,0 +1,186 @@
+"""PDF-Tools für den SDG Campus Lernpfadgenerator.
+Erzeugt PDF-Lernpläne aus Zertifikats- und Moduldaten (ohne fpdf2-Import hier).
+"""
+import json
+import os
+
+def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: str = "") -> dict:
+    """Erzeugt einen PDF-Lernplan als Base64. Gibt dict mit base64 + metadata zurück.
+    
+    Args:
+        cert_id: Zertifikats-ID
+        completed_module_ids: Liste abgeschlossener Modul-IDs
+        email: Optional E-Mail-Adresse für Versand
+    
+    Returns:
+        dict mit base64-PDF, filename, metadata
+    """
+    from fpdf import FPDF
+    
+    # Daten laden
+    from tools.cert_tools import get_certificate_structure, list_certificates
+    from tools.module_tools import get_module_full_details
+    from tools.sdg_tools import get_modules_by_sdg
+
+    if completed_module_ids is None:
+        completed_module_ids = []
+
+    # Zertifikat-Infos
+    certs = list_certificates()
+    cert_info = None
+    for c in certs:
+        if c.get("id") == cert_id or c.get("cert_id") == cert_id:
+            cert_info = c
+            break
+    if not cert_info:
+        return {"error": f"Zertifikat mit ID {cert_id} nicht gefunden"}
+
+    cert_name = cert_info.get("name", cert_info.get("title", "Unbekannt"))
+    required_ects = float(cert_info.get("required_ects", cert_info.get("ects_credits", 0)))
+
+    # Module des Zertifikats
+    structure = get_certificate_structure(cert_id)
+    modules = structure if isinstance(structure, list) else structure.get("modules", [])
+
+    # ─── PDF bauen ───
+    pdf = FPDF(orientation='P', unit='mm', format='A4')
+    pdf.add_page()
+    pdf.set_auto_page_break(auto=True, margin=20)
+    
+    # Unicode-Schriftart für Umlaute/Sonderzeichen
+    FONT = "DejaVu"
+    pdf.add_font(FONT, "", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", uni=True)
+    pdf.add_font(FONT, "B", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", uni=True)
+    pdf.add_font(FONT, "I", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf", uni=True)
+
+    # Farbpalette
+    blue = (0, 63, 116)      # SDG-Campus Blau
+    green = (27, 41, 21)     # SDG-Campus Grün
+    gray = (100, 100, 100)
+    light_gray = (240, 240, 240)
+
+    # Titel
+    pdf.set_font(FONT, "B", 22)
+    pdf.set_text_color(*blue)
+    pdf.cell(0, 14, "SDG Campus", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font(FONT, "", 16)
+    pdf.set_text_color(*green)
+    pdf.cell(0, 10, "Mein Lernplan", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(4)
+
+    # Zertifikats-Info
+    pdf.set_font(FONT, "B", 13)
+    pdf.set_text_color(*blue)
+    pdf.cell(0, 8, f"Zertifikat: {cert_name}", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font(FONT, "", 11)
+    pdf.set_text_color(0, 0, 0)
+    completed_ects = 0
+    module_rows = []
+    for m in modules:
+        code = m.get("module_code", "")
+        name = m.get("module_name", m.get("name", "Unbekannt"))
+        uni = m.get("origin_university", "")
+        ects = float(m.get("ects_credits") or 0)
+        is_done = code in completed_module_ids
+        if is_done:
+            completed_ects += ects
+        module_rows.append((code, name, uni, ects, is_done))
+
+    missing_ects = max(0, required_ects - completed_ects)
+
+    pdf.cell(0, 7, f"Erforderliche ECTS: {required_ects}", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(*green)
+    pdf.cell(0, 7, f"Bereits erreicht: {completed_ects} ECTS", new_x="LMARGIN", new_y="NEXT")
+    if missing_ects > 0:
+        pdf.set_text_color(200, 100, 0)
+        pdf.cell(0, 7, f"Noch offen: {missing_ects} ECTS", new_x="LMARGIN", new_y="NEXT")
+    else:
+        pdf.set_text_color(*green)
+        pdf.set_font(FONT, "B", 13)
+        pdf.cell(0, 10, "Gratulation! Alle ECTS erreicht!", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_text_color(0, 0, 0)
+    pdf.ln(5)
+
+    # Fortschrittsbalken
+    if required_ects > 0:
+        bar_w = 160
+        pct = min(completed_ects / required_ects, 1.0)
+        pdf.set_fill_color(*light_gray)
+        pdf.rect(20, pdf.get_y(), bar_w, 8, style="F")
+        pdf.set_fill_color(*green)
+        pdf.rect(20, pdf.get_y(), int(bar_w * pct), 8, style="F")
+        pdf.set_font(FONT, "", 8)
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_xy(20 + int(bar_w * pct) - 15, pdf.get_y() + 1)
+        pdf.cell(15, 6, f"{int(pct * 100)}%", align="C")
+        pdf.set_xy(20, pdf.get_y() + 10)
+        pdf.set_text_color(0, 0, 0)
+
+    pdf.ln(10)
+
+    # Modul-Tabelle
+    pdf.set_font(FONT, "B", 11)
+    pdf.set_fill_color(*blue)
+    pdf.set_text_color(255, 255, 255)
+    col_w = [30, 75, 35, 15, 15]  # Code, Name, Uni, ECTS, Status
+    headers = ["Code", "Modul", "Hochschule", "ECTS", "Status"]
+    for i, h in enumerate(headers):
+        pdf.cell(col_w[i], 8, h, border=1, fill=True, align="C")
+    pdf.ln()
+
+    pdf.set_font(FONT, "", 9)
+    pdf.set_text_color(0, 0, 0)
+    for row in module_rows:
+        code, name, uni, ects, done = row
+        if done:
+            pdf.set_fill_color(220, 240, 220)
+            status = "Erledigt"
+        else:
+            pdf.set_fill_color(255, 255, 255)
+            status = "Offen"
+        
+        # Zeilenumbruch bei langen Namen
+        pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
+        pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
+        pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
+        pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
+        pdf.cell(col_w[4], 7, status, border=1, fill=True, align="C")
+        pdf.ln()
+
+    pdf.ln(8)
+
+    # Footer
+    pdf.set_font(FONT, "I", 8)
+    pdf.set_text_color(*gray)
+    pdf.cell(0, 5, "Generiert von KI-Studienberater | SDG Campus", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 5, "https://sdg-campus.de", new_x="LMARGIN", new_y="NEXT")
+
+    # PDF als Base64
+    pdf_bytes = pdf.output()
+    import base64
+    b64 = base64.b64encode(pdf_bytes).decode("ascii")
+
+    result = {
+        "base64": b64,
+        "filename": f"lernplan_{cert_name[:20].replace(' ', '_')}.pdf",
+        "cert_name": cert_name,
+        "completed_ects": completed_ects,
+        "required_ects": required_ects,
+        "missing_ects": missing_ects,
+        "total_modules": len(module_rows),
+        "completed_modules": len([r for r in module_rows if r[4]])
+    }
+
+    # Optional: E-Mail-Versand (nur wenn email gesetzt)
+    if email:
+        result["email_sent"] = False
+        result["email"] = email
+        # Versuch E-Mail via send_message — scheitert wenn nicht konfiguriert
+        try:
+            from hermes_tools import send_message as hermes_send
+        except ImportError:
+            pass  # Kein Hermes-Kontext — E-Mail später versendbar
+
+    return result
