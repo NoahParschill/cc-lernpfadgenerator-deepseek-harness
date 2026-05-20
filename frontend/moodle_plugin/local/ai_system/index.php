@@ -222,7 +222,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-msg.bot .bubble img { max-width: 100%; border-radius: 10px; margin: 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
 /* ─── Chat Options (klickbare Buttons) ─── */
-.chat-options { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.chat-options { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; width: 100%; flex: 0 0 100%; }
 .chat-option { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #fff; border: 1px solid #e0e3e6; border-radius: 10px; cursor: pointer; font-size: .88rem; color: #1d1d1f; transition: all .15s; }
 .chat-option:hover { background: #f3f5f7; border-color: #FF643C; }
 .chat-option:active { transform: scale(.97); }
@@ -899,19 +899,12 @@ addBotMsg = function(text) {
     var id = parseInt(m[1] || m[2] || m[3] || m[4]);
     if (id > 0) showPdfButton(id, []);
   }
-  // PDF-Button anzeigen bei Tool-Ergebnis-Hinweisen
+  // PDF-Button nur anzeigen bei explizitem Tool-Ergebnis-Hinweis
   if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || 
       text.indexOf('Lernplan erstellt') > -1) {
     if (!currentCertId) currentCertId = 1;
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot) renderPdfButtonInChat(lastBot, currentCertId);
-  }
-  // Wenn die KI einen PDF-Download empfiehlt, Button zeigen
-  if (text.indexOf('PDF') > -1 || text.indexOf('Lernplan') > -1 || text.indexOf('lernplan') > -1) {
-    if (currentCertId) {
-      var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
-      if (lastBot) renderPdfButtonInChat(lastBot, currentCertId);
-    }
   }
   origAddBotMsg(text);
   
