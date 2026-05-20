@@ -282,6 +282,8 @@ API_KEY = os.getenv("API_KEY", "") or os.getenv("MISTRAL_API_KEY", "")
 API_BASE_URL = os.getenv("API_BASE_URL", "https://chat.kiconnect.nrw/api/v1")
 API_MODEL = os.getenv("API_MODEL", "mistral-small-4-119b-2603")
 
+IS_PLACEHOLDER_KEY = API_KEY in ("", "***", "YOUR_API_KEY_HERE")
+
 class TestExternalAPI:
     """
     Prueft, ob die externe Chat-Completion API (OpenAI-kompatibel) erreichbar ist.
@@ -297,8 +299,8 @@ class TestExternalAPI:
 
     def test_simple_chat(self):
         """Einfacher Chat-Call zur konfigurierten API."""
-        if not API_KEY:
-            pytest.skip("Kein API-Key")
+        if not API_KEY or IS_PLACEHOLDER_KEY:
+            pytest.skip("Kein echter API-Key (Platzhalter)")
         r = requests.post(
             f"{API_BASE_URL}/chat/completions",
             headers={
@@ -320,8 +322,8 @@ class TestExternalAPI:
 
     def test_tool_calling(self):
         """Tool Calling: list_all_sdgs aufrufbar."""
-        if not API_KEY:
-            pytest.skip("Kein API-Key")
+        if not API_KEY or IS_PLACEHOLDER_KEY:
+            pytest.skip("Kein echter API-Key (Platzhalter)")
         r = requests.post(
             f"{API_BASE_URL}/chat/completions",
             headers={
