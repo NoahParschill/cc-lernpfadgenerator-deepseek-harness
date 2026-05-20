@@ -822,6 +822,10 @@ addBotMsg = function(text) {
     var id = parseInt(m[1] || m[2] || m[3]);
     if (id > 0) showPdfButton(id, []);
   }
+  // PDF-Download-Button anzeigen bei Tool-Ergebnis
+  if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || text.indexOf('pdfDownloadBtn') > -1) {
+    document.getElementById('pdfDownloadBtn').style.display = '';
+  }
   // Wenn die KI einen PDF-Download empfiehlt, Button zeigen
   if (text.indexOf('PDF') > -1 || text.indexOf('Lernplan') > -1 || text.indexOf('lernplan') > -1) {
     if (currentCertId) document.getElementById('pdfDownloadBtn').style.display = '';

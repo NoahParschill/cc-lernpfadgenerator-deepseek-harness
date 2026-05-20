@@ -72,6 +72,7 @@ WICHTIGE REGELN
   [TOOL_CALLS]check_certificate_progress{"cert_id":1,"completed_module_ids":[1,2,3]}
   [TOOL_CALLS]generate_plan_pdf{"cert_id":1}
   [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":[1,2,3],"email":"noah@example.com"}
+- Wenn generate_plan_pdf erfolgreich war, sage: "Lernplan erstellt! Klicke auf den PDF-Button unten."
 - Warte auf das Ergebnis des Tool-Aufrufs, dann gib die Antwort.
 - Mehrere Tools nacheinander: schreibe sie einfach hintereinander.
 - Erfinde nichts — nutze IMMER die Tools für aktuelle Daten.
