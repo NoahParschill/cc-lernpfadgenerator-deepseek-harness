@@ -58,7 +58,7 @@ if ($session_id !== '') {
 session_write_close();
 
 $client = new api_client();
-$full_response = $client->send_to_ai_stream_direct($message, $session_id);
+$full_response = $client->send_to_ai_stream($message, $session_id);
 
 // Assistant-Antwort in DB speichern (wenn eingeloggt)
 if ($session_id !== '' && !empty($full_response)) {

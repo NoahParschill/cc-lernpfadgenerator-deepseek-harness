@@ -163,7 +163,7 @@ EINSCHRÄNKUNGEN
 
     // ─── SSE-Streaming (Haupt-Chat) ──────────────────────────────────
 
-    public function send_to_ai_stream_direct($message, $session_id = 'default') {
+    public function send_to_ai_stream($message, $session_id = 'default') {
         $this->init_session($session_id);
         $this->add_to_history($session_id, 'user', $message);
         $history = $this->get_history($session_id);
@@ -240,64 +240,6 @@ EINSCHRÄNKUNGEN
             $this->trim_history($session_id);
         }
         return $full_response;
-    }
-
-    // ─── Hilfsmethoden (unveraendert) ────────────────────────────────
-
-    public function send_to_ai_stream($message, $session_id = 'default') {
-        $this->init_session($session_id);
-        $this->add_to_history($session_id, 'user', $message);
-        $history = $this->get_history($session_id);
-
-        $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
-        $messages = array_merge($messages, $history);
-
-        $data = [
-            "model" => $this->modelName, "messages" => $messages,
-            "tools" => $this->get_tools_definition(), "tool_choice" => "auto",
-            "temperature" => 0.0, "stream" => true
-        ];
-
-        header('Content-Type: text/event-stream');
-        header('Cache-Control: no-cache');
-        header('X-Accel-Buffering: no');
-
-        $full_response = "";
-        $ch = curl_init($this->baseUrl . '/chat/completions');
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, false);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-        curl_setopt($ch, CURLOPT_TIMEOUT, 90);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'Content-Type: application/json',
-            'Authorization: Bearer ' . $this->apiKey
-        ]);
-        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $data) use (&$full_response) {
-            echo $data;
-            $lines = explode("\n", $data);
-            foreach ($lines as $line) {
-                if (strpos($line, 'data: ') === 0) {
-                    $json = substr($line, 6);
-                    if ($json !== '[DONE]') {
-                        $res = json_decode($json, true);
-                        $content = $res['choices'][0]['delta']['content'] ?? "";
-                        $full_response .= $content;
-                    }
-                }
-            }
-            if (ob_get_level()) ob_flush();
-            flush();
-            return strlen($data);
-        });
-
-        curl_exec($ch);
-        curl_close($ch);
-
-        if (!empty($full_response)) {
-            $this->add_to_history($session_id, 'assistant', $full_response);
-            $this->trim_history($session_id);
-        }
-        exit;
     }
 
     private function make_request($url, $data) {
