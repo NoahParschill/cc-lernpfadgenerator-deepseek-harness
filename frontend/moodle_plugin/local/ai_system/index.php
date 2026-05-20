@@ -221,6 +221,14 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-msg.bot .bubble a:hover { text-decoration: underline; }
 .chat-msg.bot .bubble img { max-width: 100%; border-radius: 10px; margin: 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
+/* ─── Chat Options (klickbare Buttons) ─── */
+.chat-options { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.chat-option { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #fff; border: 1px solid #e0e3e6; border-radius: 10px; cursor: pointer; font-size: .88rem; color: #1d1d1f; transition: all .15s; }
+.chat-option:hover { background: #f3f5f7; border-color: #FF643C; }
+.chat-option:active { transform: scale(.97); }
+.chat-option .opt-box { width: 18px; height: 18px; border: 2px solid #FF643C; border-radius: 4px; flex-shrink: 0; transition: all .1s; }
+.chat-option:hover .opt-box { background: #FF643C; }
+
 
 
 /* --- Chat Sidebar --- */
@@ -813,6 +821,12 @@ function showPdfButton(certId, completedIds) {
   document.getElementById('pdfDownloadBtn').style.display = '';
 }
 
+// ─── Clickable Chat Options ───
+function clickOption(action, label) {
+  userInput.value = label || action;
+  sendMessage();
+}
+
 // Nachrichten auf Zertifikats-Referenzen scannen (nach jedem neuen Bot-Text)
 var origAddBotMsg = addBotMsg;
 addBotMsg = function(text) {
@@ -833,6 +847,34 @@ addBotMsg = function(text) {
     if (currentCertId) document.getElementById('pdfDownloadBtn').style.display = '';
   }
   origAddBotMsg(text);
+  
+  // [OPTIONS]-Blöcke parsen und als klickbare Buttons rendern
+  var optMatch = text.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
+  if (optMatch) {
+    var lines = optMatch[1].split('\n');
+    var optDiv = document.createElement('div');
+    optDiv.className = 'chat-options';
+    var count = 0;
+    lines.forEach(function(line) {
+      var trimmed = line.trim().replace(/^[-*]\s*/, '');
+      if (!trimmed) return;
+      // Format: "Label|action" oder nur "Label" (dann action=Label)
+      var sep = trimmed.indexOf('|');
+      var label = sep > -1 ? trimmed.substring(0, sep).trim() : trimmed;
+      var action = sep > -1 ? trimmed.substring(sep + 1).trim() : trimmed;
+      if (count >= 4) return; // max 4
+      var btn = document.createElement('div');
+      btn.className = 'chat-option';
+      btn.innerHTML = '<div class="opt-box"></div><span>' + DOMPurify.sanitize(label) + '</span>';
+      btn.onclick = function() { clickOption(action, label); };
+      optDiv.appendChild(btn);
+      count++;
+    });
+    if (count > 0) {
+      var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+      if (lastBot) lastBot.appendChild(optDiv);
+    }
+  }
 };
 </script>
 </body>
