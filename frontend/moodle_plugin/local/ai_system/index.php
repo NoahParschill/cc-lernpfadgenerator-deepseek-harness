@@ -807,6 +807,12 @@ function sendMessage() {
           if (!currentCertId) currentCertId = 1;
           renderPdfButtonInChat(botDiv, currentCertId);
         }
+        // Fallback: [TOOL_CALLS] im Streaming-Text als Buttons rendern
+        if (fullResponse.indexOf('[/TOOL_CALLS]') < 0 && fullResponse.match(/\[TOOL_CALLS\]\w+\{[^}]*\}/)) {
+          if (!botDiv.querySelector('.chat-options')) {
+            renderOptionsFromStream(fullResponse, botDiv);
+          }
+        }
         chatBox.scrollTop=chatBox.scrollHeight;
       }
     } catch(e) { console.error('SSE err',e); }
@@ -880,6 +886,25 @@ function renderPdfButtonInChat(parentEl, certId) {
   }
 }
 
+function renderOptionsFromStream(text, parentEl) {
+  var bubble = parentEl.querySelector('.bubble');
+  if (!bubble) return;
+  var regex = /\[TOOL_CALLS\](\w+)\{[^}]*\}/g;
+  var m, actions = [];
+  while ((m = regex.exec(text)) !== null) {
+    var full = m[0];
+    var before = text.substring(0, m.index);
+    var lines = before.split('\n');
+    var lastLine = lines[lines.length-1].trim();
+    var label = lastLine.replace(/^[-*\s→]+/, '').trim();
+    if (label.length > 60) label = label.substring(0, 60) + '...';
+    if (label && actions.length < 4) actions.push({label:label, action:full});
+  }
+  if (actions.length === 0) return;
+  var optText = actions.map(function(a) { return '- ' + a.label + '|' + a.action; }).join('\n');
+  renderOptions(optText, parentEl);
+}
+
 function clickOption(action, label) {
   // generate_plan_pdf direkt ausführen statt in den Chat zu schicken
   if (action.indexOf('generate_plan_pdf') > -1) {
@@ -915,6 +940,32 @@ addBotMsg = function(text) {
   if (optMatch) {
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot) renderOptions(optMatch[1], lastBot);
+  }
+  // Fallback: [TOOL_CALLS] im Text automatisch als Buttons rendern
+  var tcRegex = /\[TOOL_CALLS\](\w+)\{[^}]*\}/g;
+  var tcMatch;
+  var tcActions = [];
+  while ((tcMatch = tcRegex.exec(text)) !== null) {
+    var full = tcMatch[0];
+    var funcName = tcMatch[1];
+    // Nur wenn nicht schon als [OPTIONS] gerendert
+    if (full.length > 20) continue; // Sicherheit
+    // Aus dem Kontext davor einen Label extrahieren
+    var before = text.substring(0, tcMatch.index);
+    var lines = before.split('\n');
+    var lastLine = lines[lines.length-1].trim();
+    var label = lastLine.replace(/^[-*\s→]+/, '').trim();
+    if (label.length > 60) label = label.substring(0, 60) + '...';
+    if (label && tcActions.length < 4) {
+      tcActions.push({label: label, action: full});
+    }
+  }
+  if (tcActions.length > 0) {
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot && !lastBot.querySelector('.chat-options')) {
+      var optText = tcActions.map(function(a) { return '- ' + a.label + '|' + a.action; }).join('\n');
+      renderOptions(optText, lastBot);
+    }
   }
 };
 </script>
