@@ -74,7 +74,14 @@ WICHTIGE REGELN
   [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":[1,2,3],"email":"noah@example.com"}
 - generate_plan_pdf erzeugt einen PDF-Download-Link (KEINE Modulabfrage!)
 - get_certificate_structure zeigt welche Module dazugehören (KEIN PDF!)
-- Wenn ein User nach einem "Lernplan" oder "PDF" fragt, nutze generate_plan_pdf
+- check_certificate_progress prüft ob genug ECTS für ein Zertifikat zusammenkommen
+- Wenn ein User nach einem "Lernplan" oder "PDF" fragt, GEHE SCHRITTWEISE VOR:
+  1. Frage welches Zertifikat und welche Module/Interessen der User hat
+  2. Schlage passende Module vor (get_modules_by_sdg, search_modules)
+  3. Frage den User welche Module er nehmen will
+  4. Prüfe mit check_certificate_progress ob genug ECTS erreicht sind
+  5. Erst wenn 10+ ECTS zusammen und User bestätigt: generate_plan_pdf
+  Solange Bedingungen nicht erfüllt sind: KEIN PDF, STATTDESSEN NACHFRAGEN
 - Wenn generate_plan_pdf erfolgreich war, sage: "Lernplan erstellt! Klicke auf den PDF-Button unten."
 - Am Ende jeder Antwort gib 2-4 klickbare Optionen (je nach Kontext mehr oder weniger).
   Die Optionen sollen auf die aktuelle Unterhaltung und die letzte Frage zugeschnitten sein.
@@ -160,20 +167,7 @@ PROMPT;
         $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
         $messages = array_merge($messages, $history);
 
-        // Vorverarbeitung: bei Anfragen nach Lernplan/PDF Tool direkt ausführen
-        $lowerMsg = mb_strtolower($message);
-        if (preg_match('/(lernplan|lernpfad|pdf).*?(zertifikat|cert|zert|campus)/i', $lowerMsg) ||
-            preg_match('/(zertifikat|cert).*?(lernplan|lernpfad|pdf|erstell)/i', $lowerMsg)) {
-            preg_match('/\d+/', $message, $idMatch);
-            $certId = $idMatch ? intval($idMatch[0]) : 1;
-            $toolResult = $this->call_python_backend("generate_plan_pdf", ["cert_id" => $certId]);
-            $toolJson = json_encode($toolResult);
-            if (strlen($toolJson) > 2000) {
-                $toolJson = json_encode(["message" => $toolResult["message"] ?? "", "download_url" => $toolResult["download_url"] ?? ""]);
-            }
-            // Tool-Ergebnis als User-Nachricht einfügen (damit die KI es schön formatiert)
-            $messages[] = ["role" => "user", "content" => "Ein PDF-Lernplan für Zertifikat $certId wurde bereits erstellt. Daten:\n$toolJson\nBitte bestätige dem User dass der Lernplan fertig ist."];
-        }
+        // Vorverarbeitung: (aktuell deaktiviert — KI soll selbstständig Module erfragen)
 
         $data = [
             "model" => $this->modelName, "messages" => $messages,
