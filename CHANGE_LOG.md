@@ -52,3 +52,4 @@
 | 26 | `docs/setup.md` | Updated API key instructions: env var instead of editing PHP file | Matched new env var approach |
 | 27 | `docs/student_guide.md` | Removed claim about "Status-Badges" showing tool call details during streaming | Feature does not exist in code |
 | 28 | `docs/contributing.md` | Added rule: never hardcode secrets, use `getenv()` | Enforced with env var change |
+| 29 | `mkdocs.yml` + all `docs/*.md` | Complete docs redesign: modern Material theme with dark/light toggle, Inter + JetBrains Mono fonts, grid cards, admonitions, tabbed content, content tabs, Mermaid diagrams, responsive layout, GitLab Pages deploy config, social links, footer | Outdated visual design — flat markdown, no visual hierarchy, poor mobile experience |

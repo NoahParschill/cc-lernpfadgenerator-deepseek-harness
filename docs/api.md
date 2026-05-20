@@ -1,78 +1,219 @@
-# 🖥️ Backend API-Spezifikation 
-(Tool-Server)
+# :material-api: Backend API Specification
 
-Das Python-Backend agiert als MCP-ähnlicher Tool-Server. Es verfügt über einen einzigen, universellen REST-Endpoint, der vom Moodle-Plugin via POST-Request angesteuert wird.
+The Python backend acts as a **Tool Server** in the MCP (Model Context Protocol) style. It exposes a single universal REST endpoint consumed by the Moodle plugin via POST requests.
 
 ---
 
-## 🔌 Zentraler Endpoint: `POST /execute`
+## :material-call-received: Central Endpoint: `POST /execute`
 
-Nimmt den Namen einer registrierten Python-Funktion sowie deren Argumente als JSON entgegen, führt diese auf der PostgreSQL-Datenbank aus und liefert das Ergebnis zurück.
+Accepts a registered Python function name with its arguments as JSON, executes the corresponding database query, and returns the result.
 
-* **URL:** `http://backend:5000/execute`
-* **Headers:** `Content-Type: application/json`
+| Attribute | Value |
+|-----------|-------|
+| **URL** | `http://backend:5000/execute` |
+| **Method** | `POST` |
+| **Content-Type** | `application/json` |
+| **Timeout** | 15 seconds |
 
-### Allgemeines Request-Format
+### Request Format
+
 ```json
 {
-  "function": "Name_der_registrierten_Funktion",
+  "function": "name_of_registered_function",
   "arguments": {
-    "parameter_name": "wert"
+    "parameter_name": "value"
   }
 }
 ```
 
+### Response Format
+
+=== "Success"
+
+    ```json
+    {
+      "status": "success",
+      "data": { ... }
+    }
+    ```
+
+=== "Error"
+
+    ```json
+    {
+      "status": "error",
+      "message": "Tool search_modules nicht gefunden"
+    }
+    ```
+
 ---
 
-## 🛠️ Liste der 9 registrierten Tools
+## :material-wrench: Registered Tools (9)
 
-Die folgenden Funktionen sind in `server.py` im `TOOLS`-Dictionary hinterlegt und für die Mistral-KI aufrufbar:
+All functions are registered in `server.py` under the `TOOLS` dictionary and callable by the Mistral AI.
 
 ### 1. `search_modules`
-Sucht Module anhand des Namens oder des Modul-Codes mittels ILIKE-Fuzzy-Suche.
-* **Argumente:** `query` (string)
-* **Rückgabe:** Array aus Modul-Objekten (`id`, `module_code`, `module_name`, `origin_university`, `ects_credits`).
+
+Search for modules by name or code using ILIKE fuzzy search.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `query` | `string` | Search term |
+
+**Returns:** Array of module objects
+
+```json
+[
+  {
+    "id": 1,
+    "module_code": "SDG7-V1",
+    "module_name": "Water and Climate Change",
+    "origin_university": "TU Hamburg",
+    "ects_credits": 2.0
+  }
+]
+```
+
+---
 
 ### 2. `get_module_full_details`
-Liefert alle tiefen pädagogischen Inhalte und Zusatzinfos zu einer konkreten Modul-ID (mittels `LEFT JOIN` über `module_details`).
-* **Argumente:** `module_id` (integer)
-* **Rückgabe:** Vollständiges Zeilen-Objekt inklusive `abstract`, `learning_outcomes`, `competencies` (Array), `content_structure`, `exam_type` und `literature`.
+
+Retrieve full pedagogical content and metadata for a specific module.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `module_id` | `integer` | Module ID |
+
+**Returns:** Full module object with `abstract`, `learning_outcomes`, `competencies` (array), `content_structure`, `exam_type`, `literature`
+
+---
 
 ### 3. `list_all_sdgs`
-Gibt eine sortierte Liste aller 17 Sustainable Development Goals zurück.
-* **Argumente:** Keine (`{}`)
-* **Rückgabe:** Array aus SDGs (`id`, `title`, `description`).
+
+Return a sorted list of all 17 Sustainable Development Goals.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| *(none)* | — | — |
+
+**Returns:** Array of SDG objects
+
+```json
+[
+  {
+    "id": 1,
+    "title": "No Poverty",
+    "description": "End poverty in all its forms everywhere"
+  }
+]
+```
+
+---
 
 ### 4. `get_modules_by_sdg`
-Findet alle Kurse, die primär einem spezifischen SDG zugeordnet sind.
-* **Argumente:** `sdg_id` (integer, Bereich 1-17)
-* **Rückgabe:** Array aus Kursen (`module_code`, `module_name`, `course_type`, `origin_university`).
+
+Find all courses assigned to a specific SDG.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `sdg_id` | `integer` | SDG ID (1–17) |
+
+**Returns:** Array of course objects
+
+```json
+[
+  {
+    "module_code": "SDG7-V1",
+    "module_name": "Water and Climate Change",
+    "course_type": "Vertiefung",
+    "origin_university": "TU Hamburg"
+  }
+]
+```
+
+---
 
 ### 5. `list_certificates`
-Listet alle auf dem SDG Campus erwerbbaren Zertifikate auf.
-* **Argumente:** Keine (`{}`)
-* **Rückgabe:** Array aus Zertifikaten (`id`, `name`, `required_ects`, `description`).
+
+List all available certificates on SDG Campus.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| *(none)* | — | — |
+
+**Returns:** Array of certificate objects
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Certificate of Basic Studies",
+    "required_ects": 10,
+    "description": "Hochschulzertifikat, DQR-Stufe 6"
+  }
+]
+```
+
+---
 
 ### 6. `get_certificate_structure`
-Zeigt an, welche Module fest für ein bestimmtes Zertifikat angerechnet werden können.
-* **Argumente:** `cert_id` (integer)
-* **Rückgabe:** Liste verknüpfter Module (`cert_name`, `module_code`, `module_name`, `ects_credits`).
+
+Show which modules count toward a specific certificate.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `cert_id` | `integer` | Certificate ID |
+
+**Returns:** List of linked modules
+
+```json
+[
+  {
+    "cert_name": "Certificate of Basic Studies",
+    "module_code": "SDG7-V1",
+    "module_name": "Water and Climate Change",
+    "ects_credits": 2.0
+  }
+]
+```
+
+---
 
 ### 7. `search_certificates`
-Sucht nach Zertifikaten basierend auf einem Freitext-Suchbegriff in Name oder Beschreibung.
-* **Argumente:** `query` (string)
-* **Rückgabe:** Passende Zertifikats-Objekte (`id`, `name`, `required_ects`, `description`).
+
+Search certificates by name or description text.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `query` | `string` | Search term |
+
+**Returns:** Matching certificate objects
+
+---
 
 ### 8. `get_certificates_by_module`
-Inverses Tool: Findet heraus, für welche Zertifikate ein ganz bestimmtes Modul zählt.
-* **Argumente:** `module_id` (integer)
-* **Rückgabe:** Array aus Zertifikaten (`id`, `name`, `required_ects`).
+
+Inverse lookup: find which certificates accept a specific module.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `module_id` | `integer` | Module ID |
+
+**Returns:** Array of certificate objects
+
+---
 
 ### 9. `check_certificate_progress`
-Berechnet die Summe der bereits gesammelten ECTS-Credits für ein Zertifikat anhand einer Liste erfolgreich abgeschlossener Modul-IDs.
-* **Argumente:** `cert_id` (integer), `completed_module_ids` (array of integers)
 
-#### Beispiel-Request:
+Calculate accumulated ECTS for a certificate based on completed module IDs.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `cert_id` | `integer` | Certificate ID |
+| `completed_module_ids` | `array` of `integer` | Completed module IDs |
+
+**Example Request:**
+
 ```json
 {
   "function": "check_certificate_progress",
@@ -83,7 +224,8 @@ Berechnet die Summe der bereits gesammelten ECTS-Credits für ein Zertifikat anh
 }
 ```
 
-#### Rückgabe-Struktur:
+**Example Response:**
+
 ```json
 {
   "status": "success",
@@ -94,3 +236,7 @@ Berechnet die Summe der bereits gesammelten ECTS-Credits für ein Zertifikat anh
   }
 }
 ```
+
+!!! tip "The `required_ects` is always fetched from the database"
+
+    The tool does **not** hardcode the required ECTS — it queries the `certificates` table, so the value stays correct even if certificate requirements change.

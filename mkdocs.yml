@@ -1,29 +1,95 @@
-site_name: "Lernpfadgenerator Documentation"
-site_description: "Comprehensive documentation for the Lernpfadgenerator project"
+site_name: "SDG Campus — KI Modulpfadgenerator"
+site_description: "Comprehensive documentation for the AI-powered learning path generator on SDG Campus"
 site_url: "https://annaginter.gitlab.io/cc-lernpfadgenerator"
+site_author: "SDG Campus Team"
+
+repo_url: "https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator"
+repo_name: "annaginter/cc-lernpfadgenerator"
 
 theme:
   name: material
   palette:
-    primary: blue
-    accent: light blue
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/robot-happy
+    repo: fontawesome/brands/gitlab
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
     - navigation.top
+    - navigation.footer
     - search.suggest
     - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
 
 plugins:
   - search
-  - mermaid2  # For diagrams
+  - mermaid2
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+  - minify:
+      minify_html: true
 
 markdown_extensions:
   - admonition
-  - codehilite
-  - toc:
-      permalink: true
+  - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.critic
+  - pymdownx.caret
+  - pymdownx.tilde
+  - pymdownx.smartsymbols
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - attr_list
+  - md_in_html
+  - tables
+
+extra:
+  social:
+    - icon: fontawesome/brands/gitlab
+      link: https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator
+    - icon: material/web
+      link: https://sdg-campus.de
+    - icon: material/email
+      link: mailto:kontakt@sdg-campus.de
+  generator: false
+
+copyright: Copyright &copy; 2024–2026 SDG Campus Team

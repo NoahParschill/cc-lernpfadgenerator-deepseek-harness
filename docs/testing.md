@@ -1,59 +1,73 @@
-# 🧪 Tests & CI/CD
+# :material-flask: Tests & CI/CD
 
-42 automatisierte Verbindungstests, ausgeführt via GitLab CI Pipeline bei jedem Push.
-
----
-
-## Test-Architektur
-
-| Klasse | Tests | Beschreibung |
-|--------|:-----:|------------|
-| `TestFileSystem` | 32 | Existenz aller ~50 Projektdateien, `context.md` valide, kein Hardcoded-Key, Modellname `mistral-large-latest` |
-| `TestPHPSyntax` | 6 | PHP-Lint für alle PHP-Dateien (benötigt `php`-CLI) |
-| `TestBackend` | 6 | `/health`, `search_modules`, `list_all_sdgs` (17 SDGs), `list_certificates`, 404 bei unbekanntem Tool, DB-Direktverbindung |
-| `TestMistralAPI` | 3 | API-Key existiert, einfacher Chat-Call, Tool-Calling funktioniert |
-| `TestMoodleFrontend` | 3 | `index.php` erreichbar, `context.md` ausgeliefert, SSE-Endpoint antwortet |
-| `TestEndToEnd` | 2 | Backend-zu-DB via Tool-Call, Zertifikatsberechnung (10 ECTS) |
+42 automated integration tests, executed via GitLab CI pipeline on every push.
 
 ---
 
-## Lokale Ausführung
+## :material-test-tube: Test Architecture
+
+| Class | Tests | Description |
+|-------|:-----:|-------------|
+| `TestFileSystem` | 32 | Existence of all ~50 project files, `context.md` validity, no hardcoded keys, model name check |
+| `TestPHPSyntax` | 6 | PHP lint for all PHP files (requires `php` CLI) |
+| `TestBackend` | 6 | `/health`, `search_modules`, `list_all_sdgs` (17 SDGs), `list_certificates`, 404 handling, direct DB connection |
+| `TestMistralAPI` | 3 | API key exists, basic chat call, tool calling works |
+| `TestMoodleFrontend` | 3 | `index.php` accessible, `context.md` served, SSE endpoint responds |
+| `TestEndToEnd` | 2 | Backend-to-DB via tool call, certificate calculation (10 ECTS) |
+
+---
+
+## :material-console: Local Execution
 
 ```powershell
-# Dateisystem-Tests (kein Docker nötig)
+# File system tests only (no Docker needed)
 python -m pytest tests/ -k TestFileSystem -v
 
-# Alle Tests (Docker + API-Key nötig)
-$env:MISTRAL_API_KEY="dein-key"
+# All tests (Docker + API key required)
+$env:MISTRAL_API_KEY="your-key-here"
 $env:BACKEND_URL="http://localhost:5000"
 python -m pytest tests/ -v -k "not TestPHPSyntax and not TestMoodleFrontend"
 ```
 
----
+!!! tip "Skipping PHP Tests"
 
-## GitLab CI Pipeline (`.gitlab-ci.yml`)
-
-| Job | Stage | Läuft bei | Beschreibung |
-|-----|-------|-----------|-------------|
-| `php-lint` | lint | push | PHP-Syntax-Check aller `.php`-Dateien |
-| `file-check` | lint | push | pytest TestFileSystem |
-| `mistral-api-check` | test | push | pytest TestMistralAPI (braucht `$MISTRAL_API_KEY`) |
-| `docker-integration` | test | push | Startet Docker Compose, pytest Backend + E2E |
-| `pages` | deploy | main | MkDocs-Build + GitLab Pages Deploy |
-
-### Pipeline-Voraussetzungen
-- **GitLab Runner** mit Shell-Executor (Windows PowerShell)
-- **CI-Variable:** `MISTRAL_API_KEY` (masked)
-- **Docker Desktop** auf dem Runner-Rechner
+    The `TestPHPSyntax` class requires a `php` CLI binary on the host. If you don't have PHP installed, use `-k "not TestPHPSyntax"`.
 
 ---
 
-## Fehlerdiagnose
+## :material-pipeline: GitLab CI Pipeline
+
+Defined in `.gitlab-ci.yml`:
+
+| Job | Stage | Trigger | Description |
+|-----|-------|---------|-------------|
+| `php-lint` | `lint` | push | PHP syntax check on all `.php` files |
+| `file-check` | `lint` | push | pytest `TestFileSystem` |
+| `mistral-api-check` | `test` | push | pytest `TestMistralAPI` (requires `$MISTRAL_API_KEY`) |
+| `docker-integration` | `test` | push | Starts Docker Compose, runs Backend + E2E tests |
+| `pages` | `deploy` | main | MkDocs build + GitLab Pages deployment |
+
+### Pipeline Prerequisites
+
+-   **GitLab Runner** with Shell executor (Windows PowerShell)
+-   **CI variable:** `MISTRAL_API_KEY` (masked)
+-   **Docker Desktop** installed on the runner machine
+
+---
+
+## :material-magnify: Error Diagnosis
 
 ```powershell
-# Pipeline-Logs abrufen
+# Get pipeline logs
 curl -s "https://git.rwth-aachen.de/api/v4/projects/annaginter%2Fcc-lernpfadgenerator/jobs/<JOB-ID>/trace"
 
-# Pipeline-Status prüfen
+# Check pipeline status
 curl -s "https://git.rwth-aachen.de/api/v4/projects/annaginter%2Fcc-lernpfadgenerator/pipelines"
+
+# List available runners
+curl -s "https://git.rwth-aachen.de/api/v4/runners?per_page=100"
 ```
+
+!!! warning "API Authentication"
+
+    GitLab API calls require a [Personal Access Token](https://git.rwth-aachen.de/-/user_settings/personal_access_tokens) with `api` scope. Include it as header: `PRIVATE-TOKEN: your-token`.

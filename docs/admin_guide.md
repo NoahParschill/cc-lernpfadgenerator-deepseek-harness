@@ -1,24 +1,30 @@
-# 📘 Admin Guide
+# :tools: Admin Guide
 
-Moodle-Plugin, DB-Verwaltung & Troubleshooting.
-
----
-
-## 🔌 Moodle-Plugin Administration
-
-### Installation & Aktivierung
-1. Moodle als Administrator aufrufen (`http://localhost:8080`)
-2. Plugin wird automatisch erkannt (via Docker-Volume-Mount)
-3. Datenbank-Upgrade durchführen → Tabelle `local_ai_mcp_messages` wird angelegt
-4. Menüpunkt **"KI Modulpfadgenerator"** erscheint in der Boost Sidebar
-
-### Caches leeren (bei UI-Änderungen)
-- Moodle: Website-Administration → Entwicklung → Caches löschen
-- Oder Docker: `docker-compose restart moodle` (bei PHP-Datei-Änderungen)
+Moodle Plugin Administration, Database Management & Troubleshooting.
 
 ---
 
-## 🗃 Datenbank-Wartung (PostgreSQL)
+## :electric_plug: Moodle Plugin Administration
+
+### Installation & Activation
+
+1.  Access Moodle as administrator (`http://localhost:8080`)
+2.  The plugin is auto-detected via Docker volume mount
+3.  Run the database upgrade → table `local_ai_mcp_messages` is created
+4.  The menu item **"KI Modulpfadgenerator"** appears in the Boost sidebar
+
+### Cache Management
+
+| Situation | Action |
+|-----------|--------|
+| UI changes not visible | Moodle: Website Administration → Development → Purge all caches |
+| PHP file changes | `docker compose restart moodle` (volume is live, but cache needs clearing) |
+
+---
+
+## :material-database: Database Management (PostgreSQL)
+
+### Backup & Restore
 
 ```bash
 # Backup
@@ -26,47 +32,80 @@ docker exec -t sdg_database pg_dump -U sdg_user -d sdg_campus > backup.sql
 
 # Restore
 docker exec -i sdg_database psql -U sdg_user -d sdg_campus < backup.sql
-
-# Neues Modul hinzufügen
-docker exec -i sdg_database psql -U sdg_user -d sdg_campus -c "
-INSERT INTO modules (module_code, module_name, sdg_id, course_type, ects_credits, origin_university)
-VALUES ('SDG13-V-NEU', 'Klimawandel Vertiefung', 13, 'Vertiefung', 2.0, 'TH Köln');"
 ```
 
----
-
-## 🐛 Troubleshooting
-
-### Chatbot antwortet nicht
-```
-docker logs moodle_app | grep "Mistral API"
-```
-→ **429 Rate Limit:** Modell in `api_client.php` wechseln oder neuen API-Key in `.env` hinterlegen
-→ **Backend down:** `docker logs mcp_backend` prüfen
-
-### Schwarzer Balken (Sidebar) sichtbar
-- `Strg+F5` (Hard Refresh) → Browser-Cache leeren
-- Container neustarten: `docker-compose restart moodle`
-
-### Schwarze Leiste am rechten Rand
-- Alte CSS-Version mit `right: -520px` → Fix mit `transform: translateX()` und `visibility: hidden`
-- Commit `9d072fc` oder neuer sichergestellt
-
-### Pipeline schlägt fehl
-- `MISTRAL_API_KEY` muss in GitLab CI/CD Variables gesetzt sein (masked)
-- Docker-Runner muss online sein (Settings → CI/CD → Runners)
-- Bei Shell-Executor: PowerShell-Syntax statt Bash
-
----
-
-## 🧪 Test-Suite ausführen
+### Adding a New Module
 
 ```bash
-# Lokal (Dateisystem + Backend + Mistral)
-$env:MISTRAL_API_KEY="dein-key"
-$env:BACKEND_URL="http://localhost:5000"
-python -m pytest tests/ -v -k "not TestPHP"
-
-# Nur Dateisystem
-python -m pytest tests/ -k TestFileSystem -v
+docker exec -i sdg_database psql -U sdg_user -d sdg_campus -c "
+INSERT INTO modules (module_code, module_name, sdg_id, course_type, ects_credits, origin_university)
+VALUES ('SDG13-V-NEU', 'Klimawandel Vertiefung', 13, 'Vertiefung', 2.0, 'TH Köln');
+"
 ```
+
+### Direct Database Access
+
+```bash
+docker exec -it sdg_database psql -U sdg_user -d sdg_campus
+```
+
+Useful queries:
+
+```sql
+-- Count modules per SDG
+SELECT sdg_id, COUNT(*) FROM modules GROUP BY sdg_id ORDER BY sdg_id;
+
+-- Find modules with no details
+SELECT m.id, m.module_code FROM modules m
+LEFT JOIN module_details d ON m.id = d.module_id
+WHERE d.id IS NULL;
+
+-- Check certificate progress logic
+SELECT c.required_ects, SUM(m.ects_credits) as current_ects
+FROM certificates c
+JOIN certificate_modules cm ON c.id = cm.certificate_id
+JOIN modules m ON cm.module_id = m.id
+WHERE c.id = 1 AND m.id = ANY(ARRAY[1,2,3])
+GROUP BY c.required_ects;
+```
+
+---
+
+## :material-bug: Troubleshooting
+
+### Chatbot Not Responding
+
+```bash
+# Check Mistral API errors
+docker compose logs moodle_app | grep "Mistral API"
+
+# Check backend
+docker compose logs mcp_backend
+```
+
+**Common causes:**
+
+-   **429 Rate Limit** — upgrade Mistral API plan or switch model in `api_client.php`
+-   **Backend down** — `docker compose up -d --build mcp_backend`
+-   **Missing API key** — verify `MISTRAL_API_KEY` is set in `.env`
+
+### Black Bar / Sidebar Visual Issues
+
+```bash
+# Hard refresh browser
+# Ctrl+F5 on Windows, Cmd+Shift+R on Mac
+```
+
+If that doesn't help:
+
+```bash
+docker compose restart moodle
+```
+
+### CI/CD Pipeline Failures
+
+| Issue | Solution |
+|-------|----------|
+| `MISTRAL_API_KEY` missing | Set as GitLab CI/CD masked variable |
+| No available runner | Check Settings → CI/CD → Runners in GitLab |
+| Shell executor errors | Ensure PowerShell syntax (not bash) on Windows runner |

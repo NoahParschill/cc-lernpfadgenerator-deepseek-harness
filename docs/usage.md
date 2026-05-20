@@ -1,54 +1,66 @@
-# Usage Guide – Workflows
+# :material-compass: Usage Guide — Workflows
 
 ---
 
-## 🎓 Studierende
+## :student: For Students
 
-### Neuen Chat starten
-1. Seite öffnen → **Floating Button** (Roboter-Icon, unten rechts) klicken
-2. Sidebar über **☰** öffnen → **"Neuer Chat"** klicken
-3. Frage eingeben → `Enter` drücken
+### Starting a New Chat
 
-### Chat wechseln
-- Sidebar öffnen (☰) → auf einen bestehenden Chat klicken
-- Der Bot hat den Kontext der letzten 10 Nachrichten
+<div class="grid cards" markdown>
 
-### Chat löschen
-- Sidebar öffnen → Hover über Chat → Mülleimer-Icon klicken
+1.  :material-web: Open the landing page → click the **floating robot button** (bottom right)
+2.  :material-view-list: Optional: open sidebar (:material-menu:) → click **"Neuer Chat"**
+3.  :material-keyboard: Type your question → press ++enter++
 
-### Antworten verstehen
-- Bot-Antworten sind **Markdown-formatiert**:
-  - **Fett** und *kursiv* für Hervorhebungen
-  - Tabellen für SDG-Listen und Module
-  - Code-Blöcke (`dark theme`) für technische Details
-  - Blockquotes für Zitate
-- **Autoscroll:** Neue Nachrichten scrollen automatisch ans Ende
+</div>
+
+### Switching Between Chats
+
+-   Open the sidebar (:material-menu:)
+-   Click any chat in the list to load its history
+-   Each chat preserves its own 10-message context window
+
+### Deleting a Chat
+
+-   Open the sidebar
+-   Hover over a chat — a trash icon appears
+-   Click to delete
+
+### Understanding Responses
+
+Bot responses are **Markdown-formatted**:
+
+-   :material-format-bold: **Bold** and *italic* for emphasis
+-   :material-table: Tables for SDG lists and module comparisons
+-   :material-code-tags: Code blocks (dark theme) for technical details
+-   :material-format-quote-open: Blockquotes for citations
+-   :material-arrow-down-bold-box: Auto-scroll keeps you at the latest message
 
 ---
 
-## 🛠 Administratoren
+## :tools: For Administrators
 
-### System prüfen
+### System Health Checks
+
 ```bash
-# Backend-Health
+# Backend health
 curl http://localhost:5000/health
 
 # Logs
-docker logs mcp_backend --tail 20
-docker logs moodle_app 2>&1 | grep "Mistral API"
+docker compose logs mcp_backend --tail 20
+docker compose logs moodle_app 2>&1 | grep "Mistral API"
 
-# Container-Status
-docker ps --format "table {{.Names}}\t{{.Status}}"
+# Container status
+docker compose ps --format "table {{.Names}}\t{{.Status}}"
 ```
 
-### Bei Problemen
-1. **Bot antwortet nicht:** `.env` prüfen, `docker-compose restart moodle`
-2. **429 Rate Limit:** Modell in `api_client.php` wechseln, API-Key prüfen
-3. **Pipeline fehlschlag:** Runner-Status in GitLab prüfen, `MISTRAL_API_KEY` als CI-Variable setzen
-4. **Docker-Container tot:** `docker-compose up -d --build`
+### Troubleshooting
 
-### Git-Operationen per Skill
-Das `gitlab-autocommit`-Skill (siehe `SKILL.md`) führt automatisch aus:
-1. Doku prüfen → Code-Änderungen in `/docs` spiegeln
-2. Tests laufen lassen → bei Fehlschlag Abbruch
-3. Commit + Push mit User `noah.parschill`
+| Symptom | Likely Cause | Fix |
+|---------|-------------|-----|
+| Bot not responding | Env var missing | Check `.env`, restart: `docker compose restart moodle` |
+| 429 Rate Limit | API quota exceeded | Switch model in `api_client.php` or upgrade Mistral plan |
+| CI pipeline failure | Missing CI variable | Set `MISTRAL_API_KEY` as GitLab CI/CD masked variable |
+| Container crash | Port conflict | Check ports: `netstat -ano \| findstr :<PORT>` |
+| Black sidebar visible | Browser cache | ++ctrl+f5++ hard refresh |
+| Black bar on right edge | Old CSS version | Run `git pull` to get the transform-based fix |

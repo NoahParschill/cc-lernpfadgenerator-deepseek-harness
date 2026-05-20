@@ -1,56 +1,91 @@
-# Contribution Guidelines
+:material-handshake: Contribution Guidelines
+===
 
 ---
 
-## 🛠 Standards
+## :material-code-tags: Code Standards
 
 ### Python (Backend)
-- PEP 8 Konformität
-- Typisierte Funktionsargumente (`module_id: int`)
-- Nur `with get_db_cursor() as cur:` für DB-Zugriffe
+
+-   PEP 8 compliance
+-   Typed function arguments (`module_id: int`)
+-   Database access via `with get_db_cursor() as cur:` only
+-   Use `contextlib.contextmanager` for resource management
 
 ### PHP & Moodle (Frontend)
-- `defined('MOODLE_INTERNAL') || die();` am Anfang jeder Moodle-Datei
-- API-Keys NIE hardcoded – nur via `getenv('MISTRAL_API_KEY')`
-- Chat-History per `session_id` organisieren, nicht flach
+
+-   `defined('MOODLE_INTERNAL') || die();` at the top of every Moodle PHP file
+-   API keys must **never** be hardcoded — use `getenv('MISTRAL_API_KEY')`
+-   Chat history organized by `session_id`, never flat
+-   External API calls through `api_client.php` only
 
 ### JavaScript & UI
-- `marked.js` + `DOMPurify` für sicheres Markdown-Rendering
-- Chat-Nachrichten in `localStorage` via `JSON.stringify`
-- SSE-Verbindung via `EventSource` für Live-Streaming
-- Neues Feature → Doku aktualisieren
+
+-   Markdown rendering via `marked.js` + `DOMPurify` for XSS protection
+-   Chat messages stored in `localStorage` via `JSON.stringify`
+-   SSE streaming via `EventSource` for real-time updates
 
 ---
 
-## 🔄 Git Workflow
+## :material-source-branch: Git Workflow
 
 ```bash
-git checkout -b feature/mein-feature
-# ... Änderungen ...
+# Create a feature branch
+git checkout -b feature/your-feature-name
+
+# Make your changes...
+
+# Stage and commit
 git add .
-git commit -m "kurze beschreibung der änderungen"
-git push origin feature/mein-feature
+git commit -m "feat: short description of the change"
+
+# Push
+git push origin feature/your-feature-name
 ```
 
-### Commit-Nachrichten (ohne Prefix)
-```
-feat: neues feature
-fix: bug fix
-chore: cleanup / tooling
-docs: documentation update
-```
+### Commit Message Convention
 
-### Autocommit-Skill
-Der Skill `gitlab-autocommit` (in `SKILL.md`) führt bei Aufforderung aus:
-1. `/docs` auf Aktualität prüfen
-2. Tests ausführen
-3. Bei Erfolg: commit + push
+| Prefix | Usage |
+|--------|-------|
+| `feat:` | New feature |
+| `fix:` | Bug fix |
+| `chore:` | Cleanup / tooling |
+| `docs:` | Documentation only |
+| `refactor:` | Code restructuring |
+| `test:` | Adding or fixing tests |
+
+!!! important "Documentation Rule"
+
+    **Any code change must be reflected in the documentation.** Before pushing:
+
+    1.  Check if your change affects anything documented in `docs/`
+    2.  Update `CHANGE_LOG.md` with severity (#, type, file, reason)
+    3.  Run the test suite
+    4.  Commit code + docs + changelog together
 
 ---
 
-## 🔐 Secrets
+## :material-key: Secrets Management
 
-- `.env` in `.gitignore` – nie committed
-- `docker-compose.yml` nutzt `${MISTRAL_API_KEY}` als Referenz
-- `api_client.php` liest via `getenv()`
-- CI-Variable `MISTRAL_API_KEY` in GitLab Settings setzen (masked)
+```mermaid
+flowchart LR
+    A[".env<br/><small>.gitignore</small>"] -->|referenced by| B["docker-compose.yml"]
+    B -->|injected as env var| C["Moodle Container"]
+    C -->|reads via getenv()| D["api_client.php"]
+```
+
+-   `.env` is in `.gitignore` — **never** commit it
+-   `docker-compose.yml` references `${MISTRAL_API_KEY}` — never the actual value
+-   `api_client.php` reads via `getenv()` — never hardcoded string
+-   CI: set `MISTRAL_API_KEY` as GitLab CI/CD masked variable
+
+---
+
+## :material-test-tube: Before Submitting
+
+-   [ ] Code follows the standards above
+-   [ ] API keys are **never** hardcoded
+-   [ ] Tests pass: `python -m pytest tests/ -v -k "not TestPHPSyntax"`
+-   [ ] Documentation updated in `docs/`
+-   [ ] `CHANGE_LOG.md` updated with the change
+-   [ ] Commit message follows the convention
