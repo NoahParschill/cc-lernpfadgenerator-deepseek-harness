@@ -296,6 +296,8 @@ class TestExternalAPI:
 
     def test_api_key_exists(self):
         assert API_KEY, "API_KEY ist nicht gesetzt!"
+        # Debug: zeige erste 30 Zeichen des Keys (sicherheitshalber nur prefix)
+        print(f"\n[DEBUG] API_KEY prefix: {API_KEY[:30]}...")
 
     def test_simple_chat(self):
         """Einfacher Chat-Call zur konfigurierten API."""
