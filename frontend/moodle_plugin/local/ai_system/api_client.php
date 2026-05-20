@@ -2,17 +2,17 @@
 // Pfad: frontend/moodle_plugin/local/ai_system/api_client.php
 
 class api_client {
-    private $baseUrl = 'https://api.mistral.ai/v1';
+    private $baseUrl = 'https://api.deepseek.com/v1';
     private $apiKey;
 
     public function __construct() {
-        $this->apiKey = getenv('MISTRAL_API_KEY');
+        $this->apiKey = getenv('DEEPSEEK_API_KEY');
         if (empty($this->apiKey)) {
-            throw new \Exception('MISTRAL_API_KEY environment variable is not set');
+            throw new \Exception('DEEPSEEK_API_KEY environment variable is not set');
         }
     }
 
-    private $modelName = 'mistral-large-latest';
+    private $modelName = 'deepseek-chat';
     private $maxHistory = 10;
     private static $cachedTools = null;
     private static $cachedContext = null;
