@@ -384,7 +384,6 @@ class TestMoodleFrontend:
             pytest.skip(f"Moodle nicht erreichbar unter {MOODLE_URL}")
         assert r.status_code in (403, 404), \
             f"context.md sollte NICHT oeffentlich erreichbar sein (erwartet 403/404), bekam {r.status_code}"
-        assert "SDG Campus" in r.text
 
     def test_sse_endpoint_basic(self):
         """GET /local/ai_system/sse_endpoint.php ohne message -> Fehler-Meldung."""
