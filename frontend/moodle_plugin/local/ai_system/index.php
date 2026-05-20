@@ -106,8 +106,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 @media (orientation: portrait) and (max-width: 768px) {
   .ai-fab { bottom: 20px; right: 20px; }
   .ai-fab-btn { width: 80px; height: 80px; }
-  .ai-fab-btn .robot-face { width: 42px; height: 46px; }
-  .ai-fab-btn .robot-face svg { width: 42px; height: 46px; }
+  .ai-fab-btn .robot-face { width: 62px; height: 66px; }
+  .ai-fab-btn .robot-face svg { width: 62px; height: 66px; }
   .ai-fab-tooltip { bottom: 90px; right: 0; font-size: .8rem; padding: 8px 14px; }
   .ai-pointer { bottom: 105px; right: 20px; }
 }
@@ -116,8 +116,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .ai-fab-btn:active { transform: scale(.94); box-shadow: 0 4px 20px rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.04); }
 .ai-fab-btn .robot-face { position: relative; }
 /* Antenne ist jetzt im SVG, kein CSS-Overlay mehr nötig */
-.ai-fab-btn .robot-face { display: flex; align-items: center; justify-content: center; position: relative; width: 52px; height: 56px; overflow: visible; }
-.ai-fab-btn .robot-face svg { width: 52px; height: 56px; display: block; }
+.ai-fab-btn .robot-face { display: flex; align-items: center; justify-content: center; position: relative; width: 72px; height: 78px; overflow: visible; }
+.ai-fab-btn .robot-face svg { width: 72px; height: 78px; display: block; }
 .ai-fab-btn .robot-face .eye-pupil { animation: pupilGlow 1.8s ease-in-out infinite; transform-origin: center; }
 @keyframes pupilGlow { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 .ai-fab-btn .robot-face .eye-lid { opacity: 0; transition: opacity .06s; }
@@ -287,6 +287,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
   /* FAB: kleiner, nicht im Weg */
   .ai-fab { bottom: 16px; right: 16px; }
   .ai-fab-btn { width: 56px; height: 56px; font-size: 1.4rem; }
+  .ai-fab-btn .robot-face { width: 44px; height: 48px; }
+  .ai-fab-btn .robot-face svg { width: 44px; height: 48px; }
   .ai-fab-tooltip { bottom: 65px; font-size: 0.8rem; padding: 6px 10px; }
 
   /* Nachrichten-Bubbles füllen mehr Breite */
@@ -312,6 +314,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
   .chat-overlay-header { padding: 8px 10px; }
   .chat-overlay-header h2 { font-size: 0.85rem; }
   .ai-fab-btn { width: 48px; height: 48px; font-size: 1.2rem; }
+  .ai-fab-btn .robot-face { width: 38px; height: 42px; }
+  .ai-fab-btn .robot-face svg { width: 38px; height: 42px; }
   .chat-msg .bubble { max-width: 95%; font-size: 0.85rem; }
 }
 </style>
@@ -516,7 +520,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 <div class="ai-fab" id="aiFab" onclick="onFabClick()">
   <button class="ai-fab-btn">
     <div class="robot-face" id="robotFace">
-      <svg viewBox="0 0 44 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 -12 44 70" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- Antenne -->
         <rect x="20" y="-6" width="4" height="16" rx="1" fill="#d3d7dc" stroke="#8a9299" stroke-width=".8"/>
         <circle cx="22" cy="-8" r="5" fill="#b0b6bc" stroke="#8a9299" stroke-width=".8"/>
