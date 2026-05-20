@@ -7,7 +7,7 @@ services:
     container_name: sdg_database
     environment:
       POSTGRES_USER: sdg_user
-      POSTGRES_PASSWORD: sdg_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sdg_password}
       POSTGRES_DB: sdg_campus
     ports:
       - "5432:5432"
@@ -16,6 +16,10 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - ai_system_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   # Dein Python-Backend (FastAPI)
   backend:
@@ -24,18 +28,21 @@ services:
       dockerfile: Dockerfile
     container_name: mcp_backend
     environment:
-      # Wir nutzen 'db' als Hostname, da dies der Dienstname oben ist
-      DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sdg_user}:${POSTGRES_PASSWORD:-sdg_password}@db:5432/sdg_campus
       HOST: 0.0.0.0
       PORT: 5000 
     ports:
-      - "5000:5000" # Mappings auf 5000 korrigiert (passend zur api_client.php)
+      - "5000:5000"
     depends_on:
       - db
     volumes:
       - ./backend/src:/app/src
     networks:
       - ai_system_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   # MariaDB für Moodle
   mariadb:
@@ -43,26 +50,30 @@ services:
     container_name: moodle_db
     environment:
       - MARIADB_USER=moodleuser
-      - MARIADB_PASSWORD=moodlepassword
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD:-moodlepassword}
       - MARIADB_DATABASE=moodle
-      - MARIADB_ROOT_PASSWORD=rootpassword
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:-rootpassword}
     volumes:
       - 'mariadb_data:/var/lib/mysql'
     networks:
       - ai_system_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   # Moodle App
   moodle:
     build: .
     container_name: moodle_app
     ports:
-      - '8080:80'
+      - '0.0.0.0:8080:80'  # Extern erreichbar für Handy-Test im LAN
     depends_on:
       - mariadb
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      MISTRAL_API_KEY: 6a0dd20f1c5df15e4084bed5:91i0j/QhLWTSfbHmg46W5nTpfJixJloGhtNc8T1rHUg=
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
     volumes:
       - 'moodle_data:/var/www/moodledata'
       - 'moodle_html:/var/www/html'
@@ -70,8 +81,11 @@ services:
       - ./frontend/moodle_plugin/local/ai_system:/var/www/html/local/ai_system
     networks:
       - ai_system_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
-# Explizite Definition des Netzwerks für alle Dienste
 networks:
   ai_system_net:
     driver: bridge

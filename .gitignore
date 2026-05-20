@@ -61,4 +61,10 @@ Thumbs.db
 # API Keys
 .env
 *.env
+
+# Python Cache
 __pycache__/
+.pytest_cache/
+
+# MkDocs Build
+site/

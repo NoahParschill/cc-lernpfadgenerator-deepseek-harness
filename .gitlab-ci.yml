@@ -15,13 +15,15 @@ file-check:
     - pip install pytest
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
 
-mistral-api-check:
+external-api-check:
   stage: test
   script:
     - pip install pytest requests
-    - python -m pytest tests/test_connections.py::TestMistralAPI -v --tb=short
+    - python -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short
   variables:
-    MISTRAL_API_KEY: $MISTRAL_API_KEY
+    API_KEY: ***
+    API_BASE_URL: https://api.deepseek.com/v1
+    API_MODEL: deepseek-chat
 
 docker-integration:
   stage: test
@@ -42,7 +44,7 @@ docker-integration:
     BACKEND_URL: http://localhost:5000
     MOODLE_URL: http://localhost:8080
     DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
-    MISTRAL_API_KEY: $MISTRAL_API_KEY
+    API_KEY: ***
 
 pages:
   stage: deploy

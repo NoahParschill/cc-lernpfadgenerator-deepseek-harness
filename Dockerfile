@@ -17,4 +17,5 @@ RUN curl -L https://download.moodle.org/download.php/direct/stable403/moodle-lat
 # 4. Daten-Ordner anlegen und Rechte für den Apache-Webserver setzen
 RUN mkdir /var/www/moodledata \
     && chown -R www-data:www-data /var/www/html /var/www/moodledata \
-    && chmod -R 777 /var/www/moodledata
+    && chmod -R 755 /var/www/html \
+    && chmod -R 770 /var/www/moodledata

@@ -3,6 +3,13 @@
 require_once('api_client.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
+    // CSRF-Schutz via Moodle sesskey
+    $sesskey = $_POST['sesskey'] ?? '';
+    if (!confirm_sesskey($sesskey)) {
+        http_response_code(403);
+        echo json_encode(['reply' => 'Fehler: Ungültige Session. Bitte Seite neu laden.']);
+        exit;
+    }
     $userMessage = trim($_POST['message']);
     if (mb_strlen($userMessage) > 4000) {
         http_response_code(400);
@@ -240,6 +247,72 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
   .section-title { font-size: 2rem; }
   .sdg-card { width: 100%; height: 220px; }
   .sdg-card.tall { height: 460px; }
+}
+
+/* ─── Mobile: Smartphones (320px–768px) ─── */
+@media (max-width:768px) {
+  .navbar { height: 56px; padding: 0 12px; }
+  .navbar .logo { height: 28px; }
+  .navbar .nav-links { gap: 12px; }
+  .navbar .nav-links a { font-size: 0.8rem; }
+  .hero { height: 280px; }
+  .hero h1 { font-size: 1.6rem; margin: 0 0 20px 12px; }
+  .section { padding: 20px 12px; }
+  .section-title { font-size: 1.5rem; }
+  .section-sub { font-size: 0.9rem; max-width: 100%; }
+  .welcome-grid { flex-direction: column; gap: 20px; }
+  .welcome-grid h2 { min-width: auto; font-size: 1.3rem; }
+  .welcome-grid p { max-width: 100%; }
+  .sdg-card { width: 100%; height: 200px; }
+  .sdg-card.tall { height: 400px; }
+  .sdg-card .icon { width: 50px; height: 50px; bottom: 10px; left: 10px; }
+  .sdg-card .label { font-size: 0.8rem; left: 70px; }
+  .course-type-box { width: 100%; max-width: 400px; height: auto; min-height: 180px; }
+  .challenge-card { width: 100%; max-width: 400px; }
+  .partner-row { gap: 16px; }
+  .partner-row img { max-height: 40px; }
+
+  /* Chat-Overlay: fullscreen auf Mobil */
+  .chat-overlay { width: 100vw; max-width: none; min-width: 0; }
+  .chat-overlay-header { padding: 10px 14px; }
+  .chat-overlay-header h2 { font-size: 0.95rem; }
+  .chat-overlay-body { padding: 10px 12px; }
+  .chat-overlay-input { padding: 8px 10px 12px; }
+  .chat-overlay-input input { font-size: 1rem; padding: 12px 16px; /* größere Touch-Fläche */ }
+  .chat-overlay-input button { width: 44px; height: 44px; /* größere Touch-Fläche */ }
+
+  /* Chat-Sidebar full-width overlay auf Mobil */
+  .chat-sidebar.open { width: 100vw; }
+
+  /* FAB: kleiner, nicht im Weg */
+  .ai-fab { bottom: 16px; right: 16px; }
+  .ai-fab-btn { width: 56px; height: 56px; font-size: 1.4rem; }
+  .ai-fab-tooltip { bottom: 65px; font-size: 0.8rem; padding: 6px 10px; }
+
+  /* Nachrichten-Bubbles füllen mehr Breite */
+  .chat-msg .bubble { max-width: 92%; font-size: 0.9rem; padding: 10px 12px; }
+  .chat-msg.bot .bubble h1 { font-size: 1.1rem; }
+  .chat-msg.bot .bubble h2 { font-size: 1rem; }
+  .chat-msg.bot .bubble pre { font-size: 0.75rem; padding: 10px; }
+  .chat-msg.bot .bubble table { font-size: 0.75rem; }
+  .chat-msg.bot .bubble th, .chat-msg.bot .bubble td { padding: 4px 6px; }
+}
+
+/* ─── Extra-Small: 320px–480px (ältere iPhones) ─── */
+@media (max-width:480px) {
+  .navbar { height: 48px; }
+  .navbar .logo { height: 22px; }
+  .navbar .nav-links { gap: 8px; }
+  .navbar .nav-links a { font-size: 0.7rem; }
+  .hero { height: 200px; }
+  .hero h1 { font-size: 1.3rem; margin: 0 0 12px 10px; }
+  .section-title { font-size: 1.25rem; }
+  .sdg-card { height: 160px; }
+  .sdg-card.tall { height: 340px; }
+  .chat-overlay-header { padding: 8px 10px; }
+  .chat-overlay-header h2 { font-size: 0.85rem; }
+  .ai-fab-btn { width: 48px; height: 48px; font-size: 1.2rem; }
+  .chat-msg .bubble { max-width: 95%; font-size: 0.85rem; }
 }
 </style>
 </head>
