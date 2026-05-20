@@ -21,7 +21,7 @@ external-api-check:
     - pip install pytest requests
     - python -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short
   variables:
-    API_KEY: $DEEPSEEK_API_KEY
+    API_KEY: ***
     API_BASE_URL: https://api.deepseek.com/v1
     API_MODEL: deepseek-chat
 
@@ -44,7 +44,7 @@ docker-integration:
     BACKEND_URL: http://localhost:5000
     MOODLE_URL: http://localhost:8080
     DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
-    API_KEY: $API_KEY
+    API_KEY: ***
 
 pages:
   stage: deploy
