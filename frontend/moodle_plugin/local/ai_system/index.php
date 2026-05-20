@@ -577,7 +577,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
       <div class="chat-overlay-input">
         <input type="text" id="userInput" placeholder="Stelle eine Frage zum Studium..." autocomplete="off">
         <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
-        <button id="pdfDownloadBtn" onclick="downloadPlanPdf()" title="Lernplan als PDF" style="display:none;"><i class="fa fa-file-pdf"></i></button>
       </div>
     </div>
   </div>
@@ -832,7 +831,8 @@ function downloadPlanPdf() {
 function showPdfButton(certId, completedIds) {
   currentCertId = certId;
   currentCompletedIds = completedIds || [];
-  document.getElementById('pdfDownloadBtn').style.display = '';
+  var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+  if (lastBot) renderPdfButtonInChat(lastBot, certId);
 }
 
 // ─── Clickable Chat Options ───
@@ -901,7 +901,7 @@ addBotMsg = function(text) {
   }
   // PDF-Button anzeigen bei Tool-Ergebnis-Hinweisen
   if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || 
-      text.indexOf('pdfDownloadBtn') > -1 || text.indexOf('Lernplan erstellt') > -1) {
+      text.indexOf('Lernplan erstellt') > -1) {
     if (!currentCertId) currentCertId = 1;
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot) renderPdfButtonInChat(lastBot, currentCertId);
