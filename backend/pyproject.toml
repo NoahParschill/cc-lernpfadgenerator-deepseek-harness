@@ -1,13 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
 [project]
 name = "mcp-sdg-campus"
 version = "0.1.0"
 description = "MCP Backend for SDG Campus"
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi",
-    "slowapi",
-    "mcp",
-    "psycopg[binary,pool]",
-    "pydantic",
-    "python-dotenv"
+    "fastapi>=0.110.0,<1.0",
+    "slowapi>=0.1.9,<1.0",
+    "psycopg[binary,pool]>=3.2.0,<4.0",
+    "pydantic>=2.0,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "uvicorn[standard]>=0.29.0,<1.0"
 ]

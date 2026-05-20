@@ -7,7 +7,7 @@ php-lint:
   stage: lint
   script:
     - echo "=== PHP Lint ==="
-    - Get-ChildItem frontend -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+    - find frontend -name '*.php' -exec php -l {} \;
 
 file-check:
   stage: lint
@@ -30,7 +30,7 @@ docker-integration:
     - echo "=== Docker Compose starten ==="
     - docker-compose -f docker-compose.yml up -d --build
     - echo "=== Warten auf Services ==="
-    - Start-Sleep -Seconds 20
+    - sleep 20
     - docker ps --format "table {{.Names}}\t{{.Status}}"
     - pip install -r tests/requirements.txt
     - python -m pytest tests/test_connections.py::TestBackend -v --tb=short

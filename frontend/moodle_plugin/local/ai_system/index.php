@@ -687,7 +687,7 @@ function addBotMsg(text) {
 function addUserMsg(text) {
   var div = document.createElement('div');
   div.className = 'chat-msg user';
-  div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+text.replace(/\n/g,'<br>')+'</div>';
+  div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+DOMPurify.sanitize(text.replace(/\n/g,'<br>'))+'</div>';
   chatBox.appendChild(div);
 }
 

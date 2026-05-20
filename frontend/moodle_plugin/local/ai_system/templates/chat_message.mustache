@@ -3,8 +3,8 @@
          style="width: 40px; height: 40px; background-color: {{#isuser}}#6c757d{{/isuser}}{{^isuser}}#003f74{{/isuser}}; flex-shrink: 0;">
         <i class="fa {{#isuser}}fa-user{{/isuser}}{{^isuser}}fa-robot{{/isuser}}"></i>
     </div>
-    <div class="p-3 border rounded shadow-sm" 
-         style="max-width: 85%; background-color: {{#isuser}}#e2e3e5{{/isuser}}{{^isuser}}#ffffff{{/isuser}};">
-        {{{content}}}
+    <div class="p-3 border rounded shadow-sm chat-message-content" 
+         style="max-width: 85%; background-color: {{#isuser}}#e2e3e5{{/isuser}}{{^isuser}}#ffffff{{/isuser}}; white-space: pre-wrap;">
+        {{content}}
     </div>
 </div>

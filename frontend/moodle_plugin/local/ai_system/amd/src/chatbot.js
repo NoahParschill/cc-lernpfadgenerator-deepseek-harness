@@ -6,10 +6,14 @@ define(['jquery', 'core/ajax', 'core/templates', 'core/notification'], function(
             var sendBtn = $('#ai-chat-send');
             var loadingIndicator = $('#ai-loading-indicator');
 
+            var escapeHtml = function(str) {
+                return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            };
+
             var appendMessage = function(role, content) {
                 var isUser = (role === 'user');
-                // Ersetzt Zeilenumbrüche für die HTML-Anzeige
-                var formattedContent = content.replace(/\n/g, '<br>');
+                // HTML escapen, dann Zeilenumbrüche als <br> für Anzeige
+                var formattedContent = escapeHtml(content).replace(/\n/g, '<br>');
 
                 Templates.render('local_ai_system/chat_message', {
                     role: role,
@@ -76,7 +80,7 @@ define(['jquery', 'core/ajax', 'core/templates', 'core/notification'], function(
 
                             // Aktualisiere die Nachricht schrittweise
                             if (messageElement) {
-                                var formattedContent = assistantMessage.replace(/\n/g, '<br>');
+                                var formattedContent = escapeHtml(assistantMessage).replace(/\n/g, '<br>');
                                 messageElement.find('.chat-message-content').html(formattedContent);
                                 container.scrollTop(container[0].scrollHeight);
                             }

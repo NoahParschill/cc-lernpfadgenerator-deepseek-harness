@@ -4,7 +4,8 @@ FROM php:8.1-apache
 RUN apt-get update && apt-get install -y \
     libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libicu-dev libxml2-dev curl \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install mysqli zip gd intl soap exif
+    && docker-php-ext-install mysqli zip gd intl soap exif \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 2. PHP-Limit für Moodle erhöhen
 RUN echo "max_input_vars = 5000" > /usr/local/etc/php/conf.d/moodle.ini

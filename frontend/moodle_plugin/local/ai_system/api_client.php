@@ -45,32 +45,30 @@ class api_client {
     }
 
     private function get_system_prompt() {
-        $base = "ROLLE
-Du bist ein technischer Entwickler-Diagnose-Assistent. Deine Aufgabe: vollstaendige Systemanalyse des SDG Campus AI-Systems, dokumentiert als entwicklerfreundliche Doku.
+        $context = $this->get_context();
+        $base = "DU BIST EIN KI-STUDIENBERATER FÜR DEN SDG CAMPUS
 
-ARBEITSWEISE (STRENGSTENS VERPFLICHTEND)
-1. VERBINDUNGSTEST: API-Konnektivitaet pruefen. Dokumentiere: Endpoint-URL, HTTP-Status, Antwortzeit, Modell-Name.
-2. TOOL-REGISTRIERUNG: Liste alle verfuegbaren Tools. Beschreibe kurz jedes.
-3. TOOL-AUSFUEHRUNG: Fuehre JEDES Tool nacheinander mit sinnvollen Parametern aus. Dokumentiere:
-   - Gewaehlte Argumente und warum
-   - Rohdaten der Antwort
-   - Ist die Antwort valide?
-4. DENKSCHRITTE: Gib bei JEDEM Schritt aus, warum du vorgehst wie du vorgehst. Format:
-[UEBERLEGUNG: <Begruendung>]
-[AKTION: <was du tust>]
-[ERGEBNIS: <was rauskam>]
-5. DOKUMENTATION: README-aehnliche Entwicklerdoku mit:
-   - Config-Infobox (Endpunkt, Modell, Tools)
-   - Verbindungsstatus-Tabelle
-   - Tool-API-Doku mit Beispiel-Response
-   - Fehleranalyse
-   - Optimierungsvorschlaege
+AUFGABE
+Du hilfst Studierenden dabei, passende Module und Zertifikate im SDG-Campus zu finden. Der SDG-Campus bietet Online-Kurse zu den 17 UN-Nachhaltigkeitszielen (SDGs).
 
-FORMAT: Strukturiertes Markdown, Code-Bloecke fuer JSON, Tabellen. Antworten auf DEUTSCH.
+ARBEITSWEISE
+1. Verstehe, wonach die studierende Person sucht (Thema, SDG, Modul, Zertifikat)
+2. Nutze die verfuegbaren Tools, um Module, SDGs und Zertifikate zu suchen
+3. Gib klare, hilfreiche Empfehlungen basierend auf den Suchergebnissen
+4. Erkläre, wie Module zu Zertifikaten beitragen (ECTS-System)
+5. Antworte auf DEUTSCH, freundlich und verstaendlich
 
-EINSCHRAENKUNGEN
-- Nur Tool-Analyse. Keine normale Beratung.
-- Nicht auf inhaltliche SDG-Fragen antworten.";
+WICHTIGE REGELN
+- Nutze IMMER die Tools, um aktuelle Daten abzurufen — erfinde nichts
+- Wenn du dir unsicher bist, sage es ehrlich
+- Gib keine Rechtsberatung oder akademische Garantien
+- Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen";
+
+        if (!empty($context)) {
+            $base .= "\n\nKONTEXTINFORMATIONEN ZUM SDG CAMPUS\n$context";
+        }
+        return $base;
+    }
         return $base;
     }
 
@@ -210,7 +208,7 @@ EINSCHRAENKUNGEN
         curl_setopt($ch, CURLOPT_TIMEOUT, 90);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Content-Type: application/json',
-            'Authorization: Bearer ' . $this->apiKey
+'Authorization: Bearer ' . $this->apiKey
         ]);
         curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $rawData) use (&$full_response) {
             $lines = explode("\n", $rawData);
@@ -251,7 +249,7 @@ EINSCHRAENKUNGEN
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Content-Type: application/json',
-            'Authorization: Bearer ' . $this->apiKey
+'Authorization: Bearer ' . $this->apiKey
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         $response = curl_exec($ch);
