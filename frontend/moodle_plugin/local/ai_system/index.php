@@ -804,6 +804,11 @@ function sendMessage() {
           var o = fullResponse.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
           if (o) renderOptions(o[1], botDiv);
         }
+        // PDF-Button anzeigen wenn Tool-Ergebnis erkannt
+        if (fullResponse.indexOf('Lernplan erstellt') > -1 || fullResponse.indexOf('PDF-Button') > -1) {
+          if (!currentCertId) currentCertId = 1;
+          document.getElementById('pdfDownloadBtn').style.display = '';
+        }
         chatBox.scrollTop=chatBox.scrollHeight;
       }
     } catch(e) { console.error('SSE err',e); }
@@ -855,6 +860,13 @@ function renderOptions(optText, parentEl) {
 }
 
 function clickOption(action, label) {
+  // generate_plan_pdf direkt ausführen statt in den Chat zu schicken
+  if (action.indexOf('generate_plan_pdf') > -1) {
+    var m = action.match(/cert_id["\s:=]+(\d+)/i);
+    if (m) { currentCertId = parseInt(m[1]); currentCompletedIds = []; }
+    downloadPlanPdf();
+    return;
+  }
   userInput.value = label || action;
   sendMessage();
 }
