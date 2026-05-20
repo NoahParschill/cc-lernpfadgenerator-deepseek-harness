@@ -816,14 +816,16 @@ function showPdfButton(certId, completedIds) {
 // Nachrichten auf Zertifikats-Referenzen scannen (nach jedem neuen Bot-Text)
 var origAddBotMsg = addBotMsg;
 addBotMsg = function(text) {
-  // Zertifikats-ID aus Tool-Ergebnis oder Antwort extrahieren
-  var m = text.match(/Zertifikat.*?ID\s*[:#]?\s*(\d+)|cert_id[=:]\s*(\d+)|\[CERT:(\d+)\]/i);
+  // Zertifikats-ID aus Antwort extrahieren: "Zertifikat 1", "Zertifikat-ID: 1", "(Zertifikat 1)", etc.
+  var m = text.match(/Zertifikat.*?ID\s*[:#]?\s*(\d+)|cert_id[=:]\s*(\d+)|\[CERT:(\d+)\]|Zertifikat\D*?(\d+)/i);
   if (m) {
-    var id = parseInt(m[1] || m[2] || m[3]);
+    var id = parseInt(m[1] || m[2] || m[3] || m[4]);
     if (id > 0) showPdfButton(id, []);
   }
-  // PDF-Download-Button anzeigen bei Tool-Ergebnis
-  if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || text.indexOf('pdfDownloadBtn') > -1) {
+  // PDF-Button anzeigen bei Tool-Ergebnis-Hinweisen
+  if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || 
+      text.indexOf('pdfDownloadBtn') > -1 || text.indexOf('Lernplan erstellt') > -1) {
+    if (!currentCertId) currentCertId = 1; // Default-Zertifikat annehmen
     document.getElementById('pdfDownloadBtn').style.display = '';
   }
   // Wenn die KI einen PDF-Download empfiehlt, Button zeigen
