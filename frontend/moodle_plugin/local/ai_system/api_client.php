@@ -214,48 +214,20 @@ PROMPT;
             $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
         }
 
-        // Jetzt: Content per SSE streamen
-        $data['stream'] = true;
-        $full_response = "";
-
-        $ch = curl_init($this->baseUrl . '/chat/completions');
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, false);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-        curl_setopt($ch, CURLOPT_TIMEOUT, 90);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'Content-Type: application/json',
-            'Authorization: Bearer ' . $this->apiKey
-        ]);
-        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $rawData) use (&$full_response, $content) {
-            // Wenn bereits finaler Content aus [TOOL_CALLS]-Loop existiert, direkt ausgeben
-            if (!empty($content)) {
-                echo "data: " . json_encode(["content" => $content]) . "\n\n";
-                echo "data: [DONE]\n\n";
-                return 0; // curl nicht weiter ausführen
-            }
-            $lines = explode("\n", $rawData);
-            foreach ($lines as $line) {
-                $line = trim($line);
-                if (strpos($line, 'data: ') === 0) {
-                    $payload = substr($line, 6);
-                    if ($payload === '[DONE]') {
-                        echo "data: [DONE]\n\n";
-                    } else {
-                        $json = json_decode($payload, true);
-                        $chunk = $json['choices'][0]['delta']['content'] ?? "";
-                        $full_response .= $chunk;
-                        echo "data: " . json_encode(["content" => $chunk]) . "\n\n";
-                    }
-                }
-            }
+        // Content als SSE-Events streamen
+        $full_response = $content;
+        $sent = "";
+        $words = preg_split('/(?<=\s)/u', $content);
+        foreach ($words as $word) {
+            $sent .= $word;
+            echo "data: " . json_encode(["content" => $word]) . "\n\n";
             if (ob_get_level()) ob_flush();
             flush();
-            return strlen($rawData);
-        });
-
-        curl_exec($ch);
-        curl_close($ch);
+            usleep(20000); // 20ms zwischen Wörtern = flüssiges Lese-Tempo
+        }
+        echo "data: [DONE]\n\n";
+        if (ob_get_level()) ob_flush();
+        flush();
 
         if (!empty($full_response)) {
             $this->add_to_history($session_id, 'assistant', $full_response);
