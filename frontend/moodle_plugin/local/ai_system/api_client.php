@@ -155,7 +155,7 @@ PROMPT;
             foreach ($matches[0] as $i => $fullMatch) {
                 $funcName = $matches[1][$i];
                 $jsonArgs = trim($matches[2][$i]);
-                $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
+                $args = !empty($jsonArgs) ? json_decode("{" . $jsonArgs . "}", true) ?? [] : [];
                 $toolResult = $this->call_python_backend($funcName, $args);
                 $toolJson = json_encode($toolResult);
                 // Zu grosse Tool-Ergebnisse kürzen (PDF-Base64 etc.)
