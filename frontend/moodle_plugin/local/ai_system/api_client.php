@@ -141,6 +141,21 @@ PROMPT;
         $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
         $messages = array_merge($messages, $history);
 
+        // Vorverarbeitung: bei Anfragen nach Lernplan/PDF Tool direkt ausführen
+        $lowerMsg = mb_strtolower($message);
+        if (preg_match('/(lernplan|lernpfad|pdf).*?(zertifikat|cert|zert|campus)/i', $lowerMsg) ||
+            preg_match('/(zertifikat|cert).*?(lernplan|lernpfad|pdf|erstell)/i', $lowerMsg)) {
+            preg_match('/\d+/', $message, $idMatch);
+            $certId = $idMatch ? intval($idMatch[0]) : 1;
+            $toolResult = $this->call_python_backend("generate_plan_pdf", ["cert_id" => $certId]);
+            $toolJson = json_encode($toolResult);
+            if (strlen($toolJson) > 2000) {
+                $toolJson = json_encode(["message" => $toolResult["message"] ?? "", "download_url" => $toolResult["download_url"] ?? ""]);
+            }
+            // Tool-Ergebnis als User-Nachricht einfügen (damit die KI es schön formatiert)
+            $messages[] = ["role" => "user", "content" => "Ein PDF-Lernplan für Zertifikat $certId wurde bereits erstellt. Daten:\n$toolJson\nBitte bestätige dem User dass der Lernplan fertig ist."];
+        }
+
         $data = [
             "model" => $this->modelName, "messages" => $messages,
             "temperature" => 0.0
