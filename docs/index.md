@@ -67,35 +67,35 @@ Welcome to the official documentation of the **AI-powered Learning Path Generato
 
 -   :material-chat-processing: **Real-Time AI Counseling**
 
-    Interactive chatbot as your personal digital study advisor — answers based on **real database facts**, not hallucinations.
+    Interactive chatbot powered by **Mistral Small 4 (119B)** via **KI:connect.nrw** (RWTH Aachen). Answers based on real database facts.
 
--   :material-brain: **Mistral Large Tool Calling**
+-   :material-brain: **Tool Calling**
 
-    The AI controls local Python database functions via structured JSON payloads. Every answer is grounded in actual data.
+    The AI controls 9 local Python database functions via structured JSON tool calls. Every answer is grounded in actual data.
 
 -   :material-lightning-bolt: **Live SSE Streaming**
 
-    Responses stream via Server-Sent Events in real-time — rendered with `marked.js` and sanitized with `DOMPurify`.
+    Responses stream via Server-Sent Events — rendered with `marked.js` and sanitized with `DOMPurify`.
 
 -   :material-magnify: **Trigram Fuzzy Search**
 
-    PostgreSQL `pg_trgm` extension finds modules even with typos and partial matches.
+    PostgreSQL `pg_trgm` GIN index finds modules even with typos.
 
 -   :material-certificate: **Certificate Tracking**
 
-    Automatic calculation of accumulated and missing ECTS toward the Certificate of Basic Studies.
+    Automatic ECTS progress calculation toward the Certificate of Basic Studies.
 
--   :material-security: **API Key Security**
+-   :robot: **Animated Bender-Style FAB**
 
-    Keys loaded from `.env` via `getenv()` — never hardcoded, never in version control.
-
--   :material-view-carousel: **Rich Chat UI**
-
-    Floating AI button, slide-in overlay, chat history sidebar, animated pointer, auto-scroll, Markdown rendering.
+    SVG robot face with wobbling antenna, blinking LED eyes, talking mouth animation. Orange "Hey, klick mich!" pointer on first visit.
 
 -   :material-responsive: **Fully Responsive**
 
-    Adapts from 60vw desktop to full-width mobile — works on any screen size.
+    Desktop: slide-in from right. Mobile portrait: slide-up from bottom. Adapts to all screen sizes.
+
+-   :material-security: **Security Hardened**
+
+    CORS, rate-limiting, security headers, CSRF protection, `.htaccess` access control, credential isolation.
 
 </div>
 
@@ -104,17 +104,11 @@ Welcome to the official documentation of the **AI-powered Learning Path Generato
 ## :material-docker: Quick Start
 
 ```bash
-# 1. Clone the repository
 git clone https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator.git
 cd cc-lernpfadgenerator
-
-# 2. Create .env with your Mistral API key
 cp .env.example .env
-
-# 3. Build and start
+# Edit .env → set MISTRAL_API_KEY (KIconnect format: username:password)
 docker compose up -d --build
-
-# 4. Verify
 curl http://localhost:5000/health
 # => {"status":"healthy","database":"connected"}
 ```
@@ -128,7 +122,7 @@ curl http://localhost:5000/health
 ```mermaid
 flowchart LR
     A["🧑‍🎓 Moodle UI"] -->|SSE| B["🐘 PHP Frontend"]
-    B -->|Prompt + Tools| C["🤖 Mistral AI"]
+    B -->|Prompt + Tools| C["🤖 KIconnect API"]
     C -->|Tool Call| B
     B -->|POST /execute| D["🐍 FastAPI Backend"]
     D -->|SQL| E[("🗄️ PostgreSQL")]
@@ -141,5 +135,5 @@ flowchart LR
 
     - **Developer:** Anna Ginter
     - **Funding:** Stiftung Innovation in der Hochschullehre
-    - **Tech Stack:** PHP 8.1, Python 3.11, FastAPI, PostgreSQL 15, Mistral Large
+    - **Tech Stack:** PHP 8.1, Python 3.11, FastAPI, PostgreSQL 15, KIconnect / Mistral Small 4
     - **Deployment:** Docker Compose, GitLab CI/CD, GitLab Pages (docs only)

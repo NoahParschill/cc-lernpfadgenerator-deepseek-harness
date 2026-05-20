@@ -8,7 +8,7 @@
 |-------------|---------|-------|
 | Docker | 20.10+ | [Get Docker](https://docs.docker.com/get-docker/) |
 | Docker Compose | 2.0+ | Included with Docker Desktop |
-| Mistral API Key | — | [Get one here](https://console.mistral.ai/) |
+| KIconnect API Key | — | [KIconnect Portal](https://chat.kiconnect.nrw/app) → API Key Management |
 
 ---
 
@@ -27,15 +27,19 @@ cd cc-lernpfadgenerator
 cp .env.example .env
 ```
 
-Edit `.env` and add your Mistral API key:
+Edit `.env` and add your KIconnect API key:
 
 ```ini
-MISTRAL_API_KEY=your_key_here
+MISTRAL_API_KEY=your_username:your_password
 ```
 
 !!! warning "Security"
 
     `.env` is in `.gitignore` — it will **never** be committed to version control.
+
+!!! info "KIconnect Key Format"
+
+    KIconnect API keys use a `username:password` format. Both parts are sent via `Authorization: Bearer <username>:<password>`.
 
 ### 3. Build & Start Containers
 
@@ -65,7 +69,12 @@ curl http://localhost:5000/health
 curl -X POST http://localhost:5000/execute \
   -H "Content-Type: application/json" \
   -d '{"function":"search_modules","arguments":{"query":"Wasser"}}'
-# => {"status":"success","data":[...]}
+
+# Test KIconnect API directly
+curl -X POST https://chat.kiconnect.nrw/api/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -d '{"model":"mistral-small-4-119b-2603","messages":[{"role":"user","content":"Hallo"}]}'
 ```
 
 ---
@@ -94,29 +103,19 @@ docker-compose.yml
 
 !!! tip "Live Code Editing"
 
-    The plugin lives at `./frontend/moodle_plugin/local/ai_system/` and is mounted as a Docker volume into Moodle. PHP changes take effect immediately — no rebuild needed. For a fresh Moodle cache, run:
-
-    ```bash
-    docker compose restart moodle
-    ```
+    The plugin lives at `./frontend/moodle_plugin/local/ai_system/` and is mounted as a Docker volume into Moodle. PHP changes take effect immediately — no rebuild needed.
 
 ---
 
 ## :material-test-tube: Running Tests
 
 ```bash
-# Install test dependencies
 pip install -r tests/requirements.txt
-
-# Set environment variables
-$env:MISTRAL_API_KEY="your-key-here"
+$env:MISTRAL_API_KEY="your-username:your-password"
 $env:BACKEND_URL="http://localhost:5000"
 
-# Run all tests (skipping PHP lint without PHP CLI)
+# Run all tests
 python -m pytest tests/ -v -k "not TestPHPSyntax and not TestMoodleFrontend"
-
-# Run file system tests only (no Docker needed)
-python -m pytest tests/ -k TestFileSystem -v
 ```
 
 ---
@@ -127,6 +126,5 @@ python -m pytest tests/ -k TestFileSystem -v
 |---------|-------|
 | Container won't start | `docker compose logs` — port conflict? Missing `.env`? |
 | Backend unhealthy | `docker compose logs mcp_backend` — DB connection issues? |
-| Chatbot not responding | `docker compose logs moodle_app \| grep "Mistral API"` |
-| 429 Rate Limit | Check your Mistral API plan or switch models in `api_client.php` |
-| CI pipeline fails | Make sure `MISTRAL_API_KEY` is set as a GitLab CI/CD masked variable |
+| Chatbot not responding | `docker compose logs moodle_app \| grep -i error` |
+| CI pipeline fails | Make sure `API_KEY` is set as GitLab CI/CD variable |

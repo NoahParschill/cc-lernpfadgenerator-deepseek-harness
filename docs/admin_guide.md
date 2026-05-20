@@ -18,7 +18,38 @@ Moodle Plugin Administration, Database Management & Troubleshooting.
 | Situation | Action |
 |-----------|--------|
 | UI changes not visible | Moodle: Website Administration → Development → Purge all caches |
-| PHP file changes | `docker compose restart moodle` (volume is live, but cache needs clearing) |
+| PHP file changes | `docker compose restart moodle` |
+
+---
+
+## :material-key: API Configuration
+
+### KIconnect Endpoint
+
+The chatbot uses **KIconnect** (RWTH Aachen) as its AI provider:
+
+| Setting | Value |
+|---------|-------|
+| Endpoint | `https://chat.kiconnect.nrw/api/v1` |
+| Model | `mistral-small-4-119b-2603` |
+| Header | `Authorization: Bearer <api-key>` |
+| Key Format | `username:password` (from KIconnect Portal) |
+
+Configured in `api_client.php`:
+
+```php
+private $baseUrl = 'https://chat.kiconnect.nrw/api/v1';
+private $modelName = 'mistral-small-4-119b-2603';
+```
+
+The key is loaded from the environment variable `MISTRAL_API_KEY` via `getenv()`.
+
+### CI/CD Variable
+
+For GitLab CI pipelines, set the variable `API_KEY` in:
+**Settings → CI/CD → Variables**
+
+The variable is **not** masked (due to `:` character), so use a dedicated key with limited permissions.
 
 ---
 
@@ -76,8 +107,8 @@ GROUP BY c.required_ects;
 ### Chatbot Not Responding
 
 ```bash
-# Check Mistral API errors
-docker compose logs moodle_app | grep "Mistral API"
+# Check API errors
+docker compose logs moodle_app | grep -i error
 
 # Check backend
 docker compose logs mcp_backend
@@ -85,27 +116,23 @@ docker compose logs mcp_backend
 
 **Common causes:**
 
--   **429 Rate Limit** — upgrade Mistral API plan or switch model in `api_client.php`
+-   **API key missing** — verify `MISTRAL_API_KEY` in `.env` or Windows env vars
 -   **Backend down** — `docker compose up -d --build mcp_backend`
--   **Missing API key** — verify `MISTRAL_API_KEY` is set in `.env`
+-   **KIconnect unreachable** — check network / firewall
+-   **Windows env var override** — Docker reads Process env before `.env`. Remove stale `MISTRAL_API_KEY` from system vars
 
-### Black Bar / Sidebar Visual Issues
+### Chat UI Issues
 
 ```bash
 # Hard refresh browser
 # Ctrl+F5 on Windows, Cmd+Shift+R on Mac
 ```
 
-If that doesn't help:
-
-```bash
-docker compose restart moodle
-```
-
 ### CI/CD Pipeline Failures
 
 | Issue | Solution |
 |-------|----------|
-| `MISTRAL_API_KEY` missing | Set as GitLab CI/CD masked variable |
+| `API_KEY` missing | Set as GitLab CI/CD variable |
 | No available runner | Check Settings → CI/CD → Runners in GitLab |
-| Shell executor errors | Ensure PowerShell syntax (not bash) on Windows runner |
+| Shell executor errors | Ensure PowerShell syntax on Windows runner |
+| External API test fails | Verify `API_KEY` variable contains valid KIconnect key |
