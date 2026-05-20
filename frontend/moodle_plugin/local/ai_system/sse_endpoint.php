@@ -55,6 +55,7 @@ if ($session_id !== '') {
 }
 
 // Session lock released BEFORE streaming
+set_time_limit(120);  // Max 2 min für Streaming
 session_write_close();
 
 $client = new api_client();

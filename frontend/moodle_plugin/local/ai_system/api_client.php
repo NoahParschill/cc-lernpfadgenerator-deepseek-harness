@@ -119,6 +119,7 @@ EINSCHRÄNKUNGEN
     public function send_to_ai($message, $session_id = 'default') {
         $this->init_session($session_id);
         $this->add_to_history($session_id, 'user', $message);
+        session_write_close();  // Release session lock before API call
         $history = $this->get_history($session_id);
 
         $messages = [["role" => "system", "content" => $this->get_system_prompt()]];

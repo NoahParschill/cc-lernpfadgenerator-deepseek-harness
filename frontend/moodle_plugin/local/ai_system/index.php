@@ -3,6 +3,13 @@
 require_once('api_client.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
+    // CSRF-Schutz via Moodle sesskey
+    $sesskey = $_POST['sesskey'] ?? '';
+    if (!confirm_sesskey($sesskey)) {
+        http_response_code(403);
+        echo json_encode(['reply' => 'Fehler: Ungültige Session. Bitte Seite neu laden.']);
+        exit;
+    }
     $userMessage = trim($_POST['message']);
     if (mb_strlen($userMessage) > 4000) {
         http_response_code(400);

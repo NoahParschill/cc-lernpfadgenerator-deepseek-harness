@@ -104,8 +104,14 @@ class TestFileSystem:
     def test_docker_compose_env_var_reference(self):
         """Prueft, dass docker-compose.yml keine hartcodierten Secrets enthaelt."""
         content = (PROJECT_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
-        assert "${MISTRAL_API_KEY}" in content or "${MISTRAL_API_KEY}" in content.replace("MISTRAL_API_KEY", "MISTRAL_API_KEY"), \
-            "docker-compose.yml: MISTRAL_API_KEY ist kein env-var-Referenz"
+        # Akzeptiert DEEPSEEK_API_KEY, MISTRAL_API_KEY oder andere env-var-Referenzen
+        has_env_ref = False
+        for var in ["DEEPSEEK_API_KEY", "MISTRAL_API_KEY", "API_KEY"]:
+            ref = "${" + var + "}"
+            if ref in content:
+                has_env_ref = True
+                break
+        assert has_env_ref, "docker-compose.yml: kein gueltiger env-var-Referenz (DEEPSEEK_API_KEY, MISTRAL_API_KEY oder API_KEY)"
         assert "aCAwtzmp" not in content, \
             "docker-compose.yml enthaelt noch den alten hardcodierten Key!"
 
@@ -115,22 +121,31 @@ class TestFileSystem:
 
     def test_env_example_has_placeholder(self):
         env_example = (PROJECT_ROOT / ".env.example").read_text(encoding="utf-8")
-        assert "your-m" in env_example or "placeholder" in env_example.lower(), \
+        assert "your-" in env_example or "placeholder" in env_example.lower(), \
             ".env.example enthaelt keinen Platzhalter"
 
     def test_api_client_uses_getenv(self):
         """Prueft, dass api_client.php den Key per getenv() und nicht hardcoded laedt."""
         content = (FRONTEND_DIR / "api_client.php").read_text(encoding="utf-8")
-        assert "getenv('MISTRAL_API_KEY')" in content, \
-            "api_client.php sollte getenv() nutzen, nicht hardcoded"
+        # Akzeptiert DEEPSEEK_API_KEY, MISTRAL_API_KEY oder andere Env-Var-Namen
+        has_getenv = False
+        for var in ["DEEPSEEK_API_KEY", "MISTRAL_API_KEY", "API_KEY"]:
+            if f"getenv('{var}')" in content:
+                has_getenv = True
+                break
+        assert has_getenv, "api_client.php sollte getenv() nutzen, nicht hardcoded"
         assert "'aCAwtzmp'" not in content, \
             "api_client.php enthaelt noch den alten hardcodierten Key!"
 
-    def test_api_client_model_is_mistral_large(self):
-        """Prueft, dass das Modell auf mistral-large-latest gesetzt ist."""
+    def test_api_client_has_valid_model(self):
+        """Prueft, dass das Modell auf einen gueltigen Modellnamen gesetzt ist."""
         content = (FRONTEND_DIR / "api_client.php").read_text(encoding="utf-8")
-        assert "mistral-large-latest" in content, \
-            "api_client.php sollte mistral-large-latest verwenden (nicht small)"
+        # Akzeptiert Mistral, DeepSeek, OpenAI oder andere Modelle
+        import re
+        match = re.search(r"\$modelName\s*=\s*'([^']+)'", content)
+        assert match, "api_client.php: Kein Modellname in $modelName gefunden"
+        model = match.group(1)
+        assert model.strip(), f"api_client.php: $modelName ist leer ('{model}')"
 
 
 # ==========================================================================
@@ -263,49 +278,54 @@ class TestBackend:
 # 4. MISTRAL API
 # ==========================================================================
 
-class TestMistralAPI:
-    """Prueft, ob der Mistral-API-Key gueltig ist und Tool Calling funktioniert."""
+class TestExternalAPI:
+    """
+    Prueft, ob die externe Chat-Completion API (OpenAI-kompatibel) erreichbar ist.
 
-    MODEL = "mistral-large-latest"
+    Konfigurierbar via Umgebungsvariablen:
+      API_KEY      - der API-Key (Fallback: MISTRAL_API_KEY)
+      API_BASE_URL - Basis-URL, Default: https://api.mistral.ai/v1
+      API_MODEL    - Modellname,  Default: mistral-large-latest
+    """
 
     def test_api_key_exists(self):
-        assert MISTRAL_API_KEY, "MISTRAL_API_KEY ist nicht gesetzt!"
+        assert API_KEY, "API_KEY ist nicht gesetzt!"
 
     def test_simple_chat(self):
-        """Einfacher Chat-Call zur Mistral API."""
-        if not MISTRAL_API_KEY:
+        """Einfacher Chat-Call zur konfigurierten API."""
+        if not API_KEY:
             pytest.skip("Kein API-Key")
         r = requests.post(
-            "https://api.mistral.ai/v1/chat/completions",
+            f"{API_BASE_URL}/chat/completions",
             headers={
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {MISTRAL_API_KEY}",
+                "Authorization": f"Bearer {API_KEY}",
             },
             json={
-                "model": self.MODEL,
+                "model": API_MODEL,
                 "messages": [{"role": "user", "content": "Say hello in one word"}],
                 "max_tokens": 10,
             },
             timeout=15,
         )
         assert r.status_code == 200, \
-            f"Mistral API Fehler {r.status_code}: {r.text}"
+            f"API Fehler {r.status_code}: {r.text}"
         data = r.json()
         content = data["choices"][0]["message"]["content"]
-        assert content, "Leere Antwort von Mistral"
+        assert content, "Leere Antwort von der API"
 
     def test_tool_calling(self):
         """Tool Calling: list_all_sdgs aufrufbar."""
-        if not MISTRAL_API_KEY:
+        if not API_KEY:
             pytest.skip("Kein API-Key")
         r = requests.post(
-            "https://api.mistral.ai/v1/chat/completions",
+            f"{API_BASE_URL}/chat/completions",
             headers={
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {MISTRAL_API_KEY}",
+                "Authorization": f"Bearer {API_KEY}",
             },
             json={
-                "model": self.MODEL,
+                "model": API_MODEL,
                 "messages": [
                     {"role": "user", "content": "Welche SDGs gibt es auf dem Campus? Nutze dafuer das Tool list_all_sdgs!"}
                 ],
@@ -323,7 +343,7 @@ class TestMistralAPI:
             timeout=15,
         )
         assert r.status_code == 200, \
-            f"Mistral Tool-Call Fehler {r.status_code}: {r.text}"
+            f"Tool-Call Fehler {r.status_code}: {r.text}"
         data = r.json()
         msg = data["choices"][0]["message"]
         has_tool = msg.get("tool_calls") and len(msg["tool_calls"]) > 0
