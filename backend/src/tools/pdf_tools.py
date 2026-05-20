@@ -170,7 +170,9 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
         "required_ects": required_ects,
         "missing_ects": missing_ects,
         "total_modules": len(module_rows),
-        "completed_modules": len([r for r in module_rows if r[4]])
+        "completed_modules": len([r for r in module_rows if r[4]]),
+        "message": f"PDF-Lernplan fuer '{cert_name}' erstellt. {completed_ects}/{required_ects} ECTS, {missing_ects} fehlen noch.",
+        "download_url": f"/local/ai_system/download_plan.php?cert_id={cert_id}&completed={cert_id}"
     }
 
     # Optional: E-Mail-Versand (nur wenn email gesetzt)

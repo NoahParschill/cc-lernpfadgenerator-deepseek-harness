@@ -155,9 +155,14 @@ PROMPT;
                 $funcName = $matches[1][$i];
                 $jsonArgs = trim($matches[2][$i]);
                 $args = !empty($jsonArgs) ? json_decode($jsonArgs, true) ?? [] : [];
-                $toolResult = json_encode($this->call_python_backend($funcName, $args));
-                // Mistral/ki.connect.nrw unterstützt role:"tool" nicht — als User-Nachricht formatieren
-                $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolResult"];
+                $toolResult = $this->call_python_backend($funcName, $args);
+                $toolJson = json_encode($toolResult);
+                // Zu grosse Tool-Ergebnisse kürzen (PDF-Base64 etc.)
+                if (strlen($toolJson) > 2000) {
+                    $summary = $toolResult["message"] ?? $toolResult["filename"] ?? "Tool ausgeführt";
+                    $toolJson = json_encode(["info" => $summary, "download_url" => $toolResult["download_url"] ?? ""]);
+                }
+                $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolJson"];
             }
             $data['messages'] = $messages;
             $raw = $this->make_request($this->baseUrl . '/chat/completions', $data);
