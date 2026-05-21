@@ -132,6 +132,9 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
     pdf.ln(10)
 
     # Modul-Tabelle
+    # Sortiere: erledigte Module zuerst, dann offene
+    module_rows.sort(key=lambda r: (not r[4], r[0]))
+    
     pdf.set_font(FONT, "B", 11)
     pdf.set_fill_color(*blue)
     pdf.set_text_color(255, 255, 255)
@@ -142,23 +145,47 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
     pdf.ln()
 
     pdf.set_font(FONT, "", 9)
-    pdf.set_text_color(0, 0, 0)
-    for row in module_rows:
-        code, name, uni, ects, done = row
-        if done:
-            pdf.set_fill_color(220, 240, 220)
-            status = "Erledigt"
-        else:
-            pdf.set_fill_color(255, 255, 255)
-            status = "Offen"
-        
-        # Zeilenumbruch bei langen Namen
-        pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
-        pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
-        pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
-        pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
-        pdf.cell(col_w[4], 7, status, border=1, fill=True, align="C")
+    
+    # Section 1: Bereits belegte Module
+    done_rows = [r for r in module_rows if r[4]]
+    if done_rows:
+        pdf.set_fill_color(0, 100, 50)
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_font(FONT, "B", 9)
+        pdf.cell(sum(col_w), 6, "  ✅  Bereits belegt", border=1, fill=True)
         pdf.ln()
+        pdf.set_font(FONT, "", 9)
+        for row in done_rows:
+            code, name, uni, ects, done = row
+            pdf.set_fill_color(230, 245, 230)
+            pdf.set_text_color(20, 80, 20)
+            pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
+            pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
+            pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
+            pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
+            pdf.cell(col_w[4], 7, "✅ Erledigt", border=1, fill=True, align="C")
+            pdf.ln()
+        pdf.ln(3)
+    
+    # Section 2: Noch offene Module
+    open_rows = [r for r in module_rows if not r[4]]
+    if open_rows:
+        pdf.set_fill_color(180, 60, 30)
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_font(FONT, "B", 9)
+        pdf.cell(sum(col_w), 6, "  📋  Noch zu belegen", border=1, fill=True)
+        pdf.ln()
+        pdf.set_font(FONT, "", 9)
+        for row in open_rows:
+            code, name, uni, ects, done = row
+            pdf.set_fill_color(255, 255, 255)
+            pdf.set_text_color(100, 100, 100)
+            pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
+            pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
+            pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
+            pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
+            pdf.cell(col_w[4], 7, "⬜ Offen", border=1, fill=True, align="C")
+            pdf.ln()
 
     pdf.ln(8)
 
