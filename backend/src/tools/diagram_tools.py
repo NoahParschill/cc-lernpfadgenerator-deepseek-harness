@@ -2,7 +2,6 @@
 Erzeugt ein visuelles Lernpfad-Diagramm als SVG-String.
 """
 
-TOP_PAD = 20  # Platz nach oben für Antenne/Button-Rand
 
 
 def generate_learning_path_diagram(
@@ -99,7 +98,7 @@ def generate_learning_path_diagram(
     return {
         "svg": svg,
         "width": 600,
-        "height": 200 + total_modules * 45 + TOP_PAD,
+        "height": 200 + total_modules * 45 + 15,
         "cert_name": cert_name,
         "completed_ects": completed_ects,
         "required_ects": required_ects,
@@ -123,7 +122,7 @@ def _build_svg(
     pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0
     bar_w = 400
     bar_x = (W - bar_w) // 2
-    bar_y = 70
+    bar_y = 85
     bar_fill = int(bar_w * pct)
 
     # Farben
@@ -138,7 +137,7 @@ def _build_svg(
     rows_svg = []
     # Jedes Modul als Box in der Mitte
     box_w = 260
-    box_y_start = 120
+    box_y_start = 135
 
     done_rows = [r for r in module_rows if r[4]]
     open_rows = [r for r in module_rows if not r[4]]
@@ -268,11 +267,9 @@ def _build_svg(
     )
 
     # Kompletten SVG zusammenbauen
-    TOP_PAD = 20
-    svg_h = y + 70 + TOP_PAD
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{svg_h}" '
-        f'viewBox="0 -{TOP_PAD} {W} {svg_h}" style="font-family:sans-serif;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{y + 85}" '
+        f'viewBox="0 0 {W} {y + 85}" style="font-family:sans-serif;">',
         "<defs>",
         # Pfeil-Marker
         '<marker id="arrowgreen" viewBox="0 0 10 10" refX="5" refY="5" '
@@ -289,13 +286,13 @@ def _build_svg(
         "</marker>",
         "</defs>",
         # Hintergrund
-        f'<rect width="{W}" height="{svg_h}" fill="white"/>',
+        f'<rect width="{W}" height="{y + 85}" fill="white"/>',
         # Header
-        f'<text x="{x_center}" y="30" text-anchor="middle" '
+        f'<text x="{x_center}" y="45" text-anchor="middle" '
         f'font-family="sans-serif" font-size="20" font-weight="bold" fill="{blue}">'
         "SDG Campus — Mein Lernpfad</text>",
         # ECTS-Zusammenfassung unter Header
-        f'<text x="{x_center}" y="52" text-anchor="middle" '
+        f'<text x="{x_center}" y="67" text-anchor="middle" '
         f'font-family="sans-serif" font-size="13" fill="{gray}">'
         f"Fortschritt: {completed_ects}/{required_ects} ECTS"
         + (" — 🎉 Alle ECTS erreicht!" if missing_ects <= 0 else f" — Noch {missing_ects} ECTS offen")
