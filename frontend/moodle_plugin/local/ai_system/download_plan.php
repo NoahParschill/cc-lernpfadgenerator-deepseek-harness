@@ -2,6 +2,8 @@
 // download_plan.php — Lädt PDF-Lernplan vom Backend und serviert ihn dem Browser
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $completed = $_GET['completed'] ?? '';
+$codes = $_GET['codes'] ?? '';
+$done_codes = $_GET['done'] ?? '';
 
 if ($cert_id <= 0) {
     header('HTTP/1.0 400 Bad Request');
@@ -9,7 +11,11 @@ if ($cert_id <= 0) {
     exit;
 }
 
-$url = "http://backend:5000/download-plan?cert_id=$cert_id&completed=" . urlencode($completed);
+if ($codes) {
+    $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($codes);
+} else {
+    $url = "http://backend:5000/download-plan?cert_id=$cert_id&completed=" . urlencode($completed);
+}
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

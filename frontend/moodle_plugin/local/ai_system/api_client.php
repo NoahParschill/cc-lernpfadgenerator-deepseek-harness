@@ -69,8 +69,14 @@ WICHTIGE REGELN
   [TOOL_CALLS]get_certificate_structure{"cert_id":1}
   [TOOL_CALLS]search_certificates{"query":"Stichwort"}
   [TOOL_CALLS]get_certificates_by_module{"module_id":5}
-  [TOOL_CALLS]check_certificate_progress{"cert_id":1,"completed_module_ids":[1,2,3]}
-  [TOOL_CALLS]generate_plan_pdf{"cert_id":1}
+- Tool generate_plan_pdf:
+    Paramter:
+      cert_id: int (Pflicht)
+      plan_module_ids: list (NUR diese Module in der PDF anzeigen — alle anderen werden ausgeblendet)
+      completed_module_ids: list (welche der plan_module_ids bereits erledigt sind, erscheinen grün)
+    Wichtig: NUR die Module in plan_module_ids werden angezeigt! Alle anderen verschwinden.
+    Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
+    -> PDF zeigt nur die 3 Module. SDG7-CH-NAM in GRÜN (✅ Erledigt), SDG4-CH-FLEX und SDG11-CH-CG in ROT (❌ Offen)
   [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":[1,2,3],"email":"noah@example.com"}
 - generate_plan_pdf erzeugt einen PDF-Download-Link (KEINE Modulabfrage!)
 - get_certificate_structure zeigt welche Module dazugehören (KEIN PDF!)

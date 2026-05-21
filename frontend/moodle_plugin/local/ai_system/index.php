@@ -917,17 +917,28 @@ function clickOption(action, label) {
   if (action.indexOf('generate_plan_pdf') > -1) {
     var certMatch = action.match(/cert_id["\s:=]+(\d+)/i);
     if (certMatch) currentCertId = parseInt(certMatch[1]);
-    // completed_module_ids aus JSON extrahieren
-    var idsMatch = action.match(/"completed_module_ids"\s*:\s*\[([^\]]+)\]/i);
-    if (idsMatch) {
-      var raw = idsMatch[1];
+    // plan_module_ids aus JSON extrahieren (alle Modul-Codes im Plan)
+    var planMatch = action.match(/"plan_module_ids"\s*:\s*\[([^\]]+)\]/i);
+    if (planMatch) {
+      var raw = planMatch[1];
       currentCompletedIds = raw.split(',').map(function(s) {
         s = s.trim().replace(/"/g, '');
         var num = Number(s);
         return isNaN(num) ? s : num;
       });
     } else {
-      currentCompletedIds = [];
+      // Fallback: completed_module_ids
+      var idsMatch = action.match(/"completed_module_ids"\s*:\s*\[([^\]]+)\]/i);
+      if (idsMatch) {
+        var raw = idsMatch[1];
+        currentCompletedIds = raw.split(',').map(function(s) {
+          s = s.trim().replace(/"/g, '');
+          var num = Number(s);
+          return isNaN(num) ? s : num;
+        });
+      } else {
+        currentCompletedIds = [];
+      }
     }
     downloadPlanPdf();
     return;

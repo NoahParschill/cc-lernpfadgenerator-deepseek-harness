@@ -4,12 +4,13 @@ Erzeugt PDF-Lernpläne aus Zertifikats- und Moduldaten (ohne fpdf2-Import hier).
 import json
 import os
 
-def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: str = "") -> dict:
+def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_module_ids: list = None, email: str = "") -> dict:
     """Erzeugt einen PDF-Lernplan als Base64. Gibt dict mit base64 + metadata zurück.
     
     Args:
         cert_id: Zertifikats-ID
-        completed_module_ids: Liste abgeschlossener Modul-IDs
+        completed_module_ids: Liste abgeschlossener Modul-IDs oder -Codes (grün)
+        plan_module_ids: Nur diese Module anzeigen. Wenn None, werden alle angezeigt.
         email: Optional E-Mail-Adresse für Versand
     
     Returns:
@@ -44,7 +45,6 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
 
     # completed_module_ids in Modul-Codes umwandeln falls numerische IDs übergeben
     if completed_module_ids and completed_module_ids[0] and isinstance(completed_module_ids[0], (int, float)):
-        # Numerische IDs -> Modul-Codes via DB
         from tools.module_tools import get_module_full_details
         code_ids = []
         for mid in completed_module_ids:
@@ -52,6 +52,16 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
             if details:
                 code_ids.append(details.get("module_code", str(mid)))
         completed_module_ids = code_ids
+
+    # plan_module_ids ebenfalls konvertieren falls numerisch
+    if plan_module_ids and plan_module_ids and isinstance(plan_module_ids[0], (int, float)):
+        from tools.module_tools import get_module_full_details
+        plan_code_ids = []
+        for mid in plan_module_ids:
+            details = get_module_full_details(mid)
+            if details:
+                plan_code_ids.append(details.get("module_code", str(mid)))
+        plan_module_ids = plan_code_ids
 
     # ─── PDF bauen ───
     pdf = FPDF(orientation='P', unit='mm', format='A4')
@@ -87,17 +97,26 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
     pdf.set_font(FONT, "", 11)
     pdf.set_text_color(0, 0, 0)
     completed_ects = 0
+    planned_ects = 0
     module_rows = []
     for m in modules:
         code = m.get("module_code", "")
         name = m.get("module_name", m.get("name", "Unbekannt"))
         uni = m.get("origin_university", "") or ""
         ects = float(m.get("ects_credits") or 0)
-        is_done = code in completed_module_ids
-        if is_done:
+        # Nur Module anzeigen die im Plan sind (oder alle wenn kein Plan)
+        if plan_module_ids is not None and code not in plan_module_ids:
+            continue
+        done = code in (completed_module_ids or [])
+        if done:
             completed_ects += ects
-        module_rows.append((code, name, uni, ects, is_done))
-
+        planned_ects += ects
+        module_rows.append((code, name, uni, ects, done))
+    
+    # Wenn ein Plan gesetzt ist, zählen nur geplante ECTS
+    if plan_module_ids is not None:
+        required_ects = max(required_ects, planned_ects)
+    
     missing_ects = max(0, required_ects - completed_ects)
 
     pdf.cell(0, 7, f"Erforderliche ECTS: {required_ects}", new_x="LMARGIN", new_y="NEXT")
@@ -146,19 +165,19 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
 
     pdf.set_font(FONT, "", 9)
     
-    # Section 1: Bereits belegte Module
+    # Section 1: Bereits erledigte Module (grün)
     done_rows = [r for r in module_rows if r[4]]
     if done_rows:
-        pdf.set_fill_color(0, 100, 50)
+        pdf.set_fill_color(0, 120, 50)
         pdf.set_text_color(255, 255, 255)
         pdf.set_font(FONT, "B", 9)
-        pdf.cell(sum(col_w), 6, "  ✅  Bereits belegt", border=1, fill=True)
+        pdf.cell(sum(col_w), 6, "  ✅  Bereits erledigt", border=1, fill=True)
         pdf.ln()
         pdf.set_font(FONT, "", 9)
         for row in done_rows:
             code, name, uni, ects, done = row
-            pdf.set_fill_color(230, 245, 230)
-            pdf.set_text_color(20, 80, 20)
+            pdf.set_fill_color(220, 245, 220)
+            pdf.set_text_color(0, 100, 0)
             pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
             pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
             pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
@@ -167,24 +186,24 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
             pdf.ln()
         pdf.ln(3)
     
-    # Section 2: Noch offene Module
+    # Section 2: Noch zu erledigende Module (rot)
     open_rows = [r for r in module_rows if not r[4]]
     if open_rows:
-        pdf.set_fill_color(180, 60, 30)
+        pdf.set_fill_color(180, 30, 30)
         pdf.set_text_color(255, 255, 255)
         pdf.set_font(FONT, "B", 9)
-        pdf.cell(sum(col_w), 6, "  📋  Noch zu belegen", border=1, fill=True)
+        pdf.cell(sum(col_w), 6, "  ❌  Noch zu erledigen", border=1, fill=True)
         pdf.ln()
         pdf.set_font(FONT, "", 9)
         for row in open_rows:
             code, name, uni, ects, done = row
-            pdf.set_fill_color(255, 255, 255)
-            pdf.set_text_color(100, 100, 100)
+            pdf.set_fill_color(255, 235, 235)
+            pdf.set_text_color(160, 30, 30)
             pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
             pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
             pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
             pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
-            pdf.cell(col_w[4], 7, "⬜ Offen", border=1, fill=True, align="C")
+            pdf.cell(col_w[4], 7, "❌ Offen", border=1, fill=True, align="C")
             pdf.ln()
 
     pdf.ln(8)
@@ -209,6 +228,7 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
         "missing_ects": missing_ects,
         "total_modules": len(module_rows),
         "completed_modules": len([r for r in module_rows if r[4]]),
+        "planned_ects": planned_ects,
         "message": f"PDF-Lernplan fuer '{cert_name}' erstellt. {completed_ects}/{required_ects} ECTS, {missing_ects} fehlen noch.",
         "download_url": f"/local/ai_system/download_plan.php?cert_id={cert_id}&codes={chr(124).join(str(c) for c in completed_module_ids)}"
     }
