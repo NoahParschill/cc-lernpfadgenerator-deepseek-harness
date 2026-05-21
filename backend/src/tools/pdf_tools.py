@@ -91,7 +91,7 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
     for m in modules:
         code = m.get("module_code", "")
         name = m.get("module_name", m.get("name", "Unbekannt"))
-        uni = m.get("origin_university", "")
+        uni = m.get("origin_university", "") or ""
         ects = float(m.get("ects_credits") or 0)
         is_done = code in completed_module_ids
         if is_done:
