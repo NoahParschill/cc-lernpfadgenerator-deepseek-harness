@@ -118,18 +118,24 @@ async def health_check(request: Request):
 
 @app.get("/download-plan")
 @limiter.limit("10/minute")
-async def download_plan(request: Request, cert_id: int, completed: str = "", codes: str = ""):
+async def download_plan(request: Request, cert_id: int, completed: str = "", codes: str = "", plan: str = ""):
     """PDF-Lernplan als Download.
     completed: alte kommagetrennte Modul-IDs (deprecated)
     codes: neue pipe-getrennte Modul-Codes (z.B. "SDG7-CH-NAM|SDG4-CH-FLEX")
+    plan: pipe-getrennte Plan-Modul-Codes (nur diese anzeigen)
     """
     from fastapi.responses import Response
     import base64
-    if codes:
+    completed_ids = []
+    plan_ids = None
+    if plan:
+        plan_ids = plan.split("|")
+        completed_ids = codes.split("|") if codes else []
+    elif codes:
         completed_ids = codes.split("|")
     else:
         completed_ids = [int(x) for x in completed.split(",") if x.strip().isdigit()] if completed else []
-    result = generate_plan_pdf(cert_id, completed_ids)
+    result = generate_plan_pdf(cert_id, completed_ids, plan_ids)
     if "error" in result:
         raise HTTPException(status_code=404, detail=result["error"])
     pdf_bytes = base64.b64decode(result["base64"])

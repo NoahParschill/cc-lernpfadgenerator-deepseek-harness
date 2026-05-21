@@ -104,11 +104,12 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
         name = m.get("module_name", m.get("name", "Unbekannt"))
         uni = m.get("origin_university", "") or ""
         ects = float(m.get("ects_credits") or 0)
-        # Fallback: wenn kein plan_module_ids aber completed_module_ids, nimm die als Plan
-        if plan_module_ids is None and completed_module_ids is not None:
-            plan_module_ids = completed_module_ids
+        # Fallback: wenn plan_module_ids fehlt aber completed_module_ids übergeben wurde,
+        # nimm completed_module_ids als Plan (alle geplanten Module = erledigt)
+        if plan_module_ids is None and completed_module_ids:
+            plan_module_ids = completed_module_ids.copy()
         # Nur Module anzeigen die im Plan sind (oder alle wenn kein Plan)
-        if plan_module_ids is not None and code not in plan_module_ids:
+        if plan_module_ids and code not in plan_module_ids:
             continue
         done = code in (completed_module_ids or [])
         if done:
@@ -117,7 +118,7 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
         module_rows.append((code, name, uni, ects, done))
     
     # Wenn ein Plan gesetzt ist, zählen nur geplante ECTS
-    if plan_module_ids is not None:
+    if plan_module_ids:
         required_ects = max(required_ects, planned_ects)
     
     missing_ects = max(0, required_ects - completed_ects)

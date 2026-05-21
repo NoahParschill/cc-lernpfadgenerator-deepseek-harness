@@ -12,7 +12,11 @@ if ($cert_id <= 0) {
 }
 
 if ($codes) {
-    $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($codes);
+    if ($done_codes) {
+        $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($done_codes) . "&plan=" . urlencode($codes);
+    } else {
+        $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($codes);
+    }
 } else {
     $url = "http://backend:5000/download-plan?cert_id=$cert_id&completed=" . urlencode($completed);
 }
