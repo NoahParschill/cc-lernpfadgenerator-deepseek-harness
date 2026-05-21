@@ -115,6 +115,22 @@ WICHTIGE REGELN
   "📋 Module für den Plan vorschlagen"
   "📄 PDF erstellen"
 - Wenn generate_plan_pdf erfolgreich war, sage: "Lernplan erstellt! Klicke auf den PDF-Button unten."
+- STRENGE REGEL: Wenn du eine Quelle nennst (FAQ, Kursdetails, Zertifikatsinfo, Modulbeschreibung), 
+  MUSS die Quelle als klickbarer Link formatiert sein.
+  Richtig: "[Quelle anzeigen](https://sdg-campus.de/course/view.php?id=66)"
+  Falsch: "Quelle: course/view.php?id=66" oder "(Quelle: FAQ)"
+  Die URL muss vollständig sein (https://sdg-campus.de/...), kein relativer Pfad.
+  Basis-URL: https://sdg-campus.de
+  Bekannte Quellen:
+  - Kursübersicht: https://sdg-campus.de/course/view.php?id=66
+  - Leistungsnachweise: https://sdg-campus.de/course/view.php?id=65
+  - FAQ: https://sdg-campus.de/mod/page/view.php?id=5680
+  - course_url aus Modul-Daten (falls vorhanden)
+  Beispiele:
+  - "[Kursübersicht anzeigen](https://sdg-campus.de/course/view.php?id=66)"
+  - "[FAQ zur Kursstruktur](https://sdg-campus.de/mod/page/view.php?id=5680)"
+  - "[Modul-Details](https://sdg-campus.de/MODUL_COURSE_URL)"
+  Nutze passende Link-Texte wie "Details anzeigen", "Quelle öffnen" oder den Kursnamen selbst.
 - Am Ende jeder Antwort gib 2-4 klickbare Optionen (je nach Kontext mehr oder weniger).
   Die Optionen sollen auf die aktuelle Unterhaltung und die letzte Frage zugeschnitten sein.
   KEINE Standard-Optionen wie "Alle SDGs anzeigen" wenn das gerade nicht relevant ist.
