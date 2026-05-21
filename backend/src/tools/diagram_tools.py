@@ -2,6 +2,8 @@
 Erzeugt ein visuelles Lernpfad-Diagramm als SVG-String.
 """
 
+TOP_PAD = 20  # Platz nach oben für Antenne/Button-Rand
+
 
 def generate_learning_path_diagram(
     cert_id: int,
@@ -97,7 +99,7 @@ def generate_learning_path_diagram(
     return {
         "svg": svg,
         "width": 600,
-        "height": 200 + total_modules * 45,
+        "height": 200 + total_modules * 45 + TOP_PAD,
         "cert_name": cert_name,
         "completed_ects": completed_ects,
         "required_ects": required_ects,
@@ -266,9 +268,11 @@ def _build_svg(
     )
 
     # Kompletten SVG zusammenbauen
+    TOP_PAD = 20
+    svg_h = y + 70 + TOP_PAD
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{y + 70}" '
-        'viewBox="0 0 {W} {h}" style="font-family:sans-serif;">'.format(W=W, h=y + 70),
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{svg_h}" '
+        f'viewBox="0 -{TOP_PAD} {W} {svg_h}" style="font-family:sans-serif;">',
         "<defs>",
         # Pfeil-Marker
         '<marker id="arrowgreen" viewBox="0 0 10 10" refX="5" refY="5" '
@@ -285,7 +289,7 @@ def _build_svg(
         "</marker>",
         "</defs>",
         # Hintergrund
-        f'<rect width="{W}" height="{y + 70}" fill="white"/>',
+        f'<rect width="{W}" height="{svg_h}" fill="white"/>',
         # Header
         f'<text x="{x_center}" y="30" text-anchor="middle" '
         f'font-family="sans-serif" font-size="20" font-weight="bold" fill="{blue}">'
