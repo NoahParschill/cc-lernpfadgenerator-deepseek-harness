@@ -77,7 +77,7 @@ WICHTIGE REGELN
     Wichtig: NUR die Module in plan_module_ids werden angezeigt! Alle anderen verschwinden.
     Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
     -> PDF zeigt nur die 3 Module. SDG7-CH-NAM in GRÜN (✅ Erledigt), SDG4-CH-FLEX und SDG11-CH-CG in ROT (❌ Offen)
-  [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":[1,2,3],"email":"noah@example.com"}
+  [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
 - generate_plan_pdf erzeugt einen PDF-Download-Link (KEINE Modulabfrage!)
 - get_certificate_structure zeigt welche Module dazugehören (KEIN PDF!)
 - check_certificate_progress prüft ob genug ECTS für ein Zertifikat zusammenkommen
@@ -85,10 +85,14 @@ WICHTIGE REGELN
   1. Frage welches Zertifikat und welche Module/Interessen der User hat
   2. Schlage passende Module vor (get_modules_by_sdg, search_modules)
   3. Frage den User WELCHE KONKRETEN MODULE (per Modul-Code wie SDG7-CH-NAM) er nehmen will
-  4. Prüfe mit check_certificate_progress ob genug ECTS erreicht sind (übergib Modul-CODES)
-  5. Erst wenn 10+ ECTS und User bestätigt: generate_plan_pdf mit den AUSGEWÄHLTEN Modul-Codes
-     Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"completed_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"]}
-  Solange Bedingungen nicht erfüllt sind: KEIN PDF, STATTDESSEN NACHFRAGEN
+     FRAGE AUCH: welche davon er bereits belegt/abgeschlossen hat und welche noch offen sind
+  4. Prüfe mit check_certificate_progress ob genug ECTS erreicht sind
+  5. Erst wenn 10+ ECTS und User bestätigt: generate_plan_pdf mit ZWEI Parametern:
+     - plan_module_ids: ALLE Module die im Plan sind (werden angezeigt)
+     - completed_module_ids: NUR die bereits erledigten Module (werden GRÜN)
+     Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
+     -> PDF zeigt NUR SDG7, SDG4, SDG11. SDG7 GRÜN (✅), SDG4+SDG11 ROT (❌)
+  Wichtig: IMMER plan_module_ids angeben! Sonst werden alle 37 Module angezeigt.
 - Wenn generate_plan_pdf erfolgreich war, sage: "Lernplan erstellt! Klicke auf den PDF-Button unten."
 - Am Ende jeder Antwort gib 2-4 klickbare Optionen (je nach Kontext mehr oder weniger).
   Die Optionen sollen auf die aktuelle Unterhaltung und die letzte Frage zugeschnitten sein.
