@@ -861,6 +861,15 @@ function renderOptions(optText, parentEl) {
     if (!trimmed) return;
     var sep = trimmed.indexOf('|');
     var label = sep > -1 ? trimmed.substring(0, sep).trim() : trimmed;
+    // Markdown aus Button-Label entfernen (**text**, *text*, `code`, [link](url), ###)
+    label = label.replace(/\*\*(.+?)\*\*/g, '$1')
+                 .replace(/\*(.+?)\*/g, '$1')
+                 .replace(/__(.+?)__/g, '$1')
+                 .replace(/_(.+?)_/g, '$1')
+                 .replace(/`(.+?)`/g, '$1')
+                 .replace(/\[(.+?)\]\([^)]+\)/g, '$1')
+                 .replace(/^#{1,6}\s+/gm, '')
+                 .trim();
     var action = sep > -1 ? trimmed.substring(sep + 1).trim() : trimmed;
     if (count >= 4) return;
     var btn = document.createElement('div');
@@ -904,6 +913,15 @@ function renderOptionsFromStream(text, parentEl) {
     var lines = before.split('\n');
     var lastLine = lines[lines.length-1].trim();
     var label = lastLine.replace(/^[-*\s→]+/, '').trim();
+    // Markdown entfernen
+    label = label.replace(/\*\*(.+?)\*\*/g, '$1')
+                 .replace(/\*(.+?)\*/g, '$1')
+                 .replace(/__(.+?)__/g, '$1')
+                 .replace(/_(.+?)_/g, '$1')
+                 .replace(/`(.+?)`/g, '$1')
+                 .replace(/\[(.+?)\]\([^)]+\)/g, '$1')
+                 .replace(/^#{1,6}\s+/gm, '')
+                 .trim();
     if (label.length > 60) label = label.substring(0, 60) + '...';
     if (label && actions.length < 4) actions.push({label:label, action:full});
   }
@@ -985,6 +1003,15 @@ addBotMsg = function(text) {
     var lines = before.split('\n');
     var lastLine = lines[lines.length-1].trim();
     var label = lastLine.replace(/^[-*\s→]+/, '').trim();
+    // Markdown entfernen
+    label = label.replace(/\*\*(.+?)\*\*/g, '$1')
+                 .replace(/\*(.+?)\*/g, '$1')
+                 .replace(/__(.+?)__/g, '$1')
+                 .replace(/_(.+?)_/g, '$1')
+                 .replace(/`(.+?)`/g, '$1')
+                 .replace(/\[(.+?)\]\([^)]+\)/g, '$1')
+                 .replace(/^#{1,6}\s+/gm, '')
+                 .trim();
     if (label.length > 60) label = label.substring(0, 60) + '...';
     if (label && tcActions.length < 4) {
       tcActions.push({label: label, action: full});
