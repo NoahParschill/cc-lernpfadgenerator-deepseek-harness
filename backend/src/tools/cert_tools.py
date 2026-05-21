@@ -46,9 +46,20 @@ def get_certificates_by_module(module_id: int):
         return cur.fetchall()
 
 def check_certificate_progress(cert_id: int, completed_module_ids: list):
-    """Berechnet die bereits gesammelten ECTS für ein Zertifikat."""
+    """Berechnet die bereits gesammelten ECTS für ein Zertifikat.
+    completed_module_ids kann Modul-IDs (int) oder Modul-Codes (str wie "SDG7-CH-NAM") enthalten."""
     with get_db_cursor() as cur:
-        # Single query: fetch required_ects + current sum in one round-trip
+        # Konvertiere Modul-Codes zu IDs falls nötig
+        str_ids = [str(x) for x in (completed_module_ids or [])]
+        sql_ids = []
+        if str_ids:
+            # Prüfe ob es Codes (Strings mit Buchstaben) oder IDs (nur Ziffern) sind
+            has_codes = any(not s.isdigit() for s in str_ids)
+            if has_codes:
+                cur.execute("SELECT id FROM modules WHERE module_code = ANY(%s)", (str_ids,))
+                sql_ids = [row['id'] for row in cur.fetchall()]
+            else:
+                sql_ids = [int(s) for s in str_ids if s.isdigit()]
         cur.execute("""
             SELECT 
                 c.required_ects,
@@ -58,7 +69,7 @@ def check_certificate_progress(cert_id: int, completed_module_ids: list):
             LEFT JOIN modules m ON cm.module_id = m.id
             WHERE c.id = %s
             GROUP BY c.required_ects
-        """, (completed_module_ids if completed_module_ids else [], cert_id))
+        """, (sql_ids if sql_ids else [], cert_id))
         
         row = cur.fetchone()
         if not row:

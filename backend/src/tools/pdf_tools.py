@@ -42,6 +42,17 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
     structure = get_certificate_structure(cert_id)
     modules = structure if isinstance(structure, list) else structure.get("modules", [])
 
+    # completed_module_ids in Modul-Codes umwandeln falls numerische IDs übergeben
+    if completed_module_ids and completed_module_ids[0] and isinstance(completed_module_ids[0], (int, float)):
+        # Numerische IDs -> Modul-Codes via DB
+        from tools.module_tools import get_module_full_details
+        code_ids = []
+        for mid in completed_module_ids:
+            details = get_module_full_details(mid)
+            if details:
+                code_ids.append(details.get("module_code", str(mid)))
+        completed_module_ids = code_ids
+
     # ─── PDF bauen ───
     pdf = FPDF(orientation='P', unit='mm', format='A4')
     pdf.add_page()
@@ -172,7 +183,7 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, email: st
         "total_modules": len(module_rows),
         "completed_modules": len([r for r in module_rows if r[4]]),
         "message": f"PDF-Lernplan fuer '{cert_name}' erstellt. {completed_ects}/{required_ects} ECTS, {missing_ects} fehlen noch.",
-        "download_url": f"/local/ai_system/download_plan.php?cert_id={cert_id}&completed={cert_id}"
+        "download_url": f"/local/ai_system/download_plan.php?cert_id={cert_id}&codes={chr(124).join(str(c) for c in completed_module_ids)}"
     }
 
     # Optional: E-Mail-Versand (nur wenn email gesetzt)

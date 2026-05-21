@@ -805,7 +805,7 @@ function sendMessage() {
         // PDF-Download-Button im Chat anzeigen wenn Tool-Ergebnis erkannt
         if (fullResponse.indexOf('Lernplan erstellt') > -1 || fullResponse.indexOf('PDF-Button') > -1) {
           if (!currentCertId) currentCertId = 1;
-          renderPdfButtonInChat(botDiv, currentCertId);
+          renderPdfButtonInChat(botDiv, currentCertId, currentCompletedIds);
         }
         // Fallback: [TOOL_CALLS] im Streaming-Text als Buttons rendern
         if (fullResponse.indexOf('[/TOOL_CALLS]') < 0 && fullResponse.match(/\[TOOL_CALLS\]\w+\{[^}]*\}/)) {
@@ -829,13 +829,20 @@ userInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendMessage(
 // ─── PDF-Lernplan Download ───
 function downloadPlanPdf() {
   if (!currentCertId) return;
-  var ids = currentCompletedIds.join(',');
-  window.open('/local/ai_system/download_plan.php?cert_id='+currentCertId+'&completed='+ids);
+  // Prüfe ob es String-Codes oder Zahlen-IDs sind
+  var hasStringCodes = currentCompletedIds.some(function(id) { return typeof id === 'string' || id.toString().match(/[A-Z]/); });
+  if (hasStringCodes) {
+    var codes = currentCompletedIds.join('|');
+    window.open('/local/ai_system/download_plan.php?cert_id='+currentCertId+'&codes='+encodeURIComponent(codes));
+  } else {
+    var ids = currentCompletedIds.join(',');
+    window.open('/local/ai_system/download_plan.php?cert_id='+currentCertId+'&completed='+ids);
+  }
 }
 
 function showPdfButton(certId, completedIds) {
   currentCertId = certId;
-  currentCompletedIds = completedIds || [];
+  if (completedIds && completedIds.length > 0) currentCompletedIds = completedIds;
   var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
   if (lastBot) renderPdfButtonInChat(lastBot, certId);
 }
@@ -908,8 +915,20 @@ function renderOptionsFromStream(text, parentEl) {
 function clickOption(action, label) {
   // generate_plan_pdf direkt ausführen statt in den Chat zu schicken
   if (action.indexOf('generate_plan_pdf') > -1) {
-    var m = action.match(/cert_id["\s:=]+(\d+)/i);
-    if (m) { currentCertId = parseInt(m[1]); currentCompletedIds = []; }
+    var certMatch = action.match(/cert_id["\s:=]+(\d+)/i);
+    if (certMatch) currentCertId = parseInt(certMatch[1]);
+    // completed_module_ids aus JSON extrahieren
+    var idsMatch = action.match(/"completed_module_ids"\s*:\s*\[([^\]]+)\]/i);
+    if (idsMatch) {
+      var raw = idsMatch[1];
+      currentCompletedIds = raw.split(',').map(function(s) {
+        s = s.trim().replace(/"/g, '');
+        var num = Number(s);
+        return isNaN(num) ? s : num;
+      });
+    } else {
+      currentCompletedIds = [];
+    }
     downloadPlanPdf();
     return;
   }
@@ -924,7 +943,7 @@ addBotMsg = function(text) {
   var m = text.match(/Zertifikat.*?ID\s*[:#]?\s*(\d+)|cert_id[=:]\s*(\d+)|\[CERT:(\d+)\]|Zertifikat\D*?(\d+)/i);
   if (m) {
     var id = parseInt(m[1] || m[2] || m[3] || m[4]);
-    if (id > 0) showPdfButton(id, []);
+    if (id > 0) showPdfButton(id, currentCompletedIds || []);
   }
   // PDF-Button nur anzeigen bei explizitem Tool-Ergebnis-Hinweis
   if (text.indexOf('download_url') > -1 || text.indexOf('PDF-Button') > -1 || 
