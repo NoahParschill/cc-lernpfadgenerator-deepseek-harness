@@ -218,6 +218,33 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
     pdf.cell(0, 5, "Generiert von KI-Studienberater | SDG Campus", new_x="LMARGIN", new_y="NEXT")
     pdf.cell(0, 5, "https://sdg-campus.de", new_x="LMARGIN", new_y="NEXT")
 
+    # ─── Zweite Seite: SVG-Lernpfad-Diagramm ───
+    if plan_module_ids:
+        from tools.diagram_tools import generate_learning_path_diagram
+        diagram = generate_learning_path_diagram(cert_id, plan_module_ids, completed_module_ids)
+        if "svg" in diagram and diagram["svg"]:
+            pdf.add_page()
+            try:
+                import tempfile, os
+                from cairosvg import svg2png
+                # SVG in PNG konvertieren
+                png_bytes = svg2png(
+                    bytestring=diagram["svg"].encode("utf-8"),
+                    scale=2.0,  # 2x für bessere Druckqualität
+                )
+                # Temporäre Datei für die PNG
+                tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+                tmp.write(png_bytes)
+                tmp_path = tmp.name
+                tmp.close()
+                # PNG in PDF einfügen (A4: 210x297mm, margin 10mm → 190mm breit)
+                pdf.image(tmp_path, x=10, y=10, w=190)
+                os.unlink(tmp_path)  # Temp-Datei löschen
+            except Exception as e:
+                # Fallback: SVG als Text notieren falls Einbettung fehlschlägt
+                pdf.set_font(FONT, "", 10)
+                pdf.cell(0, 10, f"Lernpfad-Diagramm: ({type(e).__name__}: {e})", new_x="LMARGIN", new_y="NEXT")
+
     # PDF als Base64
     pdf_bytes = pdf.output()
     import base64

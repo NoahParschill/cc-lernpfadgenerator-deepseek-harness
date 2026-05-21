@@ -22,7 +22,7 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
 # Vorhandene Tools importieren
-from tools.module_tools import search_modules, get_module_full_details
+from tools.module_tools import search_modules, get_module_full_details, search_modules_fuzzy, get_recommendations_by_keywords
 from tools.sdg_tools import list_all_sdgs, get_modules_by_sdg
 
 # KORREKTUR: Alle Zertifikats-Tools vollständig importieren
@@ -34,6 +34,7 @@ from tools.cert_tools import (
     check_certificate_progress
 )
 from tools.pdf_tools import generate_plan_pdf
+from tools.diagram_tools import generate_learning_path_diagram
 
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="SDG-Campus Tool Server")
@@ -76,7 +77,10 @@ TOOLS = {
     "search_certificates": search_certificates,
     "get_certificates_by_module": get_certificates_by_module,
     "check_certificate_progress": check_certificate_progress,
-    "generate_plan_pdf": generate_plan_pdf
+    "generate_plan_pdf": generate_plan_pdf,
+    "generate_learning_path_diagram": generate_learning_path_diagram,
+    "search_modules_fuzzy": search_modules_fuzzy,
+    "get_recommendations_by_keywords": get_recommendations_by_keywords,
 }
 
 class ToolCall(BaseModel):
@@ -115,6 +119,90 @@ async def health_check(request: Request):
     except Exception as e:
         logger.error(f"Health check failed: {str(e)}")
         raise HTTPException(status_code=503, detail={"status": "unhealthy", "error": str(e)})
+
+@app.get("/learning-path")
+@limiter.limit("30/minute")
+async def learning_path(request: Request, cert_id: int, plan: str = "", done: str = ""):
+    """Liefert Modul-Struktur als JSON fürs Diagramm."""
+    result = generate_learning_path_diagram(
+        cert_id,
+        plan_module_ids=plan.split("|") if plan else None,
+        completed_module_ids=done.split("|") if done else [],
+    )
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    return {
+        "cert_name": result["cert_name"],
+        "completed_ects": result["completed_ects"],
+        "required_ects": result["required_ects"],
+        "missing_ects": result["missing_ects"],
+        "total_modules": result["total_modules"],
+        "completed_modules": result["completed_modules"],
+        "modules": [
+            {
+                "code": r[0],
+                "name": r[1],
+                "university": r[2],
+                "ects": r[3],
+                "completed": r[4],
+            }
+            for r in [
+                _build_module_rows(
+                    cert_id,
+                    plan.split("|") if plan else None,
+                    done.split("|") if done else [],
+                )
+            ][0]
+        ],
+    }
+
+
+def _build_module_rows(
+    cert_id: int,
+    plan_module_ids: list = None,
+    completed_module_ids: list = None,
+):
+    """Hilfsfunktion: Lädt Modul-Daten für das Diagramm (wie generate_plan_pdf)."""
+    from tools.cert_tools import get_certificate_structure, list_certificates
+
+    if completed_module_ids is None:
+        completed_module_ids = []
+
+    structure = get_certificate_structure(cert_id)
+    modules = structure if isinstance(structure, list) else structure.get("modules", [])
+
+    rows = []
+    for m in modules:
+        code = m.get("module_code", "")
+        name = m.get("module_name", m.get("name", "Unbekannt"))
+        uni = m.get("origin_university", "") or ""
+        ects = float(m.get("ects_credits") or 0)
+        if plan_module_ids is None and completed_module_ids:
+            plan_module_ids = completed_module_ids.copy()
+        if plan_module_ids and code not in plan_module_ids:
+            continue
+        done = code in (completed_module_ids or [])
+        rows.append((code, name, uni, ects, done))
+    rows.sort(key=lambda r: (not r[4], r[0]))
+    return rows
+
+
+@app.get("/render-diagram")
+@limiter.limit("30/minute")
+async def render_diagram(request: Request, cert_id: int, plan: str = "", done: str = ""):
+    """SVG-Diagramm als HTML-Seite (für iframe/embed)."""
+    result = generate_learning_path_diagram(
+        cert_id,
+        plan_module_ids=plan.split("|") if plan else None,
+        completed_module_ids=done.split("|") if done else [],
+    )
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    svg = result["svg"]
+    from fastapi.responses import HTMLResponse, Response
+
+    return Response(content=svg, media_type="image/svg+xml")
+
 
 @app.get("/download-plan")
 @limiter.limit("10/minute")

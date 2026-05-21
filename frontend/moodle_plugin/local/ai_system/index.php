@@ -903,6 +903,36 @@ function renderPdfButtonInChat(parentEl, certId) {
   } else {
     bubble.appendChild(wrap);
   }
+  // Zusätzlich: Diagramm-Button (nur wenn completedIds vorhanden)
+  if (currentCompletedIds && currentCompletedIds.length > 0) {
+    var hasStringCodes = currentCompletedIds.some(function(id) {
+      return typeof id === 'string' || id.toString().match(/[A-Z]/);
+    });
+    if (hasStringCodes) {
+      var codes = currentCompletedIds.join('|');
+      var btn2 = document.createElement('div');
+      btn2.className = 'chat-option pdf-dl';
+      btn2.innerHTML = '<div class="opt-box" style="background:#2E86AB;border-color:#2E86AB;">📊</div><span>Lernpfad-Diagramm</span>';
+      btn2.onclick = function() {
+        renderDiagramInChat(parentEl, currentCertId, currentCompletedIds.join('|'), '');
+      };
+      wrap.appendChild(btn2);
+    }
+  }
+}
+
+function renderDiagramInChat(parentEl, certId, plan, done) {
+  var bubble = parentEl.querySelector('.bubble');
+  if (!bubble || bubble.querySelector('.diagram-preview')) return;
+  var url = '/local/ai_system/diagram_proxy.php?cert_id=' + certId
+            + '&plan=' + encodeURIComponent(plan)
+            + '&done=' + encodeURIComponent(done);
+  var img = document.createElement('img');
+  img.className = 'diagram-preview';
+  img.src = url;
+  img.style.cssText = 'max-width:100%;border-radius:8px;margin-top:8px;display:block;';
+  img.alt = 'Lernpfad-Diagramm';
+  bubble.appendChild(img);
 }
 
 function renderOptionsFromStream(text, parentEl) {
@@ -1002,6 +1032,15 @@ addBotMsg = function(text) {
   if (optMatch) {
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot) renderOptions(optMatch[1], lastBot);
+  }
+  // [DIAGRAM]-Tag parsen: [DIAGRAM]cert_id=1&plan=CODE1|CODE2&done=CODE1[/DIAGRAM]
+  var diagMatch = text.match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^\]]+))?(?:&done=([^\]]+))?\[\/DIAGRAM\]/i);
+  if (diagMatch) {
+    var dCertId = diagMatch[1];
+    var dPlan = diagMatch[2] || '';
+    var dDone = diagMatch[3] || '';
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot) renderDiagramInChat(lastBot, dCertId, dPlan, dDone);
   }
   // Fallback: [TOOL_CALLS] im Text automatisch als Buttons rendern
   var tcRegex = /\[TOOL_CALLS\](\w+)\{[^}]*\}/g;

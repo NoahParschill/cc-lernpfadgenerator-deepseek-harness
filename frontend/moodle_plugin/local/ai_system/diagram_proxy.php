@@ -1,0 +1,33 @@
+<?php
+// diagram_proxy.php — Lädt SVG-Lernpfad-Diagramm vom Backend und serviert es als image/svg+xml
+$cert_id = intval($_GET['cert_id'] ?? 0);
+$plan = $_GET['plan'] ?? '';
+$done = $_GET['done'] ?? '';
+
+if ($cert_id <= 0) {
+    header('Content-Type: image/svg+xml');
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"><text x="10" y="30" font-family="sans-serif" font-size="14">Ungültige Zertifikats-ID</text></svg>';
+    exit;
+}
+
+$url = "http://backend:5000/render-diagram?cert_id=$cert_id"
+     . "&plan=" . urlencode($plan)
+     . "&done=" . urlencode($done);
+
+$ch = curl_init($url);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+$svg = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+
+if ($httpCode !== 200 || $svg === false || empty($svg)) {
+    header('Content-Type: image/svg+xml');
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"><text x="10" y="30" font-family="sans-serif" font-size="14">Diagramm konnte nicht geladen werden</text></svg>';
+    exit;
+}
+
+header('Content-Type: image/svg+xml');
+header('Cache-Control: max-age=3600');
+echo $svg;

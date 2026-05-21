@@ -1,19 +1,62 @@
 from db_manager import get_db_cursor
 
-def search_modules(query: str):
+
+def search_modules(query: str, limit: int = 10):
     """
     Sucht nach Modulen basierend auf dem Namen oder dem Modul-Code.
     """
     with get_db_cursor() as cur:
-        # KORREKTUR: origin_university statt university
         sql = """
             SELECT id, module_code, module_name, origin_university, ects_credits 
             FROM modules 
             WHERE module_name ILIKE %s OR module_code ILIKE %s
+            LIMIT %s
         """
         search_term = f"%{query}%"
-        cur.execute(sql, (search_term, search_term))
+        cur.execute(sql, (search_term, search_term, limit))
         return cur.fetchall()
+
+
+def search_modules_fuzzy(query: str, limit: int = 10, threshold: float = 0.2):
+    """
+    Tippfehler-tolerante Suche mit pg_trgm similarity.
+    Sucht über module_name (weight 1.0), module_code (weight 0.7)
+    und ggf. module_details.abstract (weight 0.5).
+    """
+    with get_db_cursor() as cur:
+        # Gewichtete Similarity-Suche
+        sql = """
+            SELECT DISTINCT ON (m.id)
+                m.id,
+                m.module_code,
+                m.module_name,
+                m.origin_university,
+                m.ects_credits,
+                GREATEST(
+                    COALESCE(similarity(m.module_name, %s), 0) * 1.0,
+                    COALESCE(similarity(m.module_code, %s), 0) * 0.7
+                ) AS sim
+            FROM modules m
+            WHERE
+                similarity(m.module_name, %s) >= %s
+                OR similarity(m.module_code, %s) >= %s
+            ORDER BY m.id, sim DESC
+            LIMIT %s
+        """
+        cur.execute(sql, (
+            query, query,          # für GREATEST-Berechnung
+            query, threshold,      # module_name filter
+            query, threshold,      # module_code filter
+            limit,
+        ))
+        results = cur.fetchall()
+
+        # Falls nix gefunden -> Fallback auf ILIKE-Suche
+        if not results:
+            return search_modules(query, limit)
+
+        return results
+
 
 def get_module_full_details(module_id: int):
     """
@@ -21,7 +64,7 @@ def get_module_full_details(module_id: int):
     """
     with get_db_cursor() as cur:
         sql = """
-            SELECT m.*, d.abstract, d.learning_outcomes, d.competencies, 
+            SELECT m.*, d.abstract, d.learning_outcomes, d.competencies,
                    d.content_structure, d.exam_type, d.literature
             FROM modules AS m
             LEFT JOIN module_details AS d ON m.id = d.module_id
@@ -29,3 +72,49 @@ def get_module_full_details(module_id: int):
         """
         cur.execute(sql, (module_id,))
         return cur.fetchone()
+
+
+def get_recommendations_by_keywords(keywords: str, limit: int = 10):
+    """
+    PostgreSQL Volltext-Suche (tsvector/tsquery, 'german' Konfiguration)
+    über module_name + abstract. Ranked by ts_rank, mit SDG-Name.
+    """
+    with get_db_cursor() as cur:
+        sql = """
+            SELECT
+                m.module_code,
+                m.module_name,
+                m.ects_credits,
+                s.title AS sdg_name,
+                ts_rank(
+                    to_tsvector('german', m.module_name || ' ' || COALESCE(d.abstract, '')),
+                    plainto_tsquery('german', %s)
+                ) AS rank
+            FROM modules m
+            JOIN sdgs s ON m.sdg_id = s.id
+            LEFT JOIN module_details d ON m.id = d.module_id
+            WHERE
+                to_tsvector('german', m.module_name || ' ' || COALESCE(d.abstract, ''))
+                @@ plainto_tsquery('german', %s)
+            ORDER BY rank DESC
+            LIMIT %s
+        """
+        cur.execute(sql, (keywords, keywords, limit))
+        results = cur.fetchall()
+
+        # Falls nix gefunden -> Fallback auf Fuzzy-Suche
+        if not results:
+            fuzzy_results = search_modules_fuzzy(keywords, limit, 0.15)
+            # Format umbauen: module_code, module_name, ects_credits, sdg_name, rank
+            formatted = []
+            for r in fuzzy_results:
+                formatted.append({
+                    "module_code": r["module_code"],
+                    "module_name": r["module_name"],
+                    "ects_credits": r["ects_credits"],
+                    "sdg_name": None,
+                    "rank": r.get("sim", 0.0),
+                })
+            return formatted
+
+        return results
