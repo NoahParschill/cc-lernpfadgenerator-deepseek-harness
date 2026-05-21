@@ -527,14 +527,12 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 <div class="ai-fab" id="aiFab" onclick="onFabClick()">
   <button class="ai-fab-btn">
     <div class="robot-face" id="robotFace">
-      <svg viewBox="0 -12 44 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Antenne -->
+      <svg viewBox="0 -15 44 73" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="-6" width="4" height="16" rx="1" fill="#d3d7dc" stroke="#8a9299" stroke-width=".8"/>
         <circle cx="22" cy="-8" r="5" fill="#b0b6bc" stroke="#8a9299" stroke-width=".8"/>
         <circle cx="22" cy="-8" r="2.5" fill="#FFD700">
           <animate attributeName="opacity" values="1;.3;1" dur="1.5s" repeatCount="indefinite"/>
         </circle>
-        <!-- Kopf -->
         <path d="M 8,10 Q 8,6 12,6 L 32,6 Q 36,6 36,10 L 36,46 C 36,48 34,50 32,50 L 12,50 C 10,50 8,48 8,46 Z" fill="#d3d7dc" stroke="#8a9299" stroke-width="1.2"/>
         <rect x="10" y="12" width="24" height="16" rx="2" fill="#3a3a3a" stroke="#555" stroke-width="1"/>
         <rect x="12" y="14" width="10" height="12" rx="1.5" fill="#FFD700"/>
