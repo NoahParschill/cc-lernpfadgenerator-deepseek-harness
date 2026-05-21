@@ -796,6 +796,9 @@ function sendMessage() {
         var cleanHtml = fullResponse;
         var optMatchFinal = cleanHtml.match(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/i);
         if (optMatchFinal) cleanHtml = cleanHtml.replace(optMatchFinal[0], '');
+        // Auch rohe Optionszeilen ohne [OPTIONS]-Tags entfernen
+        // Erkennt: "- Label|search_modules{...}" oder "-  Label|get_modules_by_sdg{...}"
+        cleanHtml = cleanHtml.replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '');
         contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(cleanHtml));
         // [OPTIONS]-Buttons rendern (einmalig, am Ende)
         if (fullResponse.indexOf('[/OPTIONS]') > -1 && !botDiv.querySelector('.chat-options')) {
@@ -983,6 +986,17 @@ addBotMsg = function(text) {
   }
   origAddBotMsg(text);
   
+  // Rohe Optionszeilen aus History-Text entfernen (bevor renderOptions parst)
+  var cleanText = text.replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim();
+  if (cleanText !== text) {
+    // Ersetze die Nachricht im DOM durch die bereinigte Version
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot) {
+      var bubble = lastBot.querySelector('.bubble');
+      if (bubble) bubble.innerHTML = DOMPurify.sanitize(marked.parse(cleanText));
+    }
+  }
+  
   // [OPTIONS]-Blöcke parsen (sowohl für Streaming als auch History)
   var optMatch = text.match(/\[OPTIONS\]([\s\S]*?)\[\/OPTIONS\]/i);
   if (optMatch) {
@@ -1021,6 +1035,25 @@ addBotMsg = function(text) {
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot && !lastBot.querySelector('.chat-options')) {
       var optText = tcActions.map(function(a) { return '- ' + a.label + '|' + a.action; }).join('\n');
+      renderOptions(optText, lastBot);
+    }
+  }
+  // Letzter Fallback: Options ohne [OPTIONS]-Tags oder [TOOL_CALLS]-Prefix
+  // Erkennt Zeilen wie: "- Label|search_modules{...}" oder "  - Label|get_modules_by_sdg{...}"
+  var lineOptRegex = /^[-*]\s+(.+?)\|(\w+\s*\{[^}]*\})\s*$/gm;
+  var lineMatch;
+  var lineActions = [];
+  while ((lineMatch = lineOptRegex.exec(text)) !== null) {
+    var lineLabel = lineMatch[1].trim();
+    var lineAction = '[TOOL_CALLS]' + lineMatch[2].trim();
+    if (lineLabel && lineActions.length < 4) {
+      lineActions.push({label: lineLabel, action: lineAction});
+    }
+  }
+  if (lineActions.length > 0) {
+    var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
+    if (lastBot && !lastBot.querySelector('.chat-options')) {
+      var optText = lineActions.map(function(a) { return '- ' + a.label + '|' + a.action; }).join('\n');
       renderOptions(optText, lastBot);
     }
   }
