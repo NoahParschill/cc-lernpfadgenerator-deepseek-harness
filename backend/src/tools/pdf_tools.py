@@ -104,6 +104,9 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
         name = m.get("module_name", m.get("name", "Unbekannt"))
         uni = m.get("origin_university", "") or ""
         ects = float(m.get("ects_credits") or 0)
+        # Fallback: wenn kein plan_module_ids aber completed_module_ids, nimm die als Plan
+        if plan_module_ids is None and completed_module_ids is not None:
+            plan_module_ids = completed_module_ids
         # Nur Module anzeigen die im Plan sind (oder alle wenn kein Plan)
         if plan_module_ids is not None and code not in plan_module_ids:
             continue

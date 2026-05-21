@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: mcp-sdg-campus
+Version: 0.1.0
+Summary: MCP Backend for SDG Campus
+Requires-Python: >=3.11
+Requires-Dist: fastapi<1.0,>=0.110.0
+Requires-Dist: slowapi<1.0,>=0.1.9
+Requires-Dist: psycopg[binary,pool]<4.0,>=3.2.0
+Requires-Dist: pydantic<3.0,>=2.0
+Requires-Dist: python-dotenv<2.0,>=1.0
+Requires-Dist: uvicorn[standard]<1.0,>=0.29.0
+Requires-Dist: fpdf2<3.0,>=2.7.0

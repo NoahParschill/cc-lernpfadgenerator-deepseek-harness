@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y libpq-dev fonts-dejavu \
 COPY pyproject.toml .
 COPY src/ src/
 
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir -e .
 
 EXPOSE 5000
 
