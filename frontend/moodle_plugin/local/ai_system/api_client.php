@@ -10,6 +10,10 @@ class api_client {
         if (empty($this->apiKey)) {
             throw new \Exception('MISTRAL_API_KEY (KIconnect) environment variable is not set');
         }
+        $envModel = getenv('CHAT_MODEL');
+        if (!empty($envModel)) {
+            $this->modelName = $envModel;
+        }
     }
 
     private $modelName = 'mistral-small-4-119b-2603';
