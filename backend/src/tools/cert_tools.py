@@ -12,7 +12,7 @@ def get_certificate_structure(cert_id: int):
     """
     with get_db_cursor() as cur:
         sql = """
-            SELECT c.name as cert_name, m.module_code, m.module_name, m.ects_credits
+            SELECT c.name as cert_name, m.module_code, m.module_name, m.ects_credits, m.origin_university
             FROM certificates AS c
             JOIN certificate_modules AS cm ON c.id = cm.certificate_id
             JOIN modules AS m ON cm.module_id = m.id
