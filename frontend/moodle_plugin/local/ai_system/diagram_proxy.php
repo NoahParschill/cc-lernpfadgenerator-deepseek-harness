@@ -1,8 +1,8 @@
 <?php
 // diagram_proxy.php — Lädt SVG-Lernpfad-Diagramm vom Backend und serviert es als image/svg+xml
 $cert_id = intval($_GET['cert_id'] ?? 0);
-$plan = $_GET['plan'] ?? '';
-$done = $_GET['done'] ?? '';
+$plan = str_replace(',', '|', $_GET['plan'] ?? '');
+$done = str_replace(',', '|', $_GET['done'] ?? '');
 
 if ($cert_id <= 0) {
     header('Content-Type: image/svg+xml');
