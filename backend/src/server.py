@@ -22,7 +22,7 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
 # Vorhandene Tools importieren
-from tools.module_tools import search_modules, get_module_full_details, search_modules_fuzzy, get_recommendations_by_keywords
+from tools.module_tools import search_modules, get_module_full_details, search_modules_fuzzy, get_recommendations_by_keywords, compare_modules, get_modules_by_semester, calculate_workload
 from tools.sdg_tools import list_all_sdgs, get_modules_by_sdg
 
 # KORREKTUR: Alle Zertifikats-Tools vollständig importieren
@@ -31,10 +31,12 @@ from tools.cert_tools import (
     get_certificate_structure,
     search_certificates,
     get_certificates_by_module,
-    check_certificate_progress
+    check_certificate_progress,
+    certificate_dashboard,
 )
 from tools.pdf_tools import generate_plan_pdf
 from tools.diagram_tools import generate_learning_path_diagram
+from tools.saved_paths_tools import save_learning_path, get_saved_learning_paths, delete_learning_path
 
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="SDG-Campus Tool Server")
@@ -82,6 +84,13 @@ TOOLS = {
     "search_modules_fuzzy": search_modules_fuzzy,
     "get_recommendations_by_keywords": get_recommendations_by_keywords,
     "list_tools": lambda: list(TOOLS.keys()),
+    "save_learning_path": save_learning_path,
+    "get_saved_learning_paths": get_saved_learning_paths,
+    "delete_learning_path": delete_learning_path,
+    "compare_modules": compare_modules,
+    "get_modules_by_semester": get_modules_by_semester,
+    "calculate_workload": calculate_workload,
+    "certificate_dashboard": certificate_dashboard,
 }
  
 class ToolCall(BaseModel):
@@ -238,3 +247,26 @@ if __name__ == "__main__":
     import uvicorn
     # host 0.0.0.0 ist wichtig für Docker 
     uvicorn.run(app, host="0.0.0.0", port=5000)
+
+
+# ─── Saved Learning Paths (REST-Endpunkte für Frontend) ─────────────
+@app.get("/saved-paths")
+@limiter.limit("30/minute")
+async def api_get_saved_paths(request: Request, session_id: str = ""):
+    return {"status": "success", "data": get_saved_learning_paths(session_id)}
+
+@app.post("/save-path")
+@limiter.limit("30/minute")
+async def api_save_path(request: Request, session_id: str = "", cert_id: int = 0,
+                        cert_name: str = "", plan_module_codes: str = "",
+                        completed_module_codes: str = "", label: str = ""):
+    plan = [c.strip() for c in plan_module_codes.split(",") if c.strip()] if plan_module_codes else []
+    done = [c.strip() for c in completed_module_codes.split(",") if c.strip()] if completed_module_codes else []
+    result = save_learning_path(session_id, cert_id, cert_name, plan, done, label)
+    return {"status": "success", "data": result}
+
+@app.delete("/saved-paths/{path_id}")
+@limiter.limit("30/minute")
+async def api_delete_path(request: Request, path_id: int):
+    result = delete_learning_path(path_id)
+    return {"status": "success" if "error" not in result else "error", "data": result}
