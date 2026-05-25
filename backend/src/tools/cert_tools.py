@@ -56,8 +56,14 @@ def check_certificate_progress(cert_id: int, completed_module_ids: list):
             # Prüfe ob es Codes (Strings mit Buchstaben) oder IDs (nur Ziffern) sind
             has_codes = any(not s.isdigit() for s in str_ids)
             if has_codes:
-                cur.execute("SELECT id FROM modules WHERE module_code = ANY(%s)", (str_ids,))
-                sql_ids = [row['id'] for row in cur.fetchall()]
+                cur.execute("SELECT id, module_code FROM modules WHERE module_code = ANY(%s)", (str_ids,))
+                rows = cur.fetchall()
+                sql_ids = [r['id'] for r in rows]
+                # Numerische Einträge, die keinem Modul-Code entsprechen, als direkte IDs hinzufügen
+                found_codes = {r['module_code'] for r in rows}
+                for s in str_ids:
+                    if s.isdigit() and s not in found_codes:
+                        sql_ids.append(int(s))
             else:
                 sql_ids = [int(s) for s in str_ids if s.isdigit()]
         cur.execute("""

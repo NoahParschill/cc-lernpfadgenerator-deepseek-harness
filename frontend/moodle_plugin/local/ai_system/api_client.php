@@ -32,7 +32,11 @@ class api_client {
             ["type" => "function", "function" => ["name" => "get_certificate_structure", "description" => "Zeigt, welche Module zu einem Zertifikat gehoeren.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"]], "required" => ["cert_id"]]]],
             ["type" => "function", "function" => ["name" => "search_certificates", "description" => "Sucht Zertifikate nach Namen oder Thema.", "parameters" => ["type" => "object", "properties" => ["query" => ["type" => "string", "description" => "Suchbegriff"]], "required" => ["query"]]]],
             ["type" => "function", "function" => ["name" => "get_certificates_by_module", "description" => "Findet Zertifikate, fuer die ein Modul angerechnet werden kann.", "parameters" => ["type" => "object", "properties" => ["module_id" => ["type" => "integer", "description" => "Modul-ID"]], "required" => ["module_id"]]]],
-            ["type" => "function", "function" => ["name" => "check_certificate_progress", "description" => "Berechnet den Fortschritt fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer"], "completed_module_ids" => ["type" => "array", "items" => ["type" => "integer"]]], "required" => ["cert_id", "completed_module_ids"]]]]
+            ["type" => "function", "function" => ["name" => "check_certificate_progress", "description" => "Berechnet den Fortschritt fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer"], "completed_module_ids" => ["type" => "array", "items" => ["type" => "string"]]], "required" => ["cert_id", "completed_module_ids"]]]],
+            ["type" => "function", "function" => ["name" => "search_modules_fuzzy", "description" => "Findet Module auch bei Tippfehlern (fuzzy search via pg_trgm).", "parameters" => ["type" => "object", "properties" => ["query" => ["type" => "string", "description" => "Suchbegriff, auch mit Tippfehlern"]], "required" => ["query"]]]],
+            ["type" => "function", "function" => ["name" => "get_recommendations_by_keywords", "description" => "Volltext-Suche ueber Modulbeschreibung + SDG-Name fuer persoenliche Empfehlungen.", "parameters" => ["type" => "object", "properties" => ["keywords" => ["type" => "string", "description" => "Interessen/Schluesselwoerter, kommagetrennt"]], "required" => ["keywords"]]]],
+            ["type" => "function", "function" => ["name" => "generate_plan_pdf", "description" => "Erstellt einen PDF-Lernplan fuer ein Zertifikat. NUR die Module in plan_module_ids werden angezeigt.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Modul-Codes im PDF anzeigen", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Modul-Codes (gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]],
+            ["type" => "function", "function" => ["name" => "generate_learning_path_diagram", "description" => "Erstellt ein visuelles SVG-Lernpfad-Diagramm fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Modul-Codes im Diagramm", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Modul-Codes (gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]]
         ];
     }
 
@@ -109,6 +113,7 @@ WICHTIGE REGELN
 - search_modules_fuzzy: findet Module auch bei Tippfehlern (pg_trgm)
 - get_recommendations_by_keywords: Volltext-Suche über Beschreibung + SDG-Name
 - Wenn User vage sucht ("Umwelt", "Energie", "Stadt") → search_modules_fuzzy nutzen!
+- Wenn User alle Module sehen will ("alle Module", "alles anzeigen", "übersicht"): search_modules{"query":"*"} (zeigt alle 37 Module)
 - Tool generate_plan_pdf:
     Paramter:
       cert_id: int (Pflicht)
@@ -273,7 +278,7 @@ PROMPT;
                 $toolResult = $this->call_python_backend($funcName, $args);
                 $toolJson = json_encode($toolResult);
                 // Zu grosse Tool-Ergebnisse kürzen (PDF-Base64 etc.)
-                if (strlen($toolJson) > 2000) {
+                if (strlen($toolJson) > 2000 && !empty($toolResult["base64"])) {
                     $summary = $toolResult["message"] ?? $toolResult["filename"] ?? "Tool ausgeführt";
                     $toolJson = json_encode(["info" => $summary, "download_url" => $toolResult["download_url"] ?? ""]);
                 }
@@ -318,7 +323,7 @@ PROMPT;
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Content-Type: application/json',
-'Authorization: Bearer ' . $this->apiKey
+            'Authorization: Bearer ' . $this->apiKey,
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         $response = curl_exec($ch);

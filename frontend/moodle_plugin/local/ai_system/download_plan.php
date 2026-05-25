@@ -1,5 +1,7 @@
 <?php
 // download_plan.php — Lädt PDF-Lernplan vom Backend und serviert ihn dem Browser
+require_once(__DIR__ . '/auth_helper.php');
+@add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $completed = $_GET['completed'] ?? '';
 $codes = $_GET['codes'] ?? '';

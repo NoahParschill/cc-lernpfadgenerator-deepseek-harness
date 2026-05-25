@@ -1,5 +1,8 @@
 <?php
 // frontend/moodle_plugin/local/ai_system/sse_endpoint.php
+require_once(__DIR__ . '/auth_helper.php');
+@add_auth_header_if_available();
+
 header('Content-Type: text/event-stream');
 header('Cache-Control: no-cache');
 header('Connection: keep-alive');

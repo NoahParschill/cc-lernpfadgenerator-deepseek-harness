@@ -1,5 +1,7 @@
 <?php
 // diagram_proxy.php — Lädt SVG-Lernpfad-Diagramm vom Backend und serviert es als image/svg+xml
+require_once(__DIR__ . '/auth_helper.php');
+@add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $plan = str_replace(',', '|', $_GET['plan'] ?? '');
 $done = str_replace(',', '|', $_GET['done'] ?? '');

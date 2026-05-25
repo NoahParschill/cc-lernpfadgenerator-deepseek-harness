@@ -304,7 +304,7 @@ def _build_svg(
         f'fill="{green}" opacity="0.8"/>',
         f'<text x="{bar_x + bar_w // 2}" y="{bar_y + 11}" text-anchor="middle" '
         f'font-family="sans-serif" font-size="10" font-weight="bold" fill="white" '
-        f'visibility="{">" if bar_fill > 30 else "hidden"}">'
+        f'visibility="{"visible" if bar_fill > 30 else "hidden"}">'
         f"{int(pct * 100)}%</text>",
     ]
 

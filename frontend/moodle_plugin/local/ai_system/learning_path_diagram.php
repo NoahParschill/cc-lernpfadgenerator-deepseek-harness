@@ -1,6 +1,8 @@
 <?php
 // learning_path_diagram.php — Alias für diagram_proxy.php
 // Erlaubt den intuitiven URL-Pfad: /local/ai_system/learning_path_diagram.php?cert_id=...
+require_once(__DIR__ . '/auth_helper.php');
+@add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $plan = $_GET['plan'] ?? '';
 $done = $_GET['done'] ?? '';

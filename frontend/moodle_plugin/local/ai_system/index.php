@@ -568,7 +568,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
       <div class="chat-overlay-header">
         <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
         <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
-        <button class="close-btn" onclick="closeChat()">&times;</button>
       </div>
       <div class="chat-overlay-body" id="chatBox"></div>
       <div class="chat-overlay-input">
@@ -615,7 +614,10 @@ function startFab() {
 }
 
 function onFabClick() {
-  if (fabClicked) return;
+  if (document.getElementById('chatOverlay').classList.contains('open')) {
+    closeChat();
+    return;
+  }
   fabClicked = true;
   document.getElementById('aiPointer').style.display = 'none';
   if (blinkInterval) clearInterval(blinkInterval);
@@ -1014,14 +1016,17 @@ addBotMsg = function(text) {
   }
   origAddBotMsg(text);
   
-  // Rohe Optionszeilen aus History-Text entfernen (bevor renderOptions parst)
-  var cleanText = text.replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim();
-  if (cleanText !== text) {
-    // Ersetze die Nachricht im DOM durch die bereinigte Version
+  // [OPTIONS]-Block aus dem Bubble-Text entfernen (vor renderOptions)
+  var optText = text;
+  var optMatchFinal = optText.match(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/i);
+  if (optMatchFinal) optText = optText.replace(optMatchFinal[0], '');
+  // Auch rohe Optionszeilen entfernen
+  optText = optText.replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim();
+  if (optText !== text) {
     var lastBot = chatBox.querySelector('.chat-msg.bot:last-child');
     if (lastBot) {
       var bubble = lastBot.querySelector('.bubble');
-      if (bubble) bubble.innerHTML = DOMPurify.sanitize(marked.parse(cleanText));
+      if (bubble) bubble.innerHTML = DOMPurify.sanitize(marked.parse(optText));
     }
   }
   

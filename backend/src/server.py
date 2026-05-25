@@ -81,8 +81,9 @@ TOOLS = {
     "generate_learning_path_diagram": generate_learning_path_diagram,
     "search_modules_fuzzy": search_modules_fuzzy,
     "get_recommendations_by_keywords": get_recommendations_by_keywords,
+    "list_tools": lambda: list(TOOLS.keys()),
 }
-
+ 
 class ToolCall(BaseModel):
     function: str
     arguments: Dict[str, Any]

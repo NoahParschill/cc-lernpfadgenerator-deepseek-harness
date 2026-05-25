@@ -4,8 +4,21 @@ from db_manager import get_db_cursor
 def search_modules(query: str, limit: int = 10):
     """
     Sucht nach Modulen basierend auf dem Namen oder dem Modul-Code.
+    Bei * oder leerem Query: gibt alle Module zurück.
     """
     with get_db_cursor() as cur:
+        # Wildcard/leere Query = alle Module (limit auf 50 erhöhen)
+        query = query.strip() if query else ""
+        if not query or query == "*":
+            sql = """
+                SELECT id, module_code, module_name, origin_university, ects_credits 
+                FROM modules 
+                ORDER BY module_code ASC
+                LIMIT 50
+            """
+            cur.execute(sql)
+            return cur.fetchall()
+
         sql = """
             SELECT id, module_code, module_name, origin_university, ects_credits 
             FROM modules 
