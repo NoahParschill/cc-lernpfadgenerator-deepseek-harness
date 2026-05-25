@@ -308,7 +308,11 @@ PROMPT;
         $this->trim_history($session_id);
 
         $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
-        $messages = array_merge($messages, $history);
+        // Vorherige History laden UND die aktuelle User-Nachricht anhängen
+        foreach ($history as $h) {
+            $messages[] = $h;
+        }
+        $messages[] = ["role" => "user", "content" => $message];
 
         $fullResponse = '';
         $maxLoops = 5;
@@ -343,9 +347,6 @@ PROMPT;
                     $line = trim($line);
                     if (empty($line)) continue;
                     if ($line === 'data: [DONE]') {
-                        echo "data: [DONE]\n\n";
-                        if (ob_get_level()) ob_flush();
-                        flush();
                         continue;
                     }
                     if (str_starts_with($line, 'data: ')) {
