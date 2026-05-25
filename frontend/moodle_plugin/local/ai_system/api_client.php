@@ -301,23 +301,109 @@ PROMPT;
         return $content;
     }
 
-    // ─── SSE-Streaming (Haupt-Chat) ──────────────────────────────────
+    // ─── SSE-Streaming (Echt) ────────────────────────────────────────
     public function send_to_ai_stream($message, $session_id = 'default') {
-        // Nutze send_to_ai fürs Tool-Calling (funktioniert zuverlässig)
-        $full_response = $this->send_to_ai($message, $session_id);
+        $history = $this->get_history($session_id);
+        $this->add_to_history($session_id, 'user', $message);
+        $this->trim_history($session_id);
 
-        // Ergebnis Wort für Wort per SSE streamen
-        $words = preg_split('/(?<=\s)/u', $full_response);
-        foreach ($words as $word) {
-            echo "data: " . json_encode(["content" => $word]) . "\n\n";
-            if (ob_get_level()) ob_flush();
-            flush();
-            usleep(20000);
-        }
+        $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
+        $messages = array_merge($messages, $history);
+
+        $fullResponse = '';
+        $maxLoops = 5;
+
+        do {
+            $data = [
+                "model" => $this->modelName,
+                "messages" => $messages,
+                "temperature" => 0.0,
+                "stream" => true,
+            ];
+
+            // Streaming-Request an die KI-API (OpenAI-kompatibel)
+            $ch = curl_init($this->baseUrl . '/chat/completions');
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->apiKey,
+            ]);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+
+            $buffer = '';
+            $streamResponse = '';
+            curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $chunk) use (&$buffer, &$streamResponse) {
+                $buffer .= $chunk;
+                $lines = explode("\n", $buffer);
+                $buffer = array_pop($lines); // letzte unvollständige Zeile zurück
+
+                foreach ($lines as $line) {
+                    $line = trim($line);
+                    if (empty($line)) continue;
+                    if ($line === 'data: [DONE]') {
+                        echo "data: [DONE]\n\n";
+                        if (ob_get_level()) ob_flush();
+                        flush();
+                        continue;
+                    }
+                    if (str_starts_with($line, 'data: ')) {
+                        $json = substr($line, 6);
+                        $parsed = json_decode($json, true);
+                        if ($parsed && isset($parsed['choices'][0]['delta']['content'])) {
+                            $token = $parsed['choices'][0]['delta']['content'];
+                            $streamResponse .= $token;
+                            echo "data: " . json_encode(["content" => $token]) . "\n\n";
+                            if (ob_get_level()) ob_flush();
+                            flush();
+                        }
+                    }
+                }
+                return strlen($chunk);
+            });
+
+            curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($httpCode >= 400) {
+                echo "data: " . json_encode(["error" => "API-Fehler HTTP $httpCode"]) . "\n\n";
+                if (ob_get_level()) ob_flush();
+                flush();
+                return $streamResponse ?: "Fehler: API $httpCode";
+            }
+
+            $fullResponse .= $streamResponse;
+
+            // [TOOL_CALLS] erkennen und ausführen
+            if (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $streamResponse, $matches) && $maxLoops-- > 0) {
+                $messages[] = ["role" => "assistant", "content" => $streamResponse];
+                foreach ($matches[0] as $i => $fullMatch) {
+                    $funcName = $matches[1][$i];
+                    $jsonArgs = trim($matches[2][$i]);
+                    $args = !empty($jsonArgs) ? json_decode("{" . $jsonArgs . "}", true) ?? [] : [];
+                    $toolResult = $this->call_python_backend($funcName, $args);
+                    $toolJson = json_encode($toolResult);
+                    if (strlen($toolJson) > 2000 && !empty($toolResult["base64"])) {
+                        $summary = $toolResult["message"] ?? $toolResult["filename"] ?? "Tool ausgeführt";
+                        $toolJson = json_encode(["info" => $summary, "download_url" => $toolResult["download_url"] ?? ""]);
+                    }
+                    $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolJson"];
+                }
+                $streamResponse = '';
+            } else {
+                $maxLoops = 0; // Keine Tools → fertig
+            }
+        } while ($maxLoops > 0);
+
         echo "data: [DONE]\n\n";
         if (ob_get_level()) ob_flush();
         flush();
-        return $full_response;
+
+        $this->add_to_history($session_id, 'assistant', $fullResponse);
+        $this->trim_history($session_id);
+        return $fullResponse;
     }
 
     private function make_request($url, $data) {
