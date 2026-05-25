@@ -784,6 +784,8 @@ function sendMessage() {
       robotMouthStop();
       chat.messages.push({role:'assistant',content:fullResponse});
       saveToStorage();
+      // Tool-Ergebnis-Widgets rendern (nachdem der Stream vollständig ist)
+      renderToolResultWidgets(fullResponse, botDiv);
       return;
     }
     try {
@@ -1099,7 +1101,159 @@ addBotMsg = function(text) {
       renderOptions(optText, lastBot);
     }
   }
+  // Auf Tool-Ergebnisse scannen und Widgets rendern
+  renderToolResultWidgets(text, lastBot || chatBox.querySelector('.chat-msg.bot:last-child'));
 };
+
+// ─── Tool-Ergebnis-Widgets ────────────────────────────────────
+function renderToolResultWidgets(text, parentEl) {
+  if (!text || !parentEl) return;
+  var bubble = parentEl.querySelector('.bubble');
+  if (!bubble) return;
+
+  // Tool-Ergebnis-JSON aus dem Text parsen: "## Tool-Ergebnis: tool_name\n[{...}]"
+  var resultRegex = /## Tool-Ergebnis:\s*(\w+)\s*\n([\s\S]*?)(?=\n##|\n$|$)/g;
+  var m;
+  var results = [];
+  while ((m = resultRegex.exec(text)) !== null) {
+    var toolName = m[1];
+    var jsonStr = m[2].trim();
+    try {
+      var data = JSON.parse(jsonStr);
+      results.push({tool: toolName, data: data, raw: m[0]});
+    } catch(e) { /* nicht-parsbares JSON ignorieren */ }
+  }
+
+  results.forEach(function(r) {
+    var widget = null;
+    if (r.tool === 'compare_modules' && Array.isArray(r.data)) {
+      widget = renderCompareTable(r.data);
+    } else if (r.tool === 'certificate_dashboard' && Array.isArray(r.data)) {
+      widget = renderCertificateDashboard(r.data);
+    } else if (r.tool === 'calculate_workload' && r.data && r.data.details) {
+      widget = renderWorkloadWidget(r.data);
+    } else if (r.tool === 'get_modules_by_semester' && Array.isArray(r.data)) {
+      widget = renderSemesterList(r.data);
+    } else if (r.tool === 'save_learning_path' && r.data && r.data.id) {
+      widget = renderSaveConfirm(r.data);
+    }
+
+    if (widget) {
+      bubble.appendChild(widget);
+      // Roh-JSON im Bubble-Text ausblenden
+      var rawText = bubble.innerHTML;
+      bubble.innerHTML = rawText.replace(r.raw, '');
+    }
+  });
+}
+
+function renderCompareTable(modules) {
+  var div = document.createElement('div');
+  div.className = 'widget-compare';
+  div.style.cssText = 'margin-top:12px;overflow-x:auto;background:#f8f9fa;border-radius:10px;padding:0;';
+  var html = '<table style="width:100%;border-collapse:collapse;font-size:12px;">';
+  html += '<tr style="background:#003f74;color:#fff;">';
+  html += '<th style="padding:8px 10px;text-align:left;">Modul</th>';
+  html += '<th style="padding:8px 10px;text-align:left;">Typ</th>';
+  html += '<th style="padding:8px 10px;text-align:center;">ECTS</th>';
+  html += '<th style="padding:8px 10px;text-align:left;">Uni</th>';
+  html += '<th style="padding:8px 10px;text-align:center;">SDG</th>';
+  html += '<th style="padding:8px 10px;text-align:left;">Prüfung</th>';
+  html += '</tr>';
+  modules.forEach(function(m) {
+    html += '<tr style="border-bottom:1px solid #e9ecef;">';
+    html += '<td style="padding:8px 10px;"><strong>' + DOMPurify.sanitize(m.module_code || '') + '</strong><br><span style="color:#555;font-size:11px;">' + DOMPurify.sanitize((m.module_name || '').substring(0, 50)) + '</span></td>';
+    html += '<td style="padding:8px 10px;">' + DOMPurify.sanitize(m.course_type || '-') + '</td>';
+    html += '<td style="padding:8px 10px;text-align:center;font-weight:bold;">' + (m.ects_credits || '-') + '</td>';
+    html += '<td style="padding:8px 10px;font-size:11px;">' + DOMPurify.sanitize(m.origin_university || '-') + '</td>';
+    html += '<td style="padding:8px 10px;text-align:center;">' + DOMPurify.sanitize((m.sdg_name || '').substring(0, 12)) + '</td>';
+    html += '<td style="padding:8px 10px;font-size:11px;">' + DOMPurify.sanitize((m.exam_type || '-').substring(0, 25)) + '</td>';
+    html += '</tr>';
+  });
+  html += '</table>';
+  div.innerHTML = html;
+  return div;
+}
+
+function renderCertificateDashboard(certs) {
+  var div = document.createElement('div');
+  div.className = 'widget-dashboard';
+  div.style.cssText = 'margin-top:12px;display:flex;flex-direction:column;gap:10px;';
+  certs.forEach(function(c) {
+    var pct = c.progress_percent || 0;
+    var barColor = pct >= 100 ? '#1B6B2E' : pct >= 50 ? '#FF8C00' : '#B33A3A';
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#f8f9fa;border-radius:8px;padding:10px;';
+    card.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">'
+      + '<strong style="font-size:13px;">' + DOMPurify.sanitize(c.name) + '</strong>'
+      + '<span style="font-size:12px;font-weight:bold;color:' + barColor + ';">' + c.completed_ects + '/' + c.required_ects + ' ECTS</span>'
+      + '</div>'
+      + '<div style="height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;margin-bottom:2px;">'
+      + '<div style="height:100%;width:' + pct + '%;background:' + barColor + ';border-radius:4px;transition:width .5s;"></div>'
+      + '</div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:10px;color:#666;">'
+      + '<span>' + (pct >= 100 ? '✅ Erreicht!' : '❌ Noch ' + c.missing_ects + ' ECTS fehlen') + '</span>'
+      + '<span>' + pct + '%</span>'
+      + '</div>';
+    div.appendChild(card);
+  });
+  return div;
+}
+
+function renderWorkloadWidget(data) {
+  var div = document.createElement('div');
+  div.className = 'widget-workload';
+  div.style.cssText = 'margin-top:12px;background:#f8f9fa;border-radius:10px;padding:12px;';
+  var html = '<div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;">';
+  html += '<div style="flex:1;min-width:80px;text-align:center;background:#fff;border-radius:8px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);">';
+  html += '<div style="font-size:20px;font-weight:bold;color:#003f74;">' + data.total_ects + '</div>';
+  html += '<div style="font-size:10px;color:#666;">ECTS gesamt</div></div>';
+  html += '<div style="flex:1;min-width:80px;text-align:center;background:#fff;border-radius:8px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);">';
+  html += '<div style="font-size:20px;font-weight:bold;color:#FF643C;">' + data.weekly_hours_avg + '</div>';
+  html += '<div style="font-size:10px;color:#666;">h/Woche (' + data.weeks + ' Wo.)</div></div>';
+  html += '</div>';
+  if (data.details) {
+    html += '<div style="font-size:11px;font-weight:bold;color:#555;margin-bottom:4px;">Aufschlüsselung:</div>';
+    data.details.forEach(function(d) {
+      html += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee;font-size:11px;">'
+        + '<span>' + DOMPurify.sanitize(d.module_code) + ' — ' + DOMPurify.sanitize((d.module_name||'').substring(0,40)) + '</span>'
+        + '<span style="font-weight:bold;">' + d.weekly_hours + ' h/Wo</span>'
+        + '</div>';
+    });
+  }
+  html += '</div>';
+  div.innerHTML = html;
+  return div;
+}
+
+function renderSemesterList(modules) {
+  var div = document.createElement('div');
+  div.className = 'widget-semester';
+  div.style.cssText = 'margin-top:12px;display:flex;flex-direction:column;gap:6px;';
+  modules.forEach(function(m) {
+    var typeColor = '#003f74';
+    if (m.course_type === 'Challenge') typeColor = '#FF643C';
+    else if (m.course_type === 'Grundlage') typeColor = '#1B6B2E';
+    else if (m.course_type === 'Vertiefung') typeColor = '#2E86AB';
+    var card = document.createElement('div');
+    card.style.cssText = 'display:flex;align-items:center;gap:10px;background:#f8f9fa;border-radius:8px;padding:8px 10px;font-size:12px;';
+    card.innerHTML = '<span style="background:' + typeColor + ';color:#fff;border-radius:4px;padding:2px 6px;font-size:9px;font-weight:bold;white-space:nowrap;">' + DOMPurify.sanitize(m.course_type || '') + '</span>'
+      + '<strong>' + DOMPurify.sanitize(m.module_code || '') + '</strong>'
+      + '<span style="color:#555;flex:1;">' + DOMPurify.sanitize((m.module_name||'').substring(0, 45)) + '</span>'
+      + '<span style="font-weight:bold;color:#003f74;">' + (m.ects_credits || '-') + ' ECTS</span>'
+      + '<span style="color:#666;font-size:11px;">' + DOMPurify.sanitize(m.origin_university || '') + '</span>';
+    div.appendChild(card);
+  });
+  return div;
+}
+
+function renderSaveConfirm(data) {
+  var div = document.createElement('div');
+  div.className = 'widget-save-confirm';
+  div.style.cssText = 'margin-top:10px;background:#e8f5e9;border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px;font-size:13px;';
+  div.innerHTML = '<span style="font-size:18px;">✅</span> <span><strong>Lernpfad gespeichert!</strong> ID: ' + data.id + ' — ' + DOMPurify.sanitize(data.label || '') + '</span>';
+  return div;
+}
 </script>
 </body>
 </html>
