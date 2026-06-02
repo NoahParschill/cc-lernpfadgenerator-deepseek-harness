@@ -197,6 +197,14 @@ def _build_svg(
             f"{_truncate_word(_xml_escape(name), 345)}</text>"
         )
 
+        # Verbindungspunkt zum nächsten Modul
+        if i < total - 1:
+            next_sy = station_y(i + 1)
+            mid_y = sy + (next_sy - sy) // 2
+            rows_svg.append(
+                f'<circle cx="{LINE_X}" cy="{mid_y}" r="3" fill="{text_color}"/>'
+            )
+
         # ECTS + Status rechtsbündig
         status = "✅" if done else "❌"
         rows_svg.append(
@@ -249,6 +257,7 @@ def _build_svg(
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_height}" '
         f'viewBox="0 0 {W} {total_height}" style="font-family:sans-serif;">',
+        f'<rect width="100%" height="100%" fill="white"/>',
     ]
     svg_parts.extend(rows_svg)
     svg_parts.append('</svg>')
