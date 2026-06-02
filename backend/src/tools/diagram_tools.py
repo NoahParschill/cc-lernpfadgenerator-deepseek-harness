@@ -92,9 +92,10 @@ def _build_svg(
     ECTS_X = 545      # ECTS-Anzeige rechtsbündig (text-anchor=end)
     
     text_color = "#FFFFFF" if theme == "dark" else "#1A1A1A"
+    gray = "#AAAAAA" if theme == "dark" else "#999999"
+    light_gray = "#555555" if theme == "dark" else "#E0E0E0"
     green = "#1B6B2E"
     blue = "#003F74"
-    line_gray = "#888888" if theme == "dark" else "#BBBBBB"
 
     def _truncate_word(text, max_px, font_size=11):
         """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
@@ -132,7 +133,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{W // 2}" y="50" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="13" fill="{text_color}">'
+        f'font-family="sans-serif" font-size="13" fill="{gray}">'
         f"Fortschritt: {completed_ects}/{required_ects} ECTS"
         + ("" if missing_ects <= 0 else f" — Noch {missing_ects} ECTS offen")
         + "</text>"
@@ -141,7 +142,7 @@ def _build_svg(
     if required_ects > 0:
         rows_svg.append(
             f'<rect x="{bar_x}" y="60" width="{bar_w}" height="8" rx="4" '
-            f'fill="{text_color}" opacity="0.15" />'
+            f'fill="{light_gray}" />'
         )
         if pct > 0:
             fill_w = int(bar_w * pct)
@@ -151,7 +152,7 @@ def _build_svg(
             )
         rows_svg.append(
             f'<text x="{bar_x + bar_w + 8}" y="68" '
-            f'font-family="sans-serif" font-size="11" fill="{text_color}">'
+            f'font-family="sans-serif" font-size="11" fill="{gray}">'
             f"{int(pct * 100)}%</text>"
         )
 
@@ -163,21 +164,25 @@ def _build_svg(
 
     # ─── Metro-Basislinie (grau) ───
     rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{y - 10}" x2="{LINE_X}" y2="{line_bottom + 5}" '
-        f'stroke="{line_gray}" stroke-width="4" stroke-linecap="round"/>'
+        f'<line x1="{LINE_X}" y1="{y - 5}" x2="{LINE_X}" y2="{line_bottom}" '
+        f'stroke="{light_gray}" stroke-width="4" stroke-linecap="round"/>'
     )
 
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
-        color = green if done else text_color
-        dot_r = 9 if done else 7
 
+        # Grünes Segment für erledigte Module
+        if done:
+            line_top = y - 5 if i == 0 else sy - 24
+            rows_svg.append(
+                f'<line x1="{LINE_X}" y1="{line_top}" x2="{LINE_X}" y2="{sy + 10}" '
+                f'stroke="{green}" stroke-width="4" stroke-linecap="round"/>'
+            )
 
         # Stations-Kreis
         if done:
-            # Gefüllter grüner Kreis
             rows_svg.append(
-                f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
+                f'<circle cx="{LINE_X}" cy="{sy}" r="9" '
                 f'fill="{green}" stroke="{green}" stroke-width="2"/>'
             )
             # Weißer Check
@@ -186,10 +191,9 @@ def _build_svg(
                 f'font-family="sans-serif" font-size="10" fill="white">✓</text>'
             )
         else:
-            # Offener grauer Kreis
             rows_svg.append(
-                f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
-                f'fill="white" stroke="{text_color}" stroke-width="2" opacity="0.5"/>'
+                f'<circle cx="{LINE_X}" cy="{sy}" r="7" '
+                f'fill="white" stroke="{gray}" stroke-width="2"/>'
             )
 
         # Code + Name rechts neben der Station
@@ -200,40 +204,32 @@ def _build_svg(
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="{text_color}">'
+            f'font-family="sans-serif" font-size="11" fill="{gray}">'
             f"{_truncate_word(_xml_escape(name), 345)}</text>"
         )
 
-        # ECTS + Status rechtsbündig
-        status = "✅" if done else "❌"
+        # ECTS rechtsbündig
+        color = green if done else gray
         rows_svg.append(
             f'<text x="{ECTS_X}" y="{sy + 4}" text-anchor="end" '
             f'font-family="sans-serif" font-size="13" font-weight="bold" fill="{color}">'
-            f"{ects} ECTS {status}</text>"
+            f"{ects} ECTS</text>"
         )
 
-    # ─── Grüne Liniensegmente für erledigte Module ───
-    i = 0
-    while i < total:
-        if module_rows[i][4]:
-            group_start = i
-            while i < total and module_rows[i][4]:
-                i += 1
-            group_end = i - 1
-            top_y = station_y(group_start)
-            bottom_y = station_y(group_end)
+        # Trennstrich zwischen offenen Modulen
+        if not done and i < total - 1:
             rows_svg.append(
-                f'<line x1="{LINE_X}" y1="{top_y}" x2="{LINE_X}" y2="{bottom_y}" '
-                f'stroke="{green}" stroke-width="4" stroke-linecap="round"/>'
+                f'<line x1="{LINE_X - 8}" y1="{sy + 10}" x2="{LINE_X + 8}" y2="{sy + 10}" '
+                f'stroke="{light_gray}" stroke-width="1" stroke-dasharray="3,3"/>'
             )
-        else:
-            i += 1
+
+
 
     # ─── Pfeil zum Zertifikat ───
     arrow_y = line_bottom + 8
     rows_svg.append(
         f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{arrow_y}" '
-        f'stroke="{line_gray}" stroke-width="2" marker-end="url(#arrowGray)"/>'
+        f'stroke="{blue}" stroke-width="2" marker-end="url(#arrowblue)"/>'
     )
 
     # ─── Zertifikat als Endstation ───
@@ -267,10 +263,10 @@ def _build_svg(
     cx = W // 2
     rows_svg.append(
         f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="10" fill="{text_color}">'
-        f'<tspan>Legende: </tspan>'
+        f'font-family="sans-serif" font-size="10" fill="{gray}">'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
-        f'<tspan>○ Offen </tspan>'
+        f'<tspan fill="{gray}">○</tspan><tspan> Offen </tspan>'
+        f'<tspan> ⬇ Metro-Linie = Weg zum Zertifikat</tspan>'
         f'</text>'
     )
 
@@ -282,7 +278,7 @@ def _build_svg(
         f'viewBox="0 0 {W} {total_height}" style="font-family:sans-serif;">',
         f'<rect width="100%" height="100%" fill="white"/>',
         '<defs>',
-        f'<marker id="arrowGray" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="{line_gray}"/></marker>',
+        f'<marker id="arrowblue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="{blue}"/></marker>',
         '</defs>',
     ]
     svg_parts.extend(rows_svg)
