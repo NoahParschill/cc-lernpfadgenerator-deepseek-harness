@@ -149,6 +149,23 @@ def _build_svg(
     )
 
     # ─── Module als Metro-Stationen ───
+    # Zuerst: grüne Linien für Gruppen von erledigten Modulen
+    i = 0
+    while i < total:
+        if module_rows[i][4]:  # done
+            group_start = i
+            while i < total and module_rows[i][4]:
+                i += 1
+            group_end = i - 1
+            top = station_y(group_start) - 14
+            bottom = station_y(group_end) + 14
+            rows_svg.append(
+                f'<line x1=\"' + str(LINE_X) + '\" y1=\"' + str(top) + '\" x2=\"' + str(LINE_X) + '\" y2=\"' + str(bottom) + '\" '
+                f'stroke=\"{green}\" stroke-width="5" stroke-linecap="round"/>'
+            )
+        else:
+            i += 1
+
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
         color = green if done else gray
@@ -156,13 +173,6 @@ def _build_svg(
         stroke_w = 3 if done else 2
         dot_r = 9 if done else 7
 
-        # Metro-Linien-Abschnitt (farbig wenn erledigt)
-        if done:
-            line_top = y - 5 if i == 0 else sy - 24
-            rows_svg.append(
-                f'<line x1="{LINE_X}" y1="{line_top}" x2="{LINE_X}" y2="{sy + 10}" '
-                f'stroke="{green}" stroke-width="5" stroke-linecap="round"/>'
-            )
 
         # Stations-Kreis
         if done:
