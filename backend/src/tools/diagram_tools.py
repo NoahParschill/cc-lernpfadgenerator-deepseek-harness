@@ -89,12 +89,12 @@ def _build_svg(
     LABEL_X = 120     # Stationsname rechts neben der Linie
     ECTS_X = 420      # ECTS-Anzeige rechtsbündig
     
-    # Farben (Darkmode-optimiert: hell statt grau)
+    # Farben
     green = "#1B6B2E"
-    gray = "#AAAAAA"       # helleres Grau für "offen"-Elemente
-    light_gray = "#E0E0E0" # für strukturelle Elemente
+    gray = "#555555"       # fuer "offen"-Elemente
+    light_gray = "#E0E0E0" # fuer strukturelle Elemente
     blue = "#003F74"
-    dark = "#FFFFFF"       # Weiss für Primary-Text auf dunklem Hintergrund
+    dark = "#1A1A1A"       # fast-schwarz fuer Primary-Text
 
     pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0
     bar_w = 400
@@ -208,7 +208,7 @@ def _build_svg(
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="#CCCCCC">'
+            f'font-family="sans-serif" font-size="11" fill="#333333">'
             f"{name[:45]}</text>"
         )
 
