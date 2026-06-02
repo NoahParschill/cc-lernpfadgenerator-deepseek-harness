@@ -89,12 +89,12 @@ def _build_svg(
     LABEL_X = 120     # Stationsname rechts neben der Linie
     ECTS_X = 420      # ECTS-Anzeige rechtsbündig
     
-    # Farben
+    # Farben (Darkmode-optimiert: hell statt grau)
     green = "#1B6B2E"
-    gray = "#999999"
-    light_gray = "#E0E0E0"
+    gray = "#AAAAAA"       # helleres Grau für "offen"-Elemente
+    light_gray = "#E0E0E0" # für strukturelle Elemente
     blue = "#003F74"
-    dark = "#333333"
+    dark = "#FFFFFF"       # Weiss für Primary-Text auf dunklem Hintergrund
 
     pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0
     bar_w = 400
@@ -112,7 +112,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{W // 2}" y="50" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="13" fill="{gray}">'
+        f'font-family="sans-serif" font-size="13" fill="{dark}">'
         f"Fortschritt: {completed_ects}/{required_ects} ECTS"
         + ("" if missing_ects <= 0 else f" — Noch {missing_ects} ECTS offen")
         + "</text>"
@@ -131,7 +131,7 @@ def _build_svg(
             )
         rows_svg.append(
             f'<text x="{bar_x + bar_w + 8}" y="68" '
-            f'font-family="sans-serif" font-size="11" fill="{gray}">'
+            f'font-family="sans-serif" font-size="11" fill="{dark}">'
             f"{int(pct * 100)}%</text>"
         )
 
@@ -208,7 +208,7 @@ def _build_svg(
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="#555">'
+            f'font-family="sans-serif" font-size="11" fill="#CCCCCC">'
             f"{name[:45]}</text>"
         )
 
@@ -247,7 +247,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
-        f'font-family="sans-serif" font-size="12" fill="{gray}">'
+        f'font-family="sans-serif" font-size="12" fill="{dark}">'
         f"{completed_ects}/{required_ects} ECTS"
         + (" 🎉" if missing_ects <= 0 else f" ({missing_ects:.1f} fehlen)")
         + "</text>"
@@ -258,7 +258,7 @@ def _build_svg(
     cx = W // 2
     rows_svg.append(
         f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="10" fill="{gray}">'
+        f'font-family="sans-serif" font-size="10" fill="{dark}">'
         f'<tspan>Legende: </tspan>'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
         f'<tspan fill="{gray}">| </tspan>'
