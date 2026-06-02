@@ -94,6 +94,7 @@ def _build_svg(
     text_color = "#FFFFFF" if theme == "dark" else "#1A1A1A"
     green = "#1B6B2E"
     blue = "#003F74"
+    line_gray = "#888888" if theme == "dark" else "#BBBBBB"
 
     def _truncate_word(text, max_px, font_size=11):
         """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
@@ -160,6 +161,12 @@ def _build_svg(
     total = len(module_rows)
     line_bottom = station_y(total) + 20  # Platz für letzten Node
 
+    # ─── Metro-Basislinie (grau) ───
+    rows_svg.append(
+        f'<line x1="{LINE_X}" y1="{y - 10}" x2="{LINE_X}" y2="{line_bottom + 5}" '
+        f'stroke="{line_gray}" stroke-width="4" stroke-linecap="round"/>'
+    )
+
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
         color = green if done else text_color
@@ -197,14 +204,6 @@ def _build_svg(
             f"{_truncate_word(_xml_escape(name), 345)}</text>"
         )
 
-        # Verbindungspunkt zum nächsten Modul
-        if i < total - 1:
-            next_sy = station_y(i + 1)
-            mid_y = sy + (next_sy - sy) // 2
-            rows_svg.append(
-                f'<circle cx="{LINE_X}" cy="{mid_y}" r="3" fill="{text_color}"/>'
-            )
-
         # ECTS + Status rechtsbündig
         status = "✅" if done else "❌"
         rows_svg.append(
@@ -213,8 +212,32 @@ def _build_svg(
             f"{ects} ECTS {status}</text>"
         )
 
+    # ─── Grüne Liniensegmente für erledigte Module ───
+    i = 0
+    while i < total:
+        if module_rows[i][4]:
+            group_start = i
+            while i < total and module_rows[i][4]:
+                i += 1
+            group_end = i - 1
+            top_y = station_y(group_start)
+            bottom_y = station_y(group_end)
+            rows_svg.append(
+                f'<line x1="{LINE_X}" y1="{top_y}" x2="{LINE_X}" y2="{bottom_y}" '
+                f'stroke="{green}" stroke-width="4" stroke-linecap="round"/>'
+            )
+        else:
+            i += 1
+
+    # ─── Pfeil zum Zertifikat ───
+    arrow_y = line_bottom + 8
+    rows_svg.append(
+        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{arrow_y}" '
+        f'stroke="{line_gray}" stroke-width="2" marker-end="url(#arrowGray)"/>'
+    )
+
     # ─── Zertifikat als Endstation ───
-    cert_y = line_bottom + 30
+    cert_y = line_bottom + 40
     cert_box_w = 400
     cert_box_x = (W - cert_box_w) // 2
     rows_svg.append(
@@ -258,6 +281,9 @@ def _build_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_height}" '
         f'viewBox="0 0 {W} {total_height}" style="font-family:sans-serif;">',
         f'<rect width="100%" height="100%" fill="white"/>',
+        '<defs>',
+        f'<marker id="arrowGray" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="{line_gray}"/></marker>',
+        '</defs>',
     ]
     svg_parts.extend(rows_svg)
     svg_parts.append('</svg>')
