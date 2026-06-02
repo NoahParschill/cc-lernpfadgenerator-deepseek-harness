@@ -89,12 +89,9 @@ def _build_svg(
     LABEL_X = 115     # Stationsname rechts neben der Linie
     ECTS_X = 545      # ECTS-Anzeige rechtsbündig (text-anchor=end)
     
-    # Farben
+    # Farben (werden via CSS custom properties an Dark/Light-Mode angepasst)
     green = "#1B6B2E"
-    gray = "#555555"       # fuer "offen"-Elemente
-    light_gray = "#E0E0E0" # fuer strukturelle Elemente
     blue = "#003F74"
-    dark = "#1A1A1A"       # fast-schwarz fuer Primary-Text
 
     def _truncate_word(text, max_px, font_size=11):
         """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
@@ -129,7 +126,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{W // 2}" y="50" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="13" fill="{dark}">'
+        f'font-family="sans-serif" font-size="13" fill="var(--tp)">'
         f"Fortschritt: {completed_ects}/{required_ects} ECTS"
         + ("" if missing_ects <= 0 else f" — Noch {missing_ects} ECTS offen")
         + "</text>"
@@ -138,7 +135,7 @@ def _build_svg(
     if required_ects > 0:
         rows_svg.append(
             f'<rect x="{bar_x}" y="60" width="{bar_w}" height="8" rx="4" '
-            f'fill="{light_gray}"/>'
+            f'fill="var(--lb)"/>'
         )
         if pct > 0:
             fill_w = int(bar_w * pct)
@@ -148,7 +145,7 @@ def _build_svg(
             )
         rows_svg.append(
             f'<text x="{bar_x + bar_w + 8}" y="68" '
-            f'font-family="sans-serif" font-size="11" fill="{dark}">'
+            f'font-family="sans-serif" font-size="11" fill="var(--tp)">'
             f"{int(pct * 100)}%</text>"
         )
 
@@ -162,7 +159,7 @@ def _build_svg(
     # Vertikale Linie ZEICHNEN (hinter den Nodes)
     rows_svg.append(
         f'<line x1="{LINE_X}" y1="{y - 5}" x2="{LINE_X}" y2="{line_bottom}" '
-        f'stroke="{light_gray}" stroke-width="5" stroke-linecap="round"/>'
+        f'stroke="var(--slb)" stroke-width="5" stroke-linecap="round"/>'
     )
 
     # ─── Module als Metro-Stationen ───
@@ -185,7 +182,7 @@ def _build_svg(
 
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
-        color = green if done else gray
+        color = green if done else "var(--tm)"
         bg = "#E8F5E9" if done else "white"
         stroke_w = 3 if done else 2
         dot_r = 9 if done else 7
@@ -207,25 +204,25 @@ def _build_svg(
             # Offener grauer Kreis
             rows_svg.append(
                 f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
-                f'fill="white" stroke="{gray}" stroke-width="2"/>'
+                f'fill="white" stroke="var(--tm)" stroke-width="2"/>'
             )
 
         # Trennlinie zum nächsten Node (nur bei offenen)
         if not done and i < total - 1:
             rows_svg.append(
                 f'<line x1="{LINE_X - 8}" y1="{sy + 10}" x2="{LINE_X + 8}" y2="{sy + 10}" '
-                f'stroke="{light_gray}" stroke-width="1" stroke-dasharray="3,3"/>'
+                f'stroke="var(--slb)" stroke-width="1" stroke-dasharray="3,3"/>'
             )
 
         # Code + Name rechts neben der Station
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy - 4}" '
-            f'font-family="sans-serif" font-size="10" font-weight="bold" fill="{dark}">'
+            f'font-family="sans-serif" font-size="10" font-weight="bold" fill="var(--tp)">'
             f"{code}</text>"
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="#333333">'
+            f'font-family="sans-serif" font-size="11" fill="var(--ts)">'
             f"{_truncate_word(name, 345)}</text>"
         )
 
@@ -264,7 +261,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
-        f'font-family="sans-serif" font-size="12" fill="{dark}">'
+        f'font-family="sans-serif" font-size="12" fill="var(--tp)">'
         f"{completed_ects}/{required_ects} ECTS"
         + (" 🎉" if missing_ects <= 0 else f" ({missing_ects:.1f} fehlen)")
         + "</text>"
@@ -275,12 +272,12 @@ def _build_svg(
     cx = W // 2
     rows_svg.append(
         f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="10" fill="{dark}">'
+        f'font-family="sans-serif" font-size="10" fill="var(--tp)">'
         f'<tspan>Legende: </tspan>'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
-        f'<tspan fill="{gray}">| </tspan>'
+        f'<tspan fill="var(--tm)">| </tspan>'
         f'<tspan>○ Offen </tspan>'
-        f'<tspan fill="{gray}">| </tspan>'
+        f'<tspan fill="var(--tm)">| </tspan>'
         f'<tspan>⬇ Metro-Linie = Weg zum Zertifikat</tspan>'
         f'</text>'
     )
@@ -296,6 +293,12 @@ def _build_svg(
         f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{blue}"/>',
         '</marker>',
         '</defs>',
+        '<style>',
+        '  :root { --tp:#1A1A1A; --ts:#333333; --tm:#555555; --lb:#E0E0E0; --slb:#E0E0E0; }',
+        '  @media (prefers-color-scheme:dark) {',
+        '    :root { --tp:#FFFFFF; --ts:#CCCCCC; --tm:#AAAAAA; --lb:#444444; --slb:#555555; }',
+        '  }',
+        '</style>',
     ]
     svg_parts.extend(rows_svg)
     svg_parts.append('</svg>')
