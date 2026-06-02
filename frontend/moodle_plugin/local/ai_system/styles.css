@@ -75,7 +75,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 }
 
 /* ─── Chat Overlay (Slide-in) ─── */
-.chat-overlay { position: fixed; top: 0; right: 0;   width: 80vw; max-width: 1100px; min-width: 420px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -8px 0 40px rgba(0,0,0,.1); transition: transform .4s cubic-bezier(.4,0,.2,1), visibility .4s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
+.chat-overlay { position: fixed; top: 0; right: 0;   width: 96vw; max-width: 1320px; min-width: 504px; height: 100vh; background: #fff; z-index: 10000; box-shadow: -8px 0 40px rgba(0,0,0,.1); transition: transform .4s cubic-bezier(.4,0,.2,1), visibility .4s; transform: translateX(calc(100% + 50px)); visibility: hidden; }
 /* ── Ambient SDG-Glow (nur außen, nicht hinter Nachrichten) ── */
 .chat-overlay::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
