@@ -209,7 +209,7 @@ def _build_svg(
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
             f'font-family="sans-serif" font-size="11" fill="#555">'
-            f"{name[:35]}</text>"
+            f"{name[:45]}</text>"
         )
 
         # ECTS + Status rechtsbündig
@@ -253,33 +253,19 @@ def _build_svg(
         + "</text>"
     )
 
-    # ─── Legende ───
+    # ─── Legende (zentriert) ───
     legend_y = cert_y + 70
+    cx = W // 2
     rows_svg.append(
-        f'<text x="{W // 2 - 120}" y="{legend_y}" '
+        f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
         f'font-family="sans-serif" font-size="10" fill="{gray}">'
-        f"Legende:</text>"
-    )
-    rows_svg.append(
-        f'<circle cx="{W // 2 - 70}" cy="{legend_y - 5}" r="6" fill="{green}" stroke="{green}" stroke-width="1.5"/>'
-    )
-    rows_svg.append(
-        f'<text x="{W // 2 - 55}" y="{legend_y}" '
-        f'font-family="sans-serif" font-size="10" fill="{gray}">'
-        f"Erledigt  |</text>"
-    )
-    rows_svg.append(
-        f'<circle cx="{W // 2 + 30}" cy="{legend_y - 5}" r="5" fill="white" stroke="{gray}" stroke-width="1.5"/>'
-    )
-    rows_svg.append(
-        f'<text x="{W // 2 + 45}" y="{legend_y}" '
-        f'font-family="sans-serif" font-size="10" fill="{gray}">'
-        f"Offen  |</text>"
-    )
-    rows_svg.append(
-        f'<text x="{W // 2 + 110}" y="{legend_y}" '
-        f'font-family="sans-serif" font-size="10" fill="{gray}">'
-        f"⬇ Metro-Linie = Weg zum Zertifikat</text>"
+        f'<tspan>Legende: </tspan>'
+        f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
+        f'<tspan fill="{gray}">| </tspan>'
+        f'<tspan>○ Offen </tspan>'
+        f'<tspan fill="{gray}">| </tspan>'
+        f'<tspan>⬇ Metro-Linie = Weg zum Zertifikat</tspan>'
+        f'</text>'
     )
 
     # Höhe berechnen
