@@ -3,8 +3,8 @@
 require_once(__DIR__ . '/auth_helper.php');
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
-$plan = str_replace(',', '|', $_GET['plan'] ?? '');
-$done = str_replace(',', '|', $_GET['done'] ?? '');
+$plan = urldecode(str_replace(',', '|', $_GET['plan'] ?? ''));
+$done = urldecode(str_replace(',', '|', $_GET['done'] ?? ''));
 $theme = $_GET['theme'] ?? 'light';
 
 if ($cert_id <= 0) {

@@ -116,7 +116,7 @@ function addBotMsg(text) {
   var div = document.createElement('div');
   div.className = 'chat-msg bot';
   // Radikale Stripping: alles von [TOOL...] bis } und [OPTIONS]-Blöcke
-  var cleanText = text.replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '');
+  var cleanText = text.replace(/&amp;/g, '&').replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '');
   cleanText = cleanText.replace(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/gi, '');
   cleanText = cleanText.replace(/\[SELECT:\w+\|[^\]]+\]/gi, '');
   cleanText = cleanText.replace(/\[SDG_GRID\]/gi, '');
@@ -228,7 +228,7 @@ function sendMessage() {
       var tlMatchStream = fullResponse.match(/\[TIMELINE:(\d+)\]/i);
       if (tlMatchStream) renderTimeline(parseInt(tlMatchStream[1]), botDiv);
       // [DIAGRAM] rendern (live während SSE, nicht erst beim Neuladen)
-      var diagMatchStream = fullResponse.match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\])/i);
+      var diagMatchStream = fullResponse.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\])/i);
       if (diagMatchStream) renderDiagramInChat(botDiv, diagMatchStream[1], diagMatchStream[2]||'', diagMatchStream[3]||'');
       return;
     }
@@ -479,7 +479,9 @@ function renderDiagramInChat(parentEl, certId, plan, done) {
   // currentCompletedIds aus Diagramm-Kontext setzen (für PDF-Download)
   if (done) currentCompletedIds = done.split(',');
   if (certId) currentCertId = parseInt(certId);
-  var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var isDark = localStorage.getItem('ai_darkmode') === '1' ||
+    (!localStorage.getItem('ai_darkmode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var theme = isDark ? 'dark' : 'light';
   var url = '/local/ai_system/diagram_proxy.php?cert_id=' + certId
             + '&plan=' + encodeURIComponent(plan)
             + '&done=' + encodeURIComponent(done)
@@ -649,7 +651,7 @@ addBotMsg = function(text) {
   }
   
   // [DIAGRAM]-Tag parsen (VOR Options, damit Diagramm über den Buttons erscheint)
-  var diagMatch = text.match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/i);
+  var diagMatch = text.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/i);
   if (diagMatch) {
     var dCertId = diagMatch[1];
     var dPlan = diagMatch[2] || '';

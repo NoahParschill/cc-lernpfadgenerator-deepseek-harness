@@ -112,6 +112,9 @@ def _build_svg(
                 break
         return result + "…" if result else text[:int(max_px / avg_char) - 1] + "…"
 
+    def _xml_escape(s):
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
     pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0
     bar_w = 400
     bar_x = (W - bar_w) // 2
@@ -135,6 +138,10 @@ def _build_svg(
     )
     # Progress bar
     if required_ects > 0:
+        rows_svg.append(
+            f'<rect x="{bar_x}" y="60" width="{bar_w}" height="8" rx="4" '
+            f'fill="{text_color}" opacity="0.15" />'
+        )
         if pct > 0:
             fill_w = int(bar_w * pct)
             rows_svg.append(
@@ -175,19 +182,19 @@ def _build_svg(
             # Offener grauer Kreis
             rows_svg.append(
                 f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
-                f'fill="none" stroke="{text_color}" stroke-width="2"/>'
+                f'fill="white" stroke="{text_color}" stroke-width="2" opacity="0.5"/>'
             )
 
         # Code + Name rechts neben der Station
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy - 4}" '
             f'font-family="sans-serif" font-size="10" font-weight="bold" fill="{text_color}">'
-            f"{code}</text>"
+            f"{_xml_escape(code)}</text>"
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
             f'font-family="sans-serif" font-size="11" fill="{text_color}">'
-            f"{_truncate_word(name, 345)}</text>"
+            f"{_truncate_word(_xml_escape(name), 345)}</text>"
         )
 
         # ECTS + Status rechtsbündig
@@ -214,7 +221,7 @@ def _build_svg(
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 22}" '
         f'font-family="sans-serif" font-size="14" font-weight="bold" fill="{blue}">'
-        f"{_truncate_word(cert_name, 320, 14)}</text>"
+        f"{_truncate_word(_xml_escape(cert_name), 320, 14)}</text>"
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
