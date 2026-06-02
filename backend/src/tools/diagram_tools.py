@@ -145,7 +145,7 @@ def _build_svg(
     # Vertikale Linie ZEICHNEN (hinter den Nodes)
     rows_svg.append(
         f'<line x1="{LINE_X}" y1="{y - 5}" x2="{LINE_X}" y2="{line_bottom}" '
-        f'stroke="{light_gray}" stroke-width="4" stroke-linecap="round"/>'
+        f'stroke="{light_gray}" stroke-width="5" stroke-linecap="round"/>'
     )
 
     # ─── Module als Metro-Stationen ───
@@ -161,7 +161,7 @@ def _build_svg(
             line_top = y - 5 if i == 0 else sy - 24
             rows_svg.append(
                 f'<line x1="{LINE_X}" y1="{line_top}" x2="{LINE_X}" y2="{sy + 10}" '
-                f'stroke="{green}" stroke-width="4" stroke-linecap="round"/>'
+                f'stroke="{green}" stroke-width="5" stroke-linecap="round"/>'
             )
 
         # Stations-Kreis
@@ -228,18 +228,18 @@ def _build_svg(
     # 🏁 Terminal-Icon links
     rows_svg.append(
         f'<text x="{cert_box_x + 18}" y="{cert_y + 36}" '
-        f'font-family="sans-serif" font-size="20">🏁</text>'
+        f'font-family="sans-serif" font-size="20">🏆</text>'
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 22}" '
         f'font-family="sans-serif" font-size="14" font-weight="bold" fill="{blue}">'
-        f"SDG Campus Zertifikat: {cert_name[:40]}</text>"
+        f"{cert_name[:45]}</text>"
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
         f'font-family="sans-serif" font-size="12" fill="{gray}">'
         f"{completed_ects}/{required_ects} ECTS"
-        + (" ✅" if missing_ects <= 0 else f" ({missing_ects} fehlen)")
+        + (" 🎉" if missing_ects <= 0 else f" ({missing_ects:.1f} fehlen)")
         + "</text>"
     )
 
