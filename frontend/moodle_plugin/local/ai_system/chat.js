@@ -479,9 +479,11 @@ function renderDiagramInChat(parentEl, certId, plan, done) {
   // currentCompletedIds aus Diagramm-Kontext setzen (für PDF-Download)
   if (done) currentCompletedIds = done.split(',');
   if (certId) currentCertId = parseInt(certId);
+  var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var url = '/local/ai_system/diagram_proxy.php?cert_id=' + certId
             + '&plan=' + encodeURIComponent(plan)
             + '&done=' + encodeURIComponent(done)
+            + '&theme=' + theme
             + '&_=' + Date.now();
   var img = document.createElement('img');
   img.className = 'diagram-preview';

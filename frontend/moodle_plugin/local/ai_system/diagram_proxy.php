@@ -5,6 +5,7 @@ require_once(__DIR__ . '/auth_helper.php');
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $plan = str_replace(',', '|', $_GET['plan'] ?? '');
 $done = str_replace(',', '|', $_GET['done'] ?? '');
+$theme = $_GET['theme'] ?? 'light';
 
 if ($cert_id <= 0) {
     header('Content-Type: image/svg+xml');
@@ -14,7 +15,8 @@ if ($cert_id <= 0) {
 
 $url = "http://backend:5000/render-diagram?cert_id=$cert_id"
      . "&plan=" . urlencode($plan)
-     . "&done=" . urlencode($done);
+     . "&done=" . urlencode($done)
+     . "&theme=" . urlencode($theme);
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

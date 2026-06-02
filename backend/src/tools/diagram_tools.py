@@ -9,6 +9,7 @@ def generate_learning_path_diagram(
     cert_id: int,
     plan_module_ids: list = None,
     completed_module_ids: list = None,
+    theme: str = "light",
 ) -> dict:
     """Erzeugt ein SVG-Lernpfad-Diagramm als String.
 
@@ -61,7 +62,7 @@ def generate_learning_path_diagram(
     completed_count = len([r for r in module_rows if r[4]])
 
     # SVG bauen
-    svg = _build_svg(cert_name, module_rows, completed_ects, required_ects, missing_ects)
+    svg = _build_svg(cert_name, module_rows, completed_ects, required_ects, missing_ects, theme)
 
     return {
         "svg": svg,
@@ -82,6 +83,7 @@ def _build_svg(
     completed_ects: float,
     required_ects: float,
     missing_ects: float,
+    theme: str = "light",
 ) -> str:
     """Baut ein Lernpfad-SVG: Stationen mit Kreisen und Beschriftung."""
     W = 640
@@ -89,7 +91,7 @@ def _build_svg(
     LABEL_X = 115     # Stationsname rechts neben der Linie
     ECTS_X = 545      # ECTS-Anzeige rechtsbündig (text-anchor=end)
     
-    # Farben (werden via CSS custom properties an Dark/Light-Mode angepasst)
+    text_color = "#FFFFFF" if theme == "dark" else "#1A1A1A"
     green = "#1B6B2E"
     blue = "#003F74"
 
@@ -126,7 +128,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{W // 2}" y="50" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="13" fill="var(--tp)">'
+        f'font-family="sans-serif" font-size="13" fill="{text_color}">'
         f"Fortschritt: {completed_ects}/{required_ects} ECTS"
         + ("" if missing_ects <= 0 else f" — Noch {missing_ects} ECTS offen")
         + "</text>"
@@ -141,7 +143,7 @@ def _build_svg(
             )
         rows_svg.append(
             f'<text x="{bar_x + bar_w + 8}" y="68" '
-            f'font-family="sans-serif" font-size="11" fill="var(--tp)">'
+            f'font-family="sans-serif" font-size="11" fill="{text_color}">'
             f"{int(pct * 100)}%</text>"
         )
 
@@ -153,7 +155,7 @@ def _build_svg(
 
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
-        color = green if done else "var(--tp)"
+        color = green if done else text_color
         dot_r = 9 if done else 7
 
 
@@ -173,18 +175,18 @@ def _build_svg(
             # Offener grauer Kreis
             rows_svg.append(
                 f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
-                f'fill="none" stroke="var(--tp)" stroke-width="2"/>'
+                f'fill="none" stroke="{text_color}" stroke-width="2"/>'
             )
 
         # Code + Name rechts neben der Station
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy - 4}" '
-            f'font-family="sans-serif" font-size="10" font-weight="bold" fill="var(--tp)">'
+            f'font-family="sans-serif" font-size="10" font-weight="bold" fill="{text_color}">'
             f"{code}</text>"
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="var(--tp)">'
+            f'font-family="sans-serif" font-size="11" fill="{text_color}">'
             f"{_truncate_word(name, 345)}</text>"
         )
 
@@ -216,7 +218,7 @@ def _build_svg(
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
-        f'font-family="sans-serif" font-size="12" fill="var(--tp)">'
+        f'font-family="sans-serif" font-size="12" fill="{text_color}">'
         f"{completed_ects}/{required_ects} ECTS"
         + (" 🎉" if missing_ects <= 0 else f" ({missing_ects:.1f} fehlen)")
         + "</text>"
@@ -227,7 +229,7 @@ def _build_svg(
     cx = W // 2
     rows_svg.append(
         f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
-        f'font-family="sans-serif" font-size="10" fill="var(--tp)">'
+        f'font-family="sans-serif" font-size="10" fill="{text_color}">'
         f'<tspan>Legende: </tspan>'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
         f'<tspan>○ Offen </tspan>'
@@ -240,12 +242,6 @@ def _build_svg(
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_height}" '
         f'viewBox="0 0 {W} {total_height}" style="font-family:sans-serif;">',
-        '<style>',
-        '  :root { --tp:#1A1A1A; }',
-        '  @media (prefers-color-scheme:dark) {',
-        '    :root { --tp:#FFFFFF; }',
-        '  }',
-        '</style>',
     ]
     svg_parts.extend(rows_svg)
     svg_parts.append('</svg>')

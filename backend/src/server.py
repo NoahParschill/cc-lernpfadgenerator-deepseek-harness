@@ -156,55 +156,32 @@ async def learning_path(request: Request, cert_id: int, plan: str = "", done: st
                 "ects": r[3],
                 "completed": r[4],
             }
-            for r in [
-                _build_module_rows(
-                    cert_id,
-                    plan.split("|") if plan else None,
-                    done.split("|") if done else [],
-                )
-            ][0]
+            for r in filter_modules_and_calculate_ects(
+                _get_cert_modules(cert_id),
+                plan.split("|") if plan else None,
+                done.split("|") if done else [],
+            )[0]
         ],
     }
 
 
-def _build_module_rows(
-    cert_id: int,
-    plan_module_ids: list = None,
-    completed_module_ids: list = None,
-):
-    """Hilfsfunktion: Lädt Modul-Daten für das Diagramm (wie generate_plan_pdf)."""
-    from tools.cert_tools import get_certificate_structure, list_certificates
-
-    if completed_module_ids is None:
-        completed_module_ids = []
+def _get_cert_modules(cert_id: int) -> list:
+    """Lädt Modul-Daten für ein Zertifikat."""
+    from tools.cert_tools import get_certificate_structure
 
     structure = get_certificate_structure(cert_id)
-    modules = structure if isinstance(structure, list) else structure.get("modules", [])
-
-    rows = []
-    for m in modules:
-        code = m.get("module_code", "")
-        name = m.get("module_name", m.get("name", "Unbekannt"))
-        uni = m.get("origin_university", "") or ""
-        ects = float(m.get("ects_credits") or 0)
-        if plan_module_ids is None and completed_module_ids:
-            plan_module_ids = completed_module_ids.copy()
-        if plan_module_ids and code not in plan_module_ids:
-            continue
-        done = code in (completed_module_ids or [])
-        rows.append((code, name, uni, ects, done))
-    rows.sort(key=lambda r: (not r[4], r[0]))
-    return rows
+    return structure if isinstance(structure, list) else structure.get("modules", [])
 
 
 @app.get("/render-diagram")
 @limiter.limit("30/minute")
-async def render_diagram(request: Request, cert_id: int, plan: str = "", done: str = ""):
+async def render_diagram(request: Request, cert_id: int, plan: str = "", done: str = "", theme: str = "light"):
     """SVG-Diagramm als HTML-Seite (für iframe/embed)."""
     result = generate_learning_path_diagram(
         cert_id,
         plan_module_ids=plan.split("|") if plan else None,
         completed_module_ids=done.split("|") if done else [],
+        theme=theme,
     )
     if "error" in result:
         raise HTTPException(status_code=404, detail=result["error"])
