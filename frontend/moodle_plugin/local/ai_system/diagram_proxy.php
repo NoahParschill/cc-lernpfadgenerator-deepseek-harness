@@ -31,5 +31,5 @@ if ($httpCode !== 200 || $svg === false || empty($svg)) {
 }
 
 header('Content-Type: image/svg+xml');
-header('Cache-Control: max-age=3600');
+header('Cache-Control: no-cache, max-age=0');
 echo $svg;
