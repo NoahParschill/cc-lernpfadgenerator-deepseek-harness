@@ -83,7 +83,7 @@ def _build_svg(
     required_ects: float,
     missing_ects: float,
 ) -> str:
-    """Baut ein Metro-Map-SVG: runde Stationen auf einer vertikalen Linie."""
+    """Baut ein Lernpfad-SVG: Stationen mit Kreisen und Beschriftung."""
     W = 640
     LINE_X = 90       # U-Bahn-Linie (vertikal)
     LABEL_X = 115     # Stationsname rechts neben der Linie
@@ -133,10 +133,6 @@ def _build_svg(
     )
     # Progress bar
     if required_ects > 0:
-        rows_svg.append(
-            f'<rect x="{bar_x}" y="60" width="{bar_w}" height="8" rx="4" '
-            f'fill="var(--lb)"/>'
-        )
         if pct > 0:
             fill_w = int(bar_w * pct)
             rows_svg.append(
@@ -149,42 +145,15 @@ def _build_svg(
             f"{int(pct * 100)}%</text>"
         )
 
-    # ─── Metro-Linie (vertikaler Strang) ───
     def station_y(index):
         return y + index * 48
     
     total = len(module_rows)
     line_bottom = station_y(total) + 20  # Platz für letzten Node
 
-    # Vertikale Linie ZEICHNEN (hinter den Nodes)
-    rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{y - 5}" x2="{LINE_X}" y2="{line_bottom}" '
-        f'stroke="var(--slb)" stroke-width="5" stroke-linecap="round"/>'
-    )
-
-    # ─── Module als Metro-Stationen ───
-    # Zuerst: grüne Linien für Gruppen von erledigten Modulen
-    i = 0
-    while i < total:
-        if module_rows[i][4]:  # done
-            group_start = i
-            while i < total and module_rows[i][4]:
-                i += 1
-            group_end = i - 1
-            top = station_y(group_start) - 14
-            bottom = station_y(group_end) + 14
-            rows_svg.append(
-                f'<line x1=\"' + str(LINE_X) + '\" y1=\"' + str(top) + '\" x2=\"' + str(LINE_X) + '\" y2=\"' + str(bottom) + '\" '
-                f'stroke=\"{green}\" stroke-width="5" stroke-linecap="round"/>'
-            )
-        else:
-            i += 1
-
     for i, (code, name, _, ects, done) in enumerate(module_rows):
         sy = station_y(i)
-        color = green if done else "var(--tm)"
-        bg = "#E8F5E9" if done else "white"
-        stroke_w = 3 if done else 2
+        color = green if done else "var(--tp)"
         dot_r = 9 if done else 7
 
 
@@ -204,14 +173,7 @@ def _build_svg(
             # Offener grauer Kreis
             rows_svg.append(
                 f'<circle cx="{LINE_X}" cy="{sy}" r="{dot_r}" '
-                f'fill="white" stroke="var(--tm)" stroke-width="2"/>'
-            )
-
-        # Trennlinie zum nächsten Node (nur bei offenen)
-        if not done and i < total - 1:
-            rows_svg.append(
-                f'<line x1="{LINE_X - 8}" y1="{sy + 10}" x2="{LINE_X + 8}" y2="{sy + 10}" '
-                f'stroke="var(--slb)" stroke-width="1" stroke-dasharray="3,3"/>'
+                f'fill="none" stroke="var(--tp)" stroke-width="2"/>'
             )
 
         # Code + Name rechts neben der Station
@@ -222,7 +184,7 @@ def _build_svg(
         )
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="var(--ts)">'
+            f'font-family="sans-serif" font-size="11" fill="var(--tp)">'
             f"{_truncate_word(name, 345)}</text>"
         )
 
@@ -234,15 +196,8 @@ def _build_svg(
             f"{ects} ECTS {status}</text>"
         )
 
-    # ─── Pfeil zum Zertifikat ───
-    arrow_y = line_bottom + 5
-    rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{arrow_y + 15}" '
-        f'stroke="{blue}" stroke-width="2" marker-end="url(#arrowblue)"/>'
-    )
-
     # ─── Zertifikat als Endstation ───
-    cert_y = arrow_y + 25
+    cert_y = line_bottom + 30
     cert_box_w = 400
     cert_box_x = (W - cert_box_w) // 2
     rows_svg.append(
@@ -275,10 +230,7 @@ def _build_svg(
         f'font-family="sans-serif" font-size="10" fill="var(--tp)">'
         f'<tspan>Legende: </tspan>'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
-        f'<tspan fill="var(--tm)">| </tspan>'
         f'<tspan>○ Offen </tspan>'
-        f'<tspan fill="var(--tm)">| </tspan>'
-        f'<tspan>⬇ Metro-Linie = Weg zum Zertifikat</tspan>'
         f'</text>'
     )
 
@@ -288,15 +240,10 @@ def _build_svg(
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_height}" '
         f'viewBox="0 0 {W} {total_height}" style="font-family:sans-serif;">',
-        '<defs>',
-        '<marker id="arrowblue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
-        f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{blue}"/>',
-        '</marker>',
-        '</defs>',
         '<style>',
-        '  :root { --tp:#1A1A1A; --ts:#333333; --tm:#555555; --lb:#E0E0E0; --slb:#E0E0E0; }',
+        '  :root { --tp:#1A1A1A; }',
         '  @media (prefers-color-scheme:dark) {',
-        '    :root { --tp:#FFFFFF; --ts:#CCCCCC; --tm:#AAAAAA; --lb:#444444; --slb:#555555; }',
+        '    :root { --tp:#FFFFFF; }',
         '  }',
         '</style>',
     ]
