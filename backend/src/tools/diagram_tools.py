@@ -84,10 +84,10 @@ def _build_svg(
     missing_ects: float,
 ) -> str:
     """Baut ein Metro-Map-SVG: runde Stationen auf einer vertikalen Linie."""
-    W = 600
-    LINE_X = 90       # U-Bahn-Linie (vertikal) bei X-Position
-    LABEL_X = 120     # Stationsname rechts neben der Linie
-    ECTS_X = 420      # ECTS-Anzeige rechtsbündig
+    W = 640
+    LINE_X = 90       # U-Bahn-Linie (vertikal)
+    LABEL_X = 115     # Stationsname rechts neben der Linie
+    ECTS_X = 545      # ECTS-Anzeige rechtsbündig (text-anchor=end)
     
     # Farben
     green = "#1B6B2E"
@@ -95,6 +95,23 @@ def _build_svg(
     light_gray = "#E0E0E0" # fuer strukturelle Elemente
     blue = "#003F74"
     dark = "#1A1A1A"       # fast-schwarz fuer Primary-Text
+
+    def _truncate_word(text, max_px, font_size=11):
+        """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
+        avg_char = 6.5  # ~px pro Zeichen bei 11px sans-serif
+        if font_size != 11:
+            avg_char = avg_char * (font_size / 11)
+        if len(text) * (avg_char) <= max_px:
+            return text
+        words = text.split(" ")
+        result = ""
+        for word in words:
+            test = (result + " " + word).strip()
+            if (len(test) + 1) * avg_char <= max_px:
+                result = test
+            else:
+                break
+        return result + "…" if result else text[:int(max_px / avg_char) - 1] + "…"
 
     pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0
     bar_w = 400
@@ -209,7 +226,7 @@ def _build_svg(
         rows_svg.append(
             f'<text x="{LABEL_X}" y="{sy + 10}" '
             f'font-family="sans-serif" font-size="11" fill="#333333">'
-            f"{name[:45]}</text>"
+            f"{_truncate_word(name, 345)}</text>"
         )
 
         # ECTS + Status rechtsbündig
@@ -243,7 +260,7 @@ def _build_svg(
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 22}" '
         f'font-family="sans-serif" font-size="14" font-weight="bold" fill="{blue}">'
-        f"{cert_name[:45]}</text>"
+        f"{_truncate_word(cert_name, 320, 14)}</text>"
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
