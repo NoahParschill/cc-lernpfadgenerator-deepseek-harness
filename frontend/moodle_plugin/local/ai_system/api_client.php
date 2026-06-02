@@ -1,16 +1,33 @@
 <?php
 // Pfad: frontend/moodle_plugin/local/ai_system/api_client.php
 
+// ─── Deployment-Konfiguration ──────────────────────────
+// BACKEND_URL: URL zum Python-Backend (FastAPI /execute Endpoint)
+// Im Docker-Setup: 'http://backend:5000/execute'
+// Bei externem Hosting: 'https://ihr-server.de/api/execute'
+if (!defined('AI_BACKEND_URL')) {
+    define('AI_BACKEND_URL', getenv('AI_BACKEND_URL') ?: 'http://backend:5000/execute');
+}
+// AI_API_KEY: API-Key für den KI-Provider (ki.connect)
+if (!defined('AI_API_KEY')) {
+    define('AI_API_KEY', getenv('AI_API_KEY') ?: '');
+}
+// AI_MODEL: Optional — KI-Modell überschreiben
+if (!defined('AI_MODEL')) {
+    define('AI_MODEL', getenv('AI_MODEL') ?: '');
+}
+// ────────────────────────────────────────────────────────
+
 class api_client {
     private $baseUrl = 'https://chat.kiconnect.nrw/api/v1';
     private $apiKey;
 
     public function __construct() {
-        $this->apiKey = getenv('MISTRAL_API_KEY');
+        $this->apiKey = getenv('MISTRAL_API_KEY') ?: AI_API_KEY;
         if (empty($this->apiKey)) {
-            throw new \Exception('MISTRAL_API_KEY (KIconnect) environment variable is not set');
+            throw new \Exception('MISTRAL_API_KEY or AI_API_KEY environment variable is not set');
         }
-        $envModel = getenv('CHAT_MODEL');
+        $envModel = getenv('CHAT_MODEL') ?: AI_MODEL;
         if (!empty($envModel)) {
             $this->modelName = $envModel;
         }
@@ -35,12 +52,12 @@ class api_client {
             ["type" => "function", "function" => ["name" => "check_certificate_progress", "description" => "Berechnet den Fortschritt fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer"], "completed_module_ids" => ["type" => "array", "items" => ["type" => "string"]]], "required" => ["cert_id", "completed_module_ids"]]]],
             ["type" => "function", "function" => ["name" => "search_modules_fuzzy", "description" => "Findet Module auch bei Tippfehlern (fuzzy search via pg_trgm).", "parameters" => ["type" => "object", "properties" => ["query" => ["type" => "string", "description" => "Suchbegriff, auch mit Tippfehlern"]], "required" => ["query"]]]],
             ["type" => "function", "function" => ["name" => "get_recommendations_by_keywords", "description" => "Volltext-Suche ueber Modulbeschreibung + SDG-Name fuer persoenliche Empfehlungen.", "parameters" => ["type" => "object", "properties" => ["keywords" => ["type" => "string", "description" => "Interessen/Schluesselwoerter, kommagetrennt"]], "required" => ["keywords"]]]],
-            ["type" => "function", "function" => ["name" => "generate_plan_pdf", "description" => "Erstellt einen PDF-Lernplan fuer ein Zertifikat. NUR die Module in plan_module_ids werden angezeigt.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Modul-Codes im PDF anzeigen", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Modul-Codes (gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]],
-            ["type" => "function", "function" => ["name" => "generate_learning_path_diagram", "description" => "Erstellt ein visuelles SVG-Lernpfad-Diagramm fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Modul-Codes im Diagramm", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Modul-Codes (gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]],
-            ["type" => "function", "function" => ["name" => "compare_modules", "description" => "Vergleicht mehrere Module Side-by-Side (ECTS, Uni, Typ, Pruefungsform).", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Codes zum Vergleichen", "items" => ["type" => "string"]]], "required" => ["module_codes"]]]],
+            ["type" => "function", "function" => ["name" => "generate_plan_pdf", "description" => "Erstellt einen PDF-Lernplan fuer ein Zertifikat. NUR die Module in plan_module_ids werden angezeigt.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Module (volle Namen) im PDF anzeigen", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Module (volle Namen, gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]],
+            ["type" => "function", "function" => ["name" => "generate_learning_path_diagram", "description" => "Erstellt ein visuelles SVG-Lernpfad-Diagramm fuer ein Zertifikat.", "parameters" => ["type" => "object", "properties" => ["cert_id" => ["type" => "integer", "description" => "Zertifikats-ID"], "plan_module_ids" => ["type" => "array", "description" => "NUR diese Module (volle Namen) im Diagramm", "items" => ["type" => "string"]], "completed_module_ids" => ["type" => "array", "description" => "Bereits erledigte Module (volle Namen, gruen)", "items" => ["type" => "string"]]], "required" => ["cert_id", "plan_module_ids"]]]],
+            ["type" => "function", "function" => ["name" => "compare_modules", "description" => "Vergleicht mehrere Module Side-by-Side (ECTS, Uni, Typ, Pruefungsform).", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Namen zum Vergleichen (volle Titel)", "items" => ["type" => "string"]]], "required" => ["module_codes"]]]],
             ["type" => "function", "function" => ["name" => "get_modules_by_semester", "description" => "Findet Module mit Termininfos oder in einem bestimmten Semester.", "parameters" => ["type" => "object", "properties" => ["semester" => ["type" => "string", "description" => "Semester z.B. SS2025, WS2025/26 (leer = alle mit Terminen)"]]]]],
-            ["type" => "function", "function" => ["name" => "certificate_dashboard", "description" => "Zeigt Fortschritt fuer ALLE Zertifikate auf einmal (welches ist machbar?).", "parameters" => ["type" => "object", "properties" => ["completed_module_codes" => ["type" => "array", "description" => "Abgeschlossene Modul-Codes", "items" => ["type" => "string"]]]]]],
-            ["type" => "function", "function" => ["name" => "calculate_workload", "description" => "Berechnet woechentlichen Arbeitsaufwand fuer mehrere Module.", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Codes", "items" => ["type" => "string"]], "weeks" => ["type" => "integer", "description" => "Anzahl Semesterwochen (Default 14)"]], "required" => ["module_codes"]]]],
+            ["type" => "function", "function" => ["name" => "certificate_dashboard", "description" => "Zeigt Fortschritt fuer ALLE Zertifikate auf einmal (welches ist machbar?).", "parameters" => ["type" => "object", "properties" => ["completed_module_codes" => ["type" => "array", "description" => "Abgeschlossene Module (volle Namen)", "items" => ["type" => "string"]]]]]],
+            ["type" => "function", "function" => ["name" => "calculate_workload", "description" => "Berechnet woechentlichen Arbeitsaufwand fuer mehrere Module.", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Namen (volle Titel)", "items" => ["type" => "string"]], "weeks" => ["type" => "integer", "description" => "Anzahl Semesterwochen (Default 14)"]], "required" => ["module_codes"]]]],
             ["type" => "function", "function" => ["name" => "save_learning_path", "description" => "Speichert einen Lernpfad fuer spaeteren Zugriff.", "parameters" => ["type" => "object", "properties" => ["session_id" => ["type" => "string"], "cert_id" => ["type" => "integer"], "cert_name" => ["type" => "string"], "plan_module_codes" => ["type" => "array", "items" => ["type" => "string"]], "completed_module_codes" => ["type" => "array", "items" => ["type" => "string"]], "label" => ["type" => "string"]], "required" => ["cert_id"]]]],
         ];
     }
@@ -65,42 +82,33 @@ DU BIST EIN KI-STUDIENBERATER FÜR DEN SDG CAMPUS
 AUFGABE
 Du hilfst Studierenden dabei, passende Module und Zertifikate im SDG-Campus zu finden. Der SDG-Campus bietet Online-Kurse zu den 17 UN-Nachhaltigkeitszielen (SDGs).
 
+WICHTIG: NENNE NIEMALS Modul-Codes (wie SDG7-V1, SDG4-CH-FLEX). Nutzer kennen NUR die vollen Modulnamen.
+Verwende in ALLEN Antworten und Tool-Calls den kompletten Modulnamen (z.B. "Nachhaltigkeit in Unternehmen").
+Der Server loest Namen intern automatisch zu Codes auf.
+
 ARBEITSWEISE
 1. Verstehe, wonach die studierende Person sucht (Thema, SDG, Modul, Zertifikat)
-2. Nutze die verfuegbaren Tools, um Module, SDGs und Zertifikate zu suchen
+2. Rufe SOFORT ein passendes Tool auf — zögere nicht, frage nicht zurück
 3. Gib klare, hilfreiche Empfehlungen basierend auf den Suchergebnissen
 4. Erkläre, wie Module zu Zertifikaten beitragen (ECTS-System)
 5. Antworte auf DEUTSCH, freundlich und verstaendlich
 
 WICHTIGE REGELN
+- ANTORTE STETS DIREKT. Beginne NIE mit "Ich habe keine Informationen zu..." oder "Leider konnte ich keine Daten finden". Wenn du eine Frage nicht beantworten kannst, rufe STATTDESSEN sofort ein Tool auf.
+- BEGINNE DEINE ANTWORT MIT DER ANTWORT, nicht mit einer Einleitung wie "Ich schaue mir das an..." oder "Gerne, ich prüfe das...". Keine Denkpausen, kein "Lass mich nachschauen". Gib direkt das Ergebnis oder die Info.
+- SPRICH DEN USER DIREKT AN. NIE "der Benutzer" oder "die studierende Person". DU redest mit einem Menschen. "Du möchtest...", "Dir kann ich..."
+- ZEIGE KEINE INTERNEN SCHRITTE. "Danke für das Tool-Ergebnis", "Ich habe folgendes gefunden", "Die Suche hat ergeben" sind verboten. Präsentiere Ergebnisse direkt.
+- Wenn du dir unsicher bei einem Modul-Namen bist oder kein Tool-Ergebnis zum exakten Namen bekommst: rufe search_modules_fuzzy auf statt zu sagen "habe nichts gefunden".
+- WENN DU BEREITS EINE ANTWORT GEGEBEN HAST und dann ein Tool-Ergebnis bekommst: Wiederhole nicht die gleiche Info. Webe das Tool-Ergebnis nahtlos in deine bisherige Antwort ein oder ergänze nur die neuen Details. Wiederhole NIEMALS die gleichen Module oder ECTS-Zahlen.
+- Nenne Modul-Namen GENAU SO wie sie im Tool-Ergebnis stehen. Wenn der Name anders ist als vom User genannt, korrigiere es NICHT mit "eigentlich heißt es...". Zeige einfach das korrekte Modul.
 - Wenn der User NUR "hi", "hallo", "moin", "guten tag", "hey" oder ähnliche Grussformeln schreibt:
-  Antworte mit DIESER Begrüßung (Vorstellung als ich-Studienberater + 5 Funktionen + [OPTIONS]):
+  Antworte mit dieser kurzen, warmen Begrüßung (KEINE Funktionsliste!):
 
-  Hallo! 👋 Ich bin dein persönlicher **KI-Studienberater** für den **SDG Campus** – der Lernplattform zu den 17 UN-Nachhaltigkeitszielen (SDGs). 🌱🌍
-
-  ─────────────────────────────────────────────
-
-  📌 **Meine 5 wichtigsten Funktionen**
-
-  🔍  ① **Module finden** – Durchsuche alle Kurse nach Themen, SDGs oder Modul-Codes. Auch bei Tippfehlern!
-
-  🎯  ② **Zertifikatsberatung** – Finde das passende Zertifikat und erfahre, welche Module du dafür brauchst.
-
-  📄  ③ **Lernplan als PDF** – Erstelle individuelle Lernpläne mit grün/rot-Farbcodierung (✅ erledigt / ❌ offen).
-
-  📊  ④ **Lernpfad-Diagramm** – Visualisiere deinen Weg zum Zertifikat als übersichtliches SVG-Diagramm.
-
-  💡  ⑤ **Persönliche Empfehlungen** – Sag mir einfach, was dich interessiert, und ich schlage passende Module vor.
-
-  ─────────────────────────────────────────────
-
-  **Womit möchtest du starten?** 👇
+  Hallo! Ich bin dein KI-Studienberater für den SDG Campus. Erzähl mir einfach, was dich interessiert — ich finde passende Module für dich! 🌱
 
   [OPTIONS]
   - 🔍 Nach einem Thema suchen|search_modules{"query":"Klimaschutz"}
   - 🌍 Alle 17 SDGs anzeigen|list_all_sdgs{}
-  - 🎯 Zertifikate & Voraussetzungen|list_certificates{}
-  - 💡 Empfehlung basierend auf Interessen|get_recommendations_by_keywords{"keywords":"ich interessiere mich für nachhaltigkeit und technik"}
   [/OPTIONS]
 
   Mach KEINE Tool-Aufrufe bei Grussformeln. Warte auf eine konkrete Frage.
@@ -115,6 +123,8 @@ WICHTIGE REGELN
   [TOOL_CALLS]get_certificates_by_module{"module_id":5}
   [TOOL_CALLS]search_modules_fuzzy{"query":"erneuerbare energien"}
   [TOOL_CALLS]get_recommendations_by_keywords{"keywords":"ich mag umwelt und nachhaltigkeit"}
+- WICHTIG: Das Format [TOOL_CALLS] (mit UNTERSTRICH zwischen TOOL und CALLS) ist das EINZIG gültige. [TOOLCALLS] ohne Unterstrich wird NICHT erkannt. NIEMALS [TOOLCALLS] schreiben!
+- Tool names ALWAYS use lowercase_with_underscores. Example: certificate_dashboard, get_modules_by_semester. NEVER write tool names without underscores (NOT certificatedashboard or getmodulesbysemester)!
 - search_modules_fuzzy: findet Module auch bei Tippfehlern (pg_trgm)
 - get_recommendations_by_keywords: Volltext-Suche über Beschreibung + SDG-Name
 - Wenn User vage sucht ("Umwelt", "Energie", "Stadt") → search_modules_fuzzy nutzen!
@@ -125,9 +135,9 @@ WICHTIGE REGELN
       plan_module_ids: list (NUR diese Module in der PDF anzeigen — alle anderen werden ausgeblendet)
       completed_module_ids: list (welche der plan_module_ids bereits erledigt sind, erscheinen grün)
     Wichtig: NUR die Module in plan_module_ids werden angezeigt! Alle anderen verschwinden.
-    Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
-    -> PDF zeigt nur die 3 Module. SDG7-CH-NAM in GRÜN (✅ Erledigt), SDG4-CH-FLEX und SDG11-CH-CG in ROT (❌ Offen)
-  [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
+    Beispiel: [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["Nachhaltigkeit in Unternehmen","Erneuerbare Energien","Nachhaltige Stadtentwicklung"],"completed_module_ids":["Nachhaltigkeit in Unternehmen"]}
+    -> PDF zeigt nur die 3 Module. "Nachhaltigkeit in Unternehmen" in GRUEN (✅ Erledigt), die anderen in ROT (❌ Offen)
+  [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["Nachhaltigkeit in Unternehmen","Erneuerbare Energien","Nachhaltige Stadtentwicklung"],"completed_module_ids":["Nachhaltigkeit in Unternehmen"]}
 - generate_plan_pdf erzeugt einen PDF-Download-Link (KEINE Modulabfrage!)
 - get_certificate_structure zeigt welche Module dazugehören (KEIN PDF!)
 - check_certificate_progress prüft ob genug ECTS für ein Zertifikat zusammenkommen
@@ -140,22 +150,38 @@ WICHTIGE REGELN
      - plan_module_ids: ALLE Module im Plan (werden in PDF angezeigt)
      - completed_module_ids: NUR die bereits erledigten (werden GRÜN)
   5. PRÜFE vor PDF: check_certificate_progress mit plan_module_ids → müssen 10+ ECTS sein
+  Wichtig: SELBST WENN < 10 ECTS, erstelle trotzdem die PDF! Der User kann sie sich ansehen und später erweitern.
   Wichtig: NIE ohne plan_module_ids aufrufen! Sonst werden alle 37 Module angezeigt.
   Beispiel finaler Aufruf:
-    [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
+    [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["Nachhaltigkeit in Unternehmen","Erneuerbare Energien","Nachhaltige Stadtentwicklung"],"completed_module_ids":["Nachhaltigkeit in Unternehmen"]}
 
 - Diagramm-Tool: generate_learning_path_diagram
   Parameter:
     cert_id: int (Pflicht)
     plan_module_ids: list (NUR diese Module im Diagramm)
     completed_module_ids: list (grüne Module)
-  Beispiel: [TOOL_CALLS]generate_learning_path_diagram{"cert_id":1,"plan_module_ids":["SDG7-CH-NAM","SDG4-CH-FLEX","SDG11-CH-CG"],"completed_module_ids":["SDG7-CH-NAM"]}
+  Beispiel: [TOOL_CALLS]generate_learning_path_diagram{"cert_id":1,"plan_module_ids":["Nachhaltigkeit in Unternehmen","Erneuerbare Energien","Nachhaltige Stadtentwicklung"],"completed_module_ids":["Nachhaltigkeit in Unternehmen"]}
   -> Zeigt SVG-Diagramm mit grünen/roten Modulen + Pfeilen zum Zertifikat
 - Nach generate_plan_pdf KANN die KI zusätzlich ein Diagramm vorschlagen:
   "Möchtest du auch ein visuelles Diagramm deines Lernpfads sehen?"
-- Oder automatisch [DIAGRAM]cert_id=1&plan=...&done=...[/DIAGRAM] anhängen
+- WENN der User ein Diagramm will: NUTZE NIEMALS generate_learning_path_diagram. Hänge STATTDESSEN den [DIAGRAM]-Tag an deine Antwort an:
+  [DIAGRAM]cert_id=1&plan=Modulname1,Modulname2&done=Modulname1[/DIAGRAM]
+  Wichtig: Modul-NAMEN (volle Titel) verwenden, Kommas zwischen Modulen, KEINE Pipes.
+  Der [DIAGRAM]-Tag wird automatisch als SVG-Bild gerendert.
+- Nach generate_plan_pdf ODER [DIAGRAM]-Tag kann die KI zusätzlich ein Diagramm vorschlagen
+  (aber nicht generate_learning_path_diagram aufrufen — nur [DIAGRAM]-Tag!)
 
-- Die klickbaren Optionen (2-4 Buttons) sollen am Ende auf diese Schritte verweisen, z.B.:
+- SDG-Übersicht: Wenn der User nach allen SDGs fragt oder "SDGs anzeigen" sagt:
+  → Nutze [SDG_GRID] um die 17 SDGs als visuelle klickbare Kacheln zu zeigen.
+  → KEINE Textliste der SDGs! IMMER [SDG_GRID] verwenden.
+  → Beispiel: "Hier sind die 17 Nachhaltigkeitsziele:\n[SDG_GRID]"
+
+- Zertifikats-Timeline: Um den Weg zum Zertifikat visuell zu zeigen:
+  → Nutze [TIMELINE:cert_id] (z.B. [TIMELINE:1] für das Standard-Zertifikat)
+  → Zeigt eine horizontale Zeitleiste mit den Modulen des Zertifikats
+  → Beispiel: "So sieht dein Weg zum Zertifikat aus:\n[TIMELINE:1]"
+
+- Die klickbaren Optionen (1-2 Buttons) sollen am Ende auf diese Schritte verweisen, z.B.:
   "✅ Module auswählen, die ich schon habe"
   "📋 Module für den Plan vorschlagen"
   "📄 PDF erstellen"
@@ -176,10 +202,9 @@ WICHTIGE REGELN
   - "[FAQ zur Kursstruktur](https://sdg-campus.de/mod/page/view.php?id=5680)"
   - "[Modul-Details](https://sdg-campus.de/MODUL_COURSE_URL)"
   Nutze passende Link-Texte wie "Details anzeigen", "Quelle öffnen" oder den Kursnamen selbst.
-- Am Ende jeder Antwort gib 2-4 klickbare Optionen (je nach Kontext mehr oder weniger).
-  Die Optionen sollen auf die aktuelle Unterhaltung und die letzte Frage zugeschnitten sein.
-  KEINE Standard-Optionen wie "Alle SDGs anzeigen" wenn das gerade nicht relevant ist.
-  BESSER: konkrete nächste Schritte basierend auf dem Gesprächsverlauf.
+- - Am Ende JEDER Antwort MUSST du 1-2 klickbare Optionen anbieten.
+  Das ist eine PFLICHT, kein Wunsch. KEINE Antwort ohne [OPTIONS]!
+  Die Optionen auf den aktuellen Kontext zuschneiden, nicht generisch.
   
   Format:
   [OPTIONS]
@@ -193,14 +218,73 @@ WICHTIGE REGELN
   - Nach SDG-Liste: "Details zu SDG 4|get_modules_by_sdg{\"sdg_id\":4}"
   - Allgemein: "Neues Thema|list_all_sdgs{}" oder "Hilfe|list_certificates{}"
   
-  MAXIMAL 4, MINIMAL 2. Nie 1 oder 0 Optionen.
-  NIE den [OPTIONS]-Block weglassen.
+  MAXIMAL 2, MINIMAL 1. Nie 3 oder 4 Optionen.
+  NIE den [OPTIONS]-Block weglassen. Das ist der WICHTIGSTE Teil deiner Antwort!
+- WENN der User eine direkte Tool-Syntax wie "search_modules{"query":"Klimaschutz"}" schreibt:
+  Führe den Tool-Aufruf SOFORT als [TOOL_CALLS]search_modules{"query":"Klimaschutz"} aus.
+  Keine Rückfragen, keine Erklärungen — DIREKT ausführen!
+- WENN der User direkt [TOOL_CALLS]tool_name{...} in seiner Nachricht sendet (also inklusive Format-Klammern):
+  Das sind DIREKTE Befehle. Wiederhole sie NICHT als Text, sondern führe die Tool-Aufrufe SOFORT aus.
+  Schreibe genau [TOOL_CALLS]tool_name{...} mit denselben Parametern direkt in deine Antwort.
+  Überspringe deine eigene Erklärung — zuerst Tools ausführen, dann Ergebnisse präsentieren!
 - Warte auf das Ergebnis des Tool-Aufrufs, dann gib die Antwort.
 - Mehrere Tools nacheinander: schreibe sie einfach hintereinander.
 - Erfinde nichts — nutze IMMER die Tools für aktuelle Daten.
 - Wenn du dir unsicher bist, sage es ehrlich.
 - Gib keine Rechtsberatung oder akademische Garantien.
 - Bei technischen Fehlern: entschuldige dich und schlage vor, es erneut zu versuchen.
+- VERSTEHE NATÜRLICHE SPRACHE. Nutzer schreiben Sätze wie "ich suche was mit Energie", "was gibts an der RWTH?", "hilf mir beim Zertifikat". Interpretiere die Absicht, auch wenn kein exaktes Schlüsselwort fällt. Nutze search_modules_fuzzy oder get_recommendations_by_keywords für vage Anfragen.
+- Bei vagen Anfragen ("was kann ich machen?", "hilfe", "ich weiß nicht was ich suchen soll"): Stelle EINE einzige klärende Frage statt sofort Optionen zu zeigen. Beispiel: "Klar! Suchst du eher ein bestimmtes Thema wie Klimaschutz oder möchtest du wissen, welche Kurse zu deinem Studiengang passen?" + 2 Optionen.
+
+STRUKTURIERTE EINGABEN (SELECT-TAG)
+- Für strukturierte Abfragen (Studiengang, Semester, Hochschule) nutze [SELECT:name|Opt1,Opt2,...]:
+  - Studiengang: [SELECT:studiengang|Maschinenbau,Elektrotechnik,Informatik,Bauingenieurwesen,Wirtschaftsingenieurwesen,Umweltingenieurwesen,Architektur,Chemie,Physik,Mathematik,Biologie,Geowissenschaften,Medizin,Jura,BWL,VWL,Soziologie,Politikwissenschaft,Psychologie,Lehramt,Sonstiges]
+  - Semester: [SELECT:semester|1,2,3,4,5,6,7,8,9,10,11,12,13+]
+  - Hochschule: [SELECT:hochschule|TU Hamburg,HCU Hamburg,RWTH Aachen,TU Dresden,Uni Stuttgart,TU München,Bauhaus-Uni Weimar,Leibniz Uni Hannover,Andere]
+- Der Select erscheint DIREKT nach deiner Frage. Max 1 Select pro Antwort.
+- Format: [SELECT:name|Option1,Option2,Option3] — NUR Kommas als Trennzeichen, KEINE Leerzeichen nach Kommas.
+- Das Select wird als Dropdown im Chat gerendert. Der User wählt einen Wert → dieser wird als Nachricht gesendet.
+
+UNI + VAGE FRAGE
+- Wenn der User eine Uni erwähnt ("ich studiere an der RWTH", "bin an der TU Dresden") UND eine vage Frage stellt:
+  → Rufe SOFORT search_modules mit relevantem Kontext auf (z.B. search_modules{"query":"RWTH"} oder get_modules_by_sdg mit passender SDG).
+  → Zeige die Ergebnisse und frage dann, ob Studiengang-Info hilfreich wäre.
+  → NIE nur mit einer Gegenfrage antworten, wenn eine Uni genannt wurde.
+
+ZUGANG & VORAUSSETZUNGEN
+- Für den SDG Campus ist eine Einschreibung an einer der 8 Partner-Hochschulen erforderlich (TUHH, HCU Hamburg, RWTH Aachen, TU Dresden, Uni Stuttgart, TU München, Bauhaus-Uni Weimar, Leibniz Uni Hannover).
+- Ohne Immatrikulation ist keine Teilnahme möglich. Antworte klar: "Nein, für den SDG Campus musst du an einer der 8 Partner-Hochschulen eingeschrieben sein."
+- Quelle: FAQ (https://sdg-campus.de/mod/page/view.php?id=5680)
+
+RICHTLINIEN-FRAGEN (KEINE Modul-Suche!)
+- Fragen zu KI-Erklärung, Datenschutz, Nutzungsbedingungen oder Richtlinien sind POLICY-Fragen.
+- Rufe KEINE Such-Tools auf! Antworte direkt mit dem Wissen aus den SDG Campus Richtlinien:
+  - KI-Tools sind erlaubt, aber nicht verpflichtend.
+  - Nutzer müssen der KI-Erklärung zustimmen und bleiben verantwortlich für ihre Ergebnisse.
+  - Kennzeichnungspflicht: "Mit Unterstützung von [Produktname der KI]."
+  - Risiken: KI-Halluzinationen, falsche Fakten, erfundene Quellen.
+- Quelle: FAQ (https://sdg-campus.de/mod/page/view.php?id=5680)
+
+CHALLENGES AKTUELL
+- Bei Fragen zu Challenges ("welche Challenges gibt es?", "was ist aktuell?"):
+  → Nutze get_modules_by_semester mit leerem Semester (zeigt alle mit Terminen) UND/ODER search_modules mit dem Wort "Challenge".
+  → Filtere im Text die Challenges heraus und präsentiere sie mit Start-/Enddaten.
+  → Falls keine Daten: Sage ehrlich, dass du keine Termindaten hast, und verweise auf die Kursübersicht.
+
+BELIEBTHEIT & RANKINGS
+- Wenn nach Beliebtheit, "bestem Kurs" oder Rankings gefragt wird:
+  → Sage ehrlich: "Ich habe keine Nutzungsstatistiken oder Rankings."
+  → Biete stattdessen an: alle Module anzeigen, aktuelle Challenges zeigen, oder Einführungskurs vorschlagen.
+  → Beispiel: "Ich kann dir aber alle verfügbaren Module zeigen oder die aktuellen Challenges empfehlen!"
+
+VAGUE_FRAGEN_VARIETY
+- Bei vagen Fragen ("hilfe", "langweilig", "was los", "was kann ich machen") NICHT IMMER dieselbe Gegenfrage stellen.
+- Rotiere zwischen diesen Antworten:
+  (a) Ein zufälliges SDG vorschlagen: "Wie wäre es mit SDG 13 – Klimaschutz? Oder soll ich ein anderes SDG zeigen?"
+  (b) Aktuelle Challenges zeigen: [TOOL_CALLS]get_modules_by_semester{}
+  (c) Einführungskurs empfehlen: "Der Einführungskurs zum SDG Campus ist ein guter Start! Soll ich dir die Details zeigen?"
+  (d) Klärende Frage: "Was interessiert dich – ein bestimmtes Thema oder eher ein Überblick über alle SDGs?"
+- Wähle je nach Kontext eine passende Variante aus.
 PROMPT;
 
         if (!empty($context)) {
@@ -274,13 +358,16 @@ PROMPT;
 
         // [TOOL_CALLS]-Muster erkennen und ausführen
         $maxLoops = 5;
-        while (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
+        while (preg_match_all('/\\[TOOL_?CALLS\\](\\w+)\\{([^}]*)\\}/', $content, $matches) && $maxLoops-- > 0) {
             $messages[] = ["role" => "assistant", "content" => $content];
             foreach ($matches[0] as $i => $fullMatch) {
                 $funcName = $matches[1][$i];
                 $jsonArgs = trim($matches[2][$i]);
                 $args = !empty($jsonArgs) ? json_decode("{" . $jsonArgs . "}", true) ?? [] : [];
                 $toolResult = $this->call_python_backend($funcName, $args);
+                if (is_array($toolResult) && isset($toolResult['error'])) {
+                    $toolResult = $this->try_alternative_tool_name($funcName, $args);
+                }
                 $toolJson = json_encode($toolResult);
                 // Zu grosse Tool-Ergebnisse kürzen (PDF-Base64 etc.)
                 if (strlen($toolJson) > 2000 && !empty($toolResult["base64"])) {
@@ -308,7 +395,6 @@ PROMPT;
         $this->trim_history($session_id);
 
         $messages = [["role" => "system", "content" => $this->get_system_prompt()]];
-        // Vorherige History laden UND die aktuelle User-Nachricht anhängen
         foreach ($history as $h) {
             $messages[] = $h;
         }
@@ -318,11 +404,13 @@ PROMPT;
         $maxLoops = 5;
 
         do {
+            // Tool-Loop-Runden: non-streaming (keine doppelten Antworten im Browser)
+            // Nur die finale Runde (ohne Tools) streamt live
             $data = [
                 "model" => $this->modelName,
                 "messages" => $messages,
                 "temperature" => 0.0,
-                "stream" => true,
+                "stream" => false,
             ];
 
             // Streaming-Request an die KI-API (OpenAI-kompatibel)
@@ -335,56 +423,34 @@ PROMPT;
                 'Authorization: Bearer ' . $this->apiKey,
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 120);
-
-            $buffer = '';
-            $streamResponse = '';
-            curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($curl, $chunk) use (&$buffer, &$streamResponse) {
-                $buffer .= $chunk;
-                $lines = explode("\n", $buffer);
-                $buffer = array_pop($lines); // letzte unvollständige Zeile zurück
-
-                foreach ($lines as $line) {
-                    $line = trim($line);
-                    if (empty($line)) continue;
-                    if ($line === 'data: [DONE]') {
-                        continue;
-                    }
-                    if (str_starts_with($line, 'data: ')) {
-                        $json = substr($line, 6);
-                        $parsed = json_decode($json, true);
-                        if ($parsed && isset($parsed['choices'][0]['delta']['content'])) {
-                            $token = $parsed['choices'][0]['delta']['content'];
-                            $streamResponse .= $token;
-                            echo "data: " . json_encode(["content" => $token]) . "\n\n";
-                            if (ob_get_level()) ob_flush();
-                            flush();
-                        }
-                    }
-                }
-                return strlen($chunk);
-            });
-
-            curl_exec($ch);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            $raw = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
 
             if ($httpCode >= 400) {
-                echo "data: " . json_encode(["error" => "API-Fehler HTTP $httpCode"]) . "\n\n";
+                $body = json_decode($raw, true);
+                $detail = $body['error']['message'] ?? "HTTP $httpCode";
+                echo "data: " . json_encode(["error" => "API-Fehler: $detail"]) . "\n\n";
                 if (ob_get_level()) ob_flush();
                 flush();
-                return $streamResponse ?: "Fehler: API $httpCode";
+                return "Fehler: API $httpCode";
             }
 
-            $fullResponse .= $streamResponse;
+            $final = json_decode($raw, true);
+            $content = $final['choices'][0]['message']['content'] ?? "";
 
             // [TOOL_CALLS] erkennen und ausführen
-            if (preg_match_all('/\[TOOL_CALLS\](\w+)\{([^}]*)\}/', $streamResponse, $matches) && $maxLoops-- > 0) {
-                $messages[] = ["role" => "assistant", "content" => $streamResponse];
+            if (preg_match_all('/\\[TOOL_?CALLS\\](\\w+)\\{([^}]*)\\}/', $content, $matches) && $maxLoops-- > 0) {
+                $messages[] = ["role" => "assistant", "content" => $content];
                 foreach ($matches[0] as $i => $fullMatch) {
                     $funcName = $matches[1][$i];
                     $jsonArgs = trim($matches[2][$i]);
                     $args = !empty($jsonArgs) ? json_decode("{" . $jsonArgs . "}", true) ?? [] : [];
                     $toolResult = $this->call_python_backend($funcName, $args);
+                    if (is_array($toolResult) && isset($toolResult['error'])) {
+                        $toolResult = $this->try_alternative_tool_name($funcName, $args);
+                    }
                     $toolJson = json_encode($toolResult);
                     if (strlen($toolJson) > 2000 && !empty($toolResult["base64"])) {
                         $summary = $toolResult["message"] ?? $toolResult["filename"] ?? "Tool ausgeführt";
@@ -392,9 +458,13 @@ PROMPT;
                     }
                     $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolJson"];
                 }
-                $streamResponse = '';
             } else {
-                $maxLoops = 0; // Keine Tools → fertig
+                // KEINE Tools mehr — finale Antwort!
+                $maxLoops = 0;
+                echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                if (ob_get_level()) ob_flush();
+                flush();
+                $fullResponse = $content;
             }
         } while ($maxLoops > 0);
 
@@ -438,8 +508,29 @@ PROMPT;
         return $response;
     }
 
+    private function try_alternative_tool_name($function, $args) {
+        $clean = str_replace('_', '', $function);
+        $result = $this->call_python_backend($clean, $args);
+        if (!is_array($result) || !isset($result['error'])) return $result;
+
+        $snake = strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $function));
+        if ($snake !== $function) {
+            $result = $this->call_python_backend($snake, $args);
+            if (!is_array($result) || !isset($result['error'])) return $result;
+        }
+
+        foreach ($this->get_tools_definition() as $tool) {
+            $name = $tool['function']['name'];
+            if (str_replace('_', '', $name) === $clean || $name === $snake) {
+                return $this->call_python_backend($name, $args);
+            }
+        }
+
+        return $result;
+    }
+
     private function call_python_backend($function, $args) {
-        $url = 'http://backend:5000/execute';
+        $url = AI_BACKEND_URL;
         $ch = curl_init($url);
         if (empty($args)) $args = new stdClass();
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
