@@ -97,6 +97,7 @@ def _build_svg(
     green = "#1B6B2E"
     blue = "#003F74"
     open_red = "#D32F2F"  # Dezentes Rot für offene Module
+    open_red = "#D32F2F"  # Dezentes Rot für offene Module
 
     def _truncate_word(text, max_px, font_size=11):
         """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
@@ -222,22 +223,20 @@ def _build_svg(
 
 
 
-    # ─── L-förmiger Pfeil zum Zertifikat ───
-    # Vertikal bis zur Höhe des Kastens
-    rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{cert_y}" '
-        f'stroke="{blue}" stroke-width="2"/>'
-    )
-    # Horizontal mit Pfeilspitze auf den Kasten
-    rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{cert_y}" x2="{cert_box_x + 50}" y2="{cert_y}" '
-        f'stroke="{blue}" stroke-width="2" marker-end="url(#arrowblue)"/>'
-    )
-
     # ─── Zertifikat als Endstation ───
     cert_y = line_bottom + 40
     cert_box_w = 400
     cert_box_x = (W - cert_box_w) // 2
+
+    # ─── L-förmiger Pfeil zum Zertifikat ───
+    rows_svg.append(
+        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{cert_y}" '
+        f'stroke="{blue}" stroke-width="2"/>'
+    )
+    rows_svg.append(
+        f'<line x1="{LINE_X}" y1="{cert_y}" x2="{cert_box_x + 50}" y2="{cert_y}" '
+        f'stroke="{blue}" stroke-width="2" marker-end="url(#arrowblue)"/>'
+    )
     rows_svg.append(
         f'<rect x="{cert_box_x}" y="{cert_y}" width="{cert_box_w}" height="56" rx="12" '
         f'fill="white" stroke="{blue}" stroke-width="3"/>'
