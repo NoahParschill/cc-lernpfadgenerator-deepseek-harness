@@ -39,9 +39,10 @@ def save_learning_path(session_id: str = "", cert_id: int = 0, cert_name: str = 
                        plan_module_codes: list = None, completed_module_codes: list = None,
                        label: str = "", path_id: int = None) -> dict:
     """Speichert oder aktualisiert einen Lernpfad."""
+    from tools.module_tools import resolve_module_identifiers
     _ensure_table()
-    plan = plan_module_codes or []
-    completed = completed_module_codes or []
+    plan = resolve_module_identifiers(plan_module_codes or [])
+    completed = resolve_module_identifiers(completed_module_codes or [])
     now = datetime.now(timezone.utc)
 
     from db_manager import get_db_cursor

@@ -4,6 +4,9 @@ Erzeugt PDF-Lernpläne aus Zertifikats- und Moduldaten (ohne fpdf2-Import hier).
 import json
 import os
 
+from tools.utils import convert_ids_to_codes, filter_modules_and_calculate_ects
+
+
 def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_module_ids: list = None, email: str = "") -> dict:
     """Erzeugt einen PDF-Lernplan als Base64. Gibt dict mit base64 + metadata zurück.
     
@@ -43,25 +46,9 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
     structure = get_certificate_structure(cert_id)
     modules = structure if isinstance(structure, list) else structure.get("modules", [])
 
-    # completed_module_ids in Modul-Codes umwandeln falls numerische IDs übergeben
-    if completed_module_ids and completed_module_ids[0] and isinstance(completed_module_ids[0], (int, float)):
-        from tools.module_tools import get_module_full_details
-        code_ids = []
-        for mid in completed_module_ids:
-            details = get_module_full_details(mid)
-            if details:
-                code_ids.append(details.get("module_code", str(mid)))
-        completed_module_ids = code_ids
-
-    # plan_module_ids ebenfalls konvertieren falls numerisch
-    if plan_module_ids and plan_module_ids and isinstance(plan_module_ids[0], (int, float)):
-        from tools.module_tools import get_module_full_details
-        plan_code_ids = []
-        for mid in plan_module_ids:
-            details = get_module_full_details(mid)
-            if details:
-                plan_code_ids.append(details.get("module_code", str(mid)))
-        plan_module_ids = plan_code_ids
+    # IDs zu Codes konvertieren
+    completed_module_ids = convert_ids_to_codes(completed_module_ids, get_module_full_details)
+    plan_module_ids = convert_ids_to_codes(plan_module_ids, get_module_full_details)
 
     # ─── PDF bauen ───
     pdf = FPDF(orientation='P', unit='mm', format='A4')

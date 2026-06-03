@@ -1,4 +1,28 @@
+import re
 from db_manager import get_db_cursor
+
+
+def resolve_module_identifier(identifier: str) -> str:
+    """Akzeptiert Modul-Name ODER Code, gibt den Code zurueck."""
+    if not identifier:
+        return identifier
+    if re.match(r"^SDG\d+-[A-Z]", str(identifier).upper()):
+        return str(identifier).upper()
+    with get_db_cursor() as cur:
+        cur.execute(
+            "SELECT module_code FROM modules WHERE module_name ILIKE %s LIMIT 1",
+            (f"%{identifier}%",),
+        )
+        row = cur.fetchone()
+        if row:
+            return row["module_code"]
+    return str(identifier)
+
+
+def resolve_module_identifiers(identifiers: list) -> list:
+    if not identifiers:
+        return identifiers
+    return [resolve_module_identifier(i) for i in identifiers]
 
 
 def search_modules(query: str, limit: int = 10):
@@ -72,9 +96,10 @@ def search_modules_fuzzy(query: str, limit: int = 10, threshold: float = 0.2):
 
 
 def compare_modules(module_codes: list) -> list:
-    """Vergleicht mehrere Module Side-by-Side anhand ihrer Codes."""
+    """Vergleicht mehrere Module Side-by-Side anhand ihrer Codes oder Namen."""
     if not module_codes:
         return []
+    module_codes = resolve_module_identifiers(module_codes)
     with get_db_cursor() as cur:
         placeholders = ",".join(["%s"] * len(module_codes))
         cur.execute(f"""
@@ -125,6 +150,7 @@ def calculate_workload(module_codes: list, weeks: int = 14) -> dict:
     """Berechnet den geschätzten wöchentlichen Arbeitsaufwand für mehrere Module."""
     if not module_codes or weeks <= 0:
         return {"error": "Bitte gültige Modul-Codes und Wochenzahl angeben"}
+    module_codes = resolve_module_identifiers(module_codes)
 
     with get_db_cursor() as cur:
         placeholders = ",".join(["%s"] * len(module_codes))

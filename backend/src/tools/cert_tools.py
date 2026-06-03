@@ -1,4 +1,5 @@
 from db_manager import get_db_cursor
+from tools.module_tools import resolve_module_identifiers
 
 def list_certificates():
     """Listet alle verfügbaren Zertifikate auf."""
@@ -47,7 +48,8 @@ def get_certificates_by_module(module_id: int):
 
 def check_certificate_progress(cert_id: int, completed_module_ids: list):
     """Berechnet die bereits gesammelten ECTS für ein Zertifikat.
-    completed_module_ids kann Modul-IDs (int) oder Modul-Codes (str wie "SDG7-CH-NAM") enthalten."""
+    completed_module_ids kann Modul-IDs (int), Modul-Codes (str wie "SDG7-CH-NAM") oder Modulnamen enthalten."""
+    completed_module_ids = resolve_module_identifiers(completed_module_ids or [])
     with get_db_cursor() as cur:
         # Konvertiere Modul-Codes zu IDs falls nötig
         str_ids = [str(x) for x in (completed_module_ids or [])]
@@ -93,7 +95,7 @@ def check_certificate_progress(cert_id: int, completed_module_ids: list):
 
 def certificate_dashboard(completed_module_codes: list = None) -> list:
     """Zeigt Fortschritt für ALLE Zertifikate auf einmal."""
-    codes = completed_module_codes or []
+    codes = resolve_module_identifiers(completed_module_codes or [])
     with get_db_cursor() as cur:
         cur.execute("""
             SELECT c.id, c.name, c.required_ects, c.description,
