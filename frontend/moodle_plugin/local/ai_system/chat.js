@@ -138,9 +138,9 @@ function renderWelcomeChips(parentEl) {
   if (!bubble) return;
   var chips = [
     { icon: '📚', label: 'Module finden', action: '[TOOL_CALLS]search_modules{"query":""}' },
-    { icon: '🎓', label: 'Zertifikat erklärt', action: 'Was ist ein Certificate of Basic Studies?' },
+    { icon: '🎓', label: 'Zertifikat erklärt', action: 'get_certificate_structure{"cert_id":1} — Erkläre ausführlich was das SDG Campus Zertifikat ist (10 ECTS nötig, Modul-Typen: Einführung/Grundlage/Vertiefung/Challenge, verschiedene Hochschulen). Nenne dann 4 Beispiel-Module (je eins pro Modul-Typ), die zusammen mindestens 10 ECTS ergeben — präsentiere sie als "- **Modulname** — X ECTS — Universität — Typ". Liste NICHT alle 37 Module, nur das Beispiel.' },
     { icon: '📅', label: 'Aktuelle Kurse', action: 'get_modules_by_semester{}' },
-    { icon: '🎲', label: 'Überrasch mich', action: 'Rufe [TOOL_CALLS]search_modules{"query":"*"} auf. Wähle dann EIN einzelnes Modul aus den Ergebnissen aus (egal welches) und schreibe eine ausführliche, begeisternde Empfehlung in 5-8 Sätzen: warum ist genau dieses Modul spannend, zukunftsweisend und für Studierende relevant? Verwende konkrete Details aus dem Tool-Ergebnis (ECTS, Universität, Inhalte). KEINE Auflistung mehrerer Module, KEIN Intro wie "Gerne" oder "Ich habe", direkt mit dem Modul-Namen und der Begründung loslegen.' },
+    { icon: '🎲', label: 'Überrasch mich', action: null },
   ];
   var wrap = document.createElement('div');
   wrap.className = 'starter-chips';
@@ -148,7 +148,16 @@ function renderWelcomeChips(parentEl) {
     var chip = document.createElement('div');
     chip.className = 'starter-chip';
     chip.innerHTML = '<span class="chip-icon">' + c.icon + '</span><span>' + DOMPurify.sanitize(c.label) + '</span>';
-    chip.onclick = function() { clickOption(c.action, c.label); };
+    chip.onclick = function() { 
+      // Bei "Überrasch mich" Zufalls-ID generieren
+      if (c.action === null) {
+        var randomId = Math.floor(Math.random() * 37) + 1;
+        var zufallsAction = 'Rufe [TOOL_CALLS]get_module_full_details{"module_id":' + randomId + '} auf. Präsentiere das Modul als "- **Modulname** — X ECTS — Universität", dann in 3-5 Sätzen eine begeisternde Empfehlung warum dieses Modul spannend ist. KEINE Auflistung mehrerer Module, kein Intro.';
+        clickOption(zufallsAction, c.label); 
+      } else {
+        clickOption(c.action, c.label); 
+      }
+    };
     wrap.appendChild(chip);
   });
   bubble.appendChild(wrap);
@@ -164,6 +173,8 @@ function addUserMsg(text) {
   // Für die Anzeige: [TOOL_CALLS]...{...}-Syntax ausblenden (würde wie ein Bug aussehen).
   // Die Tool-Syntax bleibt im Original-String für die Backend-Übertragung erhalten.
   var displayText = text.replace(/\[TOOL_?CALLS\][^\s]*\{[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim();
+  // Auch bare tool_name{args} Patterns ausblenden (wenn kein [TOOL_CALLS]-Prefix)
+  displayText = displayText.replace(/^\s*(?:\w+_\w+|\w+(?:_\w+)+)\s*\{[^}]*\}\s*$/gm, '').trim();
   if (!displayText) displayText = '(Tool-Aufruf)';
   div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+DOMPurify.sanitize(displayText.replace(/\n/g,'<br>'))+'</div>';
   chatBox.appendChild(div);
@@ -197,7 +208,10 @@ function sendMessage() {
   // Alten Stream abbrechen falls noch aktiv
   if (activeStream) { activeStream.close(); activeStream = null; hideTyping(); }
   userInput.value = '';
-  addUserMsg(msg);
+  // displayLabel aus dataset holen (für Chip-Klicks: Label statt Action)
+  var displayLabel = userInput.dataset.displayLabel || '';
+  userInput.dataset.displayLabel = '';
+  addUserMsg(displayLabel || msg);
   // showTyping() ist jetzt inline im botDiv
 
   var chat = chats.find(function(c){return c.id===currentChatId;});
@@ -604,12 +618,15 @@ function clickOption(action, label) {
     return;
   }
   // Tool-Call-Action normalisieren: [TOOL_CALLS]name{args} -> name{args}
-  // Das Backend interpretiert name{args} als "direkter Tool-Befehl" und führt ihn aus.
-  // Mit [TOOL_CALLS]-Prefix macht die KI aktuell nichts (siehe Bugfix 2026-06-03).
+  // Der User sieht den Label-Text, ans Backend geht die Action
   var finalMsg = action || label || '';
   finalMsg = finalMsg.replace(/^\[TOOL_?CALLS\]\s*/i, '').trim();
   if (!finalMsg) return;
   userInput.value = finalMsg;
+  // Bei Optionen den Label-Text in der User-Bubble anzeigen
+  if (label && label !== action) {
+    userInput.dataset.displayLabel = label;
+  }
   sendMessage();
 }
 
