@@ -139,8 +139,8 @@ function renderWelcomeChips(parentEl) {
   var chips = [
     { icon: '📚', label: 'Module finden', action: '[TOOL_CALLS]search_modules{"query":""}' },
     { icon: '🎓', label: 'Zertifikat erklärt', action: 'Was ist ein Certificate of Basic Studies?' },
-    { icon: '💡', label: 'ECTS-Rechner', action: '[TOOL_CALLS]calculate_workload{}' },
-    { icon: '🎲', label: 'Überrasch mich', action: '[TOOL_CALLS]search_modules{"query":"*"}' }
+    { icon: '📅', label: 'Aktuelle Kurse', action: 'get_modules_by_semester{}' },
+    { icon: '🎲', label: 'Überrasch mich', action: 'Rufe [TOOL_CALLS]search_modules{"query":"*"} auf. Wähle dann EIN einzelnes Modul aus den Ergebnissen aus (egal welches) und schreibe eine ausführliche, begeisternde Empfehlung in 5-8 Sätzen: warum ist genau dieses Modul spannend, zukunftsweisend und für Studierende relevant? Verwende konkrete Details aus dem Tool-Ergebnis (ECTS, Universität, Inhalte). KEINE Auflistung mehrerer Module, KEIN Intro wie "Gerne" oder "Ich habe", direkt mit dem Modul-Namen und der Begründung loslegen.' },
   ];
   var wrap = document.createElement('div');
   wrap.className = 'starter-chips';
@@ -152,12 +152,20 @@ function renderWelcomeChips(parentEl) {
     wrap.appendChild(chip);
   });
   bubble.appendChild(wrap);
+  var hint = document.createElement('div');
+  hint.className = 'chat-hint';
+  hint.textContent = 'Tippe einfach auf einen Vorschlag oder stelle Deine eigene Frage →';
+  bubble.appendChild(hint);
 }
 
 function addUserMsg(text) {
   var div = document.createElement('div');
   div.className = 'chat-msg user';
-  div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+DOMPurify.sanitize(text.replace(/\n/g,'<br>'))+'</div>';
+  // Für die Anzeige: [TOOL_CALLS]...{...}-Syntax ausblenden (würde wie ein Bug aussehen).
+  // Die Tool-Syntax bleibt im Original-String für die Backend-Übertragung erhalten.
+  var displayText = text.replace(/\[TOOL_?CALLS\][^\s]*\{[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim();
+  if (!displayText) displayText = '(Tool-Aufruf)';
+  div.innerHTML = '<div class="avatar user"><i class="fa fa-user"></i></div><div class="bubble">'+DOMPurify.sanitize(displayText.replace(/\n/g,'<br>'))+'</div>';
   chatBox.appendChild(div);
 }
 
@@ -172,7 +180,7 @@ function showTyping() {
   var div = document.createElement('div');
   div.className = 'chat-msg bot';
   div.id = 'typingIndicator';
-  div.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"><div class="typing-indicator"><span>KI Studienberater schreibt</span><span class="typing-windrad"></span></div></div>';
+  div.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"><div class="typing-indicator"><span>KI Studienberater schreibt</span><span class="typing-dots"><span></span><span></span><span></span></span></div></div>';
   chatBox.appendChild(div);
   chatBox.scrollTop = chatBox.scrollHeight;
   typingBubble = div;
@@ -201,7 +209,7 @@ function sendMessage() {
 
   var botDiv = document.createElement('div');
   botDiv.className = 'chat-msg bot';
-  botDiv.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"><div class="typing-indicator"><span>KI Studienberater schreibt</span><span class="typing-windrad"></span></div></div>';
+  botDiv.innerHTML = '<div class="avatar bot"><i class="fa fa-robot"></i></div><div class="bubble"><div class="typing-indicator"><span>KI Studienberater schreibt</span><span class="typing-dots"><span></span><span></span><span></span></span></div></div>';
   chatBox.appendChild(botDiv);
   var contentDiv = botDiv.querySelector('.bubble');
   var fullResponse = '';
@@ -359,16 +367,13 @@ function showToast(msg) {
 // ─── Dark Mode ───
 function toggleDarkMode() {
   var overlay = document.getElementById('chatOverlay');
-  var btn = document.getElementById('darkToggle');
   var isDark = overlay.classList.toggle('dark');
   localStorage.setItem('ai_darkmode', isDark ? '1' : '0');
-  btn.textContent = isDark ? '☀️' : '🌙';
 }
 
 (function initDarkMode() {
   var stored = localStorage.getItem('ai_darkmode');
   var overlay = document.getElementById('chatOverlay');
-  var btn = document.getElementById('darkToggle');
   var isDark = false;
   if (stored === '1') {
     isDark = true;
@@ -377,7 +382,6 @@ function toggleDarkMode() {
   }
   if (isDark) {
     overlay.classList.add('dark');
-    if (btn) btn.textContent = '☀️';
   }
 })();
 
@@ -599,9 +603,13 @@ function clickOption(action, label) {
     downloadPlanPdf();
     return;
   }
-  // Sende den Tool-Call-String an die KI, nicht das Label
-  // Der String wie "search_modules{\"query\":\"Klimaschutz\"}" löst den Tool-Aufruf aus
-  userInput.value = action || label;
+  // Tool-Call-Action normalisieren: [TOOL_CALLS]name{args} -> name{args}
+  // Das Backend interpretiert name{args} als "direkter Tool-Befehl" und führt ihn aus.
+  // Mit [TOOL_CALLS]-Prefix macht die KI aktuell nichts (siehe Bugfix 2026-06-03).
+  var finalMsg = action || label || '';
+  finalMsg = finalMsg.replace(/^\[TOOL_?CALLS\]\s*/i, '').trim();
+  if (!finalMsg) return;
+  userInput.value = finalMsg;
   sendMessage();
 }
 

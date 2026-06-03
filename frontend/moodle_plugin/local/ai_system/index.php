@@ -240,7 +240,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
   <div class="chat-inner">
     <div class="chat-sidebar" id="chatSidebar">
       <div class="chat-sidebar-header">
-        <button class="new-chat-btn" onclick="newChat()"><i class="fa fa-plus"></i></button>
+        <button class="new-chat-btn" onclick="newChat()"><i class="fa fa-plus"></i> <span>Neu</span></button>
         <button class="chat-export-btn" onclick="exportChat()" title="Chat exportieren">📋</button>
       </div>
       <div class="chat-sidebar-list" id="chatList"></div>
@@ -249,7 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
       <div class="chat-overlay-header">
         <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
         <h2><i class="fa fa-robot"></i> KI Studienberater</h2>
-        <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" title="Dark Mode">🌙</button>
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" title="Dark Mode"><span class="toggle-icon"></span></button>
       </div>
       <div class="chat-overlay-body" id="chatBox"></div>
       <div class="chat-overlay-input">
