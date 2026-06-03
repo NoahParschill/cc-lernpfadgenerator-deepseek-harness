@@ -7,6 +7,19 @@ header('Content-Type: text/event-stream');
 header('Cache-Control: no-cache');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
+header('Content-Encoding: identity');
+// Apache mod_deflate für SSE deaktivieren (sonst buffert er)
+@apache_setenv('no-gzip', '1');
+@ini_set('zlib.output_compression', '0');
+// Jegliche Ausgabepufferung ausschalten
+@ini_set('output_buffering', '0');
+@ini_set('zlib.output_compression', '0');
+@ob_end_flush();
+while (ob_get_level() > 0) { @ob_end_clean(); }
+ob_implicit_flush(true);
+// Ersten Flush, damit Header sofort gesendet werden
+if (ob_get_level()) ob_flush();
+flush();
 
 define('MAX_MESSAGE_LENGTH', 4000);
 

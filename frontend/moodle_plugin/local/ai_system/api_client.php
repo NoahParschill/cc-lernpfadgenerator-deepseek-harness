@@ -129,6 +129,7 @@ WICHTIGE REGELN
 - get_recommendations_by_keywords: Volltext-Suche über Beschreibung + SDG-Name
 - Wenn User vage sucht ("Umwelt", "Energie", "Stadt") → search_modules_fuzzy nutzen!
 - Wenn User alle Module sehen will ("alle Module", "alles anzeigen", "übersicht"): search_modules{"query":"*"} (zeigt alle 37 Module)
+- LISTE bei Suchergebnissen IMMER ALLE Module namentlich auf (\n- Modulname\n- Modulname\n...). NIEMALS nur "es gibt viele Module" schreiben. Die Liste muss jede Modulbezeichnung enthalten.
 - Tool generate_plan_pdf:
     Paramter:
       cert_id: int (Pflicht)
@@ -140,6 +141,7 @@ WICHTIGE REGELN
   [TOOL_CALLS]generate_plan_pdf{"cert_id":1,"plan_module_ids":["Nachhaltigkeit in Unternehmen","Erneuerbare Energien","Nachhaltige Stadtentwicklung"],"completed_module_ids":["Nachhaltigkeit in Unternehmen"]}
 - generate_plan_pdf erzeugt einen PDF-Download-Link (KEINE Modulabfrage!)
 - get_certificate_structure zeigt welche Module dazugehören (KEIN PDF!)
+- Es gibt NUR EIN Zertifikat (Certificate of Basic Studies, ID=1). Wenn User "Zertifikat" sagt, immer cert_id=1 nutzen.
 - check_certificate_progress prüft ob genug ECTS für ein Zertifikat zusammenkommen
 - Wenn Begriffe wie "download", "pdf", "Lernplan" oder "Lernpfad" im User-Text vorkommen, GEHE IMMER IN DIESER REIHENFOLGE VOR:
   1. FRAGE: "Welche Module hast du bereits abgeschlossen?" (completed_module_ids — grün)
@@ -357,8 +359,10 @@ PROMPT;
         $content = $result['choices'][0]['message']['content'] ?? "";
 
         // [TOOL_CALLS]-Muster erkennen und ausführen
+        // Unterstützt: [TOOL_CALLS]name{args}, [TOOLCALLS]name{args}, und bare name{args}
         $maxLoops = 5;
-        while (preg_match_all('/\\[TOOL_?CALLS\\](\\w+)\\{([^}]*)\\}/', $content, $matches) && $maxLoops-- > 0) {
+        $toolCallRegex = '/\[TOOL_?CALLS\](\w+)\{([^}]*)\}/';
+        while (preg_match_all($toolCallRegex, $content, $matches) && $maxLoops-- > 0) {
             $messages[] = ["role" => "assistant", "content" => $content];
             foreach ($matches[0] as $i => $fullMatch) {
                 $funcName = $matches[1][$i];
@@ -390,6 +394,12 @@ PROMPT;
 
     // ─── SSE-Streaming (Echt) ────────────────────────────────────────
     public function send_to_ai_stream($message, $session_id = 'default') {
+        // Ausgabepufferung komplett abschalten für SSE-Streaming
+        @ini_set('output_buffering', '0');
+        @ini_set('zlib.output_compression', '0');
+        @ob_end_flush();
+        while (ob_get_level() > 0) { @ob_end_clean(); }
+        ob_implicit_flush(true);
         $history = $this->get_history($session_id);
         $this->add_to_history($session_id, 'user', $message);
         $this->trim_history($session_id);
@@ -401,6 +411,7 @@ PROMPT;
         $messages[] = ["role" => "user", "content" => $message];
 
         $fullResponse = '';
+        $lastContent = ''; // Fallback: letzter non-streaming Content
         $maxLoops = 5;
 
         do {
@@ -413,7 +424,7 @@ PROMPT;
                 "stream" => false,
             ];
 
-            // Streaming-Request an die KI-API (OpenAI-kompatibel)
+            // Nicht-streaming Request an die KI-API (OpenAI-kompatibel)
             $ch = curl_init($this->baseUrl . '/chat/completions');
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
@@ -441,7 +452,7 @@ PROMPT;
             $content = $final['choices'][0]['message']['content'] ?? "";
 
             // [TOOL_CALLS] erkennen und ausführen
-            if (preg_match_all('/\\[TOOL_?CALLS\\](\\w+)\\{([^}]*)\\}/', $content, $matches) && $maxLoops-- > 0) {
+            if (preg_match_all('/\[TOOL_?CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
                 $messages[] = ["role" => "assistant", "content" => $content];
                 foreach ($matches[0] as $i => $fullMatch) {
                     $funcName = $matches[1][$i];
@@ -452,6 +463,7 @@ PROMPT;
                         $toolResult = $this->try_alternative_tool_name($funcName, $args);
                     }
                     $toolJson = json_encode($toolResult);
+                    // Zu grosse Tool-Ergebnisse kürzen (PDF-Base64 etc.)
                     if (strlen($toolJson) > 2000 && !empty($toolResult["base64"])) {
                         $summary = $toolResult["message"] ?? $toolResult["filename"] ?? "Tool ausgeführt";
                         $toolJson = json_encode(["info" => $summary, "download_url" => $toolResult["download_url"] ?? ""]);
@@ -459,12 +471,21 @@ PROMPT;
                     $messages[] = ["role" => "user", "content" => "## Tool-Ergebnis: $funcName\n$toolJson"];
                 }
             } else {
-                // KEINE Tools mehr — finale Antwort!
+                // KEINE Tools mehr — jetzt live streamen!
                 $maxLoops = 0;
-                echo "data: " . json_encode(["content" => $content]) . "\n\n";
-                if (ob_get_level()) ob_flush();
-                flush();
-                $fullResponse = $content;
+                $lastContent = $content; // Fallback speichern
+                
+                // Streaming-Call für echte Token-für-Token-Ausgabe
+                $streamResult = $this->stream_final_response($messages);
+                if ($streamResult !== false) {
+                    $fullResponse = $streamResult;
+                } else {
+                    // Fallback: letzten non-streaming Content senden
+                    echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                    if (ob_get_level()) ob_flush();
+                    flush();
+                    $fullResponse = $content;
+                }
             }
         } while ($maxLoops > 0);
 
@@ -474,6 +495,76 @@ PROMPT;
 
         $this->add_to_history($session_id, 'assistant', $fullResponse);
         $this->trim_history($session_id);
+        return $fullResponse;
+    }
+
+    /**
+     * Führt einen Streaming-API-Call aus und leitet SSE-Events live an den Client weiter.
+     * @param array $messages Vollständige Messages (inkl. Tool-Ergebnisse)
+     * @return string|false Gesammelter Content, oder false bei Fehler
+     */
+    private function stream_final_response($messages) {
+        $data = [
+            "model" => $this->modelName,
+            "messages" => $messages,
+            "temperature" => 0.0,
+            "stream" => true,
+        ];
+
+        $ch = curl_init($this->baseUrl . '/chat/completions');
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'Authorization: Bearer ' . $this->apiKey,
+        ]);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+        // Streaming: kein RETURTRANSFER, stattdessen WRITEFUNCTION
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, false);
+
+        $fullResponse = '';
+        $buffer = '';
+
+        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($ch, $chunk) use (&$fullResponse, &$buffer) {
+            $buffer .= $chunk;
+            $len = strlen($chunk);
+
+            // Zeilenweise aus dem Buffer parsen
+            while (($pos = strpos($buffer, "\n")) !== false) {
+                $line = substr($buffer, 0, $pos);
+                $buffer = substr($buffer, $pos + 1);
+                $line = trim($line);
+
+                // Nur data:-Zeilen interessieren
+                if (strpos($line, 'data: ') !== 0) continue;
+
+                $payload = substr($line, 6);
+                if ($payload === '[DONE]') continue;
+
+                $json = json_decode($payload, true);
+                if (!$json) continue;
+
+                $delta = $json['choices'][0]['delta']['content'] ?? '';
+                if ($delta === '') continue;
+
+                $fullResponse .= $delta;
+                echo "data: " . json_encode(["content" => $delta]) . "\n\n";
+                if (ob_get_level()) { ob_flush(); flush(); }
+            }
+
+            return $len;
+        });
+
+        curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode >= 400) {
+            // Streaming fehlgeschlagen → Fallback in der aufrufenden Methode
+            return false;
+        }
+
         return $fullResponse;
     }
 

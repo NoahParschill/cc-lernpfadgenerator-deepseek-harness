@@ -96,6 +96,7 @@ def _build_svg(
     light_gray = "#555555" if theme == "dark" else "#E0E0E0"
     green = "#1B6B2E"
     blue = "#003F74"
+    open_red = "#D32F2F"  # Dezentes Rot für offene Module
 
     def _truncate_word(text, max_px, font_size=11):
         """Kürzt Text an Wortgrenzen mit … (Pixel-basiert)."""
@@ -193,23 +194,19 @@ def _build_svg(
         else:
             rows_svg.append(
                 f'<circle cx="{LINE_X}" cy="{sy}" r="7" '
-                f'fill="white" stroke="{gray}" stroke-width="2"/>'
+                f'fill="white" stroke="{open_red}" stroke-width="2"/>'
             )
 
-        # Code + Name rechts neben der Station
+        # Modulname rechts neben der Station (Farbe wie Kreis: grün=erledigt, rot=offen)
+        name_color = green if done else open_red
         rows_svg.append(
-            f'<text x="{LABEL_X}" y="{sy - 4}" '
-            f'font-family="sans-serif" font-size="10" font-weight="bold" fill="{text_color}">'
-            f"{_xml_escape(code)}</text>"
-        )
-        rows_svg.append(
-            f'<text x="{LABEL_X}" y="{sy + 10}" '
-            f'font-family="sans-serif" font-size="11" fill="{gray}">'
-            f"{_truncate_word(_xml_escape(name), 345)}</text>"
+            f'<text x="{LABEL_X}" y="{sy + 4}" '
+            f'font-family="sans-serif" font-size="12" font-weight="bold" fill="{name_color}">'
+            f"{_truncate_word(_xml_escape(name), 345, 12)}</text>"
         )
 
         # ECTS rechtsbündig
-        color = green if done else gray
+        color = green if done else open_red
         rows_svg.append(
             f'<text x="{ECTS_X}" y="{sy + 4}" text-anchor="end" '
             f'font-family="sans-serif" font-size="13" font-weight="bold" fill="{color}">'
@@ -225,10 +222,15 @@ def _build_svg(
 
 
 
-    # ─── Pfeil zum Zertifikat ───
-    arrow_y = line_bottom + 8
+    # ─── L-förmiger Pfeil zum Zertifikat ───
+    # Vertikal bis zur Höhe des Kastens
     rows_svg.append(
-        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{arrow_y}" '
+        f'<line x1="{LINE_X}" y1="{line_bottom}" x2="{LINE_X}" y2="{cert_y}" '
+        f'stroke="{blue}" stroke-width="2"/>'
+    )
+    # Horizontal mit Pfeilspitze auf den Kasten
+    rows_svg.append(
+        f'<line x1="{LINE_X}" y1="{cert_y}" x2="{cert_box_x + 50}" y2="{cert_y}" '
         f'stroke="{blue}" stroke-width="2" marker-end="url(#arrowblue)"/>'
     )
 
@@ -248,7 +250,7 @@ def _build_svg(
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 22}" '
         f'font-family="sans-serif" font-size="14" font-weight="bold" fill="{blue}">'
-        f"{_truncate_word(_xml_escape(cert_name), 320, 14)}</text>"
+        f"SDG Campus Zertifikat</text>"
     )
     rows_svg.append(
         f'<text x="{cert_box_x + 50}" y="{cert_y + 40}" '
@@ -265,7 +267,7 @@ def _build_svg(
         f'<text x="{cx}" y="{legend_y}" text-anchor="middle" '
         f'font-family="sans-serif" font-size="10" fill="{gray}">'
         f'<tspan fill="{green}">●</tspan><tspan> Erledigt </tspan>'
-        f'<tspan fill="{gray}">○</tspan><tspan> Offen </tspan>'
+        f'<tspan fill="{open_red}">○</tspan><tspan> Offen </tspan>'
         f'<tspan> ⬇ Metro-Linie = Weg zum Zertifikat</tspan>'
         f'</text>'
     )
