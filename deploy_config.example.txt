@@ -1,0 +1,23 @@
+# =============================================================================
+# SDG Campus Lernpfadgenerator — Deploy-Konfiguration
+# =============================================================================
+# Trage hier deine Werte ein und speichere die Datei.
+# deploy.bat / deploy.sh lesen diese Datei automatisch ein.
+#
+# Zeilen mit # am Anfang sind Kommentare und werden ignoriert.
+# KEINE Leerzeichen um das = herum.
+# KEINE Anfuehrungszeichen um die Werte.
+# =============================================================================
+
+# API-Key von KIconnect NRW (Pflicht!)
+# Format: username:password
+# Zu finden: https://chat.kiconnect.nrw/app → API Key Management
+MISTRAL_A...
+
+# Optional: KI-Modell (wenn auskommentiert: Standard)
+# CHAT_MODEL=mistral-small-4-119b-2603
+
+# Optional: Eigene Passwoerter (wenn auskommentiert: automatisch generiert)
+# POSTGRES_PASSWORD=dein_...
+# MARIADB_PASSWORD=dein_...
+# MARIADB_ROOT_PASSWORD=dein_...

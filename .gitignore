@@ -61,6 +61,7 @@ Thumbs.db
 # API Keys
 .env
 *.env
+deploy_config.txt
 
 # Python Cache
 __pycache__/
