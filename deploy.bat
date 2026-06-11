@@ -30,7 +30,7 @@ REM SCHRITT 1: Docker pruefen
 REM =============================================================================
 echo [SCHRITT 1/4] Docker-Installation pruefen...
 
-where docker >nul 2>&1
+docker --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
     echo [FEHLER] Docker ist nicht installiert oder nicht im PATH.
@@ -62,7 +62,7 @@ docker compose version >nul 2>&1
 if %errorlevel% equ 0 (
     set "DOCKER_COMPOSE=docker compose"
 ) else (
-    where docker-compose >nul 2>&1
+    docker-compose --version >nul 2>&1
     if %errorlevel% equ 0 (
         set "DOCKER_COMPOSE=docker-compose"
     ) else (

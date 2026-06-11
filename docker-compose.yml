@@ -2,7 +2,6 @@ services:
   # PostgreSQL für deine SDG-Tools
   db:
     image: postgres:15-alpine
-    container_name: sdg_database
     environment:
       POSTGRES_USER: sdg_user
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sdg_password}
@@ -24,7 +23,6 @@ services:
     build: 
       context: ./backend
       dockerfile: Dockerfile
-    container_name: mcp_backend
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-sdg_user}:${POSTGRES_PASSWORD:-sdg_password}@db:5432/sdg_campus
       HOST: 0.0.0.0
@@ -45,7 +43,6 @@ services:
   # MariaDB für Moodle
   mariadb:
     image: 'mariadb:10.6'
-    container_name: moodle_db
     environment:
       - MARIADB_USER=moodleuser
       - MARIADB_PASSWORD=${MARIADB_PASSWORD:-moodlepassword}
@@ -63,7 +60,6 @@ services:
   # Moodle App
   moodle:
     build: .
-    container_name: moodle_app
     ports:
       - '0.0.0.0:8080:80'  # Extern erreichbar für Handy-Test im LAN
     depends_on:
