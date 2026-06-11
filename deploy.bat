@@ -48,7 +48,7 @@ docker info >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
     echo [FEHLER] Docker Desktop laeuft nicht.
-    echo Bitte Docker Desktop starten (Startmenue - Docker Desktop)
+    echo Bitte Docker Desktop starten (Startmenue - Docker Desktop^)
     echo und dieses Script danach erneut ausfuehren.
     echo.
     pause
@@ -180,7 +180,7 @@ curl -sf http://localhost:5000/health >nul 2>&1
 if %errorlevel% equ 0 (
     echo        Backend ist bereit.
 ) else (
-    echo        Backend startet noch (kann 1-2 Minuten dauern).
+    echo        Backend startet noch (kann 1-2 Minuten dauern^).
 )
 
 REM =============================================================================
