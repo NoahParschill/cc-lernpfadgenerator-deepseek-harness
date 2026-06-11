@@ -73,8 +73,16 @@ if %errorlevel% equ 0 (
 )
 
 REM =============================================================================
-REM SCHRITT 2: Konfiguration laden oder abfragen
+REM SCHRITT 2: Konfiguration (NUR beim ersten Start)
 REM =============================================================================
+set "IS_FIRST_RUN=0"
+
+if exist "%PROJECT_DIR%\.env" (
+    echo.
+    echo [SCHRITT 2/4] .env gefunden — ueberspringe Konfiguration.
+    goto :start_containers
+)
+
 echo.
 echo [SCHRITT 2/4] Konfiguration...
 
@@ -143,24 +151,34 @@ echo DB_CONNECTION_RETRIES=3
 ) > "%PROJECT_DIR%\.env"
 
 echo        .env erstellt.
+set "IS_FIRST_RUN=1"
 
 REM =============================================================================
 REM SCHRITT 4: Container starten
 REM =============================================================================
+:start_containers
 echo.
-echo [SCHRITT 4/4] Docker-Container starten...
-echo        (Moodle-Image ~400 MB — Erst-Download kann dauern)
-echo.
+echo [SCHRITT 4/4] Docker-Container...
 
 cd /d "%PROJECT_DIR%"
 
-echo        Stoppe alte Container (falls vorhanden)...
-%DOCKER_COMPOSE% down >nul 2>&1
+REM Pruefe ob Container bereits laufen
+%DOCKER_COMPOSE% ps 2>nul | findstr "Up" >nul
+if %errorlevel% equ 0 (
+    echo        Container laufen bereits.
+    goto :show_urls
+)
 
-echo        Baue und starte Services...
-echo        Bitte warten...
-echo.
-%DOCKER_COMPOSE% up -d --build
+if "%IS_FIRST_RUN%"=="1" (
+    echo        Erst-Start: Baue und starte Services...
+    echo        (Moodle-Image ~400 MB — Erst-Download kann dauern^)
+    echo.
+    %DOCKER_COMPOSE% up -d --build
+) else (
+    echo        Starte bestehende Container...
+    echo.
+    %DOCKER_COMPOSE% up -d
+)
 
 if %errorlevel% neq 0 (
     echo.
@@ -172,20 +190,25 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo        Container starten... warte 30 Sekunden fuer Initialisierung...
-timeout /t 30 /nobreak >nul
+echo        Warte auf Backend...
 
-REM Kurzer Health-Check
+REM Health-Check: bis 60s warten, ping als delay
+set "WAITED=0"
+:health_loop
 curl -sf http://localhost:5000/health >nul 2>&1
 if %errorlevel% equ 0 (
     echo        Backend ist bereit.
-) else (
-    echo        Backend startet noch (kann 1-2 Minuten dauern^).
+    goto :show_urls
 )
+ping -n 3 127.0.0.1 >nul
+set /a WAITED+=2
+if %WAITED% LSS 60 goto :health_loop
+echo        Backend startet noch (kann 1-2 Minuten dauern^).
 
 REM =============================================================================
 REM FERTIG
 REM =============================================================================
+:show_urls
 echo.
 echo ============================================================
 echo   ALLES BEREIT!
@@ -214,4 +237,7 @@ echo   +----------------------------------------------------------+
 echo.
 echo   Bei Problemen: Docker Desktop - Containers - Logs anzeigen
 echo.
-pause
+
+if "%IS_FIRST_RUN%"=="1" (
+    pause
+)
