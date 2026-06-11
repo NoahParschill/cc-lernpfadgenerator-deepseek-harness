@@ -217,8 +217,7 @@ REM ============================================================================
 echo.
 echo        Pruefe Moodle-Installation...
 
-REM Pruefe ob Moodle bereits laeuft (HTTP 200 = installiert)
-curl -sf http://localhost:8080 >nul 2>&1
+%DOCKER_COMPOSE% exec -T moodle test -f /var/www/html/config.php 2>nul
 if %errorlevel% equ 0 (
     echo        Moodle ist bereits installiert.
     goto :show_urls
