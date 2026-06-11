@@ -12,12 +12,15 @@
 # API-Key von KIconnect NRW (Pflicht!)
 # Format: username:password
 # Zu finden: https://chat.kiconnect.nrw/app → API Key Management
-MISTRAL_A...
+MISTRAL_API_KEY=your-api-key-here
 
 # Optional: KI-Modell (wenn auskommentiert: Standard)
 # CHAT_MODEL=mistral-small-4-119b-2603
 
 # Optional: Eigene Passwoerter (wenn auskommentiert: automatisch generiert)
-# POSTGRES_PASSWORD=dein_...
-# MARIADB_PASSWORD=dein_...
-# MARIADB_ROOT_PASSWORD=dein_...
+# POSTGRES_PASSWORD=your_postgres_password
+# MARIADB_PASSWORD=your_mariadb_password
+# MARIADB_ROOT_PASSWORD=your_mariadb_root_password
+
+# Optional: Moodle Admin-Passwort (Standard: Admin1234)
+# MOODLE_ADMIN_PASS=your_admin_password

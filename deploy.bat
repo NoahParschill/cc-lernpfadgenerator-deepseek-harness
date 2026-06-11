@@ -80,6 +80,8 @@ set "IS_FIRST_RUN=0"
 if exist "%PROJECT_DIR%\.env" (
     echo.
     echo [SCHRITT 2/4] .env gefunden — ueberspringe Konfiguration.
+    REM Default fuer Moodle-Admin-Passwort setzen
+    if "%MOODLE_ADMIN_PASS%"=="" set "MOODLE_ADMIN_PASS=Admin1234"
     goto :start_containers
 )
 
@@ -98,6 +100,7 @@ if exist "%CONFIG_FILE%" (
         if "%%a"=="POSTGRES_PASSWORD" set "POSTGRES_PASSWORD=%%b"
         if "%%a"=="MARIADB_PASSWORD" set "MARIADB_PASSWORD=%%b"
         if "%%a"=="MARIADB_ROOT_PASSWORD" set "MARIADB_ROOT_PASSWORD=%%b"
+        if "%%a"=="MOODLE_ADMIN_PASS" set "MOODLE_ADMIN_PASS=%%b"
     )
     set "HAVE_CONFIG=1"
 )
@@ -126,6 +129,7 @@ if "%CHAT_MODEL%"==""       set "CHAT_MODEL=mistral-small-4-119b-2603"
 if "%POSTGRES_PASSWORD%"==""      set "POSTGRES_PASSWORD=sdg_password"
 if "%MARIADB_PASSWORD%"==""       set "MARIADB_PASSWORD=moodle_password"
 if "%MARIADB_ROOT_PASSWORD%"==""  set "MARIADB_ROOT_PASSWORD=moodle_root_password"
+if "%MOODLE_ADMIN_PASS%"==""      set "MOODLE_ADMIN_PASS=Admin1234"
 
 echo        Konfiguration vollstaendig.
 
@@ -143,6 +147,7 @@ echo CHAT_MODEL=!CHAT_MODEL!
 echo POSTGRES_PASSWORD=!POSTGRES_PASSWORD!
 echo MARIADB_PASSWORD=!MARIADB_PASSWORD!
 echo MARIADB_ROOT_PASSWORD=!MARIADB_ROOT_PASSWORD!
+echo MOODLE_ADMIN_PASS=!MOODLE_ADMIN_PASS!
 echo DATABASE_URL=postgresql://sdg_user:!POSTGRES_PASSWORD!@db:5432/sdg_campus
 echo DB_POOL_MIN_SIZE=1
 echo DB_POOL_MAX_SIZE=10
@@ -198,12 +203,48 @@ set "WAITED=0"
 curl -sf http://localhost:5000/health >nul 2>&1
 if %errorlevel% equ 0 (
     echo        Backend ist bereit.
-    goto :show_urls
+    goto :moodle_setup
 )
 ping -n 3 127.0.0.1 >nul
 set /a WAITED+=2
 if %WAITED% LSS 60 goto :health_loop
 echo        Backend startet noch (kann 1-2 Minuten dauern^).
+
+REM =============================================================================
+REM Moodle automatisch installieren (wenn noch nicht geschehen)
+REM =============================================================================
+:moodle_setup
+echo.
+echo        Pruefe Moodle-Installation...
+
+REM Pruefe ob Moodle bereits laeuft (HTTP 200 = installiert)
+curl -sf http://localhost:8080 >nul 2>&1
+if %errorlevel% equ 0 (
+    echo        Moodle ist bereits installiert.
+    goto :show_urls
+)
+
+REM Nur beim Erst-Start automatisch installieren
+if not "%IS_FIRST_RUN%"=="1" (
+    echo        Moodle nicht installiert. Bitte manuell ueber http://localhost:8080 einrichten.
+    echo        Admin-Benutzer: admin / Passwort: !MOODLE_ADMIN_PASS!
+    goto :show_urls
+)
+
+echo        Installiere Moodle (dauert ~2-3 Minuten^)...
+echo        Bitte warten...
+echo.
+
+%DOCKER_COMPOSE% exec -T moodle php admin/cli/install.php --dbtype=mariadb --dbhost=mariadb --dbname=moodle --dbuser=moodleuser --dbpass=!MARIADB_PASSWORD! --wwwroot=http://localhost:8080 --dataroot=/var/www/moodledata --fullname=SDG_Campus --shortname=sdgcampus --adminuser=admin --adminpass=!MOODLE_ADMIN_PASS! --adminemail=admin@sdg-campus.local --lang=de --agree-license --non-interactive >nul 2>&1
+
+if %errorlevel% neq 0 (
+    echo        [WARN] Moodle-Installation fehlgeschlagen.
+    echo        Bitte manuell ueber http://localhost:8080 installieren.
+    echo        Admin-Benutzer: admin / Passwort: !MOODLE_ADMIN_PASS!
+) else (
+    echo        Moodle erfolgreich installiert.
+    echo        Admin-Login: admin / !MOODLE_ADMIN_PASS!
+)
 
 REM =============================================================================
 REM FERTIG
@@ -219,20 +260,13 @@ echo.
 echo     Chatbot:
 echo     http://localhost:8080/local/ai_system/index.php
 echo.
-echo     Moodle (fuer Admin):
+echo     Moodle-Login:
 echo     http://localhost:8080
+echo     Benutzer: admin
+echo     Passwort: !MOODLE_ADMIN_PASS!
 echo.
 echo   +----------------------------------------------------------+
-echo   ^|  BEIM ERSTEN START: Moodle-Installation noetig!          ^|
-echo   ^|  1. http://localhost:8080 oeffnen                        ^|
-echo   ^|  2. Sprache waehlen (Deutsch)                            ^|
-echo   ^|  3. Datenbank:                                           ^|
-echo   ^|     Host:     mariadb                                    ^|
-echo   ^|     Benutzer: moodleuser                                 ^|
-echo   ^|     Passwort: (in .env-Datei nachsehen)                  ^|
-echo   ^|     DB-Name:  moodle                                     ^|
-echo   ^|  4. Admin-Account anlegen                                ^|
-echo   ^|  5. Fertig — Chatbot ist danach erreichbar               ^|
+echo   ^|  TIPP: Passwort nach dem ersten Login aendern!           ^|
 echo   +----------------------------------------------------------+
 echo.
 echo   Bei Problemen: Docker Desktop - Containers - Logs anzeigen
