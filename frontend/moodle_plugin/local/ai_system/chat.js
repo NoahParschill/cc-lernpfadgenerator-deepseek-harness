@@ -41,7 +41,7 @@ function loadChatMessages(id) {
   if(!chat || chat.messages.length===0) {
     addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
   } else {
-    chat.messages.forEach(function(msg){addMsg(msg.role,msg.content);});
+    chat.messages.forEach(function(msg){addMsg(msg.role,msg.content,msg.label);});
   }
   chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -180,9 +180,9 @@ function addUserMsg(text) {
   chatBox.appendChild(div);
 }
 
-function addMsg(role,text) {
+function addMsg(role,text,label) {
   if(role==='assistant') addBotMsg(text);
-  else addUserMsg(text);
+  else addUserMsg(label || text);
 }
 
 var typingBubble = null;
@@ -216,8 +216,8 @@ function sendMessage() {
 
   var chat = chats.find(function(c){return c.id===currentChatId;});
   if(!chat) { newChat(); chat = chats.find(function(c){return c.id===currentChatId;}); }
-  if(chat.messages.length===0) chat.title = msg.substring(0,25)+(msg.length>25?'...':'');
-  chat.messages.push({role:'user',content:msg});
+  if(chat.messages.length===0) chat.title = (displayLabel || msg).substring(0,25)+((displayLabel || msg).length>25?'...':'');
+  chat.messages.push({role:'user',content:msg,label:displayLabel||undefined});
   saveToStorage();
   renderChatList();
 
