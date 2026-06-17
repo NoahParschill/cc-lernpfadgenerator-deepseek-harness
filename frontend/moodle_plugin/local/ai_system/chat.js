@@ -38,7 +38,8 @@ function renderChatList() {
 function loadChatMessages(id) {
   var chat = chats.find(function(c){return c.id===id;});
   chatBox.innerHTML = '';
-  if(!chat || chat.messages.length===0) {
+  var hasMessages = chat && Array.isArray(chat.messages) && chat.messages.length > 0;
+  if(!hasMessages) {
     addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
   } else {
     chat.messages.forEach(function(msg){addMsg(msg.role,msg.content,msg.label);});
