@@ -42,7 +42,7 @@ def search_modules(query: str, limit: int = 10):
             SELECT m.module_code, m.module_name, m.ects_credits,
                    m.sdg_id, s.title AS sdg_name
             FROM modules m
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE m.module_name ILIKE %s
                OR m.module_code ILIKE %s
             ORDER BY m.module_name
@@ -77,8 +77,8 @@ def get_module_full_details(module_id: int):
             """
             SELECT m.*, md.*, s.title AS sdg_name
             FROM modules m
-            LEFT JOIN module_details md ON m.module_code = md.module_code
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN module_details md ON m.id = md.module_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE m.id = %s
             """,
             (module_id,),
@@ -98,10 +98,10 @@ def compare_modules(module_ids: list):
         cur.execute(
             """
             SELECT m.module_code, m.module_name, m.ects_credits,
-                   m.university, m.course_type, m.semester,
+                   m.origin_university, m.course_type, m.semester,
                    s.title AS sdg_name
             FROM modules m
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE m.module_code = ANY(%s)
             ORDER BY m.module_name
             """,
@@ -116,9 +116,9 @@ def get_modules_by_semester(semester: str):
         cur.execute(
             """
             SELECT m.module_code, m.module_name, m.ects_credits,
-                   m.university, m.semester, s.title AS sdg_name
+                   m.origin_university, m.semester, s.title AS sdg_name
             FROM modules m
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE m.semester ILIKE %s
             ORDER BY m.module_name
             """,
@@ -184,8 +184,8 @@ def get_recommendations_by_keywords(keywords: str, limit: int = 10):
                          WHEN COALESCE(md.abstract,'') ILIKE %s THEN 2
                          ELSE 1 END) AS rank
             FROM modules m
-            LEFT JOIN module_details md ON m.module_code = md.module_code
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN module_details md ON m.id = md.module_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE {where}
             ORDER BY rank DESC, m.module_name
             LIMIT %s
