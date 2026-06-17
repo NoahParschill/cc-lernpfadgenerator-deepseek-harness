@@ -270,7 +270,7 @@ def match_modules_by_interests(interests: str, limit: int = 5):
                    s.title AS sdg_name, s.sdg_id,
                    ({score_expr}) AS relevance_score
             FROM modules m
-            LEFT JOIN module_details md ON m.module_code = md.module_code
+            LEFT JOIN module_details md ON m.id = md.module_id
             LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
             WHERE {where_expr}
             ORDER BY relevance_score DESC, m.module_name
