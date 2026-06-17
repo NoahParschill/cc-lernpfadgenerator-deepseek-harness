@@ -34,7 +34,7 @@ class api_client {
     }
 
     private $modelName = 'mistral-small-4-119b-2603';
-    private $maxHistory = 10;
+    private $maxHistory = 20;  // 10 exchanges (user+assistant pairs), reicht für lange Chats
     private static $cachedTools = null;
     private static $cachedContext = null;
 
@@ -467,7 +467,9 @@ PROMPT;
             $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
         }
 
-        $this->add_to_history($session_id, 'assistant', $content);
+        // Gekürzt für History (max 500 Zeichen)
+        $shortContent = mb_strlen($content) > 500 ? mb_substr($content, 0, 500) . '...' : $content;
+        $this->add_to_history($session_id, 'assistant', $shortContent);
         $this->trim_history($session_id);
         return $content;
     }
@@ -576,7 +578,9 @@ PROMPT;
         if (ob_get_level()) ob_flush();
         flush();
 
-        $this->add_to_history($session_id, 'assistant', $fullResponse);
+        // Gekürzte Version für History speichern (max 500 Zeichen — reicht für Kontext)
+        $shortResponse = mb_strlen($fullResponse) > 500 ? mb_substr($fullResponse, 0, 500) . '...' : $fullResponse;
+        $this->add_to_history($session_id, 'assistant', $shortResponse);
         $this->trim_history($session_id);
         return $fullResponse;
     }
