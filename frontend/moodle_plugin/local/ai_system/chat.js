@@ -264,7 +264,7 @@ function sendMessage() {
       hideTyping();
       activeStream.close();
       activeStream = null;
-      chat.messages.push({role:'assistant',content:fullResponse.replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '').replace(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/gi, '').replace(/\[OPTIONS\][\s\S]*$/gmi, '').replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim()});
+      chat.messages.push({role:'assistant',content:fullResponse.replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '')});
       saveToStorage();
       // Tool-Ergebnis-Widgets rendern (nachdem der Stream vollständig ist)
       renderToolResultWidgets(fullResponse, botDiv);
