@@ -69,3 +69,7 @@ __pycache__/
 
 # MkDocs Build
 site/
+.env.api
+sdg_*.txt
+start.sh
+.hermes/
