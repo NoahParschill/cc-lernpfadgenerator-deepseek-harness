@@ -65,12 +65,14 @@ function loadChatMessages(id) {
 
 function loadChat(id) {
   currentChatId = id;
+  localStorage.setItem('ai_current_chat', id);
   loadChatMessages(id);
   renderChatList();
 }
 
 function newChat() {
   currentChatId = 'chat_' + Date.now();
+  localStorage.setItem('ai_current_chat', currentChatId);
   // Alten Stream abbrechen falls noch aktiv
   if (activeStream) { activeStream.close(); activeStream = null; hideTyping(); }
   var chatNum = chats.length + 1;
@@ -121,7 +123,12 @@ function openChat() {
     return;
   }
   if(chats.length===0) newChat();
-  else if(!currentChatId) loadChat(chats[0].id);
+  else if(!currentChatId) {
+    var savedId = localStorage.getItem('ai_current_chat');
+    var chat = savedId ? chats.find(function(c){return c.id===savedId;}) : null;
+    if (chat) loadChat(savedId);
+    else loadChat(chats[0].id);
+  }
   else loadChatMessages(currentChatId);
 }
 
