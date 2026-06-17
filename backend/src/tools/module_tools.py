@@ -248,7 +248,8 @@ def match_modules_by_interests(interests: str, limit: int = 5):
         match_parts = []  # WHERE nutzt Stämme
         params = []
 
-        for kw in orig_kws:
+        # Score mit allen Keywords (Original + Stämme), Filter blockt False Positives
+        for kw in stem_kws:
             p = f"%{kw}%"
             score_parts.append(f"""
                 (CASE WHEN m.module_name ILIKE %s THEN 5
