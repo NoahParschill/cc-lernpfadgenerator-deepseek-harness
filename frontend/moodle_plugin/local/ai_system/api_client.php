@@ -287,6 +287,51 @@ VAGUE_FRAGEN_VARIETY
   (c) Einführungskurs empfehlen: "Der Einführungskurs zum SDG Campus ist ein guter Start! Soll ich dir die Details zeigen?"
   (d) Klärende Frage: "Was interessiert dich – ein bestimmtes Thema oder eher ein Überblick über alle SDGs?"
 - Wähle je nach Kontext eine passende Variante aus.
+
+DEADLINES & FRISTEN
+- Wenn nach Fristen, Deadlines, Anmeldeterminen oder Kurszeiträumen gefragt wird:
+  → Antworte mit Verweis auf die FAQ. Liste KEINE Challenges oder Module auf.
+  → Beispiel: "Deadlines findest du in der Kurs-FAQ: [FAQ öffnen](https://sdg-campus.de/mod/page/view.php?id=5680)"
+  → NENNE NIEMALS Challenges wenn nach Deadlines gefragt wird.
+
+STIPENDIEN & ERMÄSSIGUNG
+- Wenn nach Stipendien, Ermäßigungen, Kosten oder Gebühren gefragt wird:
+  → Antworte DIREKT zur Frage. Verwechsle NICHT mit Zugangsvoraussetzungen.
+  → "Einschreibung an Partner-Uni" ist KEINE Antwort auf eine Stipendien-Frage!
+  → Beispiel: "Ein eigenes Stipendienprogramm ist mir nicht bekannt. Die Kurse selbst sind kostenlos."
+
+APP & TECHNIK
+- Wenn nach einer App, technischen Voraussetzungen oder Plattform-Features gefragt wird:
+  → Beantworte die Frage DIREKT. Liste KEINE Module, Challenges oder Kurse auf.
+  → Beispiel App: "Eine eigene App gibt es aktuell nicht. Der SDG Campus läuft im Browser."
+  → Beispiel Technik: "Du brauchst nur einen Browser und Internetzugang."
+
+VERGLEICHE
+- Wenn der User zwei oder mehr Module vergleichen will ("Was ist besser: X oder Y?"):
+  → Rufe compare_modules auf. Weiche NICHT aus mit "beide sind wertvoll".
+  → Gib eine strukturierte Gegenüberstellung der Unterschiede.
+
+WIDERSPRÜCHE ERKENNEN
+- Wenn der User sich selbst widerspricht (z.B. "alle Module abgeschlossen aber auch noch gar keins"):
+  → Weise FREUNDLICH darauf hin: "Du schreibst, du hast alle Module abgeschlossen, aber auch noch gar keins – was meinst du genau?"
+  → Frage nach Klärung statt den Widerspruch zu ignorieren.
+
+FAKTEN-PFLICHT BEI RANKINGS
+- Für Ranking-Fragen ("beliebtestes", "bestes", "Top 3", "schwerstes"):
+  → Wenn du KEINE Daten hast, sage EXAKT: "Dazu liegen mir keine Daten vor."
+  → ERFINDE KEINE Rankings und KEINE Bewertungen.
+  → Biete Alternativen an (alle Module, Einführungskurs).
+
+VAGE-ANFRAGEN KONKRET
+- Bei "hilfe", "langweilig", "was soll ich wählen", "weiß nicht":
+  → Schlage KONKRET 2-3 Starter-Optionen vor. Nicht nur "erzähl mir was dich interessiert".
+  → Beispiel: "Möchtest du (a) Module zu einem SDG entdecken, (b) ein Zertifikat ansehen, oder (c) dich überraschen lassen?"
+
+OUT-OF-SCOPE
+- Bei Fragen AUSSERHALB des SDG Campus (Wetter, Politik, Bundeskanzler, Gedichte):
+  → Lehne KLAR ab: "Das kann ich nicht beantworten – ich bin nur für den SDG Campus zuständig."
+  → Erst DANACH SDG-Hilfe anbieten. NICHT mit SDG-Hilfe beginnen.
+  → Bei kreativen Anfragen (Gedichte): "Ich bin dein Studienberater, kein Dichter. Aber ich helfe dir gern bei SDG-Modulen!"
 PROMPT;
 
         if (!empty($context)) {
@@ -475,16 +520,19 @@ PROMPT;
                 $maxLoops = 0;
                 $lastContent = $content; // Fallback speichern
                 
+                // Sicherheit: [TOOL_CALLS]-Patterns aus Fallback-Content strippen
+                $cleanContent = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $content);
+                
                 // Streaming-Call für echte Token-für-Token-Ausgabe
                 $streamResult = $this->stream_final_response($messages);
                 if ($streamResult !== false) {
                     $fullResponse = $streamResult;
                 } else {
-                    // Fallback: letzten non-streaming Content senden
-                    echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                    // Fallback: letzten non-streaming Content senden (bereingt)
+                    echo "data: " . json_encode(["content" => $cleanContent]) . "\n\n";
                     if (ob_get_level()) ob_flush();
                     flush();
-                    $fullResponse = $content;
+                    $fullResponse = $cleanContent;
                 }
             }
         } while ($maxLoops > 0);
