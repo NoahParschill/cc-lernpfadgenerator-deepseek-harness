@@ -4,7 +4,18 @@ marked.setOptions({breaks:true,gfm:true});
 let currentChatId = null;
 let currentCertId = null;
 let currentCompletedIds = [];
-let chats = JSON.parse(localStorage.getItem('ai_chats')) || [];
+let chats = [];
+try {
+  var raw = localStorage.getItem('ai_chats');
+  if (raw) {
+    var parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) chats = parsed;
+  }
+} catch(e) {
+  // Korrupte localStorage-Daten → zurücksetzen
+  localStorage.removeItem('ai_chats');
+  chats = [];
+}
 const chatBox = document.getElementById('chatBox');
 const userInput = document.getElementById('userInput');
 

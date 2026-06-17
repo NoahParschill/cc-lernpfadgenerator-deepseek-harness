@@ -69,6 +69,10 @@ services:
     environment:
       MISTRAL_API_KEY: ${MISTRAL_API_KEY}
       CHAT_MODEL: ${CHAT_MODEL}
+      CUSTOM_API_KEY: ${CUSTOM_API_KEY}
+    # Fix: config.php permissions — Moodle installer schreibt 640 root:root,
+    # aber Apache (www-data) braucht Leserechte. Vor Apache-Start chmod'en.
+    command: sh -c 'chmod 644 /var/www/html/config.php 2>/dev/null || true; exec apache2-foreground'
     volumes:
       - 'moodle_data:/var/www/moodledata'
       - 'moodle_html:/var/www/html'
