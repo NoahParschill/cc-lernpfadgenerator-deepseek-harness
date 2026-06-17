@@ -282,7 +282,7 @@ def match_modules_by_interests(interests: str, limit: int = 5):
         results = cur.fetchall()
 
         if not results:
-            # Fallback: Fuzzy-Suche auf Modulnamen
+            # Fallback: Nur wenn es WIRKLICH relevante Treffer gibt (höherer Threshold)
             cur.execute(
                 """
                 SELECT m.module_code, m.module_name, m.ects_credits,
@@ -291,7 +291,7 @@ def match_modules_by_interests(interests: str, limit: int = 5):
                        similarity(m.module_name, %s) AS relevance_score
                 FROM modules m
                 LEFT JOIN sdgs s ON m.sdg_id = s.id
-                WHERE similarity(m.module_name, %s) > 0.1
+                WHERE similarity(m.module_name, %s) > 0.25
                    OR COALESCE(s.title, '') ILIKE %s
                 ORDER BY relevance_score DESC, m.module_name
                 LIMIT %s

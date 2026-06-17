@@ -339,6 +339,8 @@ INTERESSEN-BASIERTE MODULSUCHE
     Beispiel: "Interessiere mich für Wind, Solar und Biomasse" → interests="Wind, Solar, Biomasse"
     Beispiel: "Was gibt's zum Thema Nachhaltigkeit im Alltag?" → interests="Nachhaltigkeit, Alltag"
   → NIEMALS Keywords erfinden oder abkürzen. Original-Wörter des Users nutzen.
+  → Wenn match_modules_by_interests 0 Ergebnisse liefert: Sag EHRLICH "Dazu habe ich leider keine passenden Module gefunden." und biete an, mit anderen Begriffen zu suchen.
+  → NICHT search_modules oder search_modules_fuzzy als Fallback nutzen — die liefern schlechtere Ergebnisse.
   → Präsentiere die Top-Ergebnisse mit: "- **Modulname** — X ECTS — Universität"
 
 OUT-OF-SCOPE
