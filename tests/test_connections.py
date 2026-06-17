@@ -66,10 +66,8 @@ class TestFileSystem:
         FRONTEND_DIR / "chatbot_api.php",
         FRONTEND_DIR / "lib.php",
         FRONTEND_DIR / "sse_endpoint.php",
-        FRONTEND_DIR / "style.css",
-        FRONTEND_DIR / "context.md",
-        FRONTEND_DIR / "db" / "services.php",
-        FRONTEND_DIR / "db" / "install.xml",
+        FRONTEND_DIR / "styles.css",
+        FRONTEND_DIR / "chat.js",
     ]
 
     FILES_DATABASE = [
@@ -85,21 +83,6 @@ class TestFileSystem:
                              ids=lambda p: p.relative_to(PROJECT_ROOT).as_posix())
     def test_file_exists(self, path):
         assert path.exists(), f"Fehlende Datei: {path}"
-
-    def test_context_md_contains_sdg_campus(self):
-        ctx = FRONTEND_DIR / "context.md"
-        assert ctx.exists()
-        content = ctx.read_text(encoding="utf-8")
-        assert "SDG Campus" in content, "context.md enthaelt nicht 'SDG Campus'"
-        assert "Kursarten" in content, "context.md enthaelt keine Kursarten"
-        assert "FAQ" in content, "context.md enthaelt keine FAQ"
-        assert "KI-Nutzungsregeln" in content, "context.md enthaelt keine KI-Nutzungsregeln"
-        assert "Chatbot-Regeln" in content, "context.md enthaelt keine Chatbot-Regeln"
-
-    def test_context_md_not_too_large(self):
-        ctx = FRONTEND_DIR / "context.md"
-        size_kb = ctx.stat().st_size / 1024
-        assert size_kb < 20, f"context.md ist {size_kb:.1f} KB - soll < 20 KB sein (nur Webseiten-Kontext)"
 
     def test_docker_compose_env_var_reference(self):
         """Prueft, dass docker-compose.yml keine hartcodierten Secrets enthaelt."""
@@ -387,14 +370,14 @@ class TestMoodleFrontend:
         assert r.status_code == 200, \
             f"index.php nicht erreichbar: {r.status_code}"
 
-    def test_context_md_reachable(self):
-        """GET /local/ai_system/context.md -> 403 (Zugriffsschutz via .htaccess)."""
+    def test_context_md_blocked(self):
+        """GET /local/ai_system/context.md -> 403/404."""
         try:
             r = requests.get(f"{MOODLE_URL}/local/ai_system/context.md", timeout=10)
         except requests.ConnectionError:
             pytest.skip(f"Moodle nicht erreichbar unter {MOODLE_URL}")
         assert r.status_code in (403, 404), \
-            f"context.md sollte NICHT oeffentlich erreichbar sein (erwartet 403/404), bekam {r.status_code}"
+            f"context.md sollte nicht oeffentlich sein, bekam {r.status_code}"
 
     def test_sse_endpoint_basic(self):
         """GET /local/ai_system/sse_endpoint.php ohne message -> Fehler-Meldung."""

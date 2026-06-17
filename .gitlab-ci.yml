@@ -3,51 +3,65 @@ stages:
   - test
   - deploy
 
+# ─── Lint Stage ───
+
 php-lint:
   stage: lint
+  image: php:8.1-cli
   script:
     - echo "=== PHP Lint ==="
-    - Get-ChildItem frontend -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+    - find frontend -name "*.php" -exec php -l {} \;
 
 file-check:
   stage: lint
+  image: python:3.11-slim
   script:
     - pip install pytest
     - python -m pytest tests/test_connections.py::TestFileSystem -v --tb=short
 
+# ─── Test Stage ───
+
 external-api-check:
   stage: test
+  image: python:3.11-slim
   script:
     - pip install pytest requests
     - python -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short
   variables:
     API_BASE_URL: https://chat.kiconnect.nrw/api/v1
-    API_MODEL: mistral-small-4-119b-2603
+    API_MODEL: gpt-5.4-mini
 
 docker-integration:
   stage: test
+  image: docker:latest
+  services:
+    - docker:dind
   script:
     - echo "=== Docker Compose starten ==="
-    - docker-compose -f docker-compose.yml up -d --build
+    - docker compose -f docker-compose.yml up -d --build
     - echo "=== Warten auf Services ==="
-    - Start-Sleep -Seconds 20
+    - sleep 20
     - docker ps --format "table {{.Names}}\t{{.Status}}"
-    - pip install -r tests/requirements.txt
+    - apk add --no-cache python3 py3-pip
+    - pip install -r tests/requirements.txt --break-system-packages
     - python -m pytest tests/test_connections.py::TestBackend -v --tb=short
     - python -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short
     - python -m pytest tests/test_connections.py::TestMoodleFrontend -v --tb=short
-    - python -m pytest tests/test_connections.py::TestBackend::test_database_direct_connection -v --tb=long
+    - python -m pytest "tests/test_connections.py::TestBackend::test_database_direct_connection" -v --tb=long
   after_script:
-    - docker-compose -f docker-compose.yml down -v
+    - docker compose -f docker-compose.yml down -v
   variables:
-    BACKEND_URL: http://localhost:5000
-    MOODLE_URL: http://localhost:8080
-    DATABASE_URL: postgresql://sdg_user:sdg_password@localhost:5432/sdg_campus
+    BACKEND_URL: http://backend:5000
+    MOODLE_URL: http://moodle:80
+    DATABASE_URL: postgresql://sdg_user:sdg_password@db:5432/sdg_campus
+
+# ─── Deploy Stage ───
 
 pages:
   stage: deploy
+  image: python:3.11-slim
   script:
-    - pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin
+    - pip install mkdocs mkdocs-material
     - python -m mkdocs build --site-dir public
   artifacts:
     paths:
