@@ -28,223 +28,171 @@ def resolve_module_identifiers(identifiers: list) -> list:
 def search_modules(query: str, limit: int = 10):
     """
     Sucht nach Modulen basierend auf dem Namen oder dem Modul-Code.
-    Bei * oder leerem Query: gibt alle Module zurück.
+
+    Args:
+        query: Suchbegriff
+        limit: Maximale Anzahl Ergebnisse (Standard: 10)
+
+    Returns:
+        Liste gefundener Module
     """
     with get_db_cursor() as cur:
-        # Wildcard/leere Query = alle Module (limit auf 50 erhöhen)
-        query = query.strip() if query else ""
-        if not query or query == "*":
-            sql = """
-                SELECT id, module_code, module_name, origin_university, ects_credits 
-                FROM modules 
-                ORDER BY module_code ASC
-                LIMIT 50
+        cur.execute(
             """
-            cur.execute(sql)
-            return cur.fetchall()
-
-        sql = """
-            SELECT id, module_code, module_name, origin_university, ects_credits 
-            FROM modules 
-            WHERE module_name ILIKE %s OR module_code ILIKE %s
-            LIMIT %s
-        """
-        search_term = f"%{query}%"
-        cur.execute(sql, (search_term, search_term, limit))
-        return cur.fetchall()
-
-
-def search_modules_fuzzy(query: str, limit: int = 10, threshold: float = 0.2):
-    """
-    Tippfehler-tolerante Suche mit pg_trgm similarity.
-    Sucht über module_name (weight 1.0), module_code (weight 0.7)
-    und ggf. module_details.abstract (weight 0.5).
-    """
-    with get_db_cursor() as cur:
-        # Gewichtete Similarity-Suche
-        sql = """
-            SELECT DISTINCT ON (m.id)
-                m.id,
-                m.module_code,
-                m.module_name,
-                m.origin_university,
-                m.ects_credits,
-                GREATEST(
-                    COALESCE(similarity(m.module_name, %s), 0) * 1.0,
-                    COALESCE(similarity(m.module_code, %s), 0) * 0.7
-                ) AS sim
+            SELECT m.module_code, m.module_name, m.ects_credits,
+                   m.sdg_id, s.title AS sdg_name
             FROM modules m
-            WHERE
-                similarity(m.module_name, %s) >= %s
-                OR similarity(m.module_code, %s) >= %s
-            ORDER BY m.id, sim DESC
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            WHERE m.module_name ILIKE %s
+               OR m.module_code ILIKE %s
+            ORDER BY m.module_name
             LIMIT %s
-        """
-        cur.execute(sql, (
-            query, query,          # für GREATEST-Berechnung
-            query, threshold,      # module_name filter
-            query, threshold,      # module_code filter
-            limit,
-        ))
-        results = cur.fetchall()
-
-        # Falls nix gefunden -> Fallback auf ILIKE-Suche
-        if not results:
-            return search_modules(query, limit)
-
-        return results
+            """,
+            (f"%{query}%", f"%{query}%", limit),
+        )
+        return cur.fetchall()
 
 
-def compare_modules(module_codes: list) -> list:
-    """Vergleicht mehrere Module Side-by-Side anhand ihrer Codes oder Namen."""
-    if not module_codes:
-        return []
-    module_codes = resolve_module_identifiers(module_codes)
+def search_modules_fuzzy(query: str, limit: int = 10, threshold: float = 0.25):
+    """pg_trgm-Fuzzy-Suche (tolerant gegen Tippfehler)."""
     with get_db_cursor() as cur:
-        placeholders = ",".join(["%s"] * len(module_codes))
-        cur.execute(f"""
-            SELECT m.module_code, m.module_name, m.course_type, m.ects_credits,
-                   m.origin_university, m.workload_total_hours, d.exam_type,
-                   s.title AS sdg_name, d.abstract, m.course_url, d.learning_outcomes,
-                   d.competencies, d.content_structure
+        cur.execute(
+            """
+            SELECT m.module_code, m.module_name, m.ects_credits,
+                   similarity(m.module_name, %s) AS sim
             FROM modules m
-            JOIN sdgs s ON m.sdg_id = s.id
-            LEFT JOIN module_details d ON m.id = d.module_id
-            WHERE m.module_code IN ({placeholders})
-            ORDER BY m.module_code
-        """, module_codes)
+            WHERE similarity(m.module_name, %s) > %s
+            ORDER BY sim DESC
+            LIMIT %s
+            """,
+            (query, query, threshold, limit),
+        )
         return cur.fetchall()
-
-
-def get_modules_by_semester(semester: str = "", limit: int = 30) -> list:
-    """Findet Module, die in einem bestimmten Semester starten oder aktiv sind."""
-    with get_db_cursor() as cur:
-        if semester:
-            cur.execute("""
-                SELECT m.id, m.module_code, m.module_name, m.course_type,
-                       m.ects_credits, m.origin_university, m.workload_total_hours,
-                       d.content_structure, d.abstract
-                FROM modules m
-                LEFT JOIN module_details d ON m.id = d.module_id
-                WHERE d.content_structure ILIKE %s
-                   OR d.abstract ILIKE %s
-                   OR m.module_name ILIKE %s
-                LIMIT %s
-            """, (f"%{semester}%", f"%{semester}%", f"%{semester}%", limit))
-        else:
-            cur.execute("""
-                SELECT m.id, m.module_code, m.module_name, m.course_type,
-                       m.ects_credits, m.origin_university, m.workload_total_hours,
-                       d.content_structure, d.abstract
-                FROM modules m
-                LEFT JOIN module_details d ON m.id = d.module_id
-                WHERE (d.content_structure IS NOT NULL AND d.content_structure != '')
-                   OR m.course_type = 'Challenge'
-                ORDER BY m.course_type = 'Challenge' DESC, m.module_name
-                LIMIT %s
-            """, (limit,))
-        return cur.fetchall()
-
-
-def calculate_workload(module_codes: list, weeks: int = 14) -> dict:
-    """Berechnet den geschätzten wöchentlichen Arbeitsaufwand für mehrere Module."""
-    if not module_codes or weeks <= 0:
-        return {"error": "Bitte gültige Modul-Codes und Wochenzahl angeben"}
-    module_codes = resolve_module_identifiers(module_codes)
-
-    with get_db_cursor() as cur:
-        placeholders = ",".join(["%s"] * len(module_codes))
-        cur.execute(f"""
-            SELECT module_code, module_name, ects_credits, workload_total_hours, course_type
-            FROM modules
-            WHERE module_code IN ({placeholders})
-        """, module_codes)
-        modules = cur.fetchall()
-
-    if not modules:
-        return {"error": "Keine Module gefunden"}
-
-    total_ects = 0
-    total_hours = 0
-    details = []
-    for m in modules:
-        ects = float(m["ects_credits"]) if m["ects_credits"] else 0
-        workload_raw = m["workload_total_hours"]
-        if workload_raw:
-            try:
-                if "-" in str(workload_raw):
-                    parts = str(workload_raw).replace("h", "").replace("H", "").split("-")
-                    hours = (float(parts[0].strip()) + float(parts[1].strip())) / 2
-                else:
-                    hours = float(str(workload_raw).replace("h", "").replace("H", "").strip())
-            except (ValueError, IndexError):
-                hours = ects * 27.5 if ects > 0 else 0
-        else:
-            hours = ects * 27.5 if ects > 0 else 0
-
-        total_ects += ects
-        total_hours += hours
-        details.append({
-            "module_code": m["module_code"],
-            "module_name": m["module_name"],
-            "course_type": m["course_type"],
-            "ects_credits": ects,
-            "workload_hours": round(hours, 1),
-            "weekly_hours": round(hours / weeks, 1),
-        })
-
-    return {
-        "total_modules": len(modules),
-        "total_ects": round(total_ects, 1),
-        "total_workload_hours": round(total_hours, 1),
-        "weeks": weeks,
-        "weekly_hours_avg": round(total_hours / weeks, 1),
-        "details": details,
-    }
 
 
 def get_module_full_details(module_id: int):
-    """
-    Liefert alle Informationen zu einem Modul.
-    """
+    """Alle Details inkl. Lernziele, Literatur, Prüfung."""
     with get_db_cursor() as cur:
-        sql = """
-            SELECT m.*, d.abstract, d.learning_outcomes, d.competencies,
-                   d.content_structure, d.exam_type, d.literature
-            FROM modules AS m
-            LEFT JOIN module_details AS d ON m.id = d.module_id
+        cur.execute(
+            """
+            SELECT m.*, md.*, s.title AS sdg_name
+            FROM modules m
+            LEFT JOIN module_details md ON m.module_code = md.module_code
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
             WHERE m.id = %s
-        """
-        cur.execute(sql, (module_id,))
-        return cur.fetchone()
+            """,
+            (module_id,),
+        )
+        row = cur.fetchone()
+        if not row:
+            return {"error": f"Modul mit ID {module_id} nicht gefunden."}
+        return row
+
+
+def compare_modules(module_ids: list):
+    """Side-by-Side-Vergleich mehrerer Module."""
+    if not module_ids:
+        return {"error": "Keine Modul-IDs angegeben."}
+    resolved = resolve_module_identifiers(module_ids)
+    with get_db_cursor() as cur:
+        cur.execute(
+            """
+            SELECT m.module_code, m.module_name, m.ects_credits,
+                   m.university, m.course_type, m.semester,
+                   s.title AS sdg_name
+            FROM modules m
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            WHERE m.module_code = ANY(%s)
+            ORDER BY m.module_name
+            """,
+            (resolved,),
+        )
+        return cur.fetchall()
+
+
+def get_modules_by_semester(semester: str):
+    """Module nach Semester filtern."""
+    with get_db_cursor() as cur:
+        cur.execute(
+            """
+            SELECT m.module_code, m.module_name, m.ects_credits,
+                   m.university, m.semester, s.title AS sdg_name
+            FROM modules m
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            WHERE m.semester ILIKE %s
+            ORDER BY m.module_name
+            """,
+            (f"%{semester}%",),
+        )
+        return cur.fetchall()
+
+
+def calculate_workload(module_codes: list):
+    """Workload-Berechnung (Stunden + ECTS)."""
+    if not module_codes:
+        return {"error": "Keine Modul-Codes angegeben."}
+    with get_db_cursor() as cur:
+        cur.execute(
+            """
+            SELECT module_code, module_name, ects_credits,
+                   (ects_credits * 30) AS estimated_hours
+            FROM modules
+            WHERE module_code = ANY(%s)
+            ORDER BY module_name
+            """,
+            (module_codes,),
+        )
+        modules = cur.fetchall()
+        total_ects = sum(m["ects_credits"] or 0 for m in modules)
+        total_hours = total_ects * 30
+        return {
+            "modules": modules,
+            "total_ects": total_ects,
+            "total_estimated_hours": total_hours,
+            "note": "1 ECTS ≈ 30 Stunden Workload (gemäß ECTS-Standard)",
+        }
 
 
 def get_recommendations_by_keywords(keywords: str, limit: int = 10):
-    """
-    PostgreSQL Volltext-Suche (tsvector/tsquery, 'german' Konfiguration)
-    über module_name + abstract. Ranked by ts_rank, mit SDG-Name.
-    """
+    """Volltext-Suche über Beschreibung + SDG mit Ranking."""
     with get_db_cursor() as cur:
-        sql = """
-            SELECT
-                m.module_code,
-                m.module_name,
-                m.ects_credits,
-                s.title AS sdg_name,
-                ts_rank(
-                    to_tsvector('german', m.module_name || ' ' || COALESCE(d.abstract, '')),
-                    plainto_tsquery('german', %s)
-                ) AS rank
+        kw_list = [k.strip() for k in keywords.split(",") if k.strip()]
+        if not kw_list:
+            kw_list = [keywords.strip()]
+
+        where_clauses = []
+        params = []
+        for kw in kw_list:
+            clause = """(
+                m.module_name ILIKE %s OR
+                COALESCE(md.abstract, '') ILIKE %s OR
+                COALESCE(md.competencies, '') ILIKE %s OR
+                COALESCE(md.content, '') ILIKE %s OR
+                COALESCE(s.title, '') ILIKE %s OR
+                COALESCE(s.description, '') ILIKE %s
+            )"""
+            where_clauses.append(clause)
+            p = f"%{kw}%"
+            params.extend([p, p, p, p, p, p])
+
+        where = " OR ".join(where_clauses)
+        cur.execute(
+            f"""
+            SELECT DISTINCT m.module_code, m.module_name, m.ects_credits,
+                   s.title AS sdg_name,
+                   (CASE WHEN m.module_name ILIKE %s THEN 3
+                         WHEN COALESCE(md.abstract,'') ILIKE %s THEN 2
+                         ELSE 1 END) AS rank
             FROM modules m
-            JOIN sdgs s ON m.sdg_id = s.id
-            LEFT JOIN module_details d ON m.id = d.module_id
-            WHERE
-                to_tsvector('german', m.module_name || ' ' || COALESCE(d.abstract, ''))
-                @@ plainto_tsquery('german', %s)
-            ORDER BY rank DESC
+            LEFT JOIN module_details md ON m.module_code = md.module_code
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            WHERE {where}
+            ORDER BY rank DESC, m.module_name
             LIMIT %s
-        """
-        cur.execute(sql, (keywords, keywords, limit))
+            """,
+            (f"%{kw_list[0]}%", f"%{kw_list[0]}%", *params, limit),
+        )
+
         results = cur.fetchall()
 
         # Falls nix gefunden -> Fallback auf Fuzzy-Suche
@@ -261,5 +209,95 @@ def get_recommendations_by_keywords(keywords: str, limit: int = 10):
                     "rank": r.get("sim", 0.0),
                 })
             return formatted
+
+        return results
+
+
+def match_modules_by_interests(interests: str, limit: int = 5):
+    """
+    Findet die besten Module basierend auf Studenten-Interessen (1-3 Keywords).
+    Sucht semantisch in Modulnamen, Beschreibungen, Lernzielen, Kompetenzen,
+    Inhalten, SDG-Titeln und SDG-Beschreibungen.
+
+    Args:
+        interests: Komma-getrennte Interessen (z.B. "Solarenergie, Meeresschutz")
+        limit: Maximale Anzahl Ergebnisse (Standard: 5)
+
+    Returns:
+        Liste der besten Matches mit Relevanz-Score
+    """
+    kw_list = [k.strip() for k in interests.split(",") if k.strip()]
+    if not kw_list:
+        kw_list = [interests.strip()]
+
+    with get_db_cursor() as cur:
+        # Baue Score-basierte Query: jedes Keyword-Keyword match erhöht den Score
+        score_parts = []
+        match_parts = []
+        params = []
+
+        for kw in kw_list:
+            p = f"%{kw}%"
+            # Score: name match = 5, sdg name = 4, abstract = 3, competencies = 2, content = 1, sdg desc = 1
+            score_parts.append(f"""
+                (CASE WHEN m.module_name ILIKE %s THEN 5
+                      WHEN s.title ILIKE %s THEN 4
+                      WHEN COALESCE(md.abstract, '') ILIKE %s THEN 3
+                      WHEN COALESCE(md.competencies, '') ILIKE %s THEN 2
+                      WHEN COALESCE(md.content, '') ILIKE %s THEN 1
+                      WHEN COALESCE(s.description, '') ILIKE %s THEN 1
+                      ELSE 0 END)
+            """)
+            params.extend([p, p, p, p, p, p])
+
+            match_parts.append("""(
+                m.module_name ILIKE %s OR
+                s.title ILIKE %s OR
+                COALESCE(md.abstract, '') ILIKE %s OR
+                COALESCE(md.competencies, '') ILIKE %s OR
+                COALESCE(md.content, '') ILIKE %s OR
+                COALESCE(s.description, '') ILIKE %s
+            )""")
+            params.extend([p, p, p, p, p, p])
+
+        score_expr = " + ".join(score_parts)
+        where_expr = " OR ".join(match_parts)
+
+        cur.execute(
+            f"""
+            SELECT DISTINCT m.module_code, m.module_name, m.ects_credits,
+                   m.university, m.course_type,
+                   s.title AS sdg_name, s.sdg_id,
+                   ({score_expr}) AS relevance_score
+            FROM modules m
+            LEFT JOIN module_details md ON m.module_code = md.module_code
+            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            WHERE {where_expr}
+            ORDER BY relevance_score DESC, m.module_name
+            LIMIT %s
+            """,
+            (*params, limit),
+        )
+
+        results = cur.fetchall()
+
+        if not results:
+            # Fallback: Fuzzy-Suche auf Modulnamen
+            cur.execute(
+                """
+                SELECT m.module_code, m.module_name, m.ects_credits,
+                       m.university, m.course_type,
+                       s.title AS sdg_name, s.sdg_id,
+                       similarity(m.module_name, %s) AS relevance_score
+                FROM modules m
+                LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+                WHERE similarity(m.module_name, %s) > 0.1
+                   OR COALESCE(s.title, '') ILIKE %s
+                ORDER BY relevance_score DESC, m.module_name
+                LIMIT %s
+                """,
+                (interests, interests, f"%{kw_list[0]}%", limit),
+            )
+            results = cur.fetchall()
 
         return results

@@ -22,7 +22,7 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
 # Vorhandene Tools importieren
-from tools.module_tools import search_modules, get_module_full_details, search_modules_fuzzy, get_recommendations_by_keywords, compare_modules, get_modules_by_semester, calculate_workload
+from tools.module_tools import search_modules, get_module_full_details, search_modules_fuzzy, get_recommendations_by_keywords, compare_modules, get_modules_by_semester, calculate_workload, match_modules_by_interests
 from tools.sdg_tools import list_all_sdgs, get_modules_by_sdg
 
 # KORREKTUR: Alle Zertifikats-Tools vollständig importieren
@@ -91,6 +91,7 @@ TOOLS = {
     "get_modules_by_semester": get_modules_by_semester,
     "calculate_workload": calculate_workload,
     "certificate_dashboard": certificate_dashboard,
+    "match_modules_by_interests": match_modules_by_interests,
 }
  
 class ToolCall(BaseModel):

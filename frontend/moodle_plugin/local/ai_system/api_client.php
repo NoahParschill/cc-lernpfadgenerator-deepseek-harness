@@ -57,6 +57,7 @@ class api_client {
             ["type" => "function", "function" => ["name" => "compare_modules", "description" => "Vergleicht mehrere Module Side-by-Side (ECTS, Uni, Typ, Pruefungsform).", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Namen zum Vergleichen (volle Titel)", "items" => ["type" => "string"]]], "required" => ["module_codes"]]]],
             ["type" => "function", "function" => ["name" => "get_modules_by_semester", "description" => "Findet Module mit Termininfos oder in einem bestimmten Semester.", "parameters" => ["type" => "object", "properties" => ["semester" => ["type" => "string", "description" => "Semester z.B. SS2025, WS2025/26 (leer = alle mit Terminen)"]]]]],
             ["type" => "function", "function" => ["name" => "certificate_dashboard", "description" => "Zeigt Fortschritt fuer ALLE Zertifikate auf einmal (welches ist machbar?).", "parameters" => ["type" => "object", "properties" => ["completed_module_codes" => ["type" => "array", "description" => "Abgeschlossene Module (volle Namen)", "items" => ["type" => "string"]]]]]],
+            ["type" => "function", "function" => ["name" => "match_modules_by_interests", "description" => "Findet die BESTEN Module basierend auf Studenten-Interessen (1-3 Themen). Sucht semantisch in Namen, Beschreibungen, Lernzielen, SDGs. IMMER als erstes Tool bei Interessen-Fragen nutzen!", "parameters" => ["type" => "object", "properties" => ["interests" => ["type" => "string", "description" => "Komma-getrennte Interessen des Studenten, z.B. 'Solarenergie, Meeresschutz, Artenschutz'"], "limit" => ["type" => "integer", "description" => "Max Module (Default 5)"]], "required" => ["interests"]]]],
             ["type" => "function", "function" => ["name" => "calculate_workload", "description" => "Berechnet woechentlichen Arbeitsaufwand fuer mehrere Module.", "parameters" => ["type" => "object", "properties" => ["module_codes" => ["type" => "array", "description" => "Modul-Namen (volle Titel)", "items" => ["type" => "string"]], "weeks" => ["type" => "integer", "description" => "Anzahl Semesterwochen (Default 14)"]], "required" => ["module_codes"]]]],
             ["type" => "function", "function" => ["name" => "save_learning_path", "description" => "Speichert einen Lernpfad fuer spaeteren Zugriff.", "parameters" => ["type" => "object", "properties" => ["session_id" => ["type" => "string"], "cert_id" => ["type" => "integer"], "cert_name" => ["type" => "string"], "plan_module_codes" => ["type" => "array", "items" => ["type" => "string"]], "completed_module_codes" => ["type" => "array", "items" => ["type" => "string"]], "label" => ["type" => "string"]], "required" => ["cert_id"]]]],
         ];
@@ -326,6 +327,16 @@ VAGE-ANFRAGEN KONKRET
 - Bei "hilfe", "langweilig", "was soll ich wählen", "weiß nicht":
   → Schlage KONKRET 2-3 Starter-Optionen vor. Nicht nur "erzähl mir was dich interessiert".
   → Beispiel: "Möchtest du (a) Module zu einem SDG entdecken, (b) ein Zertifikat ansehen, oder (c) dich überraschen lassen?"
+
+INTERESSEN-BASIERTE MODULSUCHE
+- Wenn ein Student seine INTERESSEN nennt (z.B. "ich mag Solarenergie",
+  "interessiere mich für Meeresschutz", "finde Tiere spannend"):
+  → Nutze IMMER match_modules_by_interests(interests="<interessen>")
+  → NICHT search_modules benutzen! Das sucht nur nach Modul-Namen.
+  → Beispiel: "Ich mag Windenergie" → match_modules_by_interests(interests="Windenergie")
+  → Beispiel: "Interessiere mich für Meer und Küste" → match_modules_by_interests(interests="Meer, Küste")
+  → Präsentiere die Top-Ergebnisse mit: "- **Modulname** — X ECTS — Universität"
+  → Erkläre KURZ warum das Modul zum Interesse passt.
 
 OUT-OF-SCOPE
 - Bei Fragen AUSSERHALB des SDG Campus (Wetter, Politik, Bundeskanzler, Gedichte):
