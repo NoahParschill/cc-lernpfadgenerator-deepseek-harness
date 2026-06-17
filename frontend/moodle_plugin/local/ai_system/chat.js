@@ -49,12 +49,17 @@ function renderChatList() {
 function loadChatMessages(id) {
   var chat = chats.find(function(c){return c.id===id;});
   chatBox.innerHTML = '';
-  var hasMessages = chat && Array.isArray(chat.messages) && chat.messages.length > 0;
-  if(!hasMessages) {
-    addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
-  } else {
-    chat.messages.forEach(function(msg){addMsg(msg.role,msg.content,msg.label);});
+  if (!chat || !Array.isArray(chat.messages)) {
+    // Defekt — neuen Chat anlegen
+    newChat();
+    return;
   }
+  if (chat.messages.length === 0) {
+    // Altes Format (leerer Chat ohne Welcome) → Welcome nachrüsten
+    chat.messages.push({role:'assistant', content:'Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?'});
+    saveToStorage();
+  }
+  chat.messages.forEach(function(msg){addMsg(msg.role,msg.content,msg.label);});
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
@@ -69,12 +74,15 @@ function newChat() {
   // Alten Stream abbrechen falls noch aktiv
   if (activeStream) { activeStream.close(); activeStream = null; hideTyping(); }
   var chatNum = chats.length + 1;
-  var newChat = {id:currentChatId, title:'Chat ' + chatNum, messages:[]};
+  var welcomeMsg = 'Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?';
+  var newChat = {id:currentChatId, title:'Chat ' + chatNum, messages:[
+    {role:'assistant', content:welcomeMsg}
+  ]};
   chats.unshift(newChat);
   saveToStorage();
   renderChatList();
   chatBox.innerHTML = '';
-  addBotMsg('Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?');
+  addBotMsg(welcomeMsg);
 }
 
 function deleteChat(event,id) {
