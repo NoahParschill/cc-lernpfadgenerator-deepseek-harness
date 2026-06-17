@@ -118,6 +118,12 @@ function addBotMsg(text) {
   // Radikale Stripping: alles von [TOOL...] bis } und [OPTIONS]-Blöcke
   var cleanText = text.replace(/&amp;/g, '&').replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '');
   cleanText = cleanText.replace(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/gi, '');
+  // Fallback: [OPTIONS] ohne schließendes [/OPTIONS] — alles danach entfernen
+  if (cleanText.indexOf('[OPTIONS]') > -1) {
+    cleanText = cleanText.replace(/\[OPTIONS\][\s\S]*$/gi, '');
+  }
+  // Raw Optionszeilen entfernen (- Label|action)
+  cleanText = cleanText.replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim();
   cleanText = cleanText.replace(/\[SELECT:\w+\|[^\]]+\]/gi, '');
   cleanText = cleanText.replace(/\[SDG_GRID\]/gi, '');
   cleanText = cleanText.replace(/\[TIMELINE:\d+\]/gi, '');
@@ -238,7 +244,7 @@ function sendMessage() {
       hideTyping();
       activeStream.close();
       activeStream = null;
-      chat.messages.push({role:'assistant',content:fullResponse.replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '').replace(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/gi, '')});
+      chat.messages.push({role:'assistant',content:fullResponse.replace(/\[TOOL[^\]]*\]\s*\w+\{[^}]*\}/g, '').replace(/\[OPTIONS\][\s\S]*?\[\/OPTIONS\]/gi, '').replace(/\[OPTIONS\][\s\S]*$/gmi, '').replace(/^[-*]\s+.+?\|(\w+\s*\{[^}]*\})\s*$/gm, '').trim()});
       saveToStorage();
       // Tool-Ergebnis-Widgets rendern (nachdem der Stream vollständig ist)
       renderToolResultWidgets(fullResponse, botDiv);
