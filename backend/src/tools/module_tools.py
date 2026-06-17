@@ -226,51 +226,53 @@ def match_modules_by_interests(interests: str, limit: int = 5):
     Returns:
         Liste der besten Matches mit Relevanz-Score
     """
-    kw_list = [k.strip() for k in interests.split(",") if k.strip()]
-    if not kw_list:
-        kw_list = [interests.strip()]
+    # Original-Keywords für Scoring (nur User-Eingabe)
+    orig_kws = [k.strip() for k in interests.split(",") if k.strip()]
+    if not orig_kws:
+        orig_kws = [interests.strip()]
 
-    # Wortstamm-Varianten für besseres Matching (Fische → auch fisch, Meer → auch meere)
-    expanded_kws = []
-    for kw in kw_list:
-        expanded_kws.append(kw)
+    # Erweiterte Keywords mit Stämmen für breiteres FILTERN
+    stem_kws = []
+    for kw in orig_kws:
+        stem_kws.append(kw)
         lower = kw.lower()
-        # Deutsche Plural→Singular-Stämme
-        if lower.endswith('e'): expanded_kws.append(kw[:-1])
-        if lower.endswith('en'): expanded_kws.append(kw[:-2])
-        if lower.endswith('ern'): expanded_kws.append(kw[:-3])
-        if lower.endswith('s') and not lower.endswith('ss'): expanded_kws.append(kw[:-1])
-    kw_list = list(dict.fromkeys(expanded_kws))  # dedup, preserve order
+        if lower.endswith('e'): stem_kws.append(kw[:-1])
+        if lower.endswith('en'): stem_kws.append(kw[:-2])
+        if lower.endswith('ern'): stem_kws.append(kw[:-3])
+        if lower.endswith('s') and not lower.endswith('ss'): stem_kws.append(kw[:-1])
+    stem_kws = list(dict.fromkeys(stem_kws))  # dedup
 
     with get_db_cursor() as cur:
-        # Baue Score-basierte Query: jedes Keyword-Keyword match erhöht den Score
+        # Score NUR mit Original-Keywords (keine Stämme)
         score_parts = []
-        match_parts = []
+        match_parts = []  # WHERE nutzt Stämme
         params = []
 
-        for kw in kw_list:
+        for kw in orig_kws:
             p = f"%{kw}%"
-            # Score: name match = 5, sdg name = 4, abstract = 3, competencies = 2, content_structure = 1, sdg desc = 1
+            wp = kw  # Wortgrenzen-Pattern für Regex
             score_parts.append(f"""
-                (CASE WHEN m.module_name ILIKE %s THEN 5
-                      WHEN s.title ILIKE %s THEN 4
-                      WHEN COALESCE(md.abstract, '') ILIKE %s THEN 3
-                      WHEN COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s THEN 2
-                      WHEN COALESCE(md.content_structure, '') ILIKE %s THEN 1
-                      WHEN COALESCE(s.description, '') ILIKE %s THEN 1
+                (CASE WHEN m.module_name ~* %s THEN 5
+                      WHEN s.title ~* %s THEN 4
+                      WHEN COALESCE(md.abstract, '') ~* %s THEN 3
+                      WHEN COALESCE(array_to_string(md.competencies, ' '), '') ~* %s THEN 2
+                      WHEN COALESCE(md.content_structure, '') ~* %s THEN 1
+                      WHEN COALESCE(s.description, '') ~* %s THEN 1
                       ELSE 0 END)
             """)
-            params.extend([p, p, p, p, p, p])
+            params.extend([f'\\y{wp}\\y'] * 6)
 
+        for kw in stem_kws:
+            wp = kw
             match_parts.append("""(
-                m.module_name ILIKE %s OR
-                s.title ILIKE %s OR
-                COALESCE(md.abstract, '') ILIKE %s OR
-                COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s OR
-                COALESCE(md.content_structure, '') ILIKE %s OR
-                COALESCE(s.description, '') ILIKE %s
+                m.module_name ~* %s OR
+                s.title ~* %s OR
+                COALESCE(md.abstract, '') ~* %s OR
+                COALESCE(array_to_string(md.competencies, ' '), '') ~* %s OR
+                COALESCE(md.content_structure, '') ~* %s OR
+                COALESCE(s.description, '') ~* %s
             )""")
-            params.extend([p, p, p, p, p, p])
+            params.extend([f'\\y{wp}\\y'] * 6)
 
         score_expr = " + ".join(score_parts)
         where_expr = " OR ".join(match_parts)
@@ -308,7 +310,7 @@ def match_modules_by_interests(interests: str, limit: int = 5):
                 ORDER BY relevance_score DESC, m.module_name
                 LIMIT %s
                 """,
-                (interests, interests, f"%{kw_list[0]}%", limit),
+                (interests, interests, f"%{orig_kws[0]}%", limit),
             )
             results = cur.fetchall()
 
