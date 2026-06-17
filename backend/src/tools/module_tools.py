@@ -250,29 +250,28 @@ def match_modules_by_interests(interests: str, limit: int = 5):
 
         for kw in orig_kws:
             p = f"%{kw}%"
-            wp = kw  # Wortgrenzen-Pattern für Regex
             score_parts.append(f"""
-                (CASE WHEN m.module_name ~* %s THEN 5
-                      WHEN s.title ~* %s THEN 4
-                      WHEN COALESCE(md.abstract, '') ~* %s THEN 3
-                      WHEN COALESCE(array_to_string(md.competencies, ' '), '') ~* %s THEN 2
-                      WHEN COALESCE(md.content_structure, '') ~* %s THEN 1
-                      WHEN COALESCE(s.description, '') ~* %s THEN 1
+                (CASE WHEN m.module_name ILIKE %s THEN 5
+                      WHEN s.title ILIKE %s THEN 4
+                      WHEN COALESCE(md.abstract, '') ILIKE %s AND COALESCE(md.abstract, '') !~* '(spezifisch|wissenschaftlich|pazifisch|quartier|drittel|optimier)' THEN 3
+                      WHEN COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s THEN 2
+                      WHEN COALESCE(md.content_structure, '') ILIKE %s AND COALESCE(md.content_structure, '') !~* '(spezifisch|wissenschaftlich|pazifisch|quartier|drittel|optimier)' THEN 1
+                      WHEN COALESCE(s.description, '') ILIKE %s THEN 1
                       ELSE 0 END)
             """)
-            params.extend([f'\\y{wp}\\y'] * 6)
+            params.extend([p, p, p, p, p, p])
 
         for kw in stem_kws:
-            wp = kw
+            p = f"%{kw}%"
             match_parts.append("""(
-                m.module_name ~* %s OR
-                s.title ~* %s OR
-                COALESCE(md.abstract, '') ~* %s OR
-                COALESCE(array_to_string(md.competencies, ' '), '') ~* %s OR
-                COALESCE(md.content_structure, '') ~* %s OR
-                COALESCE(s.description, '') ~* %s
+                m.module_name ILIKE %s OR
+                s.title ILIKE %s OR
+                (COALESCE(md.abstract, '') ILIKE %s AND COALESCE(md.abstract, '') !~* '(spezifisch|wissenschaftlich|pazifisch|spezifischen)') OR
+                COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s OR
+                (COALESCE(md.content_structure, '') ILIKE %s AND COALESCE(md.content_structure, '') !~* '(spezifisch|wissenschaftlich|pazifisch|spezifischen)') OR
+                COALESCE(s.description, '') ILIKE %s
             )""")
-            params.extend([f'\\y{wp}\\y'] * 6)
+            params.extend([p, p, p, p, p, p])
 
         score_expr = " + ".join(score_parts)
         where_expr = " OR ".join(match_parts)
