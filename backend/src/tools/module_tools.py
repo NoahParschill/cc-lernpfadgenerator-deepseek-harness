@@ -230,6 +230,18 @@ def match_modules_by_interests(interests: str, limit: int = 5):
     if not kw_list:
         kw_list = [interests.strip()]
 
+    # Wortstamm-Varianten für besseres Matching (Fische → auch fisch, Meer → auch meere)
+    expanded_kws = []
+    for kw in kw_list:
+        expanded_kws.append(kw)
+        lower = kw.lower()
+        # Deutsche Plural→Singular-Stämme
+        if lower.endswith('e'): expanded_kws.append(kw[:-1])
+        if lower.endswith('en'): expanded_kws.append(kw[:-2])
+        if lower.endswith('ern'): expanded_kws.append(kw[:-3])
+        if lower.endswith('s') and not lower.endswith('ss'): expanded_kws.append(kw[:-1])
+    kw_list = list(dict.fromkeys(expanded_kws))  # dedup, preserve order
+
     with get_db_cursor() as cur:
         # Baue Score-basierte Query: jedes Keyword-Keyword match erhöht den Score
         score_parts = []
