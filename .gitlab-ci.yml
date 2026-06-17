@@ -14,7 +14,7 @@ php-lint:
 file-check:
   stage: lint
   script:
-    - pip install pytest -q 2>/dev/null || pip3 install pytest -q
+    - pip install pytest -q --break-system-packages 2>/dev/null || pip3 install pytest -q --break-system-packages
     - python3 -m pytest tests/test_connections.py::TestFileSystem -v --tb=short 2>&1
 
 # ─── Test Stage ───
@@ -22,7 +22,7 @@ file-check:
 external-api-check:
   stage: test
   script:
-    - pip install pytest requests -q 2>/dev/null || pip3 install pytest requests -q
+    - pip install pytest requests -q --break-system-packages 2>/dev/null || pip3 install pytest requests -q --break-system-packages
     - python3 -m pytest tests/test_connections.py::TestExternalAPI -v --tb=short 2>&1
   variables:
     API_BASE_URL: https://chat.kiconnect.nrw/api/v1
@@ -36,7 +36,7 @@ docker-integration:
     - echo "=== Warten auf Services ==="
     - sleep 25
     - docker ps --format "table {{.Names}}\t{{.Status}}"
-    - pip install pytest requests psycopg -q 2>/dev/null || pip3 install pytest requests psycopg -q
+    - pip install pytest requests psycopg -q --break-system-packages 2>/dev/null || pip3 install pytest requests psycopg -q --break-system-packages
     - python3 -m pytest tests/test_connections.py::TestBackend -v --tb=short 2>&1
     - python3 -m pytest tests/test_connections.py::TestEndToEnd -v --tb=short 2>&1
     - python3 -m pytest tests/test_connections.py::TestMoodleFrontend -v --tb=short 2>&1
@@ -52,7 +52,7 @@ docker-integration:
 pages:
   stage: deploy
   script:
-    - pip install mkdocs mkdocs-material -q 2>/dev/null || pip3 install mkdocs mkdocs-material -q
+    - pip install mkdocs mkdocs-material -q --break-system-packages 2>/dev/null || pip3 install mkdocs mkdocs-material -q --break-system-packages
     - python3 -m mkdocs build --site-dir public 2>&1
   artifacts:
     paths:
