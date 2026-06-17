@@ -1,123 +1,126 @@
-# :material-sitemap: Architecture
+# Architektur
 
-The AI Learning Path Generator uses a decoupled **multi-tier architecture** with an **AI Agent / Tool-Server approach** powered by Mistral (via KIconnect) tool calling.
+Die Anwendung folgt einer **Mehrschicht-Architektur** mit einem **KI-Agenten / Tool-Server-Ansatz** — die KI steuert 21 registrierte Python-Datenbankfunktionen via strukturierte Tool-Calls.
 
 ---
 
-## :material-cable-data: System Components & Data Flow
+## Datenfluss
 
 ```mermaid
 flowchart TD
-    A["🧑‍🎓 Moodle UI / Browser"] -->|1. EventSource / SSE| B["🐘 Moodle PHP Frontend"]
-    B -->|2. Prompt + History + Tools| C["🤖 KIconnect API"]
-    C -->|3. Tool-Call Decision JSON| B
-    B -->|4. POST /execute| D["🐍 FastAPI Backend"]
-    D -->|5. Connection Pool / SQL| E["🗄️ PostgreSQL DB"]
-    E -->|6. Raw Data| D
+    A["Moodle Browser"] -->|1. SSE Stream| B["PHP Frontend"]
+    B -->|2. Prompt + History + Tools| C["KIconnect API"]
+    C -->|3. Tool-Call [TOOL_CALLS]| B
+    B -->|4. POST /execute| D["FastAPI Backend"]
+    D -->|5. SQL Query| E["PostgreSQL"]
+    E -->|6. Rohdaten| D
     D -->|7. JSON Result| B
-    B -->|8. Final Context Stream| C
-    C -->|9. Text-Delta Chunks| B
-    B -->|10. Live Markdown Chunks| A
+    B -->|8. Tool-Ergebnis + Prompt| C
+    C -->|9. Finale Antwort (Stream)| B
+    B -->|10. Token-Chunks| A
 ```
 
 ---
 
-## :material-monitor-dashboard: 1. Frontend — The Chat Interface
+## 1. Frontend — Chat Interface
 
-### Component Map
-
-| Component | Description |
+| Komponente | Beschreibung |
 |-----------|-------------|
-| **`index.php`** | SDG Campus landing page + floating AI button + slide-in chat overlay. Complete homepage (hero, SDG cards, courses, partners, challenges) + integrated chat. |
-| **`api_client.php`** | Chat orchestrator. Manages conversations with `mistral-small-4-119b-2603` via KIconnect, defines system prompts, exposes 9 tools, stores chat history per `session_id`. |
-| **`sse_endpoint.php`** | SSE streaming endpoint. Accepts `session_id` + `message`, streams AI responses in real-time. |
-| **`context.md`** | Platform context. Protected by `.htaccess` (403 on direct access). |
-| **`chatbot_api.php`** | Moodle Web Services definitions. |
-| **`chat_history.php`** | Moodle DB helper for `local_ai_mcp_messages`. |
+| **`index.php`** | Moodle-Seite mit eingebettetem Chat-Overlay |
+| **`api_client.php`** | Chat-Orchestrator: System-Prompt, 21 Tool-Definitionen, SSE-Streaming, Tool-Loop, History-Management |
+| **`chat.js`** | Client-Logik: SSE-Streaming, Dark Mode, Starter-Chips, Option-Buttons, localStorage-Persistenz |
+| **`styles.css`** | Styling: Dark Mode, Welcome Card, SDG-Grid, Ergebnis-Chips, FAB-Animation |
+| **`sse_endpoint.php`** | SSE-Endpoint: Session-Management, Output-Buffer-Management, Chat-History-Integration |
+| **`diagram_proxy.php`** | Metro-Map-SVG-Proxy (Cache: no-cache) |
+| **`download_plan.php`** | PDF-Download-Proxy |
 
-### Chat Features
+### Chat-Features
 
 <div class="grid cards" markdown>
 
--   :fontawesome-solid-circle: **Bender AI Button**
+-   **FAB (Floating Action Button)**
 
-    Fixed 100px circular button (bottom-right) with animated SVG robot face. Antenna wobbles, LED eyes blink, mouth animates when streaming. Orange "Hey, klick mich!" pointer fades on first click.
+    85px weißer Kreis mit minimalistischem Roboter-SVG. Windrad-Animation (grün, gestrichelt, 10s Rotation). Clean/akademisch — kein Cartoon-Look.
 
--   :material-window-maximize: **Chat Overlay**
+-   **Chat-Overlay**
 
-    Slides in from the right (desktop) or bottom (mobile portrait). 80vw max 1100px. Responsive: full-width on narrow screens, bottom-sheet on portrait.
+    Slide-in von rechts (Desktop) oder unten (Mobile). Chat-Fenster 420px breit.
 
--   :material-view-list: **Chat Sidebar**
+-   **Dark Mode**
 
-    White sidebar with chat history. Toggle via hamburger menu. New chat, delete, switch — all via `localStorage`.
+    Automatisch (`prefers-color-scheme`) + manueller Toggle. Schwarz/Grau/Weiß mit grünen Akzenten (#2E7D32).
 
--   :material-message-text: **Per-Chat Context**
+-   **Persistenter Chat**
 
-    History stored server-side in PHP session, not as GET parameter (avoids 414 URI too long errors).
+    Chat-Verlauf in localStorage. Option-Buttons, Starter-Chips und Willkommens-Nachricht überleben Reload. Der zuletzt aktive Chat wird wiederhergestellt.
 
--   :material-markdown: **Markdown Rendering**
+-   **Starter-Chips**
 
-    Rendered with `marked.js`, sanitized with `DOMPurify`. Tables, code, blockquotes, headings.
+    4 klickbare Kacheln: Module finden, Zertifikat erklärt, Aktuelle Kurse, Überrasch mich.
 
--   :material-palette: **White Theme**
+-   **Ergebnis-Chips**
 
-    Clean white + dark accents. SDG-inspired accent colors (orange `#FF643C`, green tones).
+    Modul-Auflistungen als farbige Container (grün/teal abwechselnd). Kein Fließtext.
 
--   :material-cellphone: **Mobile Optimized**
+-   **SDG-Grid**
 
-    Chat slides from bottom in portrait mode. FAB shrinks to 80px. Sidebar collapses.
+    17 klickbare SDG-Kacheln mit offiziellen UN-Farben. Wird aus `[SDG_GRID]`-Tag gerendert.
+
+-   **Sicherheit**
+
+    Markdown über `marked.js` + `DOMPurify`. Keine Inline-Script-Ausführung.
 
 </div>
 
 ---
 
-## :material-server: 2. Backend — FastAPI Tool Server
+## 2. Backend — FastAPI Tool-Server
 
-| Component | Description |
+| Komponente | Beschreibung |
 |-----------|-------------|
-| **`server.py`** | FastAPI on port 5000. `POST /execute` + `GET /health`. Rate-limited (30/min), CORS-restricted, security headers. |
-| **`db_manager.py`** | PostgreSQL connection pool with exponential backoff retry. |
-| **`tools/module_tools.py`** | `search_modules`, `get_module_full_details` |
-| **`tools/sdg_tools.py`** | `list_all_sdgs`, `get_modules_by_sdg` |
-| **`tools/cert_tools.py`** | `list_certificates`, `get_certificate_structure`, `search_certificates`, `get_certificates_by_module`, `check_certificate_progress` |
+| **`server.py`** | FastAPI auf Port 5000. `POST /execute`, `GET /health`, `GET /saved-paths`. Rate-Limited (30/min), CORS, Security-Header |
+| **`db_manager.py`** | PostgreSQL Connection-Pool mit exponentiellen Backoff-Retries |
+| **`tools/module_tools.py`** | 8 Tools: Suche, Fuzzy-Suche, Volltext, Details, Vergleich, Semester, Workload |
+| **`tools/cert_tools.py`** | 6 Tools: Zertifikate, Struktur, Fortschritt, Dashboard |
+| **`tools/sdg_tools.py`** | 2 Tools: SDG-Liste, SDG-Modul-Zuordnung |
+| **`tools/diagram_tools.py`** | Metro-Map-SVG-Generator (U-Bahn-Stil, gruppierte Linien) |
+| **`tools/pdf_tools.py`** | PDF-Lernplan-Generator (fpdf2 + cairosvg) |
+| **`tools/saved_paths_tools.py`** | Lernpfad-Persistenz (CRUD) |
+| **`tools/utils.py`** | Shared Helpers: Name→Code-Resolution, ECTS-Berechnung |
+
+Gesamt: **21 registrierte Tools** im `TOOLS`-Dictionary.
 
 ---
 
-## :material-database: 3. Database — PostgreSQL
+## 3. Datenbank — PostgreSQL
 
-| Table | Records | Purpose |
-|-------|:-------:|---------|
-| `modules` | 37 | Core course data |
-| `sdgs` | 17 | The 17 SDGs |
-| `module_details` | 37 | Pedagogical content |
-| `certificates` | 1 | Certificate definitions |
-| `certificate_modules` | n:m | Module-certificate assignments |
+| Tabelle | Einträge |
+|---------|:------:|
+| `modules` | 37 |
+| `sdgs` | 17 |
+| `module_details` | 37 |
+| `certificates` | 1 |
+| `certificate_modules` | 37 |
+| `saved_learning_paths` | dynamisch |
 
-Performance: `pg_trgm` GIN index, indexed `sdg_id`/`course_type` lookups.
-
----
-
-## :material-shield-key: 4. API Key Security
-
-```
-.env (gitignored) → docker-compose.yml → enviroment variable → getenv()
-```
-
--   Key stored in `.env` — never in git
--   `api_client.php` uses `getenv('MISTRAL_API_KEY')` — throws exception if missing
--   Windows system variables can override `.env` — remove stale entries if needed
+Performance: `pg_trgm` GIN-Index für Fuzzy-Suche.
 
 ---
 
-## :material-test-tube: 5. Test Suite
+## 4. Sicherheit
 
-42 tests across 6 classes, run via GitLab CI on every push.
+- API-Key über `getenv()` — nie hartcodiert
+- `.env` in `.gitignore`
+- CORS auf `sdg-campus.de` + `localhost:8080` beschränkt
+- Rate-Limiting: 30 Requests/Minute
+- Security-Header: `X-Content-Type-Options`, `X-Frame-Options`, `HSTS`, `no-store`
+- `.htaccess`: SSE-No-Gzip, Zugriffsschutz
 
-| Test Class | Tests | What it verifies |
-|------------|:-----:|-----------------|
-| `TestFileSystem` | 32 | File existence, no hardcoded keys, model name |
-| `TestPHPSyntax` | 6 | PHP lint |
-| `TestBackend` | 6 | Health, tool calls, DB connection |
-| `TestExternalAPI` | 3 | KIconnect reachable, chat, tool calling |
-| `TestMoodleFrontend` | 3 | index.php, context.md (403), SSE endpoint |
-| `TestEndToEnd` | 2 | Backend-to-DB, certificate calculation |
+---
+
+## 5. CI/CD
+
+GitLab CI Pipeline mit 3 Stages:
+- **Lint:** PHP-Syntax-Check + Datei-Existenz-Test
+- **Test:** Externe API, Docker-Integration, Backend, E2E
+- **Deploy:** GitLab Pages (Dokumentation)

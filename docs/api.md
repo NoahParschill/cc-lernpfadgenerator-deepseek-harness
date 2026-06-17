@@ -1,127 +1,99 @@
-# :material-api: Backend API Specification
+# Backend API — Tool-Referenz
 
-The Python backend acts as a **Tool Server** — exposing 9 registered database functions consumed by the Moodle plugin.
+Das Python-Backend ist ein **Tool-Server** mit 21 registrierten Datenbankfunktionen. Alle werden über einen zentralen Endpoint aufgerufen.
 
 ---
 
-## :material-call-received: Central Endpoint: `POST /execute`
+## Endpoint: `POST /execute`
 
-| Attribute | Value |
+| Attribut | Wert |
 |-----------|-------|
 | **URL** | `http://backend:5000/execute` |
-| **Method** | `POST` |
+| **Methode** | `POST` |
 | **Content-Type** | `application/json` |
-| **Rate Limit** | 30 requests/minute |
+| **Rate Limit** | 30/Minute |
 | **CORS** | `sdg-campus.de`, `localhost:8080` |
 
-### Security Headers
-
-All responses include:
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY`
-- `X-XSS-Protection: 1; mode=block`
-- `Strict-Transport-Security: max-age=31536000`
-- `Cache-Control: no-store`
-
-### Request Format
+### Request-Format
 
 ```json
 {
-  "function": "name_of_registered_function",
+  "function": "tool_name",
+  "arguments": { "param": "value" }
+}
+```
+
+### Security-Header
+
+`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `HSTS`, `Cache-Control: no-store`
+
+---
+
+## Tools (21)
+
+### Modulsuche
+
+| # | Tool | Parameter | Beschreibung |
+|---|------|-----------|-------------|
+| 1 | `search_modules` | `query: string` | ILIKE-Suche nach Modulname/Code |
+| 2 | `search_modules_fuzzy` | `query: string` | pg_trgm-Fuzzy-Suche (tolerant gegen Tippfehler) |
+| 3 | `get_recommendations_by_keywords` | `keywords: string` | Volltext-Suche über Beschreibung + SDG |
+| 4 | `get_module_full_details` | `module_id: int` | Alle Details inkl. Lernziele, Literatur, Prüfung |
+| 5 | `compare_modules` | `module_ids: [int]` | Side-by-Side-Vergleich mehrerer Module |
+| 6 | `get_modules_by_semester` | `semester: string` | Module nach Semester filtern |
+| 7 | `calculate_workload` | `module_codes: [string]` | Workload-Berechnung (Stunden + ECTS) |
+| 8 | `resolve_module_identifiers` | `names: [string]` | Modulnamen → Codes auflösen |
+
+### SDGs
+
+| # | Tool | Parameter | Beschreibung |
+|---|------|-----------|-------------|
+| 9 | `list_all_sdgs` | — | Alle 17 SDGs mit Titeln und Beschreibungen |
+| 10 | `get_modules_by_sdg` | `sdg_id: int` | Alle Module zu einem SDG |
+
+### Zertifikate
+
+| # | Tool | Parameter | Beschreibung |
+|---|------|-----------|-------------|
+| 11 | `list_certificates` | — | Alle verfügbaren Zertifikate |
+| 12 | `get_certificate_structure` | `cert_id: int` | Modul-Struktur eines Zertifikats |
+| 13 | `search_certificates` | `query: string` | Zertifikate durchsuchen |
+| 14 | `get_certificates_by_module` | `module_id: int` | Welche Zertifikate akzeptieren dieses Modul? |
+| 15 | `check_certificate_progress` | `cert_id, completed_module_ids` | ECTS-Fortschritt berechnen |
+| 16 | `certificate_dashboard` | — | Übersicht aller Zertifikate + Fortschritt |
+
+### Lernpfad & PDF
+
+| # | Tool | Parameter | Beschreibung |
+|---|------|-----------|-------------|
+| 17 | `generate_plan_pdf` | `cert_id, plan_module_ids, completed_module_ids` | PDF-Lernplan (Base64) |
+| 18 | `generate_learning_path_diagram` | `cert_id, plan_module_ids, completed_module_ids` | Metro-Map-SVG-Diagramm |
+| 19 | `save_learning_path` | `name, module_ids` | Lernpfad speichern |
+| 20 | `get_saved_learning_paths` | — | Gespeicherte Lernpfade abrufen |
+| 21 | `delete_learning_path` | `path_id: int` | Lernpfad löschen |
+
+---
+
+## Beispiel: `check_certificate_progress`
+
+**Request:**
+```json
+{
+  "function": "check_certificate_progress",
   "arguments": {
-    "parameter_name": "value"
+    "cert_id": 1,
+    "completed_module_ids": ["Solarkraftwerke", "Windkraftwerke"]
   }
 }
 ```
 
----
-
-## :material-wrench: Registered Tools (9)
-
-### 1. `search_modules`
-
-Search for modules by name or code using ILIKE fuzzy search.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `query` | `string` | Search term |
-
-**Returns:** Array of module objects
-
-### 2. `get_module_full_details`
-
-Retrieve full pedagogical content for a specific module.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `module_id` | `integer` | Module ID |
-
-**Returns:** Full module with abstract, outcomes, competencies, content, exam, literature
-
-### 3. `list_all_sdgs`
-
-Return a sorted list of all 17 Sustainable Development Goals.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| *(none)* | — | — |
-
-### 4. `get_modules_by_sdg`
-
-Find all courses assigned to a specific SDG.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `sdg_id` | `integer` | SDG ID (1–17) |
-
-### 5. `list_certificates`
-
-List all available certificates on SDG Campus.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| *(none)* | — | — |
-
-### 6. `get_certificate_structure`
-
-Show which modules count toward a specific certificate.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `cert_id` | `integer` | Certificate ID |
-
-### 7. `search_certificates`
-
-Search certificates by name or description.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `query` | `string` | Search term |
-
-### 8. `get_certificates_by_module`
-
-Inverse lookup: find which certificates accept a specific module.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `module_id` | `integer` | Module ID |
-
-### 9. `check_certificate_progress`
-
-Calculate accumulated ECTS for a certificate.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `cert_id` | `integer` | Certificate ID |
-| `completed_module_ids` | `array` of `integer` | Completed module IDs |
-
-**Example Response:**
-
+**Response:**
 ```json
 {
+  "status": "success",
   "data": {
-    "total_ects": 8.0,
-    "missing_ects": 2.0,
+    "total_ects": 4.0,
+    "missing_ects": 6.0,
     "required_ects": 10.0
   }
 }

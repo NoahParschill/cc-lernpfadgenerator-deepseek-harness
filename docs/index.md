@@ -3,57 +3,57 @@ hide:
   - toc
 ---
 
-# KI Modulpfadgenerator
+# KI Studienberater — SDG Campus
 
-Welcome to the official documentation of the **AI-powered Learning Path Generator** for the [SDG Campus](https://sdg-campus.de) — a Moodle-based learning platform for the 17 UN Sustainable Development Goals.
+Dokumentation des **KI-gestützten Lernpfadgenerators** für den [SDG Campus](https://sdg-campus.de) — eine Moodle-basierte Lernplattform zu den 17 UN-Nachhaltigkeitszielen.
 
 <div class="grid cards" markdown>
 
--   :student:{ .lg .middle } __For Students__
+-   **Für Studierende**
 
     ---
 
-    Learn how to use the AI study counselor to find courses, track ECTS, and plan your certificate path.
+    Chat nutzen, Module finden, Zertifikate planen, ECTS tracken.
 
     [:octicons-arrow-right-24: Student Guide](student_guide.md)
 
--   :tools:{ .lg .middle } __For Administrators__
+-   **Für Administratoren**
 
     ---
 
-    Install, configure, and maintain the Moodle plugin, database, and Docker environment.
+    Installation, Konfiguration, Docker-Deployment, Wartung.
 
     [:octicons-arrow-right-24: Admin Guide](admin_guide.md)
 
--   :material-sitemap:{ .lg .middle } __Architecture__
+-   **Architektur**
 
     ---
 
-    Understand the system components, data flow, and the AI Agent / Tool-Server approach.
+    Systemkomponenten, Datenfluss, AI-Agent-Tool-Server-Prinzip.
 
-    [:octicons-arrow-right-24: Architecture Overview](architecture.md)
+    [:octicons-arrow-right-24: Architektur](architecture.md)
 
--   :material-api:{ .lg .middle } __API Reference__
+-   **API-Referenz**
 
     ---
 
-    Full specification of the 9 registered Python database tools powering the AI.
+    Spezifikation aller 21 registrierten Backend-Tools.
 
     [:octicons-arrow-right-24: API Docs](api.md)
 
--   :fontawesome-solid-rocket:{ .lg .middle } __Setup & Deployment__
+-   **Setup & Deployment**
 
     ---
 
-    Step-by-step guide to run the project locally with Docker.
+    Schritt-für-Schritt: Docker, Umgebungsvariablen, Verifikation.
 
     [:octicons-arrow-right-24: Setup Guide](setup.md)
 
--   :material-flask:{ .lg .middle } __Testing & CI/CD__
+-   **Test Suite & CI/CD**
 
     ---
 
-    42 automated connection tests and GitLab CI pipeline configuration.
+    Automatisierte Tests und GitLab CI Pipeline.
 
     [:octicons-arrow-right-24: Test Suite](testing.md)
 
@@ -61,79 +61,78 @@ Welcome to the official documentation of the **AI-powered Learning Path Generato
 
 ---
 
-## :material-star: Key Features
+## Kernfunktionen
 
 <div class="grid cards" markdown>
 
--   :material-chat-processing: **Real-Time AI Counseling**
+-   **Echtzeit-KI-Beratung**
 
-    Interactive chatbot powered by **Mistral Small 4 (119B)** via **KI:connect.nrw** (RWTH Aachen). Answers based on real database facts.
+    Interaktiver Chatbot via **KI:connect.nrw** (RWTH Aachen). Antworten basieren auf echten Datenbank-Fakten — keine Halluzinationen.
 
--   :material-brain: **Tool Calling**
+-   **21 Backend-Tools**
 
-    The AI controls 9 local Python database functions via structured JSON tool calls. Every answer is grounded in actual data.
+    Die KI steuert 21 registrierte Python-Datenbankfunktionen via strukturierte Tool-Calls. Modulsuche, Zertifikats-Tracking, PDF-Generierung, Workload-Rechner, Lernpfad-Diagramme.
 
--   :material-lightning-bolt: **Live SSE Streaming**
+-   **Live SSE-Streaming**
 
-    Responses stream via Server-Sent Events — rendered with `marked.js` and sanitized with `DOMPurify`.
+    Token-für-Token-Streaming via Server-Sent Events. Gerendert mit `marked.js`, gesichert mit `DOMPurify`.
 
--   :material-magnify: **Trigram Fuzzy Search**
+-   **Persistenter Chat**
 
-    PostgreSQL `pg_trgm` GIN index finds modules even with typos.
+    Chat-Verlauf, Option-Buttons und Starter-Chips überleben Seiten-Reload via localStorage. Der zuletzt aktive Chat wird automatisch wiederhergestellt.
 
--   :material-certificate: **Certificate Tracking**
+-   **Dark Mode**
 
-    Automatic ECTS progress calculation toward the Certificate of Basic Studies.
+    Automatische System-Erkennung + manueller Toggle. Schwarz/Weiß/Grün-Design — akademisch, clean, barrierefrei.
 
--   :robot: **Animated Bender-Style FAB**
+-   **Zertifikats-Tracking**
 
-    SVG robot face with wobbling antenna, blinking LED eyes, talking mouth animation. Orange "Hey, klick mich!" pointer on first visit.
+    Automatische ECTS-Fortschrittsberechnung für das Certificate of Basic Studies (10 ECTS). Inkl. Metro-Map-Diagramm als Lernpfad-Visualisierung.
 
--   :material-responsive: **Fully Responsive**
+-   **Sicherheit**
 
-    Desktop: slide-in from right. Mobile portrait: slide-up from bottom. Adapts to all screen sizes.
+    CORS, Rate-Limiting, Security-Header, CSRF-Schutz, `.htaccess`-Zugriffskontrolle, keine Secrets im Code.
 
--   :material-security: **Security Hardened**
+-   **Responsive**
 
-    CORS, rate-limiting, security headers, CSRF protection, `.htaccess` access control, credential isolation.
+    Desktop: Slide-in von rechts. Mobile: Slide-up von unten. Adaptiert an alle Bildschirmgrößen.
 
 </div>
 
 ---
 
-## :material-docker: Quick Start
+## Quick Start
 
 ```bash
 git clone https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator.git
 cd cc-lernpfadgenerator
 cp .env.example .env
-# Edit .env → set MISTRAL_API_KEY (KIconnect format: username:password)
-docker compose up -d --build
+# .env editieren → MISTRAL_API_KEY setzen
+docker compose -p cc-lernpfadgenerator-e2e up -d --build
 curl http://localhost:5000/health
 # => {"status":"healthy","database":"connected"}
 ```
 
-[:octicons-arrow-right-24: Full setup instructions](setup.md){ .md-button .md-button--primary }
+[:octicons-arrow-right-24: Vollständige Setup-Anleitung](setup.md){ .md-button .md-button--primary }
 
 ---
 
-## :material-sitemap: Architecture at a Glance
+## Architektur (Überblick)
 
 ```mermaid
 flowchart LR
-    A["🧑‍🎓 Moodle UI"] -->|SSE| B["🐘 PHP Frontend"]
-    B -->|Prompt + Tools| C["🤖 KIconnect API"]
+    A["Moodle UI"] -->|SSE| B["PHP Frontend"]
+    B -->|Prompt + Tools| C["KIconnect API"]
     C -->|Tool Call| B
-    B -->|POST /execute| D["🐍 FastAPI Backend"]
-    D -->|SQL| E[("🗄️ PostgreSQL")]
+    B -->|POST /execute| D["FastAPI Backend"]
+    D -->|SQL| E[("PostgreSQL")]
     E -->|Data| D
     D -->|JSON| B
     B -->|Stream| A
 ```
 
-!!! info "Project Context"
+!!! info "Projekt-Kontext"
 
-    - **Developer:** Anna Ginter
-    - **Funding:** Stiftung Innovation in der Hochschullehre
-    - **Tech Stack:** PHP 8.1, Python 3.11, FastAPI, PostgreSQL 15, KIconnect / Mistral Small 4
-    - **Deployment:** Docker Compose, GitLab CI/CD, GitLab Pages (docs only)
+    - **Tech Stack:** PHP 8.1, Python 3.11, FastAPI, PostgreSQL 15, KIconnect
+    - **Deployment:** Docker Compose, GitLab CI/CD, GitLab Pages
+    - **Finanzierung:** Stiftung Innovation in der Hochschullehre

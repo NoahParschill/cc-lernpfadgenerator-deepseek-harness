@@ -1,130 +1,128 @@
-# :fontawesome-solid-rocket: Setup & Installation
+# Setup & Installation
 
 ---
 
-## :material-check-all: Prerequisites
+## Voraussetzungen
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | Docker | 20.10+ | [Get Docker](https://docs.docker.com/get-docker/) |
-| Docker Compose | 2.0+ | Included with Docker Desktop |
-| KIconnect API Key | — | [KIconnect Portal](https://chat.kiconnect.nrw/app) → API Key Management |
+| Docker Compose | 2.0+ | In Docker Desktop enthalten |
+| KIconnect API Key | — | [KIconnect](https://chat.kiconnect.nrw) → API Keys |
 
 ---
 
-## :material-shoe-print: Step by Step
+## Schritt für Schritt
 
-### 1. Clone the Repository
+### 1. Repository klonen
 
 ```bash
 git clone https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator.git
 cd cc-lernpfadgenerator
 ```
 
-### 2. Configure Environment Variables
+### 2. Umgebungsvariablen konfigurieren
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and add your KIconnect API key:
+`.env` editieren:
 
 ```ini
-MISTRAL_API_KEY=your_username:your_password
+MISTRAL_API_KEY=ihr_api_key
+CHAT_MODEL=gpt-5.4-mini
+POSTGRES_PASSWORD=sicheres_passwort
+MARIADB_PASSWORD=sicheres_passwort
+MARIADB_ROOT_PASSWORD=sicheres_passwort
 ```
 
-!!! warning "Security"
+!!! warning "Sicherheit"
+    `.env` ist in `.gitignore` — wird **niemals** versioniert.
 
-    `.env` is in `.gitignore` — it will **never** be committed to version control.
+!!! warning "Docker Compose `=`-Bug"
+    Docker Compose verschluckt das letzte `=` in `.env`-Werten. **Workaround:** `export MISTRAL_API_KEY="..."` vor `docker compose up` im Terminal setzen.
 
-!!! info "KIconnect Key Format"
-
-    KIconnect API keys use a `username:password` format. Both parts are sent via `Authorization: Bearer <username>:<password>`.
-
-### 3. Build & Start Containers
+### 3. Container bauen & starten
 
 ```bash
-docker compose up -d --build
+docker compose -p cc-lernpfadgenerator-e2e up -d --build
 ```
 
-This starts 4 services:
+4 Services werden gestartet:
 
 ```mermaid
 flowchart LR
-    A["🐘 Moodle<br/><small>php:8.1-apache</small>"] --> B["🗄️ MariaDB<br/><small>mariadb:10.6</small>"]
-    C["🐍 FastAPI Backend<br/><small>Python 3.11</small>"] --> D["🗄️ PostgreSQL<br/><small>postgres:15-alpine</small>"]
+    A["Moodle<br/>php:8.1-apache :8080"] --> B["MariaDB<br/>mariadb:10.6"]
+    C["FastAPI Backend<br/>Python 3.11 :5000"] --> D["PostgreSQL<br/>postgres:15-alpine"]
 ```
 
-### 4. Verify Everything Runs
+### 4. Verifikation
 
 ```bash
-# Check container status
-docker compose ps
+# Container-Status
+docker compose -p cc-lernpfadgenerator-e2e ps
 
-# Backend health check
+# Backend Health Check
 curl http://localhost:5000/health
 # => {"status":"healthy","database":"connected"}
 
-# Test a tool call
+# Tool-Call testen
 curl -X POST http://localhost:5000/execute \
   -H "Content-Type: application/json" \
-  -d '{"function":"search_modules","arguments":{"query":"Wasser"}}'
-
-# Test KIconnect API directly
-curl -X POST https://chat.kiconnect.nrw/api/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $MISTRAL_API_KEY" \
-  -d '{"model":"mistral-small-4-119b-2603","messages":[{"role":"user","content":"Hallo"}]}'
+  -d '{"function":"search_modules","arguments":{"query":"Klima"}}'
 ```
 
 ---
 
-## :material-web: Service Accessibility
+## Services
 
-| Service | URL | Port | Description |
-|---------|-----|:----:|-------------|
-| Moodle Frontend | [http://localhost:8080](http://localhost:8080) | 8080 | Full Moodle LMS |
-| Chatbot UI | [http://localhost:8080/local/ai_system/index.php](http://localhost:8080/local/ai_system/index.php) | 8080 | AI chat interface |
-| FastAPI Backend | [http://localhost:5000/health](http://localhost:5000/health) | 5000 | Tool server API |
-| PostgreSQL | `localhost:5432` | 5432 | SDG database |
-| MariaDB | `localhost:3306` | 3306 | Moodle database |
+| Service | URL | Port |
+|---------|-----|:----:|
+| Moodle | http://localhost:8080 | 8080 |
+| Chat UI | http://localhost:8080/local/ai_system/ | 8080 |
+| Backend Health | http://localhost:5000/health | 5000 |
+| PostgreSQL | localhost:5432 | 5432 |
+| MariaDB | localhost:3306 | 3306 |
 
 ---
 
-## :material-docker: Docker Structure
+## Docker-Struktur
 
 ```
 docker-compose.yml
-├── db           (postgres:15-alpine)  — SDG database, auto-initialized
-├── backend      (FastAPI Python)      — Tool server, code mounted as volume
-├── mariadb      (mariadb:10.6)        — Moodle database
-└── moodle       (php:8.1-apache)      — Moodle + Chat plugin mounted as volume
+├── db           (postgres:15-alpine)  — SDG-Datenbank, auto-initialisiert
+├── backend      (FastAPI Python)      — Tool-Server, Code als Volume gemountet
+├── mariadb      (mariadb:10.6)        — Moodle-Datenbank
+└── moodle       (php:8.1-apache)      — Moodle + Chat-Plugin (Volume-Mount)
 ```
 
 !!! tip "Live Code Editing"
-
-    The plugin lives at `./frontend/moodle_plugin/local/ai_system/` and is mounted as a Docker volume into Moodle. PHP changes take effect immediately — no rebuild needed.
+    Das Plugin unter `frontend/moodle_plugin/local/ai_system/` ist als Volume eingehängt. PHP-Änderungen sind sofort aktiv (opcache ggf. mit `docker restart` leeren).
 
 ---
 
-## :material-test-tube: Running Tests
+## Tests ausführen
 
 ```bash
 pip install -r tests/requirements.txt
-$env:MISTRAL_API_KEY="your-username:your-password"
-$env:BACKEND_URL="http://localhost:5000"
 
-# Run all tests
-python -m pytest tests/ -v -k "not TestPHPSyntax and not TestMoodleFrontend"
+# Umgebungsvariablen setzen
+export MISTRAL_API_KEY="ihr_key"
+export BACKEND_URL="http://localhost:5000"
+
+# Alle Tests (außer PHP-Lint und Moodle-Frontend)
+python -m pytest tests/ -v
 ```
 
 ---
 
-## :material-alert: Troubleshooting
+## Troubleshooting
 
-| Problem | Check |
-|---------|-------|
-| Container won't start | `docker compose logs` — port conflict? Missing `.env`? |
-| Backend unhealthy | `docker compose logs mcp_backend` — DB connection issues? |
-| Chatbot not responding | `docker compose logs moodle_app \| grep -i error` |
-| CI pipeline fails | Make sure `API_KEY` is set as GitLab CI/CD variable |
+| Problem | Lösung |
+|---------|--------|
+| Container starten nicht | `docker compose logs` — Port-Konflikt? `.env` fehlt? |
+| Backend unhealthy | `docker compose logs backend` — DB-Verbindung? |
+| Chatbot antwortet nicht | Key in `.env` hat `=` am Ende? → Shell-Export nutzen |
+| `config.php` Permission | `chmod 644 /var/www/html/config.php` (wird von docker-compose automatisch gefixt) |
+| CI Pipeline fehlgeschlagen | `API_KEY` als GitLab CI/CD Variable setzen |
