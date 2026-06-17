@@ -238,13 +238,13 @@ def match_modules_by_interests(interests: str, limit: int = 5):
 
         for kw in kw_list:
             p = f"%{kw}%"
-            # Score: name match = 5, sdg name = 4, abstract = 3, competencies = 2, content = 1, sdg desc = 1
+            # Score: name match = 5, sdg name = 4, abstract = 3, competencies = 2, content_structure = 1, sdg desc = 1
             score_parts.append(f"""
                 (CASE WHEN m.module_name ILIKE %s THEN 5
                       WHEN s.title ILIKE %s THEN 4
                       WHEN COALESCE(md.abstract, '') ILIKE %s THEN 3
-                      WHEN COALESCE(md.competencies, '') ILIKE %s THEN 2
-                      WHEN COALESCE(md.content, '') ILIKE %s THEN 1
+                      WHEN COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s THEN 2
+                      WHEN COALESCE(md.content_structure, '') ILIKE %s THEN 1
                       WHEN COALESCE(s.description, '') ILIKE %s THEN 1
                       ELSE 0 END)
             """)
@@ -254,8 +254,8 @@ def match_modules_by_interests(interests: str, limit: int = 5):
                 m.module_name ILIKE %s OR
                 s.title ILIKE %s OR
                 COALESCE(md.abstract, '') ILIKE %s OR
-                COALESCE(md.competencies, '') ILIKE %s OR
-                COALESCE(md.content, '') ILIKE %s OR
+                COALESCE(array_to_string(md.competencies, ' '), '') ILIKE %s OR
+                COALESCE(md.content_structure, '') ILIKE %s OR
                 COALESCE(s.description, '') ILIKE %s
             )""")
             params.extend([p, p, p, p, p, p])
@@ -266,12 +266,12 @@ def match_modules_by_interests(interests: str, limit: int = 5):
         cur.execute(
             f"""
             SELECT DISTINCT m.module_code, m.module_name, m.ects_credits,
-                   m.university, m.course_type,
-                   s.title AS sdg_name, s.sdg_id,
+                   m.origin_university, m.course_type,
+                   s.title AS sdg_name, s.id AS sdg_id,
                    ({score_expr}) AS relevance_score
             FROM modules m
             LEFT JOIN module_details md ON m.id = md.module_id
-            LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+            LEFT JOIN sdgs s ON m.sdg_id = s.id
             WHERE {where_expr}
             ORDER BY relevance_score DESC, m.module_name
             LIMIT %s
@@ -286,11 +286,11 @@ def match_modules_by_interests(interests: str, limit: int = 5):
             cur.execute(
                 """
                 SELECT m.module_code, m.module_name, m.ects_credits,
-                       m.university, m.course_type,
-                       s.title AS sdg_name, s.sdg_id,
+                       m.origin_university, m.course_type,
+                       s.title AS sdg_name, s.id AS sdg_id,
                        similarity(m.module_name, %s) AS relevance_score
                 FROM modules m
-                LEFT JOIN sdgs s ON m.sdg_id = s.sdg_id
+                LEFT JOIN sdgs s ON m.sdg_id = s.id
                 WHERE similarity(m.module_name, %s) > 0.1
                    OR COALESCE(s.title, '') ILIKE %s
                 ORDER BY relevance_score DESC, m.module_name
