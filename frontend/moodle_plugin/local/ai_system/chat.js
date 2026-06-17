@@ -651,6 +651,11 @@ function clickOption(action, label) {
 // Nachrichten auf Zertifikats-Referenzen scannen (nach jedem neuen Bot-Text)
 var origAddBotMsg = addBotMsg;
 addBotMsg = function(text) {
+  // Willkommens-Nachricht: KEINE Override-Verarbeitung (keine Tags, kein SDG-Glow)
+  if (text.indexOf('Willkommen') > -1 && text.indexOf('SDG Campus') > -1) {
+    origAddBotMsg(text);
+    return;
+  }
   // ── Ambient SDG-Glow: SDG-Nummer aus Bot-Text erkennen ──
   var sdgMatch = text.match(/SDG\s*(\d+)/i);
   if (sdgMatch) {
