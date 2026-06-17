@@ -115,6 +115,7 @@ function openChat() {
   document.getElementById('chatOverlay').classList.add('open');
   document.getElementById('chatBackdrop').classList.add('open');
   document.getElementById('chatSidebar').classList.remove('open');
+  localStorage.setItem('ai_chat_open', '1');
   if (activeStream) {
     chatBox.scrollTop = chatBox.scrollHeight;
     return;
@@ -129,6 +130,7 @@ function closeChat() {
   document.getElementById('chatOverlay').classList.remove('open');
   document.getElementById('chatBackdrop').classList.remove('open');
   document.getElementById('chatSidebar').classList.remove('open');
+  localStorage.removeItem('ai_chat_open');
 }
 
 function addBotMsg(text) {
@@ -1056,5 +1058,10 @@ function renderTimelineSteps(wrap, certId, modules) {
   html += '</div>';
   html += '<div class="timeline-legend"><span class="tl-legend-item"><span class="tl-dot" style="background:#888;"></span> Einführung</span><span class="tl-legend-item"><span class="tl-dot" style="background:#1B6B2E;"></span> Grundlage</span><span class="tl-legend-item"><span class="tl-dot" style="background:#2E86AB;"></span> Vertiefung</span><span class="tl-legend-item"><span class="tl-dot" style="background:#FF643C;"></span> Challenge</span></div>';
   wrap.innerHTML = html;
+}
+
+// Auto-Open: Chat nach Reload wieder öffnen wenn vorher offen
+if (localStorage.getItem('ai_chat_open') === '1') {
+  openChat();
 }
 
