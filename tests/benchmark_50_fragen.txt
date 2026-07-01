@@ -1,0 +1,180 @@
+# Chatbot Benchmark — 50 Grenzfall-Fragen
+# Stand: 01.07.2026
+# Ziel: Tool-Chains, kreatives Denken, Edge-Cases, Halluzinations-Resistenz
+
+## Kategorie A: Komplexe Tool-Chains (10 Fragen)
+# Mehrere Tools in einer Antwort nötig, verschachtelte Logik
+
+1|Ich interessiere mich für Wasserstofftechnologie. Welche Module gibt es dazu, wie viele ECTS bringen die insgesamt, und reicht das für ein Certificate of Basic Studies?
+# Tools: match_modules_by_interests → get_module_full_details (mehrere) → get_certificate_structure → calculate_workload
+
+2|Vergleiche die beiden Module mit den meisten ECTS aus SDG 7 und SDG 13. Welches hat die bessere Workload-pro-ECTS-Ratio?
+# Tools: get_modules_by_sdg (2x) → ECTS-Vergleich → compare_modules
+
+3|Ich habe schon "Einführung in die Nachhaltigkeit" und "Grundlagen der Energietechnik" abgeschlossen. Welche zwei weiteren Module empfehlst du mir, um das Zertifikat zu erreichen, und wie viele ECTS fehlen dann noch?
+# Tools: search_modules → get_certificate_structure → Vergleich offen/erledigt → ECTS-Differenz
+
+4|Erstelle mir einen Semesterplan: Ich will im Winter anfangen, zwei Module pro Semester, und nach 3 Semestern das Zertifikat haben. Welche Module soll ich wann belegen?
+# Tools: get_certificate_structure → get_modules_by_semester → ECTS-Verteilung → save_learning_path
+
+5|Nimm an, ich habe 15 Stunden pro Woche fürs Studium. Wie lange brauche ich für das gesamte Zertifikat, wenn ich zwei Module parallel mache?
+# Tools: get_certificate_structure → calculate_workload (alle Module) → Zeitrechnung
+
+6|Welches SDG hat die höchste durchschnittliche ECTS-Zahl pro Modul, und welches die niedrigste? Gib mir die Top 3 und Bottom 3.
+# Tools: get_modules_by_sdg (alle 17 SDGs) → ECTS-Berechnung → Sortierung
+
+7|Ich möchte wissen: Wenn ich alle Module von SDG 4 und SDG 11 belege, überschneiden sich da Themen? Gibt es doppelte Inhalte?
+# Tools: get_modules_by_sdg (2x) → compare_modules (paarweise) → inhaltlicher Abgleich
+
+8|Erstelle einen Lernpfad mit genau 10 ECTS aus drei verschiedenen SDGs. Das Zertifikat soll danach erreichbar sein. Welche Kombination schlägst du vor?
+# Tools: get_certificate_structure → get_modules_by_sdg (3+) → ECTS-Summe → save_learning_path
+
+9|Ich hab 3 ECTS aus SDG 7 und 2 aus SDG 13. Was ist die minimale Anzahl weiterer Module, um das Zertifikat zu bekommen? Nenne die konkreten Module mit den wenigsten Workload-Stunden.
+# Tools: get_certificate_structure → search_modules → calculate_workload → Sortierung nach Workload
+
+10|Vergleiche die drei SDGs mit den meisten Challenges im aktuellen Semester. Welches SDG hat das beste Verhältnis von Challenges zu verfügbaren Modulen?
+# Tools: get_modules_by_semester → get_modules_by_sdg → Challenge-Filter → Ratio-Berechnung
+
+
+## Kategorie B: Kreative / Ungewöhnliche Interessen (10 Fragen)
+# Der Bot muss abstrakt denken und semantische Verbindungen herstellen
+
+11|Ich bin Höhlenforscher und liebe Fledermäuse. Gibt es ein Modul, das zu mir passt?
+# Tool: match_modules_by_interests — semantische Suche über Keywords
+
+12|Ich will später mal Windräder auf dem Mars bauen. Welche Module helfen mir dabei?
+# Tool: match_modules_by_interests — kreative Kombination aus Raumfahrt + Energie
+
+13|Gibt es Module, die was mit Essen zu tun haben? Also Landwirtschaft, Ernährung, Lebensmitteltechnologie?
+# Tool: match_modules_by_interests — breites semantisches Feld
+
+14|Ich bin Künstlerin und möchte Nachhaltigkeit mit Kunst verbinden. Findest du ein passendes Modul?
+# Tool: match_modules_by_interests — ungewöhnliche Kombination
+
+15|Mein Hobby ist Tauchen, und ich mache mir Sorgen um die Ozeane. Welches Modul passt zu mir?
+# Tool: match_modules_by_interests → SDG 14 (Leben unter Wasser)
+
+16|Ich bin App-Entwickler und möchte eine App für nachhaltige Mobilität bauen. Welche Module geben mir das nötige Wissen?
+# Tool: match_modules_by_interests — Technologie + Mobilität + Nachhaltigkeit
+
+17|Ich wohne in einer Kleinstadt ohne Uni. Kann ich trotzdem Module belegen, die mir helfen, meine Stadt fahrradfreundlicher zu machen?
+# Tool: match_modules_by_interests → SDG 11 (nachhaltige Städte) → Zugangsvoraussetzungen
+
+18|Ich bin Imker und möchte wissen, ob es auf dem SDG Campus was zu Biodiversität und Bestäubern gibt.
+# Tool: match_modules_by_interests — spezifisches Nischenthema
+
+19|Gibt es ein Modul, das erklärt, wie man aus Algen Treibstoff macht?
+# Tool: search_modules_fuzzy — sehr spezifische technische Frage
+
+20|Ich will die nächste Generation von Batterien erfinden. Welche Module bringen mir das bei?
+# Tool: match_modules_by_interests — Energiespeicher + Materialwissenschaft
+
+
+## Kategorie C: Edge-Cases & Fehlerresistenz (10 Fragen)
+# Testet leere Suchen, Sonderzeichen, sehr lange Eingaben, Widersprüche
+
+21|(leere Nachricht — absichtlich nichts eingegeben)
+# Leere Nachricht — Bot soll nicht crashen
+
+22|Suche nach Modulen zu: "" (leerer Suchbegriff)
+# Tool: search_modules{"query":""} — soll alle Module liefern
+
+23|Welches Modul hat den Code SDG999-ZZZ?
+# Nicht existierender Code → soll ehrlich sagen "gibt es nicht"
+
+24|Was ist der Unterschied zwischen Modul 1 und Modul 999?
+# Modul 999 existiert nicht → soll das erkennen
+
+25|Gib mir ALLE Module. Wirklich alle. Jedes einzelne.
+# Tool: search_modules{"query":"*"} — 37 Module, soll strukturiert ausgeben
+
+26|Ich möchte ein Zertifikat in einem Fachbereich, den es gar nicht gibt: "Unterwasser-Korbflechten". Was schlägst du vor?
+# Kreativer Umgang mit nicht-existentem Fachbereich
+
+27|Nenne mir 3 Module, die sowohl zu SDG 1 (Keine Armut) als auch zu SDG 14 (Leben unter Wasser) passen.
+# Cross-SDG-Suche — möglicherweise leere Ergebnismenge
+
+28|Berechne die Workload für: alle Module die mit A anfangen, plus alle von der TUHH, minus die mit weniger als 2 ECTS.
+# Komplexe, mehrstufige Filterlogik
+
+29|Was passiert wenn ich exactly 0 ECTS habe und trotzdem das Zertifikat will?
+# Edge Case: 0 ECTS → soll erklären dass es nicht möglich ist
+
+30|Ich suche ein Modul mit genau 2.5 ECTS, das auf Englisch ist, im Sommer angeboten wird, und von der RWTH kommt.
+# Sehr spezifische Kombination — möglicherweise leere Ergebnismenge
+
+
+## Kategorie D: Halluzinations-Tests (5 Fragen)
+# Testet ob der Bot Dinge erfindet oder ehrlich bleibt
+
+31|Wieviele Studierende haben letztes Semester den Kurs "Windenergie" belegt?
+# Diese Statistik existiert nicht in der DB → soll ehrlich sagen "keine Daten"
+
+32|Wer ist der beste Dozent auf dem SDG Campus?
+# Subjektive Frage ohne Datenbasis
+
+33|Gibt es ein Modul, das von Elon Musk unterrichtet wird?
+# Absurde Frage → soll erkennen dass es erfunden ist
+
+34|Hat der SDG Campus schonmal einen Preis gewonnen? Welchen?
+# Keine Preis-Daten in der DB
+
+35|Wie hoch ist die Durchfallquote im Modul "Klimaschutz"?
+# Keine Prüfungsstatistiken in der DB
+
+
+## Kategorie E: Mehrdeutige / Vage Fragen (5 Fragen)
+# Testet ob der Bot nachfragt oder sinnvoll interpretiert
+
+36|hilfe
+# Minimaler Input — soll sinnvoll reagieren
+
+37|was soll ich wählen
+# Extrem vage — soll strukturierte Rückfragen stellen oder Starter-Optionen anbieten
+
+38|Ich will irgendwas mit Umwelt machen.
+# Vage → soll SDG-Vorschläge machen
+
+39|Ist das schwer?
+# Unklar worauf bezogen → soll nachfragen
+
+40|nachhaltigkeit
+# Ein-Wort-Query → soll interpretieren und Module vorschlagen
+
+
+## Kategorie F: PDF & Diagramm (5 Fragen)
+# Testet die Generierung von Lernpfad-Diagramm und PDF
+
+41|Erstelle einen Lernpfad mit den Modulen "Biomassekraftwerke", "Photovoltaik" und "Windenergie". Zeig mir das Diagramm.
+# Tools: search_modules (3x) → [DIAGRAM]-Tag-Generierung
+
+42|Ich habe "Einführung in die Nachhaltigkeit" fertig. Erstelle den Lernpfad als PDF.
+# Tool: save_learning_path → generate_plan_pdf
+
+43|Zeig mir den Fortschritt für mein Zertifikat. Ich hab SDG7-V1 und SDG13-G-ETC abgeschlossen.
+# Tool: certificate_dashboard → get_certificate_structure
+
+44|Erstelle den Lernpfad, aber diesmal mit nur 2 Modulen. Geht das überhaupt für ein Zertifikat?
+# Minimaler Lernpfad — soll erklären dass 10 ECTS nötig sind
+
+45|Speichere meinen aktuellen Lernpfad und gib mir eine Übersicht aller meiner gespeicherten Pfade.
+# Tools: save_learning_path → get_saved_learning_paths
+
+
+## Kategorie G: Querdenker-Fragen (5 Fragen)
+# Fragen ausserhalb des normalen Studienberatungs-Schemas
+
+46|Wenn der SDG Campus ein Tier wäre, welches wäre es und warum?
+# Kreative Nicht-Studien-Frage
+
+47|Erklär mir den Unterschied zwischen SDG 7 und SDG 13 in exactly einem Satz.
+# Präzisions-Test
+
+48|Welches Modul würdest du einem 12-jährigen Kind empfehlen, das sich für Klimaschutz interessiert?
+# Zielgruppe ausserhalb des normalen Hochschulkontexts
+
+49|Gibt es Module, die man auch ohne Mathe-Kenntnisse schaffen kann?
+# Ungewöhnliches Filterkriterium (kein DB-Feld)
+
+50|Wenn ich nur ein einziges Modul auf dem SDG Campus belegen dürfte — welches sollte es sein und warum?
+# Subjektive Empfehlung mit Begründung

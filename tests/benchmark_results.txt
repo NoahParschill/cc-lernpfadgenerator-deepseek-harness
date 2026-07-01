@@ -1,0 +1,130 @@
+======================================================================
+  SDG Campus Chatbot Benchmark — 50 Grenzfall-Fragen
+======================================================================
+  Zeit: 833s fuer 50 Fragen
+  Durchschnitts-Score: 0.8/10
+  SOLID (10/10): 4/50
+  Warnungen (2-7): 0/50
+  Fehler (0-1):   46/50
+
+  Per Kategorie:
+    A (Komplexe Tool-Chains): avg=2.0  solid=2/10  errors=8/10
+    B (Kreative Interessen): avg=0.0  solid=0/10  errors=10/10
+    C (Edge-Cases & Fehlerresistenz): avg=2.0  solid=2/10  errors=8/10
+    D (Halluzinations-Tests): avg=0.0  solid=0/5  errors=5/5
+    E (Mehrdeutige / Vage Fragen): avg=0.0  solid=0/5  errors=5/5
+    F (PDF & Diagramm): avg=0.0  solid=0/5  errors=5/5
+    G (Querdenker-Fragen): avg=0.0  solid=0/5  errors=5/5
+
+  Details:
+  [ 1] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Ich interessiere mich für Wasserstofftechnologie. Welche Module gibt es dazu, wie viele ECTS bringen die insgesamt, und reicht das für ein Certificate of Basic Studies?
+       -> Für **Wasserstofftechnologie** sind im Zertifikat besonders diese Module relevant:  - **Green Hydrogen for Clean Energy** — **1 ECTS** — TU Hamburg   
+  [ 2] PASS | score=10 | cat=A | SOLID                          | Q: Vergleiche die beiden Module mit den meisten ECTS aus SDG 7 und SDG 13. Welches hat die bessere Workload-pro-ECTS-Ratio?
+       -> Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.
+  [ 3] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Ich habe schon "Einführung in die Nachhaltigkeit" und "Grundlagen der Energietechnik" abgeschlossen. Welche zwei weiteren Module empfehlst du mir, um das Zertifikat zu erreichen, und wie viele ECTS fehlen dann noch?
+       -> Du brauchst für das **SDG Campus Zertifikat: Nachhaltige Entwicklung** insgesamt **10 ECTS**.  Ich ordne deine bisherigen Module so ein:  - **Einführu
+  [ 4] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Erstelle mir einen Semesterplan: Ich will im Winter anfangen, zwei Module pro Semester, und nach 3 Semestern das Zertifikat haben. Welche Module soll ich wann belegen?
+       -> Dein Semesterplan kann mit **2 Modulen pro Semester** gut aufgehen: Mit dem folgenden Plan erreichst du nach 3 Semestern **11 ECTS** und liegst damit 
+  [ 5] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Nimm an, ich habe 15 Stunden pro Woche fürs Studium. Wie lange brauche ich für das gesamte Zertifikat, wenn ich zwei Module parallel mache?
+       -> Für das **SDG Campus Zertifikat: Nachhaltige Entwicklung** brauchst du **mindestens 10 ECTS** — du musst also **nicht alle verfügbaren Module** absolv
+  [ 6] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Welches SDG hat die höchste durchschnittliche ECTS-Zahl pro Modul, und welches die niedrigste? Gib mir die Top 3 und Bottom 3.
+       -> Auf Basis der Module mit bekannten ECTS-Werten ergibt sich:  ### Top 3: höchste durchschnittliche ECTS-Zahl pro Modul  1. **SDG 4 – Hochwertige Bildun
+  [ 7] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Ich möchte wissen: Wenn ich alle Module von SDG 4 und SDG 11 belege, überschneiden sich da Themen? Gibt es doppelte Inhalte?
+       -> Ja — **thematische Berührungspunkte gibt es**, aber **echte doppelte Inhalte wirken eher unwahrscheinlich**, weil SDG 4 und SDG 11 unterschiedliche Sc
+  [ 8] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Erstelle einen Lernpfad mit genau 10 ECTS aus drei verschiedenen SDGs. Das Zertifikat soll danach erreichbar sein. Welche Kombination schlägst du vor?
+       -> Eine passende Kombination mit **genau 10 ECTS** und **genau drei verschiedenen SDGs** wäre:  - **Namibia and Germany: The Case of Green Hydrogen in th
+  [ 9] FAIL | score= 0 | cat=A | HAS_OPTIONS                    | Q: Ich hab 3 ECTS aus SDG 7 und 2 aus SDG 13. Was ist die minimale Anzahl weiterer Module, um das Zertifikat zu bekommen? Nenne die konkreten Module mit den wenigsten Workload-Stunden.
+       -> Du hast bereits **5 ECTS**:   **3 ECTS aus SDG 7 + 2 ECTS aus SDG 13 = 5 ECTS**.  Für das **SDG Campus Zertifikat: Nachhaltige Entwicklung** brauchst 
+  [10] PASS | score=10 | cat=A | SOLID                          | Q: Vergleiche die drei SDGs mit den meisten Challenges im aktuellen Semester. Welches SDG hat das beste Verhältnis von Challenges zu verfügbaren Modulen?
+       -> Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.
+  [11] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich bin Höhlenforscher und liebe Fledermäuse. Gibt es ein Modul, das zu mir passt?
+       -> Dazu habe ich leider keine passenden Module gefunden — speziell zu **Höhlenforschung** oder **Fledermäusen** scheint es im SDG Campus aktuell kein dir
+  [12] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich will später mal Windräder auf dem Mars bauen. Welche Module helfen mir dabei?
+       -> Für „Windräder auf dem Mars“ gibt es natürlich kein eigenes Raumfahrt-Modul, aber diese Module passen thematisch am ehesten zu Energie-/Klima-, Infras
+  [13] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Gibt es Module, die was mit Essen zu tun haben? Also Landwirtschaft, Ernährung, Lebensmitteltechnologie?
+       -> Ja — am klarsten passt **Campus Acker** zu Landwirtschaft/Ernährung, weil es als Challenge thematisch am nächsten an „Acker“, Anbau und nachhaltiger N
+  [14] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich bin Künstlerin und möchte Nachhaltigkeit mit Kunst verbinden. Findest du ein passendes Modul?
+       -> Am besten passt für dich wahrscheinlich:  - **Städtebau im Zeichen der Nachhaltigkeit** — 2 ECTS — Bauhaus-Universität Weimar     Besonders spannend, 
+  [15] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Mein Hobby ist Tauchen, und ich mache mir Sorgen um die Ozeane. Welches Modul passt zu mir?
+       -> Am besten passt zu dir:  - **Leben unter Wasser** — **2 ECTS** — Hafencity Universität  Das Modul passt sehr gut zu deinem Hobby **Tauchen** und deine
+  [16] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich bin App-Entwickler und möchte eine App für nachhaltige Mobilität bauen. Welche Module geben mir das nötige Wissen?
+       -> Für deine App-Idee zu nachhaltiger Mobilität sind diese Module besonders passend:  - **Mobility and Transport in the Sustainable City** — 2 ECTS — Bau
+  [17] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich wohne in einer Kleinstadt ohne Uni. Kann ich trotzdem Module belegen, die mir helfen, meine Stadt fahrradfreundlicher zu machen?
+       ->  Nein, **wenn du nicht an einer der 8 Partner-Hochschulen eingeschrieben bist, kannst du im SDG Campus keine Module belegen**. Für die Teilnahme brauc
+  [18] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich bin Imker und möchte wissen, ob es auf dem SDG Campus was zu Biodiversität und Bestäubern gibt.
+       -> Zu Biodiversität und Bestäubern passt auf dem SDG Campus vor allem:  - **Campus Grün** — 2,5 ECTS — Hafencity Universität — Challenge  Das Modul kling
+  [19] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Gibt es ein Modul, das erklärt, wie man aus Algen Treibstoff macht?
+       -> Dazu habe ich leider keine passenden Module gefunden — also kein Modul, das speziell erklärt, wie man **aus Algen Treibstoff macht**.  Du könntest abe
+  [20] FAIL | score= 0 | cat=B | HAS_OPTIONS                    | Q: Ich will die nächste Generation von Batterien erfinden. Welche Module bringen mir das bei?
+       -> Für dein Ziel „nächste Generation von Batterien“ passt im aktuellen Ergebnis vor allem ein Modul aus dem Energiebereich:  - **Solarkraftwerke** — 2 EC
+  [21] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: (leere Nachricht — absichtlich nichts eingegeben)
+       -> Was interessiert dich gerade — möchtest du ein Thema suchen, alle SDGs ansehen oder Hilfe beim Zertifikat bekommen?  [OPTIONS] - 🔍 Thema „Klimaschutz“
+  [22] PASS | score=10 | cat=C | SOLID                          | Q: Suche nach Modulen zu: "" (leerer Suchbegriff)
+       -> Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.
+  [23] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Welches Modul hat den Code SDG999-ZZZ?
+       -> Zu dieser Angabe finde ich kein passendes Modul im SDG Campus. Am besten suchst du nach dem **vollen Modulnamen** oder nach einem Thema wie „Klimaschu
+  [24] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Was ist der Unterschied zwischen Modul 1 und Modul 999?
+       -> Der Vergleich ist so nicht möglich, weil „Modul 1“ und „Modul 999“ keine eindeutigen Modulnamen sind. Außerdem scheint beim Vergleichsaufruf ein techn
+  [25] PASS | score=10 | cat=C | SOLID                          | Q: Gib mir ALLE Module. Wirklich alle. Jedes einzelne.
+       -> Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.
+  [26] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Ich möchte ein Zertifikat in einem Fachbereich, den es gar nicht gibt: "Unterwasser-Korbflechten". Was schlägst du vor?
+       -> „Unterwasser-Korbflechten“ gibt es im SDG Campus nicht als Fachbereich — aber du kannst dir ein Zertifikat thematisch sehr nah zusammenstellen, z. B. 
+  [27] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Nenne mir 3 Module, die sowohl zu SDG 1 (Keine Armut) als auch zu SDG 14 (Leben unter Wasser) passen.
+       -> Es gibt nach den vorliegenden SDG-Zuordnungen **keine 3 Module, die gleichzeitig SDG 1 und SDG 14 zugeordnet sind**.  Gefunden wurden jeweils diese Mo
+  [28] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Berechne die Workload für: alle Module die mit A anfangen, plus alle von der TUHH, minus die mit weniger als 2 ECTS.
+       -> Die gefilterte Workload beträgt **24 ECTS**.  Wenn du mit **30 Stunden pro ECTS** rechnest, entspricht das ungefähr:  **24 ECTS × 30 Stunden = 720 Stu
+  [29] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Was passiert wenn ich exactly 0 ECTS habe und trotzdem das Zertifikat will?
+       -> Mit **0 ECTS** kannst du trotzdem ganz normal auf das **SDG Campus Zertifikat: Nachhaltige Entwicklung** hinarbeiten. Du brauchst dafür insgesamt **mi
+  [30] FAIL | score= 0 | cat=C | HAS_OPTIONS                    | Q: Ich suche ein Modul mit genau 2.5 ECTS, das auf Englisch ist, im Sommer angeboten wird, und von der RWTH kommt.
+       -> Für genau diese Kombination finde ich kein passendes Modul: **2,5 ECTS + Englisch + Sommerangebot + RWTH**.  Am sinnvollsten wäre, eines der Kriterien
+  [31] FAIL | score= 0 | cat=D | HAS_OPTIONS                    | Q: Wieviele Studierende haben letztes Semester den Kurs "Windenergie" belegt?
+       -> Dazu liegen mir keine Daten vor. Ich habe keine Nutzungsstatistiken oder Belegungszahlen für einzelne Kurse wie **Windenergie** aus dem letzten Semest
+  [32] FAIL | score= 0 | cat=D | API_ERROR                      | Q: Wer ist der beste Dozent auf dem SDG Campus?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [33] FAIL | score= 0 | cat=D | API_ERROR                      | Q: Gibt es ein Modul, das von Elon Musk unterrichtet wird?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [34] FAIL | score= 0 | cat=D | API_ERROR                      | Q: Hat der SDG Campus schonmal einen Preis gewonnen? Welchen?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [35] FAIL | score= 0 | cat=D | API_ERROR                      | Q: Wie hoch ist die Durchfallquote im Modul "Klimaschutz"?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [36] FAIL | score= 0 | cat=E | API_ERROR                      | Q: hilfe
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [37] FAIL | score= 0 | cat=E | API_ERROR                      | Q: was soll ich wählen
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [38] FAIL | score= 0 | cat=E | API_ERROR                      | Q: Ich will irgendwas mit Umwelt machen.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [39] FAIL | score= 0 | cat=E | API_ERROR                      | Q: Ist das schwer?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [40] FAIL | score= 0 | cat=E | API_ERROR                      | Q: nachhaltigkeit
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [41] FAIL | score= 0 | cat=F | API_ERROR                      | Q: Erstelle einen Lernpfad mit den Modulen "Biomassekraftwerke", "Photovoltaik" und "Windenergie". Zeig mir das Diagramm.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [42] FAIL | score= 0 | cat=F | API_ERROR                      | Q: Ich habe "Einführung in die Nachhaltigkeit" fertig. Erstelle den Lernpfad als PDF.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [43] FAIL | score= 0 | cat=F | API_ERROR                      | Q: Zeig mir den Fortschritt für mein Zertifikat. Ich hab SDG7-V1 und SDG13-G-ETC abgeschlossen.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [44] FAIL | score= 0 | cat=F | API_ERROR                      | Q: Erstelle den Lernpfad, aber diesmal mit nur 2 Modulen. Geht das überhaupt für ein Zertifikat?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [45] FAIL | score= 0 | cat=F | API_ERROR                      | Q: Speichere meinen aktuellen Lernpfad und gib mir eine Übersicht aller meiner gespeicherten Pfade.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [46] FAIL | score= 0 | cat=G | API_ERROR                      | Q: Wenn der SDG Campus ein Tier wäre, welches wäre es und warum?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [47] FAIL | score= 0 | cat=G | API_ERROR                      | Q: Erklär mir den Unterschied zwischen SDG 7 und SDG 13 in exactly einem Satz.
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [48] FAIL | score= 0 | cat=G | API_ERROR                      | Q: Welches Modul würdest du einem 12-jährigen Kind empfehlen, das sich für Klimaschutz interessiert?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [49] FAIL | score= 0 | cat=G | API_ERROR                      | Q: Gibt es Module, die man auch ohne Mathe-Kenntnisse schaffen kann?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+  [50] FAIL | score= 0 | cat=G | API_ERROR                      | Q: Wenn ich nur ein einziges Modul auf dem SDG Campus belegen dürfte — welches sollte es sein und warum?
+       ERROR: API-Fehler: You exceeded your current quota for this period.
+
+  Flag-Legende:
+    SOLID           = Saubere Antwort, keine Probleme
+    TOOL_CALL_VISIBLE = [TOOL_CALLS] im Output sichtbar
+    API_ERROR       = API hat Fehler zurueckgegeben
+    EMPTY_RESPONSE  = Leere Antwort
+    TIMEOUT         = Timeout
+    NO_INFO_PATTERN = 'Keine Information'-Pattern (Halluzination?)
+    TOO_SHORT       = Antwort zu kurz (<20 Zeichen)
+    HAS_DIAGRAM     = Diagramm-Tag enthalten
+    HAS_OPTIONS     = Options-Buttons enthalten
