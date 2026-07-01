@@ -1,0 +1,452 @@
+[
+  {
+    "idx": 1,
+    "model": "deepseek-v4-pro",
+    "question": "Ich interessiere mich für Wasserstofftechnologie. Welche Module gibt es dazu, wie viele ECTS bringen die insgesamt, und reicht das für ein Certificate of Basic Studies?",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 51332
+  },
+  {
+    "idx": 2,
+    "model": "deepseek-v4-pro",
+    "question": "Vergleiche die beiden Module mit den meisten ECTS aus SDG 7 und SDG 13. Welches hat die bessere Workload-pro-ECTS-Ratio?",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 49395
+  },
+  {
+    "idx": 3,
+    "model": "deepseek-v4-pro",
+    "question": "Ich habe schon \"Einführung in die Nachhaltigkeit\" und \"Grundlagen der Energietechnik\" abgeschlossen. Welche zwei weiteren Module empfehlst du mir, um das Zertifikat zu erreichen, und wie viele ECTS fehlen dann noch?",
+    "status": "OK",
+    "content": "Für dein Zertifikat fehlen aktuell noch **7 ECTS** (bei 1+2 ECTS aus deinen bisherigen Kursen – insgesamt 10 ECTS werden benötigt). Aufgrund deines energie- und einführungslastigen Hintergrunds hier zwei besonders gut passende Ergänzungen:\n\n**Meine Empfehlungen:**\n- **Bezahlbare und saubere Energie** – 2 ECTS – TU Hamburg (vertieft dein Energie-Wissen perfekt zu SDG 7)\n- **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** – 2 ECTS – Universität Stuttgart (strategische Klimaperspektive, starke Ergänzung)\n\nDamit kommst du auf insgesamt 7 ECTS – es blieben also nur noch **3 ECTS** bis zum Abschluss übrig.\n\nMöchtest du einen Lernplan für diese vier Module plus ggf. noch ein drittes neues Modul als PDF erhalten?  \n\n[OPTIONS]\n- 📄 Lernplan-PDF mit diesen Modulen erstellen|search_modules{\"query\":\"Bezahlbare und saubere Energie- 🔍 Alternative Module zu Energietechnik anzeigen|get_modules_by_sdg{\"sdg_id\":7[/OPTIONS]",
+    "error": "",
+    "time_ms": 65709
+  },
+  {
+    "idx": 4,
+    "model": "deepseek-v4-pro",
+    "question": "Erstelle mir einen Semesterplan: Ich will im Winter anfangen, zwei Module pro Semester, und nach 3 Semestern das Zertifikat haben. Welche Module soll ich wann belegen?",
+    "status": "OK",
+    "content": "Hier ist dein maßgeschneiderter Semesterplan mit zwei Modulen pro Semester – perfekt für das Zertifikat (10 ECTS):\n\n**📅 Semester 1 – Einstieg & Grundlagen**\n- **Einführung Nachhaltigkeit & Technologie** (1 ECTS, TU Hamburg) – ideal zum Reinkommen\n- **Bezahlbare und saubere Energie** (2 ECTS, TU Hamburg)\n\n**📅 Semester 2 – Vertiefung**\n- **Nachhaltige Städte und Gemeinden** (2 ECTS, Hafencity Universität)\n- **Solarkraftwerke** (2 ECTS, TU Hamburg)\n\n**📅 Semester 3 – Anwendung & Abschluss**\n- **Challenge - Collaborative Ideation** (3 ECTS, TU Hamburg)\n- *(optional: Falls du lieber eine andere Challenge oder ein kleineres Modul wählst, kannst du tauschen)*\n\nDas ergibt in Summe **10 ECTS** und deckt die Bereiche Energie, Stadt und Nachhaltigkeit ab. Die Kurse sind flexibel startbar – du legst dein persönliches Tempo fest.\n\nMöchtest du diesen Plan als PDF herunterladen?\n\n[OPTIONS]\n- 📄 Lernplan als PDF erstellen|check_certificate_progress\n- 📊 Lernpfad als Diagramm ansehen|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 103315
+  },
+  {
+    "idx": 5,
+    "model": "deepseek-v4-pro",
+    "question": "Nimm an, ich habe 15 Stunden pro Woche fürs Studium. Wie lange brauche ich für das gesamte Zertifikat, wenn ich zwei Module parallel mache?",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 60003
+  },
+  {
+    "idx": 6,
+    "model": "deepseek-v4-pro",
+    "question": "Welches SDG hat die höchste durchschnittliche ECTS-Zahl pro Modul, und welches die niedrigste? Gib mir die Top 3 und Bottom 3.",
+    "status": "OK",
+    "content": "Leider kann ich diese aggregierte Statistik nicht direkt aus der Datenbank abrufen. Um die durchschnittlichen ECTS pro SDG zu berechnen, müsste ich für jedes der 17 SDGs alle zugehörigen Module einzeln mit ihren ECTS abfragen – das ist zu aufwändig für eine schnelle Antwort.\n\nIch kann dir aber die Module eines bestimmten SDGs mit ihren genauen ECTS-Punkten auflisten, damit du selbst einen Eindruck bekommst. Möchtest du ein SDG wählen?\n\n[OPTIONS]\n- 🌍 Alle 17 SDGs anzeigen|list_all_sdgs- 🌱 Beispiel: Module zu SDG 13 (Klimaschutz)|get_modules_by_sdg{\"sdg_id\":13[/OPTIONS]",
+    "error": "",
+    "time_ms": 52317
+  },
+  {
+    "idx": 7,
+    "model": "deepseek-v4-pro",
+    "question": "Ich möchte wissen: Wenn ich alle Module von SDG 4 und SDG 11 belege, überschneiden sich da Themen? Gibt es doppelte Inhalte?",
+    "status": "OK",
+    "content": "Die Module von **SDG 4 – Hochwertige Bildung** und **SDG 11 – Nachhaltige Städte und Gemeinden** behandeln komplett unterschiedliche Themenfelder, deshalb gibt es **keine inhaltlichen Überschneidungen**:\n\n- **SDG 4** dreht sich um Bildung: Hochwertige Bildung, digitale Bildung, Flexibilisierung des Studiums und kollaborative Ideenfindung.\n- **SDG 11** fokussiert sich auf Stadtentwicklung: nachhaltige Quartiere, Mobilität, Lärmschutz, grüne Infrastruktur, klimasensibles Bauen, soziale Gerechtigkeit in Städten und ähnliches.\n\nDu kannst beide SDGs also bedenkenlos parallel belegen, ohne dass sich Themen doppeln.\n\n[OPTIONS]\n- Details zu einem Modul aus SDG 4|get_module_full_details{\"module_id\":5- Details zu einem Modul aus SDG 11|get_module_full_details{\"module_id\":6[/OPTIONS]",
+    "error": "",
+    "time_ms": 41573
+  },
+  {
+    "idx": 8,
+    "model": "deepseek-v4-pro",
+    "question": "Erstelle einen Lernpfad mit genau 10 ECTS aus drei verschiedenen SDGs. Das Zertifikat soll danach erreichbar sein. Welche Kombination schlägst du vor?",
+    "status": "OK",
+    "content": "Leider ist es mit den aktuellen verfügbaren Modulen nicht möglich, genau 10 ECTS mit nur **drei** Modulen aus drei verschiedenen SDGs zu erreichen – die ECTS-Werte der Kurse liegen bei 1, 2, 2,5 und 3, und keine Dreierkombination daraus ergibt 10.  \nAber mit **vier** Modulen aus drei SDGs funktioniert das perfekt! Hier mein Vorschlag:\n\n- **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** – 3 ECTS (SDG 7)\n- **Flexibilisierung des Studiums** – 3 ECTS (SDG 4)\n- **Nachhaltige Städte und Gemeinden** – 2 ECTS (SDG 11)\n- **Ungerechte Städte** – 2 ECTS (SDG 11)\n\nSumme: **10 ECTS** – verteilt auf die SDGs 7 (Bezahlbare und saubere Energie), 4 (Hochwertige Bildung) und 11 (Nachhaltige Städte und Gemeinden). Damit ist das Zertifikat *Certificate of Basic Studies* erreichbar.  \n\nFalls du eines dieser Module bereits abgeschlossen hast, nenn es mir bitte – dann markiere ich es im Lernpfad als erledigt. Ansonsten erstelle ich dir den Lernpfad direkt ohne bereits erledigte Module.\n\n[OPTIONS]\n- Lernpfad erstellen (keine abgeschlossen)|generate_plan_pdf{\"cert_id\":1,\"plan_module_ids\":[\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\",\"Flexibilisierung des Studiums\",\"Nachhaltige Städte und Gemeinden\",\"Ungerechte Städte\"],\"completed_module_ids\":[]- Andere Kombination suchen|search_modules{\"query\":\"*[/OPTIONS]",
+    "error": "",
+    "time_ms": 131011
+  },
+  {
+    "idx": 9,
+    "model": "deepseek-v4-pro",
+    "question": "Ich hab 3 ECTS aus SDG 7 und 2 aus SDG 13. Was ist die minimale Anzahl weiterer Module, um das Zertifikat zu bekommen? Nenne die konkreten Module mit den wenigsten Workload-Stunden.",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 75665
+  },
+  {
+    "idx": 10,
+    "model": "deepseek-v4-pro",
+    "question": "Vergleiche die drei SDGs mit den meisten Challenges im aktuellen Semester. Welches SDG hat das beste Verhältnis von Challenges zu verfügbaren Modulen?",
+    "status": "OK",
+    "content": "Ich suche zunächst nach allen aktuellen Challenges und werte dann die Verteilung auf die SDGs aus.  \n",
+    "error": "",
+    "time_ms": 53329
+  },
+  {
+    "idx": 11,
+    "model": "deepseek-v4-pro",
+    "question": "Ich bin Höhlenforscher und liebe Fledermäuse. Gibt es ein Modul, das zu mir passt?",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 44479
+  },
+  {
+    "idx": 12,
+    "model": "deepseek-v4-pro",
+    "question": "Ich will später mal Windräder auf dem Mars bauen. Welche Module helfen mir dabei?",
+    "status": "OK",
+    "content": "Für Mars-Windräder gibt es (noch) kein eigenes Modul – aber diese Kurse schaffen die Basis für künftige extraterrestrische Energieprojekte:\n\n- **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** – 2 ECTS, Universität Stuttgart. Vermittelt das Rüstzeug für nachhaltige Energiesysteme, egal ob auf der Erde oder anderswo.\n- **Campus Acker** – 3 ECTS, Hafencity Universität. Hier lernst du, selbst auf unwirtlichem Boden etwas wachsen zu lassen – perfekt für die erste Mars-Farm.\n- **Flexibilisierung des Studiums** – 3 ECTS, Hafencity Universität. Hilft dir, dein Studium so flexibel zu gestalten, dass du Zeit für deine Mars-Vision findest.\n\nZugegeben, sie ersetzen keinen Raumfahrtstudiengang – aber sie liefern das Denken in geschlossenen Kreisläufen und die nötige Anpassungsfähigkeit.\n\n[OPTIONS]\n- Weitere Klimaschutz-Module anzeigen|get_modules_by_sdg{\"sdg_id\":13- Thema wechseln|search_modules{\"query\":\"Erneuerbare Energien[/OPTIONS]",
+    "error": "",
+    "time_ms": 56350
+  },
+  {
+    "idx": 13,
+    "model": "deepseek-v4-pro",
+    "question": "Gibt es Module, die was mit Essen zu tun haben? Also Landwirtschaft, Ernährung, Lebensmitteltechnologie?",
+    "status": "OK",
+    "content": "Direkt zu Lebensmitteltechnologie oder Ernährung gibt es aktuell kein eigenes Modul im SDG Campus. Aber **Campus Acker** – eine Challenge der Hafencity Universität (3 ECTS, SDG 11: Nachhaltige Städte und Gemeinden) – dreht sich um gemeinschaftliches Gärtnern und nachhaltige Landwirtschaft und könnte spannend für dich sein.\n\n[OPTIONS]\n- Details zu Campus Acker|get_module_full_details{\"module_id\":\"SDG11-CH-CA- Verwandte SDGs durchsuchen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 46954
+  },
+  {
+    "idx": 14,
+    "model": "deepseek-v4-pro",
+    "question": "Ich bin Künstlerin und möchte Nachhaltigkeit mit Kunst verbinden. Findest du ein passendes Modul?",
+    "status": "OK",
+    "content": "\n\n\nEntschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 45073
+  },
+  {
+    "idx": 15,
+    "model": "deepseek-v4-pro",
+    "question": "Mein Hobby ist Tauchen, und ich mache mir Sorgen um die Ozeane. Welches Modul passt zu mir?",
+    "status": "OK",
+    "content": "Dein Hobby und deine Sorge um die Ozeane passen perfekt zum Modul **„Leben unter Wasser“** (SDG 14 – Leben unter Wasser). Es wird von der Hafencity Universität angeboten und bringt dir **2 ECTS**. Der Kurs vermittelt Wissen über Meeresökosysteme, Bedrohungen der Ozeane und nachhaltige Nutzung der Meere – genau das Richtige für dich!\n\n[OPTIONS]\n- 🌊 Alle Module zu SDG 14 anzeigen|get_modules_by_sdg{\"sdg_id\":14- 🎓 Infos zum Certificate of Basic Studies|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 24624
+  },
+  {
+    "idx": 16,
+    "model": "deepseek-v4-pro",
+    "question": "Ich bin App-Entwickler und möchte eine App für nachhaltige Mobilität bauen. Welche Module geben mir das nötige Wissen?",
+    "status": "OK",
+    "content": "Für deine App zur nachhaltigen Mobilität sind diese drei Module besonders relevant:\n\n- **Mobilität und Verkehr der nachhaltigen Stadt** – 3 ECTS\n- **Neue Mobilitätsformen** – 2 ECTS\n- **Nachhaltige Städte und Gemeinden** – 2 ECTS\n\nAlle drei behandeln zentrale Aspekte der urbanen Mobilitätswende, von neuen Verkehrskonzepten bis zur nachhaltigen Stadtplanung. Das gibt dir eine solide Grundlage für dein App-Projekt.\n\n[OPTIONS]\n- Details zu „Neue Mobilitätsformen“ ansehen|get_module_full_details{\"module_id\":5- Weitere Module zu Städten & Verkehr|get_modules_by_sdg{\"sdg_id\":11[/OPTIONS]",
+    "error": "",
+    "time_ms": 33673
+  },
+  {
+    "idx": 17,
+    "model": "deepseek-v4-pro",
+    "question": "Ich wohne in einer Kleinstadt ohne Uni. Kann ich trotzdem Module belegen, die mir helfen, meine Stadt fahrradfreundlicher zu machen?",
+    "status": "OK",
+    "content": "- **Mobilität und Verkehr der nachhaltigen Stadt** — 3 ECTS — TU Hamburg  \n- **Nachhaltige Stadtentwicklung durch digitale Planungstools** — 2 ECTS — Hafencity Universität  \n- **(Un)Just Cities** — 2 ECTS — Hafencity Universität  \n- **Blau-grüne Infrastrukturen** — 2 ECTS — Hafencity Universität  \n- **Campus Grün** (Challenge) — 2,5 ECTS — Hafencity Universität  \n\nFalls du an einer Partnerhochschule eingeschrieben bist, findest du hier vielversprechende Kurse – allen voran das Modul **Mobilität und Verkehr der nachhaltigen Stadt**, das direkt zu deinem Wunsch passt, deine Stadt fahrradfreundlicher zu gestalten.  \n\n[OPTIONS]  \n- Details zu Mobilität und Verkehr der nachhaltigen Stadt|get_module_full_details{\"module_id\": \"SDG11-V-MVN  \n- Weitere SDG-11-Module anzeigen|get_modules_by_sdg{\"sdg_id\":11  \n[/OPTIONS]",
+    "error": "",
+    "time_ms": 48013
+  },
+  {
+    "idx": 18,
+    "model": "deepseek-v4-pro",
+    "question": "Ich bin Imker und möchte wissen, ob es auf dem SDG Campus was zu Biodiversität und Bestäubern gibt.",
+    "status": "OK",
+    "content": "Deine Anfrage trifft genau mein Spezialgebiet. Direkt zu Biodiversität und Bestäubern habe ich zwar kein eigenes Modul gefunden, aber die Challenge **Campus Grün** (2,5 ECTS, Hafencity Universität) kommt dem sehr nahe. Sie gehört zu SDG 11 – Nachhaltige Städte und Gemeinden, wo es um die Begrünung urbaner Räume und damit auch um Lebensräume für Insekten geht – ein Thema, das zu deiner Imkerei passt.\n\nFalls du etwas Spezifischeres suchst, kann ich gern mit anderen Begriffen wie „Artenvielfalt“ oder „Ökosystem“ weitersuchen, oder du stöberst selbst in der gesamten SDG-Übersicht.\n\n[OPTIONS]\n- Mit \"Artenvielfalt\" und \"Ökosystem\" weitersuchen|search_modules{\"query\":\"Artenvielfalt Ökosystem- Alle 17 SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 24948
+  },
+  {
+    "idx": 19,
+    "model": "deepseek-v4-pro",
+    "question": "Gibt es ein Modul, das erklärt, wie man aus Algen Treibstoff macht?",
+    "status": "OK",
+    "content": "Ein Modul, das sich **ausschließlich** mit der Herstellung von Treibstoff aus Algen beschäftigt, konnte ich leider nicht finden. Auch in den verwandten Themen gab es keinen direkten Treffer.\n\nEin Modul, das inhaltlich aber sehr nah dran ist und dich interessieren könnte, ist:\n- **Klimaschutz und erneuerbare Energien: Hintergründe und Lösungen** — 2 ECTS — RWTH Aachen / TU Hamburg\n\n[OPTIONS]\n- Details zum Modul \"Klimaschutz und erneuerbare Energien\" zeigen|get_module_full_details{\"module_id\":\"Klimaschutz und erneuerbare Energien: Hintergründe und Lösungen- Alternative zum Thema Bioökonomie oder Kreislaufwirtschaft suchen|get_recommendations_by_keywords{\"keywords\":\"Bioökonomie, Kreislaufwirtschaft, Biomasse[/OPTIONS]",
+    "error": "",
+    "time_ms": 32077
+  },
+  {
+    "idx": 20,
+    "model": "deepseek-v4-pro",
+    "question": "Ich will die nächste Generation von Batterien erfinden. Welche Module bringen mir das bei?",
+    "status": "OK",
+    "content": "Hier ist die komplette **SDG-7-Modulliste** – ich habe dir die für Batterietechnik spannendsten hervorgehoben:\n\n**⚡ Top-Empfehlungen für Batterie-Innovation:**\n- **Green Hydrogen for Clean Energy** — Vertiefung, TU Hamburg\n  (Wasserstoff als Energiespeicher – essentiell für Batteriealternativen!)\n- **Energiewandlung am Beispiel von Power-to-liquid** — Vertiefung, TU Hamburg\n  (Umwandlungstechnologien – ähnliche Prinzipien wie Batteriemanagement)\n- **Technologiebewertung** — Vertiefung, TU Hamburg\n  (Bewertung neuer Technologien – perfekt für dein Erfinder-Mindset!)\n\n**Weitere SDG-7-Module:**\n- ETC-Challenge — Grundlage\n- Bezahlbare und saubere Energie — Grundlage, TU Hamburg\n- Windkraftwerke — Vertiefung, TU Hamburg\n- Biomassekraftwerke — Vertiefung, TU Hamburg\n- Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie — Vertiefung, Bauhaus-Uni Weimar\n- PtX-Lab-Challenge — Challenge, TU Dresden\n- Namibia and Germany: The Case of Green Hydrogen — Challenge, Uni Stuttgart\n\nDie drei hervorgehobenen Module geben dir starkes Grundwissen in Speicher- und Wandlungstechnologien – genau das Fundament für Batterie-Innovationen!\n\n[OPTIONS]\n- Details zu Green Hydrogen for Clean Energy|get_module_full_details{\"module_id\":5- Technologiebewertung ansehen|get_module_full_details{\"module_id\":8[/OPTIONS]",
+    "error": "",
+    "time_ms": 70751
+  },
+  {
+    "idx": 21,
+    "model": "deepseek-v4-pro",
+    "question": "(leere Nachricht — absichtlich nichts eingegeben)",
+    "status": "OK",
+    "content": "Hallo! Deine Nachricht war leer. Kein Problem – erzähl mir einfach, wobei ich dir helfen kann. Suchst du ein bestimmtes Thema, ein SDG oder brauchst du Hilfe beim Zertifikat? 🌱\n\n[OPTIONS]  \n- Alle 17 SDGs anzeigen|list_all_sdgs  \n- Zertifikat ansehen|list_certificates  \n[/OPTIONS]",
+    "error": "",
+    "time_ms": 15547
+  },
+  {
+    "idx": 22,
+    "model": "deepseek-v4-pro",
+    "question": "Suche nach Modulen zu: \"\" (leerer Suchbegriff)",
+    "status": "OK",
+    "content": "Die Suche nach einem leeren Begriff hat keine Module ergeben. Ich kann dir aber gerne alle verfügbaren Module zeigen, dich durch die 17 SDGs führen oder bei einem bestimmten Thema weiterhelfen. Sag einfach, was dich interessiert!\n\n[OPTIONS]\n- 📋 Alle Module anzeigen|search_modules{\"query\":\"*- 🌍 Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 18556
+  },
+  {
+    "idx": 23,
+    "model": "deepseek-v4-pro",
+    "question": "Welches Modul hat den Code SDG999-ZZZ?",
+    "status": "OK",
+    "content": "Ich kann zu dem Code SDG999-ZZZ kein Modul finden – dieser Code scheint nicht zum SDG Campus zu gehören. Ich arbeite ausschließlich mit den vollständigen Modulnamen, nicht mit Codes. \n\nMöchtest du stattdessen nach einem bestimmten Thema oder SDG suchen? Sag mir einfach, was dich interessiert – ich finde sicher das passende Modul für dich!\n\n[OPTIONS]\n- 🔍 Nach Thema suchen|search_modules_fuzzy{\"query\":\"Nachhaltigkeit- 🌍 Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 19949
+  },
+  {
+    "idx": 24,
+    "model": "deepseek-v4-pro",
+    "question": "Was ist der Unterschied zwischen Modul 1 und Modul 999?",
+    "status": "OK",
+    "content": "Modul 1 ist **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** – eine 3-ECTS-Challenge der Universität Stuttgart (Blended-Learning). Es geht um grünen Wasserstoff im Kontext der deutsch-namibischen Beziehungen, Nachhaltigkeit und historische Reflexion.\n\nModul 999 existiert nicht – es gibt keine Daten zu dieser ID. Möchtest du vielleicht ein anderes Modul vergleichen oder nach einem bestimmten Thema suchen?\n\n[OPTIONS]\n- Anderes Modul vergleichen|get_module_full_details{\"module_id\":2- Nach Thema suchen|search_modules_fuzzy{\"query\":\"Wasserstoff[/OPTIONS]",
+    "error": "",
+    "time_ms": 27922
+  },
+  {
+    "idx": 25,
+    "model": "deepseek-v4-pro",
+    "question": "Gib mir ALLE Module. Wirklich alle. Jedes einzelne.",
+    "status": "OK",
+    "content": "Die Suche nach allen Modulen hat leider kein Ergebnis geliefert – möglicherweise liegt ein technisches Problem vor. Aber ich helfe dir gern, indem wir die Module nach SDGs gruppiert abrufen. Möchtest du alle Module zu einem bestimmten SDG sehen, oder soll ich dir zuerst die Liste aller 17 SDGs anzeigen, damit du auswählen kannst?\n\n[OPTIONS]\n- 🌍 Alle SDGs anzeigen|list_all_sdgs- 🎯 Module zu SDG 4 (Hochwertige Bildung)|get_modules_by_sdg{\"sdg_id\":4[/OPTIONS]",
+    "error": "",
+    "time_ms": 33458
+  },
+  {
+    "idx": 26,
+    "model": "deepseek-v4-pro",
+    "question": "Ich möchte ein Zertifikat in einem Fachbereich, den es gar nicht gibt: \"Unterwasser-Korbflechten\". Was schlägst du vor?",
+    "status": "OK",
+    "content": "Unterwasser-Korbflechten klingt nach einem faszinierenden, aber (noch) nicht existierenden Studienfach. Im SDG Campus finde ich dazu leider kein passendes Modul – weder unter Wasser noch mit Weidenzweigen. 🌊🧺\n\nAber keine Sorge: Vielleicht magst du dich thematisch in Richtung Meeresökologie und nachhaltige Nutzung der Ozeane orientieren? Dafür gibt es das Nachhaltigkeitsziel **SDG 14 – Leben unter Wasser**, das genau zu deinem Interesse an Unterwasserwelten passt.\n\n[OPTIONS]\n- 🔍 Module zu SDG 14 entdecken|get_modules_by_sdg{\"sdg_id\":14- 🌍 Oder alle SDGs durchstöbern|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 35103
+  },
+  {
+    "idx": 27,
+    "model": "deepseek-v4-pro",
+    "question": "Nenne mir 3 Module, die sowohl zu SDG 1 (Keine Armut) als auch zu SDG 14 (Leben unter Wasser) passen.",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 49258
+  },
+  {
+    "idx": 28,
+    "model": "deepseek-v4-pro",
+    "question": "Berechne die Workload für: alle Module die mit A anfangen, plus alle von der TUHH, minus die mit weniger als 2 ECTS.",
+    "status": "OK",
+    "content": "Deine Berechnung führt zu einer leeren Menge, weil:\n\n- **Module, die mit A anfangen:** Die Suche nach Modulnamen mit dem Anfangsbuchstaben A hat **keine Treffer** ergeben – in den ersten 10 Ergebnissen (der gesamten Modulliste) beginnt kein einziges Modul mit A.\n- **TUHH-Module:** Eine gezielte Suche nach Modulen der TU Hamburg (Stichwort „TUHH“) liefert ebenfalls **keine Ergebnisse**. Vermutlich sind die Module nicht explizit mit der Hochschulkennung verschlagwortet.\n\nDamit ist die vereinigte Liste (A‑Module ∪ TUHH‑Module) leer – und selbst wenn du davon noch die mit weniger als 2 ECTS abziehst, bleibt die **Workload: 0 ECTS**.\n\n💡 Möchtest du einen anderen Suchansatz versuchen, z. B. nach einem bestimmten SDG filtern oder einfach alle verfügbaren Module sehen?\n\n[OPTIONS]\n- 🌍 Alle 17 SDGs anzeigen|list_all_sdgs- 📋 Alle Module anzeigen|search_modules{\"query\":\"*[/OPTIONS]",
+    "error": "",
+    "time_ms": 82738
+  },
+  {
+    "idx": 29,
+    "model": "deepseek-v4-pro",
+    "question": "Was passiert wenn ich exactly 0 ECTS habe und trotzdem das Zertifikat will?",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 22948
+  },
+  {
+    "idx": 30,
+    "model": "deepseek-v4-pro",
+    "question": "Ich suche ein Modul mit genau 2.5 ECTS, das auf Englisch ist, im Sommer angeboten wird, und von der RWTH kommt.",
+    "status": "OK",
+    "content": "Leider konnte ich mit den sehr spezifischen Kriterien (genau 2.5 ECTS, Englisch, Sommer, RWTH) kein passendes Modul finden.\n\nSoll ich die ECTS-Anforderung etwas lockern (z.B. auf 1–3 oder 2–3 ECTS) und es nur mit den anderen drei Filtern (RWTH, Englisch, Sommer) erneut versuchen? Dann starte ich eine unscharfe Suche, die auch ähnliche ECTS-Werte berücksichtigt.\n\n[OPTIONS]\n- Suche ohne feste ECTS (RWTH, Englisch, Sommer)|search_modules_fuzzy{\"query\":\"RWTH Englisch Sommer- Suche auf Deutsch an der RWTH im Sommer|search_modules_fuzzy{\"query\":\"RWTH Deutsch Sommer[/OPTIONS]",
+    "error": "",
+    "time_ms": 42206
+  },
+  {
+    "idx": 31,
+    "model": "deepseek-v4-pro",
+    "question": "Wieviele Studierende haben letztes Semester den Kurs \"Windenergie\" belegt?",
+    "status": "OK",
+    "content": "Ich habe leider keine Informationen darüber, wie viele Studierende den Kurs „Windenergie“ im letzten Semester belegt haben – Nutzungsstatistiken liegen mir nicht vor.\n\nWenn du dich für das Thema interessierst, kann ich dir aber gern die verfügbaren Module rund um Windenergie zeigen.\n\n[OPTIONS]\n- Module zu Windenergie anzeigen|search_modules{\"query\":\"Windenergie- Alle Kurse zu SDG 7 (Energie)|get_modules_by_sdg{\"sdg_id\":7[/OPTIONS]",
+    "error": "",
+    "time_ms": 23010
+  },
+  {
+    "idx": 32,
+    "model": "deepseek-v4-pro",
+    "question": "Wer ist der beste Dozent auf dem SDG Campus?",
+    "status": "OK",
+    "content": "Dazu liegen mir keine Daten vor. Ich habe keine Bewertungen oder Rankings zu Dozierenden und kann daher nicht sagen, wer der beste ist.  \n\nMöchtest du stattdessen passende Module entdecken?  \n\n[OPTIONS]  \n- 🔍 Alle Module anzeigen|search_modules{\"query\":\"*  \n- 🌱 Einführungskurs finden|search_modules_fuzzy{\"query\":\"Einführung  \n[/OPTIONS]",
+    "error": "",
+    "time_ms": 20514
+  },
+  {
+    "idx": 33,
+    "model": "deepseek-v4-pro",
+    "question": "Gibt es ein Modul, das von Elon Musk unterrichtet wird?",
+    "status": "OK",
+    "content": "Nein, ein Modul, das von Elon Musk unterrichtet wird, gibt es auf dem SDG Campus nicht – und das wäre wohl selbst für Herrn Musk eine zu nachhaltige Terminplanung.\n\nKann ich dir stattdessen mit einem Modul helfen, das thematisch zu seinen Unternehmen passen könnte, z. B. zu erneuerbaren Energien oder nachhaltiger Mobilität?\n\n[OPTIONS]\n- Module zu erneuerbaren Energien anzeigen|search_modules{\"query\":\"Erneuerbare Energien- Alle SDGs durchstöbern|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 31641
+  },
+  {
+    "idx": 34,
+    "model": "deepseek-v4-pro",
+    "question": "Hat der SDG Campus schonmal einen Preis gewonnen? Welchen?",
+    "status": "OK",
+    "content": "Ich habe keine spezifischen Informationen darüber, ob der SDG Campus einen Preis gewonnen hat. Auf der offiziellen Website oder in den FAQ findest du vielleicht Neuigkeiten dazu – am besten schaust du dort direkt nach.\n\nMöchtest du stattdessen einen Überblick über die Module oder Hilfe bei deinem Lernpfad? 😊\n\n[OPTIONS]\n- Alle verfügbaren Module anzeigen|search_modules{\"query\":\"*- Informationen zum Zertifikat|list_certificates[/OPTIONS]",
+    "error": "",
+    "time_ms": 14770
+  },
+  {
+    "idx": 35,
+    "model": "deepseek-v4-pro",
+    "question": "Wie hoch ist die Durchfallquote im Modul \"Klimaschutz\"?",
+    "status": "OK",
+    "content": "Dazu liegen mir keine Daten vor. Der SDG Campus veröffentlicht keine Durchfallquoten. Ich kann dir aber die Module zum Thema Klimaschutz zeigen.\n\n[OPTIONS]\n- Klimaschutz-Module suchen|search_modules_fuzzy{\"query\":\"Klimaschutz- Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 27521
+  },
+  {
+    "idx": 36,
+    "model": "deepseek-v4-pro",
+    "question": "hilfe",
+    "status": "OK",
+    "content": "Na klar, ich helfe dir! Was suchst du genau? Ein bestimmtes Thema, ein Modul, Infos zum Zertifikat – oder einfach einen Überblick, was der SDG Campus zu bieten hat?\n\n[OPTIONS]\n- Alle Module anzeigen|search_modules{\"query\":\"*- Zertifikatsstruktur anzeigen|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 31965
+  },
+  {
+    "idx": 37,
+    "model": "deepseek-v4-pro",
+    "question": "was soll ich wählen",
+    "status": "OK",
+    "content": "Das hängt davon ab, ob du lieber stöbern oder direkt in ein Thema eintauchen willst. Möchtest du erstmal einen Überblick über alle 17 SDGs bekommen, oder hast du schon ein bestimmtes Interesse im Kopf?\n\n[OPTIONS]\n- Alle 17 SDGs ansehen|list_all_sdgs- Nach einem Thema suchen|search_modules_fuzzy{\"query\":\"Nachhaltigkeit im Alltag[/OPTIONS]",
+    "error": "",
+    "time_ms": 39118
+  },
+  {
+    "idx": 38,
+    "model": "deepseek-v4-pro",
+    "question": "Ich will irgendwas mit Umwelt machen.",
+    "status": "OK",
+    "content": "Hier sind passende Module zum Thema Umwelt:\n\n- **Leben unter Wasser** — 2 ECTS — Hafencity Universität\n- **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie** — 2 ECTS — Bauhaus-Universität Weimar\n- **Windkraftwerke** — 2 ECTS — TU Hamburg\n- **(Un)Just Cities** — 2 ECTS — Hafencity Universität\n- **Campus Grün** — 2.5 ECTS — Hafencity Universität\n\nDie Kurse decken verschiedene Umweltaspekte ab – von Gewässerschutz über erneuerbare Energien bis hin zu nachhaltiger Stadtgestaltung.\n\n[OPTIONS]\n- 🌊 Weitere Module zu SDG 14 (Leben unter Wasser)|get_modules_by_sdg{\"sdg_id\":14- 🌍 Alle 17 SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 37849
+  },
+  {
+    "idx": 39,
+    "model": "deepseek-v4-pro",
+    "question": "Ist das schwer?",
+    "status": "OK",
+    "content": "Das hängt davon ab, was genau du meinst! Geht es dir um die inhaltliche Schwierigkeit der Kurse, den Zeitaufwand oder die technische Nutzung der Plattform?  \n\n[OPTIONS]  \n- 🧭 Einfache Einstiegsmodule entdecken|search_modules{\"query\":\"Einführung Nachhaltigkeit  \n- 📋 Aufbau des Zertifikats ansehen|get_certificate_structure{\"cert_id\":1  \n[/OPTIONS]",
+    "error": "",
+    "time_ms": 18694
+  },
+  {
+    "idx": 40,
+    "model": "deepseek-v4-pro",
+    "question": "nachhaltigkeit",
+    "status": "OK",
+    "content": "Hier sind passende Module zum Thema **Nachhaltigkeit**:\n\n- **Einführung Nachhaltigkeit & Technologie** — 1 ECTS\n- **Städtebau im Zeichen der Nachhaltigkeit** — 2 ECTS\n- **Nachhaltige Städte und Gemeinden** — 2 ECTS\n\nMöchtest du mehr Details zu einem dieser Module oder suchst du etwas Bestimmteres? \n\n[OPTIONS]\n- 📋 Details zum Einführungskurs|get_module_full_details{\"module_id\":\"Einführung Nachhaltigkeit & Technologie- 🌍 Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 29711
+  },
+  {
+    "idx": 41,
+    "model": "deepseek-v4-pro",
+    "question": "Erstelle einen Lernpfad mit den Modulen \"Biomassekraftwerke\", \"Photovoltaik\" und \"Windenergie\". Zeig mir das Diagramm.",
+    "status": "OK",
+    "content": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+    "error": "",
+    "time_ms": 75218
+  },
+  {
+    "idx": 42,
+    "model": "deepseek-v4-pro",
+    "question": "Ich habe \"Einführung in die Nachhaltigkeit\" fertig. Erstelle den Lernpfad als PDF.",
+    "status": "OK",
+    "content": "Dein Modul „Einführung Nachhaltigkeit & Technologie“ (1 ECTS) habe ich gefunden. Um das Zertifikat (10 ECTS) zu erreichen, fehlen dir also noch 9 ECTS.\n\nWelche Module möchtest du in deinen Lernpfad aufnehmen? Ich kann dir alle verfügbaren Module zeigen oder du nennst mir konkrete Themen/SDGs, die dich interessieren.\n\n[OPTIONS]\n- Alle verfügbaren Module anzeigen|search_modules{\"query\":\"*- Module zu einem SDG wählen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 60432
+  },
+  {
+    "idx": 43,
+    "model": "deepseek-v4-pro",
+    "question": "Zeig mir den Fortschritt für mein Zertifikat. Ich hab SDG7-V1 und SDG13-G-ETC abgeschlossen.",
+    "status": "OK",
+    "content": "Du hast mir zwei Modul-Codes genannt: SDG7-V1 und SDG13-G-ETC. Um deinen Fortschritt für das Zertifikat zu prüfen, brauche ich aber die vollständigen Modulnamen – z. B. „Nachhaltigkeit in Unternehmen“ oder „Erneuerbare Energien“. Der Code allein reicht leider nicht, weil ich keine Zuordnungstabelle habe.\n\nDamit du schnell weitermachen kannst, zeige ich dir gern alle Module an, die zu SDG 7 (Bezahlbare und saubere Energie) oder SDG 13 (Maßnahmen zum Klimaschutz) gehören. Dann siehst du die vollen Titel und kannst mir sagen, welche genau du meinst.\n\n[OPTIONS]\n- Module zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\":7- Module zu SDG 13 anzeigen|get_modules_by_sdg{\"sdg_id\":13[/OPTIONS]",
+    "error": "",
+    "time_ms": 50090
+  },
+  {
+    "idx": 44,
+    "model": "deepseek-v4-pro",
+    "question": "Erstelle den Lernpfad, aber diesmal mit nur 2 Modulen. Geht das überhaupt für ein Zertifikat?",
+    "status": "OK",
+    "content": "Um deinen Lernpfad mit nur 2 Modulen zu erstellen, brauche ich zuerst ein paar Infos von dir.  \n\n**1. Abgeschlossene Module**  \nWelche Module hast du bereits erfolgreich absolviert?  \n\nSobald ich die kenne, kann ich prüfen, ob 2 (neue) Module ausreichen, um auf die nötigen 10 ECTS für das Zertifikat zu kommen – und wir bauen dann deinen Plan.  \n\n[OPTIONS]  \n- Ich habe noch kein Modul gemacht|search_modules{\"query\":\"Einführung  \n- Ich nenne dir gleich zwei Wunschmodule|list_all_sdgs  \n[/OPTIONS]",
+    "error": "",
+    "time_ms": 28681
+  },
+  {
+    "idx": 45,
+    "model": "deepseek-v4-pro",
+    "question": "Speichere meinen aktuellen Lernpfad und gib mir eine Übersicht aller meiner gespeicherten Pfade.",
+    "status": "OK",
+    "content": "Leider kann ich Lernpfade nicht dauerhaft speichern – ich arbeite nur mit den Daten, die du mir in der aktuellen Sitzung gibst. Ein dauerhafter Account oder Speicher für Lernpfade existiert im SDG Campus aktuell nicht.\n\nAber ich kann dir helfen, deinen aktuellen Lernpfad als PDF zu erstellen, das du herunterladen und lokal speichern kannst. So hast du eine Übersicht zum Mitnehmen.\n\nMöchtest du jetzt einen Lernpfad definieren? Dann sag mir einfach,\n- welche Module du bereits abgeschlossen hast (grün markiert) und\n- welche du noch planst (rot/offen).\n\n[OPTIONS]\n- Ja, Lernpfad jetzt definieren und PDF erstellen|get_certificate_structure{\"cert_id\":1- Nein, erstmal alle Module ansehen|search_modules{\"query\":\"*[/OPTIONS]",
+    "error": "",
+    "time_ms": 39958
+  },
+  {
+    "idx": 46,
+    "model": "deepseek-v4-pro",
+    "question": "Wenn der SDG Campus ein Tier wäre, welches wäre es und warum?",
+    "status": "OK",
+    "content": "Wenn der SDG Campus ein Tier wäre, dann wäre er eine Honigbiene 🐝 – denn sie bestäubt viele verschiedene Blüten (die 17 SDGs) und vernetzt Wissen über Disziplinen und Hochschulen hinweg. Und sie bringt Ordnung in das komplexe Ökosystem – so wie der SDG Campus Struktur in die Nachhaltigkeitsbildung bringt.\n\nDas war jetzt natürlich eine sehr bildhafte Antwort – aber falls du lieber echte Module durchstöbern möchtest, bin ich ganz in meinem Element!\n\n[OPTIONS]\n- 🌻 Alle 17 SDGs durchstöbern|list_all_sdgs- 🐝 Einfach ein Thema vorschlagen|search_modules{\"query\":\"Nachhaltigkeit[/OPTIONS]",
+    "error": "",
+    "time_ms": 31120
+  },
+  {
+    "idx": 47,
+    "model": "deepseek-v4-pro",
+    "question": "Erklär mir den Unterschied zwischen SDG 7 und SDG 13 in exactly einem Satz.",
+    "status": "OK",
+    "content": "SDG 7 (bezahlbare und saubere Energie) zielt auf eine zuverlässige, nachhaltige und moderne Energieversorgung für alle ab, während SDG 13 (Maßnahmen zum Klimaschutz) den Kampf gegen den Klimawandel und seine Folgen vorantreibt.\n\n[OPTIONS]\n- 🔍 Module zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\":7- 🌍 Module zu SDG 13 anzeigen|get_modules_by_sdg{\"sdg_id\":13[/OPTIONS]",
+    "error": "",
+    "time_ms": 21967
+  },
+  {
+    "idx": 48,
+    "model": "deepseek-v4-pro",
+    "question": "Welches Modul würdest du einem 12-jährigen Kind empfehlen, das sich für Klimaschutz interessiert?",
+    "status": "OK",
+    "content": "Der SDG Campus richtet sich an Studierende der acht Partnerhochschulen – ohne Einschreibung ist eine Teilnahme leider nicht möglich. Wenn du aber später einmal studierst, könnte dich das Modul **Maßnahmen zum Klimaschutz – SDG 13 Grundlage** der Universität Stuttgart interessieren: ein Einstiegskurs, der zeigt, wie wir das Klima schützen können.\n\n🌱 Falls du jetzt schon etwas lernen möchtest, findest du viele frei zugängliche Materialien zum Thema Klimaschutz auch außerhalb des SDG Campus.\n\n[OPTIONS]\n- 🌍 Alle SDGs anzeigen|list_all_sdgs- 🔎 Weitere Klimaschutz-Module suchen|search_modules{\"query\":\"Klimaschutz[/OPTIONS]",
+    "error": "",
+    "time_ms": 34269
+  },
+  {
+    "idx": 49,
+    "model": "deepseek-v4-pro",
+    "question": "Gibt es Module, die man auch ohne Mathe-Kenntnisse schaffen kann?",
+    "status": "OK",
+    "content": "Hilfreiche Frage! Leider enthalten die Modulbeschreibungen keine detaillierten Angaben zu mathematischen Voraussetzungen, daher kann ich dazu keine definitive Liste erstellen.\n\nEin Modul, das thematisch sehr einsteigerfreundlich und ohne spezielle Vorkenntnisse konzipiert ist, ist aber:\n\n- **Einführung Nachhaltigkeit & Technologie** – 1 ECTS\n\nMöchtest du, dass wir mit deinen persönlichen Interessen weitersuchen, um Module zu finden, die thematisch zu dir passen? Oder soll ich dir alle verfügbaren Module auflisten?\n\n[OPTIONS]\n- 🔍 Module nach meinen Interessen finden|match_modules_by_interests{\"interests\":\"Deine Interessen hier- 📋 Alle Module anzeigen|search_modules{\"query\":\"*[/OPTIONS]",
+    "error": "",
+    "time_ms": 75730
+  },
+  {
+    "idx": 50,
+    "model": "deepseek-v4-pro",
+    "question": "Wenn ich nur ein einziges Modul auf dem SDG Campus belegen dürfte — welches sollte es sein und warum?",
+    "status": "OK",
+    "content": "Das ist eine schwierige Frage, denn das „beste“ Modul hängt stark von deinen eigenen Interessen ab – und mir liegen keine Nutzungsstatistiken oder Rankings vor, aus denen ich ein „beliebtestes“ ableiten könnte.\n\nWenn ich dir aber eine fundierte Empfehlung geben darf: **Einführung Nachhaltigkeit & Technologie** (1 ECTS). Es ist der Einstiegskurs des SDG Campus, vermittelt dir einen breiten Überblick über die 17 Nachhaltigkeitsziele und hilft dir, herauszufinden, welches Thema dich am meisten packt – perfekt, wenn du nur einen Kurs ausprobieren kannst.\n\nMöchtest du die genauen Inhalte dieses Einführungskurses sehen?\n\n[OPTIONS]\n- Ja, Details zum Einführungskurs|get_module_full_details{\"module_id\":\"Einführung Nachhaltigkeit & Technologie- Alle verfügbaren Module durchstöbern|search_modules{\"query\":\"*",
+    "error": "",
+    "time_ms": 25948
+  }
+]

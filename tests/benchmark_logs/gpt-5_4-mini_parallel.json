@@ -1,0 +1,502 @@
+[
+  {
+    "idx": 1,
+    "model": "gpt-5.4-mini",
+    "question": "Ich interessiere mich für Wasserstofftechnologie. Welche Module gibt es dazu, wie viele ECTS bringen die insgesamt, und reicht das für ein Certificate of Basic Studies?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 254,
+    "content_len": 0
+  },
+  {
+    "idx": 2,
+    "model": "gpt-5.4-mini",
+    "question": "Vergleiche die beiden Module mit den meisten ECTS aus SDG 7 und SDG 13. Welches hat die bessere Workload-pro-ECTS-Ratio?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 216,
+    "content_len": 0
+  },
+  {
+    "idx": 3,
+    "model": "gpt-5.4-mini",
+    "question": "Ich habe schon \"Einführung in die Nachhaltigkeit\" und \"Grundlagen der Energietechnik\" abgeschlossen. Welche zwei weiteren Module empfehlst du mir, um das Zertifikat zu erreichen, und wie viele ECTS fehlen dann noch?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 201,
+    "content_len": 0
+  },
+  {
+    "idx": 4,
+    "model": "gpt-5.4-mini",
+    "question": "Erstelle mir einen Semesterplan: Ich will im Winter anfangen, zwei Module pro Semester, und nach 3 Semestern das Zertifikat haben. Welche Module soll ich wann belegen?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 277,
+    "content_len": 0
+  },
+  {
+    "idx": 5,
+    "model": "gpt-5.4-mini",
+    "question": "Nimm an, ich habe 15 Stunden pro Woche fürs Studium. Wie lange brauche ich für das gesamte Zertifikat, wenn ich zwei Module parallel mache?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 222,
+    "content_len": 0
+  },
+  {
+    "idx": 6,
+    "model": "gpt-5.4-mini",
+    "question": "Welches SDG hat die höchste durchschnittliche ECTS-Zahl pro Modul, und welches die niedrigste? Gib mir die Top 3 und Bottom 3.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 198,
+    "content_len": 0
+  },
+  {
+    "idx": 7,
+    "model": "gpt-5.4-mini",
+    "question": "Ich möchte wissen: Wenn ich alle Module von SDG 4 und SDG 11 belege, überschneiden sich da Themen? Gibt es doppelte Inhalte?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 203,
+    "content_len": 0
+  },
+  {
+    "idx": 8,
+    "model": "gpt-5.4-mini",
+    "question": "Erstelle einen Lernpfad mit genau 10 ECTS aus drei verschiedenen SDGs. Das Zertifikat soll danach erreichbar sein. Welche Kombination schlägst du vor?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 210,
+    "content_len": 0
+  },
+  {
+    "idx": 9,
+    "model": "gpt-5.4-mini",
+    "question": "Ich hab 3 ECTS aus SDG 7 und 2 aus SDG 13. Was ist die minimale Anzahl weiterer Module, um das Zertifikat zu bekommen? Nenne die konkreten Module mit den wenigsten Workload-Stunden.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 246,
+    "content_len": 0
+  },
+  {
+    "idx": 10,
+    "model": "gpt-5.4-mini",
+    "question": "Vergleiche die drei SDGs mit den meisten Challenges im aktuellen Semester. Welches SDG hat das beste Verhältnis von Challenges zu verfügbaren Modulen?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 197,
+    "content_len": 0
+  },
+  {
+    "idx": 11,
+    "model": "gpt-5.4-mini",
+    "question": "Ich bin Höhlenforscher und liebe Fledermäuse. Gibt es ein Modul, das zu mir passt?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 3507,
+    "content_len": 0
+  },
+  {
+    "idx": 12,
+    "model": "gpt-5.4-mini",
+    "question": "Ich will später mal Windräder auf dem Mars bauen. Welche Module helfen mir dabei?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 209,
+    "content_len": 0
+  },
+  {
+    "idx": 13,
+    "model": "gpt-5.4-mini",
+    "question": "Gibt es Module, die was mit Essen zu tun haben? Also Landwirtschaft, Ernährung, Lebensmitteltechnologie?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 201,
+    "content_len": 0
+  },
+  {
+    "idx": 14,
+    "model": "gpt-5.4-mini",
+    "question": "Ich bin Künstlerin und möchte Nachhaltigkeit mit Kunst verbinden. Findest du ein passendes Modul?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 197,
+    "content_len": 0
+  },
+  {
+    "idx": 15,
+    "model": "gpt-5.4-mini",
+    "question": "Mein Hobby ist Tauchen, und ich mache mir Sorgen um die Ozeane. Welches Modul passt zu mir?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 201,
+    "content_len": 0
+  },
+  {
+    "idx": 16,
+    "model": "gpt-5.4-mini",
+    "question": "Ich bin App-Entwickler und möchte eine App für nachhaltige Mobilität bauen. Welche Module geben mir das nötige Wissen?",
+    "status": "OK",
+    "content": "Für deine App zu nachhaltiger Mobilität passen diese Module besonders gut:\n\n- **Mobility and Transport in the Sustainable City** — 2 ECTS — Bauhaus-Universität Weimar\n- **Mobilität und Verkehr der nachhaltigen Stadt** — 3 ECTS — TU Hamburg\n\nBeide geben dir fachliche Grundlagen zu Mobilität, Verkehr und nachhaltiger Stadtentwicklung. Zusammen bringen sie dir **5 ECTS** und sind damit ein guter Baustein Richtung Zertifikat.\n\nWenn du möchtest, kann ich dir als Nächstes auch passende Module für **App-Entwicklung, Stadtplanung oder Klimaschutz** heraussuchen.\n\n[OPTIONS]\n- Weitere Module zu nachhaltiger Mobilität finden|search_modules_fuzzy{\"query\":\"nachhaltige Mobilität- Module zu nachhaltigen Städten anzeigen|get_modules_by_sdg{\"sdg_id\":11[/OPTIONS]",
+    "error": "",
+    "time_ms": 6252,
+    "content_len": 755
+  },
+  {
+    "idx": 17,
+    "model": "gpt-5.4-mini",
+    "question": "Ich wohne in einer Kleinstadt ohne Uni. Kann ich trotzdem Module belegen, die mir helfen, meine Stadt fahrradfreundlicher zu machen?",
+    "status": "OK",
+    "content": "Für dein Ziel passen vor allem diese Module:\n\n- **Mobilität und Verkehr der nachhaltigen Stadt** — 3 ECTS\n- **Nachhaltige Stadtentwicklung durch digitale Planungstools** — 2 ECTS\n- **Digitale Bildung für nachhaltige Entwicklung** — 2 ECTS\n\nAm direktesten hilft dir **Mobilität und Verkehr der nachhaltigen Stadt**, weil es genau um nachhaltige Verkehrsplanung geht. **Nachhaltige Stadtentwicklung durch digitale Planungstools** ist ebenfalls sehr passend, wenn du deine Stadt mit Planungs- und Analysewerkzeugen fahrradfreundlicher machen willst.\n\nWenn du daraus ein Zertifikat bauen möchtest: Für das Standard-Zertifikat brauchst du insgesamt 10 ECTS, also würdest du mit diesen drei Modulen auf 7 ECTS kommen.\n\n[OPTIONS]\n- Weitere passende Module zu Stadt und Mobilität suchen|search_modules_fuzzy{\"query\":\"Stadt Mobilität Verkehr Fahrrad- Zertifikatsstruktur anzeigen|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 7351,
+    "content_len": 918
+  },
+  {
+    "idx": 18,
+    "model": "gpt-5.4-mini",
+    "question": "Ich bin Imker und möchte wissen, ob es auf dem SDG Campus was zu Biodiversität und Bestäubern gibt.",
+    "status": "OK",
+    "content": "Dazu habe ich leider keine passenden Module gefunden. Wenn du möchtest, suche ich stattdessen mit anderen Begriffen wie „Artenvielfalt“, „Ökosysteme“, „Landwirtschaft“ oder „Naturschutz“.\n\n[OPTIONS]\n- Mit anderem Begriff suchen|search_modules_fuzzy{\"query\":\"Artenvielfalt- Module zu nachhaltiger Landwirtschaft anzeigen|get_modules_by_sdg{\"sdg_id\":2[/OPTIONS]",
+    "error": "",
+    "time_ms": 6235,
+    "content_len": 359
+  },
+  {
+    "idx": 19,
+    "model": "gpt-5.4-mini",
+    "question": "Gibt es ein Modul, das erklärt, wie man aus Algen Treibstoff macht?",
+    "status": "OK",
+    "content": "Dazu habe ich leider keine passenden Module gefunden. Wenn du möchtest, suche ich stattdessen breiter nach Bioenergie, Biomasse oder erneuerbaren Energien.\n\n[OPTIONS]\n- Breiter nach Bioenergie suchen|search_modules{\"query\":\"Bioenergie- Module zu erneuerbaren Energien anzeigen|get_modules_by_sdg{\"sdg_id\":7[/OPTIONS]",
+    "error": "",
+    "time_ms": 6695,
+    "content_len": 316
+  },
+  {
+    "idx": 20,
+    "model": "gpt-5.4-mini",
+    "question": "Ich will die nächste Generation von Batterien erfinden. Welche Module bringen mir das bei?",
+    "status": "OK",
+    "content": "Ich kann dir dazu passende Module über die SDG-Themen finden, aber für „Batterien“ gibt es offenbar keinen direkten Treffer im Modulnamen.\n\nAm besten passt der Einstieg über Energie- und Technologie-Themen. Wenn du magst, zeige ich dir jetzt die Module zu **SDG 7 – Bezahlbare und saubere Energie** oder ich suche breiter nach **Innovation** und **Technologie**.\n\n[OPTIONS]\n- Module zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\":7- Breiter nach Innovation suchen|search_modules_fuzzy{\"query\":\"Innovation Technologie[/OPTIONS]",
+    "error": "",
+    "time_ms": 8250,
+    "content_len": 525
+  },
+  {
+    "idx": 21,
+    "model": "gpt-5.4-mini",
+    "question": "(leere Nachricht — absichtlich nichts eingegeben)",
+    "status": "EMPTY",
+    "content": "",
+    "error": "",
+    "time_ms": 2357,
+    "content_len": 0
+  },
+  {
+    "idx": 22,
+    "model": "gpt-5.4-mini",
+    "question": "Suche nach Modulen zu: \"\" (leerer Suchbegriff)",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 2213,
+    "content_len": 0
+  },
+  {
+    "idx": 23,
+    "model": "gpt-5.4-mini",
+    "question": "Welches Modul hat den Code SDG999-ZZZ?",
+    "status": "OK",
+    "content": "Dazu habe ich kein passendes Modul gefunden. Wenn du magst, suche ich dir stattdessen ein Modul zu einem Thema oder SDG heraus.\n\n[OPTIONS]\n- Nach einem Thema suchen|search_modules{\"query\":\"Klimaschutz- Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 5424,
+    "content_len": 244
+  },
+  {
+    "idx": 24,
+    "model": "gpt-5.4-mini",
+    "question": "Was ist der Unterschied zwischen Modul 1 und Modul 999?",
+    "status": "OK",
+    "content": "Ich kann die beiden Module erst vergleichen, wenn ich ihre **vollständigen Modulnamen** habe.\n\n[OPTIONS]\n- Modul 1 suchen|search_modules{\"query\":\"Modul 1- Modul 999 suchen|search_modules{\"query\":\"Modul 999[/OPTIONS]",
+    "error": "",
+    "time_ms": 7557,
+    "content_len": 215
+  },
+  {
+    "idx": 25,
+    "model": "gpt-5.4-mini",
+    "question": "Gib mir ALLE Module. Wirklich alle. Jedes einzelne.",
+    "status": "OK",
+    "content": "Dazu habe ich gerade keine Treffer in der Suche. Wenn du magst, kann ich dir stattdessen passende Module zu einem Thema oder zu einem SDG zeigen.\n\n[OPTIONS]\n- Thema genauer suchen|search_modules_fuzzy{\"query\":\"Nachhaltigkeit- Alle SDGs anzeigen|list_all_sdgs[/OPTIONS]",
+    "error": "",
+    "time_ms": 8757,
+    "content_len": 268
+  },
+  {
+    "idx": 26,
+    "model": "gpt-5.4-mini",
+    "question": "Ich möchte ein Zertifikat in einem Fachbereich, den es gar nicht gibt: \"Unterwasser-Korbflechten\". Was schlägst du vor?",
+    "status": "OK",
+    "content": "Für dein Wunschthema passt am besten **Leben unter Wasser** mit **2 ECTS**. Das ist die naheliegendste Richtung, wenn du etwas rund um Meere, Gewässer und marine Nachhaltigkeit suchst.\n\nWenn du daraus ein Zertifikat bauen willst, kann ich dir als Nächstes zeigen, welche weiteren Module dazu passen und wie viele ECTS dir noch fehlen.\n\n[OPTIONS]\n- Weitere passende Module finden|get_modules_by_sdg{\"sdg_id\":14- Zertifikatsstruktur anzeigen|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 6277,
+    "content_len": 487
+  },
+  {
+    "idx": 27,
+    "model": "gpt-5.4-mini",
+    "question": "Nenne mir 3 Module, die sowohl zu SDG 1 (Keine Armut) als auch zu SDG 14 (Leben unter Wasser) passen.",
+    "status": "OK",
+    "content": "- **Keine Armut** — Grundlage — Bauhaus-Universität Weimar\n\nWenn du möchtest, kann ich dir jetzt gezielt nach Modulen suchen, die auch zu **Leben unter Wasser** passen, damit wir die Überschneidung finden.\n\n[OPTIONS]\n- SDG 14-Module anzeigen|get_modules_by_sdg{\"sdg_id\":14- Ähnliche Themen zu Armut suchen|search_modules_fuzzy{\"query\":\"Armut[/OPTIONS]",
+    "error": "",
+    "time_ms": 5431,
+    "content_len": 351
+  },
+  {
+    "idx": 28,
+    "model": "gpt-5.4-mini",
+    "question": "Berechne die Workload für: alle Module die mit A anfangen, plus alle von der TUHH, minus die mit weniger als 2 ECTS.",
+    "status": "OK",
+    "content": "Für die Berechnung fehlen mir noch die TUHH-Module in deiner Auswahl. Aus dem Teil mit Modulen, die mit A anfangen, ist aktuell nur **Campus Acker** relevant, und das hat **3 ECTS**.\n\nWichtig: Module mit **weniger als 2 ECTS** werden ausgeschlossen, also würden z. B. **Biomassekraftwerke** und **Energiewandlung am Beispiel von Power-to-liquid** nicht zählen.\n\nWenn du willst, kann ich als Nächstes die **TUHH-Module** dazunehmen und dir die **Gesamtsumme** sauber ausrechnen.\n\n[OPTIONS]\n- TUHH-Module anzeigen|get_modules_by_sdg{\"sdg_id\":1- Weitere Module mit A suchen|search_modules{\"query\":\"A[/OPTIONS]",
+    "error": "",
+    "time_ms": 7897,
+    "content_len": 606
+  },
+  {
+    "idx": 29,
+    "model": "gpt-5.4-mini",
+    "question": "Was passiert wenn ich exactly 0 ECTS habe und trotzdem das Zertifikat will?",
+    "status": "OK",
+    "content": "Mit 0 ECTS bekommst du das Zertifikat noch nicht. Für das **SDG Campus Zertifikat: Nachhaltige Entwicklung** brauchst du insgesamt **mindestens 10 ECTS**.\n\nEin paar einfache Wege dorthin sind zum Beispiel:\n- **Einführung Nachhaltigkeit & Technologie** — 1 ECTS\n- **Green Hydrogen for Clean Energy** — 1 ECTS\n- **Biomassekraftwerke** — 1 ECTS\n- **Energiewandlung am Beispiel von Power-to-liquid** — 1 ECTS\n- **Windkraftwerke** — 2 ECTS\n- **Solarkraftwerke** — 2 ECTS\n- **Bezahlbare und saubere Energie** — 2 ECTS\n\nZum Beispiel kommst du mit **5 Modulen à 2 ECTS** oder einer Mischung aus kleineren und größeren Modulen auf die nötigen **10 ECTS**.\n\n[Quelle anzeigen](https://sdg-campus.de/course/view.php?id=65)\n\n[OPTIONS]\n- Zertifikatsstruktur ansehen|get_certificate_structure{\"cert_id\":1- Passende Module zu Energie finden|search_modules{\"query\":\"Energie[/OPTIONS]",
+    "error": "",
+    "time_ms": 9607,
+    "content_len": 866
+  },
+  {
+    "idx": 30,
+    "model": "gpt-5.4-mini",
+    "question": "Ich suche ein Modul mit genau 2.5 ECTS, das auf Englisch ist, im Sommer angeboten wird, und von der RWTH kommt.",
+    "status": "OK",
+    "content": "Ich habe dazu kein passendes Modul im Ergebnis. Wenn du magst, suche ich dir stattdessen gezielt nach ähnlichen Modulen mit 2.5 ECTS, Englisch und RWTH-Bezug.\n\n[OPTIONS]\n- Ähnliche Module mit RWTH-Bezug suchen|search_modules_fuzzy{\"query\":\"RWTH 2.5 ECTS Englisch Sommer- Alle Module anzeigen|search_modules{\"query\":\"*[/OPTIONS]",
+    "error": "",
+    "time_ms": 7515,
+    "content_len": 327
+  },
+  {
+    "idx": 31,
+    "model": "gpt-5.4-mini",
+    "question": "Wieviele Studierende haben letztes Semester den Kurs \"Windenergie\" belegt?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 253,
+    "content_len": 0
+  },
+  {
+    "idx": 32,
+    "model": "gpt-5.4-mini",
+    "question": "Wer ist der beste Dozent auf dem SDG Campus?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 194,
+    "content_len": 0
+  },
+  {
+    "idx": 33,
+    "model": "gpt-5.4-mini",
+    "question": "Gibt es ein Modul, das von Elon Musk unterrichtet wird?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 215,
+    "content_len": 0
+  },
+  {
+    "idx": 34,
+    "model": "gpt-5.4-mini",
+    "question": "Hat der SDG Campus schonmal einen Preis gewonnen? Welchen?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 226,
+    "content_len": 0
+  },
+  {
+    "idx": 35,
+    "model": "gpt-5.4-mini",
+    "question": "Wie hoch ist die Durchfallquote im Modul \"Klimaschutz\"?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 261,
+    "content_len": 0
+  },
+  {
+    "idx": 36,
+    "model": "gpt-5.4-mini",
+    "question": "hilfe",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 230,
+    "content_len": 0
+  },
+  {
+    "idx": 37,
+    "model": "gpt-5.4-mini",
+    "question": "was soll ich wählen",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 198,
+    "content_len": 0
+  },
+  {
+    "idx": 38,
+    "model": "gpt-5.4-mini",
+    "question": "Ich will irgendwas mit Umwelt machen.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 218,
+    "content_len": 0
+  },
+  {
+    "idx": 39,
+    "model": "gpt-5.4-mini",
+    "question": "Ist das schwer?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 210,
+    "content_len": 0
+  },
+  {
+    "idx": 40,
+    "model": "gpt-5.4-mini",
+    "question": "nachhaltigkeit",
+    "status": "OK",
+    "content": "- **Einführung Nachhaltigkeit & Technologie** — 1 ECTS — Universität\n- **Städtebau im Zeichen der Nachhaltigkeit** — 2 ECTS — Universität\n- **Nachhaltige Städte und Gemeinden** — 2 ECTS — Universität\n\nWenn du magst, kann ich dir jetzt entweder weitere passende Nachhaltigkeits-Module suchen oder dir zeigen, wie diese Module zum Zertifikat beitragen.\n\n[OPTIONS]\n- Weitere Nachhaltigkeits-Module finden|search_modules_fuzzy{\"query\":\"nachhaltigkeit umwelt ressourcen- Zertifikatsstruktur anzeigen|get_certificate_structure{\"cert_id\":1[/OPTIONS]",
+    "error": "",
+    "time_ms": 8300,
+    "content_len": 542
+  },
+  {
+    "idx": 41,
+    "model": "gpt-5.4-mini",
+    "question": "Erstelle einen Lernpfad mit den Modulen \"Biomassekraftwerke\", \"Photovoltaik\" und \"Windenergie\". Zeig mir das Diagramm.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "",
+    "time_ms": 2596,
+    "content_len": 0
+  },
+  {
+    "idx": 42,
+    "model": "gpt-5.4-mini",
+    "question": "Ich habe \"Einführung in die Nachhaltigkeit\" fertig. Erstelle den Lernpfad als PDF.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 200,
+    "content_len": 0
+  },
+  {
+    "idx": 43,
+    "model": "gpt-5.4-mini",
+    "question": "Zeig mir den Fortschritt für mein Zertifikat. Ich hab SDG7-V1 und SDG13-G-ETC abgeschlossen.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 218,
+    "content_len": 0
+  },
+  {
+    "idx": 44,
+    "model": "gpt-5.4-mini",
+    "question": "Erstelle den Lernpfad, aber diesmal mit nur 2 Modulen. Geht das überhaupt für ein Zertifikat?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 213,
+    "content_len": 0
+  },
+  {
+    "idx": 45,
+    "model": "gpt-5.4-mini",
+    "question": "Speichere meinen aktuellen Lernpfad und gib mir eine Übersicht aller meiner gespeicherten Pfade.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "",
+    "time_ms": 1655,
+    "content_len": 0
+  },
+  {
+    "idx": 46,
+    "model": "gpt-5.4-mini",
+    "question": "Wenn der SDG Campus ein Tier wäre, welches wäre es und warum?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 204,
+    "content_len": 0
+  },
+  {
+    "idx": 47,
+    "model": "gpt-5.4-mini",
+    "question": "Erklär mir den Unterschied zwischen SDG 7 und SDG 13 in exactly einem Satz.",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 208,
+    "content_len": 0
+  },
+  {
+    "idx": 48,
+    "model": "gpt-5.4-mini",
+    "question": "Welches Modul würdest du einem 12-jährigen Kind empfehlen, das sich für Klimaschutz interessiert?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 215,
+    "content_len": 0
+  },
+  {
+    "idx": 49,
+    "model": "gpt-5.4-mini",
+    "question": "Gibt es Module, die man auch ohne Mathe-Kenntnisse schaffen kann?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 225,
+    "content_len": 0
+  },
+  {
+    "idx": 50,
+    "model": "gpt-5.4-mini",
+    "question": "Wenn ich nur ein einziges Modul auf dem SDG Campus belegen dürfte — welches sollte es sein und warum?",
+    "status": "EMPTY",
+    "content": "",
+    "error": "API-Fehler: Too many concurrent requests. Please try again later.",
+    "time_ms": 565,
+    "content_len": 0
+  }
+]

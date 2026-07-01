@@ -33,7 +33,7 @@ class api_client {
         }
     }
 
-    private $modelName = 'gpt-5.5_none';
+    private $modelName = 'gpt-5.4-mini';
     private $maxHistory = 20;  // 10 exchanges (user+assistant pairs), reicht für lange Chats
 
     public function set_model($model) {
