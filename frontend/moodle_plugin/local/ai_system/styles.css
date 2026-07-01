@@ -73,10 +73,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .ai-fab-btn { width: 85px; height: 85px; border-radius: 50%; background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #111; border: 1px solid rgba(255,255,255,0.4); padding: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .3s cubic-bezier(.16,1,.3,1); }
 .ai-fab-btn:hover { background: rgba(255,255,255,0.95); transform: scale(1.08); box-shadow: 0 8px 28px rgba(46,125,50,0.18); }
 .ai-fab-btn:active { transform: scale(.94); box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-@media (orientation: portrait) and (max-width: 768px) {
-  .ai-fab { bottom: 16px; right: 16px; }
-  .ai-fab-btn { width: 76px; height: 76px; padding: 16px; }
-}
 
 /* ─── FAB SVG Hover Animations ─── */
 .ai-fab-btn svg > line:nth-child(1),
@@ -134,25 +130,242 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 }
 .chat-overlay.dark::before { opacity: .18; }
 
-/* Mobile: Chat von unten hochschieben (Portrait) */
-@media (orientation: portrait) and (max-width: 768px) {
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE: Tablet Landscape (769px – 1024px)
+   Kompakter Overlay, Sidebar als Overlay statt Push
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chat-overlay {
+    width: 88vw; max-width: 880px; min-width: 0;
+    border-radius: 16px 0 0 16px;
+  }
+  .chat-overlay.open { transform: translateX(0); }
+
+  /* Sidebar als Overlay (schwebt über Chat) */
+  .chat-sidebar {
+    position: absolute; left: 0; top: 0; bottom: 0; z-index: 10;
+    width: 0; border-radius: 16px 0 0 16px;
+  }
+  .chat-sidebar.open {
+    width: 260px; padding: 16px;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  }
+
+  .chat-overlay-header { padding: 16px 20px; }
+  .chat-overlay-body { padding: 14px 18px; }
+  .chat-overlay-input { padding: 12px 18px 16px; }
+  .chat-overlay-input input { font-size: .95rem; padding: 12px 18px; }
+  .chat-msg .bubble { max-width: 80%; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE: Tablet Portrait + Grosse Phones (481px – 768px)
+   Bottom-Sheet mit Drag-Handle, Smooth-Spring-Animation
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* ── Bottom-Sheet Overlay ── */
   .chat-overlay {
     top: auto; bottom: 0; left: 0; right: 0;
     width: 100%; max-width: 100%; min-width: 0;
-    height: 92vh;
-    box-shadow: 0 -8px 40px rgba(31,38,135,0.1);
-    border-radius: 20px 20px 0 0;
+    height: 92vh; max-height: calc(100vh - 40px);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -8px 40px rgba(31,38,135,0.15);
     transform: translateY(calc(100% + 20px));
+    transition: transform .45s cubic-bezier(.22,.61,.36,1);
+    /* iPhone notch safe-area */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  .chat-overlay.open { transform: translateY(0); }
-  .chat-sidebar { width: 0; }
-  .chat-sidebar.open { width: 200px; padding: 12px; }
-  .chat-overlay-body { padding: 16px; }
-  .chat-overlay-input { padding: 10px 14px 14px; }
-  .chat-overlay-input input { padding: 10px 16px; font-size: .9rem; }
-  .chat-overlay-header { padding: 14px 16px; }
-  .chat-msg .bubble { max-width: 88%; font-size: .9rem; padding: 10px 14px; }
+  .chat-overlay.open {
+    transform: translateY(0);
+    animation: sheetBounce .5s cubic-bezier(.22,.61,.36,1);
+  }
+  @keyframes sheetBounce {
+    0%   { transform: translateY(15%); }
+    60%  { transform: translateY(-1.5%); }
+    100% { transform: translateY(0); }
+  }
+
+  /* ── Drag Handle ── */
+  .chat-overlay::after {
+    content: ''; position: absolute; top: 10px;
+    left: 50%; transform: translateX(-50%);
+    width: 40px; height: 5px;
+    border-radius: 3px;
+    background: rgba(0,0,0,0.2);
+    z-index: 20;
+  }
+  .chat-overlay.dark::after { background: rgba(255,255,255,0.25); }
+
+  /* ── Inner Layout ── */
+  .chat-inner { border-radius: 24px 24px 0 0; overflow: hidden; }
+
+  /* ── Sidebar: Overlay von links ── */
+  .chat-sidebar {
+    position: absolute; left: 0; top: 0; bottom: 0; z-index: 15;
+    width: 0; border-radius: 24px 0 0 0;
+  }
+  .chat-sidebar.open {
+    width: min(300px, 85vw); padding: 16px;
+    box-shadow: 4px 0 30px rgba(0,0,0,0.2);
+  }
+
+  /* ── Header ── */
+  .chat-overlay-header {
+    padding: 18px 18px 12px;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .chat-overlay-header h2 { font-size: 1rem; gap: 8px; }
+  .chat-overlay-header .sidebar-toggle,
+  .chat-overlay-header .dark-toggle { padding: 8px 12px; font-size: 1.2rem; }
+
+  /* ── Body ── */
+  .chat-overlay-body {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .chat-msg { margin-bottom: 10px; }
   .chat-msg .avatar { width: 36px; height: 36px; font-size: .85rem; }
+  .chat-msg .bubble {
+    max-width: 88%; font-size: .92rem;
+    padding: 11px 15px; border-radius: 18px;
+  }
+  .chat-msg.user .bubble { border-bottom-right-radius: 4px; }
+  .chat-msg.bot .bubble { border-bottom-left-radius: 4px; }
+
+  /* ── Typography ── */
+  .chat-msg.bot .bubble h1 { font-size: 1.15rem; }
+  .chat-msg.bot .bubble h2 { font-size: 1.05rem; }
+  .chat-msg.bot .bubble h3 { font-size: .95rem; }
+  .chat-msg.bot .bubble pre { font-size: .78rem; padding: 12px; }
+  .chat-msg.bot .bubble table { font-size: .78rem; }
+  .chat-msg.bot .bubble th, .chat-msg.bot .bubble td { padding: 6px 8px; }
+  .chat-msg.bot .bubble li { padding: 9px 13px; margin-bottom: 5px; }
+
+  /* ── Input (fixed bottom) ── */
+  .chat-overlay-input {
+    padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .chat-overlay-input input {
+    font-size: 1rem; padding: 14px 18px;
+    border-radius: 28px;
+    /* iOS zoom fix: 16px font-size prevents auto-zoom */
+  }
+  .chat-overlay-input button {
+    width: 48px; height: 48px; font-size: 1.1rem;
+    border-radius: 50%;
+  }
+  .voice-btn { width: 48px; height: 48px; font-size: 1.2rem; }
+
+  /* ── FAB ── */
+  .ai-fab { bottom: 18px; right: 18px; }
+  .ai-fab-btn { width: 66px; height: 66px; padding: 16px; }
+  .ai-fab::before { top: -6px; left: -6px; width: calc(100% + 12px); height: calc(100% + 12px); }
+
+  /* ── Backdrop ── */
+  .chat-backdrop.open { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  /* ── Options / Chips ── */
+  .starter-chips { gap: 6px; }
+  .starter-chip { padding: 8px 14px; font-size: .85rem; }
+  .chat-option { padding: 10px 16px; font-size: .88rem; }
+
+  /* ── SDG Grid ── */
+  .sdg-grid-chat { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sdg-tile .sdg-num { font-size: 1.1rem; }
+  .sdg-tile .sdg-label { font-size: .5rem; }
+
+  /* ── Welcome Card ── */
+  .welcome-card { padding: 14px 15px; }
+  .welcome-card-text { font-size: .88rem; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE: Kleine Phones (320px – 480px)
+   Full-Screen Bottom-Sheet, maximierte Touch-Ziele
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .chat-overlay {
+    height: 96vh; max-height: none;
+    border-radius: 20px 20px 0 0;
+  }
+  .chat-overlay::after { width: 32px; height: 4px; top: 8px; }
+
+  .chat-overlay-header {
+    padding: 14px 14px 10px;
+    border-radius: 20px 20px 0 0;
+  }
+  .chat-overlay-header h2 { font-size: .9rem; gap: 6px; }
+
+  .chat-overlay-body { padding: 10px 10px; gap: 8px; }
+  .chat-msg .avatar { width: 32px; height: 32px; font-size: .78rem; }
+  .chat-msg .bubble { max-width: 92%; font-size: .88rem; padding: 10px 13px; }
+
+  .chat-overlay-input { padding: 8px 10px calc(12px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  .chat-overlay-input input { font-size: 16px; padding: 13px 16px; border-radius: 26px; }
+  .chat-overlay-input button { width: 46px; height: 46px; }
+  .voice-btn { width: 46px; height: 46px; }
+
+  .ai-fab { bottom: 12px; right: 12px; }
+  .ai-fab-btn { width: 58px; height: 58px; padding: 14px; }
+
+  .starter-chip { padding: 7px 12px; font-size: .82rem; }
+  .chat-option { padding: 9px 14px; font-size: .85rem; }
+
+  .chat-msg.bot .bubble h1 { font-size: 1.05rem; }
+  .chat-msg.bot .bubble h2 { font-size: .95rem; }
+  .chat-msg.bot .bubble li { padding: 8px 11px; font-size: .85rem; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE DARK MODE — Alle Breakpoints
+   ══════════════════════════════════════════════════════════════ */
+
+/* Tablet Landscape Dark */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chat-overlay.dark .chat-sidebar.open {
+    box-shadow: 4px 0 30px rgba(0,0,0,0.4);
+  }
+}
+
+/* Tablet Portrait + Grosse Phones Dark */
+@media (max-width: 768px) {
+  .chat-overlay.dark::after { background: rgba(255,255,255,0.25); }
+  .chat-overlay.dark .chat-overlay-header {
+    border-bottom-color: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .chat-overlay.dark .chat-overlay-input {
+    background: rgba(15,15,26,0.7);
+    border-top-color: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .chat-overlay.dark .chat-overlay-input input {
+    background: rgba(30,30,46,0.7);
+    border-color: rgba(255,255,255,0.1);
+    color: #e8e8f0;
+  }
+  .chat-overlay.dark .chat-overlay-input input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 4px rgba(76,175,80,0.12);
+  }
+  .chat-overlay.dark .chat-sidebar.open {
+    box-shadow: 4px 0 30px rgba(0,0,0,0.5);
+  }
+}
+
+/* Kleine Phones Dark */
+@media (max-width: 480px) {
+  .chat-overlay.dark .chat-overlay-header {
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .chat-overlay.dark .chat-overlay-input {
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
 }
 .chat-inner { display: flex; height: 100%; width: 100%; overflow: hidden; }
 .chat-main { display: flex; flex-direction: column; flex: 1; min-width: 0; background: transparent; }
@@ -290,7 +503,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-sidebar-list .chat-item .edit:hover { color: #2E7D32; }
 
 @media (max-width:1200px) {
-  .chat-overlay { width: 100%; max-width: none; min-width: 0; }
   .welcome-grid { flex-direction: column; gap: 30px; }
   .welcome-grid h2 { min-width: auto; }
   .hero h1 { font-size: 2.5rem; margin-left: 15px; }
@@ -321,27 +533,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
   .challenge-card { width: 100%; max-width: 400px; }
   .partner-row { gap: 16px; }
   .partner-row img { max-height: 40px; }
-
-  .chat-overlay { width: 100vw; max-width: none; min-width: 0; }
-  .chat-overlay-header { padding: 10px 14px; }
-  .chat-overlay-header h2 { font-size: 0.95rem; }
-  .chat-overlay-body { padding: 10px 12px; }
-  .chat-overlay-input { padding: 8px 10px 12px; }
-  .chat-overlay-input input { font-size: 1rem; padding: 12px 16px; }
-  .chat-overlay-input button { width: 44px; height: 44px; }
-  .voice-btn { width: 44px; height: 44px; }
-
-  .chat-sidebar.open { width: 100vw; }
-
-  .ai-fab { bottom: 16px; right: 16px; }
-  .ai-fab-btn { width: 60px; height: 60px; font-size: 1.2rem; }
-
-  .chat-msg .bubble { max-width: 88%; font-size: 0.9rem; padding: 10px 12px; }
-  .chat-msg.bot .bubble h1 { font-size: 1.1rem; }
-  .chat-msg.bot .bubble h2 { font-size: 1rem; }
-  .chat-msg.bot .bubble pre { font-size: 0.75rem; padding: 10px; }
-  .chat-msg.bot .bubble table { font-size: 0.75rem; }
-  .chat-msg.bot .bubble th, .chat-msg.bot .bubble td { padding: 4px 6px; }
 }
 
 /* ─── Extra-Small: 320px–480px ─── */
@@ -355,10 +546,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
   .section-title { font-size: 1.25rem; }
   .sdg-card { height: 160px; }
   .sdg-card.tall { height: 340px; }
-  .chat-overlay-header { padding: 8px 10px; }
-  .chat-overlay-header h2 { font-size: 0.85rem; }
-  .ai-fab-btn { width: 50px; height: 50px; font-size: 1.1rem; }
-  .chat-msg .bubble { max-width: 95%; font-size: 0.85rem; }
 }
 
 /* ─── Welcome Card ─── */
