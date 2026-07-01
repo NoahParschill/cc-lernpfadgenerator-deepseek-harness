@@ -907,7 +907,14 @@ PROMPT;
         return $result;
     }
 
+    private $toolCache = [];
+
     private function call_python_backend($function, $args) {
+        $cacheKey = $function . ':' . md5(json_encode($args));
+        if (isset($this->toolCache[$cacheKey])) {
+            return $this->toolCache[$cacheKey];
+        }
+
         $url = AI_BACKEND_URL;
         $ch = curl_init($url);
         if (empty($args)) $args = new stdClass();
@@ -941,6 +948,8 @@ PROMPT;
             return ["error" => $msg];
         }
 
-        return $result['data'] ?? ["info" => "Keine Daten vorhanden."];
+        $data = $result['data'] ?? ["info" => "Keine Daten vorhanden."];
+        $this->toolCache[$cacheKey] = $data;
+        return $data;
     }
 }
