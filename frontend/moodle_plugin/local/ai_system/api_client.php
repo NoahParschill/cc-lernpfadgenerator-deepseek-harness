@@ -39,6 +39,11 @@ class api_client {
     public function set_model($model) {
         $this->modelName = $model;
     }
+
+    public function set_provider($baseUrl, $apiKey) {
+        $this->baseUrl = $baseUrl;
+        $this->apiKey = $apiKey;
+    }
     private static $cachedTools = null;
     private static $cachedContext = null;
 
