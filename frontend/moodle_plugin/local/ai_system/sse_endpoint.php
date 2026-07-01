@@ -79,12 +79,6 @@ $model_override = $_GET['model'] ?? '';
 if ($model_override !== '') {
     $client->set_model($model_override);
 }
-$provider_override = $_GET['provider'] ?? '';
-$api_key_override = $_GET['api_key'] ?? '';
-$base_url_override = $_GET['base_url'] ?? '';
-if ($provider_override !== '' && $api_key_override !== '' && $base_url_override !== '') {
-    $client->set_provider($base_url_override, $api_key_override);
-}
 $full_response = $client->send_to_ai_stream($message, $session_id);
 
 // Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)

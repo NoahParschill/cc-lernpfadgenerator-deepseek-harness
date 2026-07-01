@@ -1,5 +1,6 @@
 import os
 import sys
+import re
 import logging
 
 # Configure logging
@@ -101,6 +102,11 @@ class ToolCall(BaseModel):
 @app.post("/execute")
 @limiter.limit("30/minute")
 async def execute_tool(request: Request, call: ToolCall):
+    # Input-Validierung
+    if not re.match(r'^[a-z][a-z0-9_]*$', call.function):
+        raise HTTPException(status_code=400, detail="Invalid function name")
+    if len(str(call.arguments)) > 10000:
+        raise HTTPException(status_code=400, detail="Arguments too large")
     if call.function not in TOOLS:
         logger.warning(f"Tool not found: {call.function}")
         raise HTTPException(status_code=404, detail=f"Tool {call.function} nicht gefunden")

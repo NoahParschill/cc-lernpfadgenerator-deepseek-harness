@@ -40,7 +40,7 @@ function renderChatList() {
   chats.forEach(function(chat) {
     var item = document.createElement('div');
     item.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
-    item.innerHTML = '<i class="fa-regular fa-comment"></i><span class="chat-title-text" ondblclick="renameChat(event,\'' + chat.id + '\')">' + chat.title + '</span><i class="fa fa-pencil edit" onclick="renameChat(event,\'' + chat.id + '\')" title="Umbenennen"></i><i class="fa fa-trash del" onclick="deleteChat(event,\'' + chat.id + '\')" title="Löschen"></i>';
+    item.innerHTML = '<i class="fa-regular fa-comment"></i><span class="chat-title-text" ondblclick="renameChat(event,\'' + chat.id + '\')">' + DOMPurify.sanitize(chat.title) + '</span><i class="fa fa-pencil edit" onclick="renameChat(event,\'' + chat.id + '\')" title="Umbenennen"></i><i class="fa fa-trash del" onclick="deleteChat(event,\'' + chat.id + '\')" title="Löschen"></i>';
     item.onclick = function() { loadChat(chat.id); };
     list.appendChild(item);
   });
@@ -343,7 +343,7 @@ function sendMessage() {
   activeStream.onerror = function() { 
     hideTyping();
     if (activeStream) { activeStream.close(); activeStream = null; }
-    if(!fullResponse) contentDiv.innerHTML='Fehler: Verbindung zum Server fehlgeschlagen.'; 
+    if(!fullResponse) contentDiv.textContent='Fehler: Verbindung zum Server fehlgeschlagen.'; 
   };
 }
 
