@@ -454,6 +454,36 @@ PROMPT;
         unset($_SESSION['sdg_chat_history'][$session_id]);
     }
 
+    private function compress_for_history($content) {
+        // Extrahiere Fakten statt Rohtext zu speichern (~150 statt ~500 Zeichen)
+        $facts = [];
+        // Modulnamen mit ECTS: **Name** — X ECTS
+        if (preg_match_all('/\*\*(.+?)\*\*\s*[—–-]\s*(\d[\d,.]*\s*ECTS)/iu', $content, $m)) {
+            $mods = [];
+            for ($i = 0; $i < min(count($m[0]), 5); $i++) {
+                $mods[] = trim($m[1][$i]) . ' (' . trim($m[2][$i]) . ')';
+            }
+            if ($mods) $facts[] = 'Module: ' . implode(', ', $mods);
+        }
+        // ECTS-Fortschritt: "3 von 10 ECTS"
+        if (preg_match('/(\d+)\s*(?:von|\/)\s*(\d+)\s*ECTS/iu', $content, $m)) {
+            $facts[] = "ECTS: {$m[1]}/{$m[2]}";
+        }
+        // Zertifikat-Info
+        if (stripos($content, 'Zertifikat') !== false && preg_match('/Zertifikat[^.!?]*[.!?]/iu', $content, $m)) {
+            $facts[] = trim($m[0]);
+        }
+        // Ehrliche Ablehnung (Halluzinations-Tests)
+        if (preg_match('/(?:liegen mir keine Daten|keine Information|nicht bekannt)/iu', $content)) {
+            $facts[] = 'Ehrliche Auskunft: keine Daten';
+        }
+        if (empty($facts)) {
+            // Fallback: erster Satz
+            return mb_strlen($content) > 150 ? mb_substr($content, 0, 150) . '...' : $content;
+        }
+        return 'Bot: ' . implode(' | ', $facts);
+    }
+
     // ─── Non-Streaming Chat (Moodle WS) ──────────────────────────────
 
     public function send_to_ai($message, $session_id = 'default') {
@@ -512,8 +542,8 @@ PROMPT;
             $content = $final['choices'][0]['message']['content'] ?? "Fehler.";
         }
 
-        // Gekürzt für History (max 500 Zeichen)
-        $shortContent = mb_strlen($content) > 500 ? mb_substr($content, 0, 500) . '...' : $content;
+        // Komprimiert für History (Fakten statt Rohtext)
+        $shortContent = $this->compress_for_history($content);
         $this->add_to_history($session_id, 'assistant', $shortContent);
         $this->trim_history($session_id);
         return $content;
@@ -538,9 +568,14 @@ PROMPT;
         $messages[] = ["role" => "user", "content" => $message];
 
         $fullResponse = '';
-        $lastContent = ''; // Fallback: letzter non-streaming Content
+        $lastContent = '';
         $maxLoops = 5;
-        $toolLoopTimeout = 0; // Wie oft der Tool-Loop schon per Timeout abgebrochen ist
+        $toolLoopTimeout = 0;
+
+        // SOFORT-Status: User sieht innerhalb von ~100ms dass was passiert
+        echo "data: " . json_encode(["status" => "Anfrage wird bearbeitet..."]) . "\n\n";
+        if (ob_get_level()) ob_flush();
+        flush();
 
         do {
             // Tool-Loop-Runden: non-streaming (keine doppelten Antworten im Browser)
@@ -552,6 +587,13 @@ PROMPT;
                 "stream" => false,
             ];
             $this->apply_model_defaults($data);
+
+            // Status-Update senden DAMIT USER SOFORT Feedback sieht
+            if ($maxLoops < 5) {
+                echo "data: " . json_encode(["status" => "Suche weiter..."]) . "\n\n";
+                if (ob_get_level()) ob_flush();
+                flush();
+            }
 
             // Nicht-streaming Request an die KI-API (OpenAI-kompatibel)
             $ch = curl_init($this->baseUrl . '/chat/completions');
@@ -703,8 +745,8 @@ PROMPT;
             }
         }
 
-        // Gekürzte Version für History speichern (max 500 Zeichen — reicht für Kontext)
-        $shortResponse = mb_strlen($fullResponse) > 500 ? mb_substr($fullResponse, 0, 500) . '...' : $fullResponse;
+        // Komprimiert für History (Fakten statt Rohtext)
+        $shortResponse = $this->compress_for_history($fullResponse);
         $this->add_to_history($session_id, 'assistant', $shortResponse);
         $this->trim_history($session_id);
         return $fullResponse;
