@@ -532,7 +532,7 @@ function renderDiagramInChat(parentEl, certId, plan, done) {
   if (!bubble || bubble.querySelector('.diagram-preview')) return;
   // currentCompletedIds kumulativ sammeln (nicht ueberschreiben)
   if (done) {
-    var newDone = done.split(',');
+    var newDone = done.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s !== ''; });
     // Merge: bestehende + neue IDs, Duplikate entfernen
     var merged = currentCompletedIds.slice();
     newDone.forEach(function(id) {
@@ -544,9 +544,8 @@ function renderDiagramInChat(parentEl, certId, plan, done) {
   var isDark = localStorage.getItem('ai_darkmode') === '1' ||
     (!localStorage.getItem('ai_darkmode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var theme = isDark ? 'dark' : 'light';
-  // Kumulierte done-Liste an den Diagramm-Proxy senden (alle jemals genannten Completed)
   var allDone = currentCompletedIds.join(',');
-  var url = '/local/ai_system/diagram_proxy.php?cert_id=' + certId
+  var url = '/local/ai_system/diagram_proxy.php?cert_id=' + (currentCertId || certId)
             + '&plan=' + encodeURIComponent(plan)
             + '&done=' + encodeURIComponent(allDone)
             + '&theme=' + theme
