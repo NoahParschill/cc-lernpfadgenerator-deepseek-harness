@@ -75,6 +75,9 @@ function newChat() {
   localStorage.setItem('ai_current_chat', currentChatId);
   // Alten Stream abbrechen falls noch aktiv
   if (activeStream) { activeStream.close(); activeStream = null; hideTyping(); }
+  // Kumulierte Diagramm-Daten beim neuen Chat zuruecksetzen
+  currentCompletedIds = [];
+  currentCertId = null;
   var chatNum = chats.length + 1;
   var welcomeMsg = 'Willkommen beim SDG Campus Assistenten! Wie kann ich Dir heute helfen?';
   var newChat = {id:currentChatId, title:'Chat ' + chatNum, messages:[
@@ -238,8 +241,6 @@ function hideTyping() {
 function sendMessage() {
   var msg = userInput.value.trim();
   if(!msg) return;
-  // currentCompletedIds zurücksetzen bei neuer Frage (sonst sammeln sich alte Werte)
-  currentCompletedIds = [];
   // Alten Stream abbrechen falls noch aktiv
   if (activeStream) { activeStream.close(); activeStream = null; hideTyping(); }
   userInput.value = '';
@@ -529,15 +530,25 @@ function renderPdfButtonInChat(parentEl, certId) {
 function renderDiagramInChat(parentEl, certId, plan, done) {
   var bubble = parentEl.querySelector('.bubble');
   if (!bubble || bubble.querySelector('.diagram-preview')) return;
-  // currentCompletedIds aus Diagramm-Kontext setzen (für PDF-Download)
-  if (done) currentCompletedIds = done.split(',');
+  // currentCompletedIds kumulativ sammeln (nicht ueberschreiben)
+  if (done) {
+    var newDone = done.split(',');
+    // Merge: bestehende + neue IDs, Duplikate entfernen
+    var merged = currentCompletedIds.slice();
+    newDone.forEach(function(id) {
+      if (merged.indexOf(id) === -1) merged.push(id);
+    });
+    currentCompletedIds = merged;
+  }
   if (certId) currentCertId = parseInt(certId);
   var isDark = localStorage.getItem('ai_darkmode') === '1' ||
     (!localStorage.getItem('ai_darkmode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var theme = isDark ? 'dark' : 'light';
+  // Kumulierte done-Liste an den Diagramm-Proxy senden (alle jemals genannten Completed)
+  var allDone = currentCompletedIds.join(',');
   var url = '/local/ai_system/diagram_proxy.php?cert_id=' + certId
             + '&plan=' + encodeURIComponent(plan)
-            + '&done=' + encodeURIComponent(done)
+            + '&done=' + encodeURIComponent(allDone)
             + '&theme=' + theme
             + '&_=' + Date.now();
   var img = document.createElement('img');
