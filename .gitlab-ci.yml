@@ -51,6 +51,8 @@ docker-integration:
 
 pages:
   stage: deploy
+  variables:
+    FF_SKIP_SHELL_PROFILE_LOADING: "true"
   script:
     - pip install mkdocs mkdocs-material -q --break-system-packages 2>/dev/null || pip3 install mkdocs mkdocs-material -q --break-system-packages
     - python3 -m mkdocs build --site-dir public 2>&1
