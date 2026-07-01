@@ -419,7 +419,11 @@ PROMPT;
 
     public function get_history($session_id) {
         $this->init_session($session_id);
-        return $_SESSION['sdg_chat_history'][$session_id] ?? [];
+        $history = $_SESSION['sdg_chat_history'][$session_id] ?? [];
+        // Leere Assistant-Messages herausfiltern (API lehnt content='' ab)
+        return array_values(array_filter($history, function($msg) {
+            return !($msg['role'] === 'assistant' && trim($msg['content']) === '');
+        }));
     }
 
     private function add_to_history($session_id, $role, $content) {
@@ -469,7 +473,13 @@ PROMPT;
         $maxLoops = 5;
         $toolCallRegex = '/\[TOOL_?CALLS\](\w+)\{([^}]*)\}/';
         while (preg_match_all($toolCallRegex, $content, $matches) && $maxLoops-- > 0) {
-            $messages[] = ["role" => "assistant", "content" => $content];
+            // [TOOL_CALLS] aus dem Content strippen bevor es in die History kommt
+            $cleanContent = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $content);
+            $cleanContent = trim($cleanContent);
+            if ($cleanContent === '') {
+                $cleanContent = 'Tool wird ausgefuehrt...';
+            }
+            $messages[] = ["role" => "assistant", "content" => $cleanContent];
             foreach ($matches[0] as $i => $fullMatch) {
                 $funcName = $matches[1][$i];
                 $jsonArgs = trim($matches[2][$i]);
@@ -617,6 +627,10 @@ PROMPT;
                 // [TOOL_CALLS] aus dem Content strippen bevor es in die History kommt
                 // (sonst sieht das Model die Tags im Kontext und echoed sie zurück)
                 $cleanAssistantContent = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $content);
+                $cleanAssistantContent = trim($cleanAssistantContent);
+                if ($cleanAssistantContent === '') {
+                    $cleanAssistantContent = 'Tool wird ausgefuehrt...';
+                }
                 $messages[] = ["role" => "assistant", "content" => $cleanAssistantContent];
                 foreach ($matches[0] as $i => $fullMatch) {
                     $funcName = $matches[1][$i];
