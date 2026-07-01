@@ -75,6 +75,10 @@ set_time_limit(120);  // Max 2 min für Streaming
 session_write_close();
 
 $client = new api_client();
+$model_override = $_GET['model'] ?? '';
+if ($model_override !== '') {
+    $client->set_model($model_override);
+}
 $full_response = $client->send_to_ai_stream($message, $session_id);
 
 // Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
