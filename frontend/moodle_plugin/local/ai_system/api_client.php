@@ -33,7 +33,7 @@ class api_client {
         }
     }
 
-    private $modelName = 'mistral-small-4-119b-2603';
+    private $modelName = 'gpt-5.5_none';
     private $maxHistory = 20;  // 10 exchanges (user+assistant pairs), reicht für lange Chats
     private static $cachedTools = null;
     private static $cachedContext = null;
@@ -457,6 +457,7 @@ PROMPT;
             "model" => $this->modelName, "messages" => $messages,
             "temperature" => 0.0
         ];
+        $this->apply_model_defaults($data);
 
         $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
         if (isset($response['error'])) return $response['error'];
@@ -531,6 +532,7 @@ PROMPT;
                 "temperature" => 0.0,
                 "stream" => false,
             ];
+            $this->apply_model_defaults($data);
 
             // Nicht-streaming Request an die KI-API (OpenAI-kompatibel)
             $ch = curl_init($this->baseUrl . '/chat/completions');
@@ -697,6 +699,7 @@ PROMPT;
             "temperature" => 0.0,
             "stream" => true,
         ];
+        $this->apply_model_defaults($data);
 
         $ch = curl_init($this->baseUrl . '/chat/completions');
         curl_setopt($ch, CURLOPT_POST, true);
@@ -819,6 +822,14 @@ PROMPT;
         }
 
         return $fullResponse;
+    }
+
+    private function apply_model_defaults(&$data) {
+        // gpt-5.5/gpt-5.5_none akzeptieren bei kiconnect keinen expliziten temperature-Wert.
+        // Default-Temperatur des Providers verwenden, Provider/Endpoint bleibt unveraendert.
+        if (in_array($this->modelName, ['gpt-5.5', 'gpt-5.5_none'], true)) {
+            unset($data['temperature']);
+        }
     }
 
     private function make_request($url, $data) {
