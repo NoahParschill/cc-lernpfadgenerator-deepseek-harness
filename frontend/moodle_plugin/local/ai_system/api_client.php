@@ -323,6 +323,15 @@ FAKTEN-PFLICHT BEI RANKINGS
   → ERFINDE KEINE Rankings und KEINE Bewertungen.
   → Biete Alternativen an (alle Module, Einführungskurs).
 
+ECTS-RECHNUNG & MODUL-KOMBINATIONEN
+- Wenn der User FRAGT wie viele Module/ECTS er für ein Zertifikat braucht, oder selbst rechnet ("habe 6 ECTS, brauche noch 4"):
+  → Rufe get_certificate_structure{"cert_id":1} auf um ALLE verfügbaren Module mit ihren ECTS-Werten zu sehen.
+  → Addiere dann KORREKT mit den ECHTEN ECTS-Werten aus dem Tool-Ergebnis. Rechne vor: "Modul A (3 ECTS) + Modul B (2 ECTS) = 5 ECTS"
+  → Nenne NUR Module die WIRKLICH im Tool-Ergebnis stehen. Erfinde KEINE Modulnamen und KEINE ECTS-Werte.
+  → Wenn eine bestimmte ECTS-Kombination nicht erreichbar ist, sage das OFFEN: "Mit den verfügbaren Modulen sind mindestens X ECTS nötig."
+  → Bei einfachen Faktenfragen ("wie viele ECTS hat Kurs X?") reicht get_module_full_details — NICHT get_certificate_structure aufrufen.
+  → Faustregel (nur als Hintergrundwissen, nicht dem User als Fakt nennen): Challenges haben meist 1 ECTS, Kurse meist 2 ECTS. Aber IMMER die echten Werte aus den Tool-Ergebnissen verwenden.
+
 VAGE-ANFRAGEN KONKRET
 - Bei "hilfe", "langweilig", "was soll ich wählen", "weiß nicht":
   → Schlage KONKRET 2-3 Starter-Optionen vor. Nicht nur "erzähl mir was dich interessiert".
@@ -511,6 +520,7 @@ PROMPT;
         $fullResponse = '';
         $lastContent = ''; // Fallback: letzter non-streaming Content
         $maxLoops = 5;
+        $toolLoopTimeout = 0; // Wie oft der Tool-Loop schon per Timeout abgebrochen ist
 
         do {
             // Tool-Loop-Runden: non-streaming (keine doppelten Antworten im Browser)
@@ -531,11 +541,46 @@ PROMPT;
                 'Content-Type: application/json',
                 'Authorization: Bearer ' . $this->apiKey,
             ]);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+            // Progressiver Timeout: erster Versuch 45s, bei Wiederholung 60s
+            $loopTimeout = ($toolLoopTimeout > 0) ? 60 : 45;
+            curl_setopt($ch, CURLOPT_TIMEOUT, $loopTimeout);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             $raw = curl_exec($ch);
+            $curlError = curl_error($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
+
+            // curl-Timeout oder Netzwerkfehler: direkt in Streaming-Fallback
+            if ($raw === false || $curlError !== '') {
+                $toolLoopTimeout++;
+                error_log("Lernpfadgenerator: Tool-Loop curl-Fehler (Versuch $toolLoopTimeout): $curlError");
+                // Beim ersten Timeout: ohne Tools direkt antworten
+                // Beim zweiten: abbrechen mit Fehlermeldung
+                if ($toolLoopTimeout >= 2) {
+                    $fallbackMsg = "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.";
+                    echo "data: " . json_encode(["content" => $fallbackMsg]) . "\n\n";
+                    if (ob_get_level()) ob_flush();
+                    flush();
+                    echo "data: [DONE]\n\n";
+                    if (ob_get_level()) ob_flush();
+                    flush();
+                    $this->add_to_history($session_id, 'assistant', $fallbackMsg);
+                    return $fallbackMsg;
+                }
+                // Direkt in Streaming-Fallback — ohne weitere Tool-Calls
+                $streamResult = $this->stream_final_response($messages);
+                if ($streamResult !== false) {
+                    $fullResponse = $streamResult;
+                } else {
+                    $fallbackMsg = "Entschuldigung, die Antwort hat zu lange gedauert. Bitte versuche es mit einer kürzeren oder spezifischeren Frage.";
+                    echo "data: " . json_encode(["content" => $fallbackMsg]) . "\n\n";
+                    if (ob_get_level()) ob_flush();
+                    flush();
+                    $fullResponse = $fallbackMsg;
+                }
+                $maxLoops = 0;
+                break;
+            }
 
             if ($httpCode >= 400) {
                 $body = json_decode($raw, true);
@@ -547,11 +592,30 @@ PROMPT;
             }
 
             $final = json_decode($raw, true);
+            if (!$final || !isset($final['choices'][0]['message']['content'])) {
+                error_log("Lernpfadgenerator: Unerwartetes API-Format: " . substr($raw, 0, 200));
+                // Fallback: direkt streamen ohne diesen fehlerhaften Response
+                $streamResult = $this->stream_final_response($messages);
+                if ($streamResult !== false) {
+                    $fullResponse = $streamResult;
+                } else {
+                    $fallbackMsg = "Entschuldigung, es gab ein Problem mit der Antwort. Bitte versuche es erneut.";
+                    echo "data: " . json_encode(["content" => $fallbackMsg]) . "\n\n";
+                    if (ob_get_level()) ob_flush();
+                    flush();
+                    $fullResponse = $fallbackMsg;
+                }
+                $maxLoops = 0;
+                break;
+            }
             $content = $final['choices'][0]['message']['content'] ?? "";
 
             // [TOOL_CALLS] erkennen und ausführen
             if (preg_match_all('/\[TOOL_?CALLS\](\w+)\{([^}]*)\}/', $content, $matches) && $maxLoops-- > 0) {
-                $messages[] = ["role" => "assistant", "content" => $content];
+                // [TOOL_CALLS] aus dem Content strippen bevor es in die History kommt
+                // (sonst sieht das Model die Tags im Kontext und echoed sie zurück)
+                $cleanAssistantContent = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $content);
+                $messages[] = ["role" => "assistant", "content" => $cleanAssistantContent];
                 foreach ($matches[0] as $i => $fullMatch) {
                     $funcName = $matches[1][$i];
                     $jsonArgs = trim($matches[2][$i]);
@@ -594,6 +658,26 @@ PROMPT;
         if (ob_get_level()) ob_flush();
         flush();
 
+        // Duplicate-Detection: identische Antworten nicht in History speichern
+        // (verhindert dass der Bot sich in Loops wiederholt)
+        $history = $this->get_history($session_id);
+        $recentBotMsgs = [];
+        foreach (array_reverse($history) as $h) {
+            if ($h['role'] === 'assistant') {
+                $recentBotMsgs[] = $h['content'];
+                if (count($recentBotMsgs) >= 3) break;
+            }
+        }
+        $normalized = trim(preg_replace('/\s+/', ' ', $fullResponse));
+        foreach ($recentBotMsgs as $recent) {
+            $recentNorm = trim(preg_replace('/\s+/', ' ', $recent));
+            if ($normalized === $recentNorm && strlen($normalized) > 10) {
+                error_log("Lernpfadgenerator: Duplikat erkannt und aus History ausgeschlossen");
+                // Nicht in History speichern, aber trotzdem [DONE] senden
+                return $fullResponse;
+            }
+        }
+
         // Gekürzte Version für History speichern (max 500 Zeichen — reicht für Kontext)
         $shortResponse = mb_strlen($fullResponse) > 500 ? mb_substr($fullResponse, 0, 500) . '...' : $fullResponse;
         $this->add_to_history($session_id, 'assistant', $shortResponse);
@@ -622,7 +706,7 @@ PROMPT;
             'Content-Type: application/json',
             'Authorization: Bearer ' . $this->apiKey,
         ]);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 90);
         // Streaming: kein RETURTRANSFER, stattdessen WRITEFUNCTION
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, false);
 
@@ -659,12 +743,32 @@ PROMPT;
             return $len;
         });
 
-        curl_exec($ch);
+        $curlOk = curl_exec($ch);
+        $curlError = curl_error($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
-        if ($httpCode >= 400) {
-            // Streaming fehlgeschlagen → Fallback in der aufrufenden Methode
+        // Restlichen Buffer verarbeiten (letzte Zeile ohne \n)
+        if (strlen($buffer) > 0) {
+            $line = trim($buffer);
+            if (strpos($line, 'data: ') === 0) {
+                $payload = substr($line, 6);
+                if ($payload !== '[DONE]') {
+                    $json = json_decode($payload, true);
+                    if ($json) {
+                        $delta = $json['choices'][0]['delta']['content'] ?? '';
+                        if ($delta !== '') {
+                            $fullResponse .= $delta;
+                            echo "data: " . json_encode(["content" => $delta]) . "\n\n";
+                            if (ob_get_level()) { ob_flush(); flush(); }
+                        }
+                    }
+                }
+            }
+        }
+
+        if ($httpCode >= 400 || $curlOk === false || $curlError !== '') {
+            error_log("Lernpfadgenerator: Streaming curl-Fehler: HTTP=$httpCode err=$curlError");
             return false;
         }
 

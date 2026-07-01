@@ -77,6 +77,17 @@ session_write_close();
 $client = new api_client();
 $full_response = $client->send_to_ai_stream($message, $session_id);
 
+// Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
+if (empty(trim($full_response ?? ''))) {
+    $fallbackMsg = "Entschuldigung, ich konnte keine Antwort generieren. "
+        . "Bitte versuche es erneut oder stelle eine spezifischere Frage.";
+    echo "data: " . json_encode(["content" => $fallbackMsg]) . "\n\n";
+    echo "data: [DONE]\n\n";
+    if (ob_get_level()) ob_flush();
+    flush();
+    $full_response = $fallbackMsg;
+}
+
 // Assistant-Antwort in DB speichern (wenn eingeloggt)
 if ($session_id !== '' && !empty($full_response)) {
     if (function_exists('is_moodle_user_logged_in') && @is_moodle_user_logged_in()) {
