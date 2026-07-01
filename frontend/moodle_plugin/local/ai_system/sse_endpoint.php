@@ -28,6 +28,25 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $session_id = $_GET['session_id'] ?? '';
+
+// Session-Hijacking-Schutz: Binde Chat-Session an Client-Fingerprint.
+// Nutzt Datei-Speicher da SSE keine Session-Cookies setzen kann.
+if ($session_id !== '') {
+    $fingerprint = md5($_SERVER['REMOTE_ADDR'] . ($_SERVER['HTTP_USER_AGENT'] ?? ''));
+    $lockDir = sys_get_temp_dir() . '/sdg_sessions';
+    @mkdir($lockDir, 0700, true);
+    $lockFile = $lockDir . '/' . md5($session_id) . '.lock';
+    if (file_exists($lockFile)) {
+        $stored = @file_get_contents($lockFile);
+        if ($stored !== $fingerprint) {
+            echo "data: " . json_encode(["error" => "Session gehoert einem anderen Nutzer"]) . "\n\n";
+            exit;
+        }
+    } else {
+        @file_put_contents($lockFile, $fingerprint);
+    }
+}
+
 $message = $_POST['message'] ?? $_GET['message'] ?? '';
 $message = trim($message);
 
