@@ -712,8 +712,9 @@ PROMPT;
 
         $fullResponse = '';
         $buffer = '';
+        $suppressUntil = ''; // Zeichen bei denen wir auf Ende warten (für TOOL_CALLS-Unterdrückung)
 
-        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($ch, $chunk) use (&$fullResponse, &$buffer) {
+        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($ch, $chunk) use (&$fullResponse, &$buffer, &$suppressUntil) {
             $buffer .= $chunk;
             $len = strlen($chunk);
 
@@ -735,8 +736,17 @@ PROMPT;
                 $delta = $json['choices'][0]['delta']['content'] ?? '';
                 if ($delta === '') continue;
 
-                $fullResponse .= $delta;
-                echo "data: " . json_encode(["content" => $delta]) . "\n\n";
+                // TOOL_CALLS-Unterdrückung: wenn [TOOL_CALLS]...{...} im Stream auftaucht,
+                // die gesamte Tool-Call-Syntax aus dem Delta entfernen
+                $cleanDelta = $delta;
+                if (preg_match('/\[TOOL_?CALLS\]\w+\{[^}]*\}/', $cleanDelta)) {
+                    $cleanDelta = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $cleanDelta);
+                    if ($cleanDelta === '') continue; // Nur TOOL_CALLS, kein Inhalt
+                    error_log("Lernpfadgenerator: TOOL_CALLS im Streaming unterdrückt");
+                }
+
+                $fullResponse .= $cleanDelta;
+                echo "data: " . json_encode(["content" => $cleanDelta]) . "\n\n";
                 if (ob_get_level()) { ob_flush(); flush(); }
             }
 
