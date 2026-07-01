@@ -712,9 +712,11 @@ PROMPT;
 
         $fullResponse = '';
         $buffer = '';
-        $suppressUntil = ''; // Zeichen bei denen wir auf Ende warten (für TOOL_CALLS-Unterdrückung)
+        // Rolling-Buffer für TOOL_CALLS-Unterdrückung über Delta-Grenzen hinweg
+        $contentBuffer = '';
+        $suppressMode = false;  // true = wir sind innerhalb eines TOOL_CALLS-Blocks
 
-        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($ch, $chunk) use (&$fullResponse, &$buffer, &$suppressUntil) {
+        curl_setopt($ch, CURLOPT_WRITEFUNCTION, function($ch, $chunk) use (&$fullResponse, &$buffer, &$contentBuffer, &$suppressMode) {
             $buffer .= $chunk;
             $len = strlen($chunk);
 
@@ -736,18 +738,52 @@ PROMPT;
                 $delta = $json['choices'][0]['delta']['content'] ?? '';
                 if ($delta === '') continue;
 
-                // TOOL_CALLS-Unterdrückung: wenn [TOOL_CALLS]...{...} im Stream auftaucht,
-                // die gesamte Tool-Call-Syntax aus dem Delta entfernen
-                $cleanDelta = $delta;
-                if (preg_match('/\[TOOL_?CALLS\]\w+\{[^}]*\}/', $cleanDelta)) {
-                    $cleanDelta = preg_replace('/\[TOOL_?CALLS\]\w+\{[^}]*\}\s*/', '', $cleanDelta);
-                    if ($cleanDelta === '') continue; // Nur TOOL_CALLS, kein Inhalt
-                    error_log("Lernpfadgenerator: TOOL_CALLS im Streaming unterdrückt");
+                $contentBuffer .= $delta;
+
+                // TOOL_CALLS-Unterdrückung: sammle Content im Buffer,
+                // erkenne und entferne [TOOL_CALLS]...{...} über Delta-Grenzen hinweg
+                $emitNow = '';
+                while (strlen($contentBuffer) > 0) {
+                    // Prüfe ob Buffer mit [TOOL_CALLS] oder [TOOLCALLS] beginnt
+                    if (preg_match('/^\s*\[TOOL_?CALLS\]/', $contentBuffer)) {
+                        // TOOL_CALLS gefunden — suche das Ende (schließende })
+                        if (preg_match('/\[TOOL_?CALLS\]\w+\{[^}]*\}/', $contentBuffer, $m, PREG_OFFSET_CAPTURE)) {
+                            // Vollständiger TOOL_CALLS — entfernen
+                            $contentBuffer = substr($contentBuffer, $m[0][1] + strlen($m[0][0]));
+                            error_log("Lernpfadgenerator: TOOL_CALLS im Streaming unterdrückt (cross-delta)");
+                            continue;
+                        } else {
+                            // Unvollständiger TOOL_CALLS (kein schließendes } yet)
+                            // Behalte im Buffer, warte auf mehr Deltas
+                            break;
+                        }
+                    }
+                    // Kein TOOL_CALLS am Anfang — prüfe ob mitten im Buffer einer steckt
+                    if (preg_match('/\[TOOL_?CALLS\]/', $contentBuffer, $m, PREG_OFFSET_CAPTURE)) {
+                        $before = substr($contentBuffer, 0, $m[0][1]);
+                        $fromTool = substr($contentBuffer, $m[0][1]);
+                        // Emittiere alles VOR dem TOOL_CALLS
+                        $emitNow .= $before;
+                        $contentBuffer = $fromTool;
+                        // Nächste Iteration wird den TOOL_CALLS am Anfang finden
+                        continue;
+                    }
+                    // Kein TOOL_CALLS im Buffer — aber könnte ein partielles [TOOL... am Ende sein?
+                    if (preg_match('/\[(?:T(?:O(?:O(?:L(?:[_ ]?C(?:A(?:L(?:L(?:S)?)?)?)?)?)?)?)?)?$/', $contentBuffer)) {
+                        // Partialer Match am Ende — warte auf mehr
+                        break;
+                    }
+                    // Alles clean — emittieren
+                    $emitNow .= $contentBuffer;
+                    $contentBuffer = '';
+                    break;
                 }
 
-                $fullResponse .= $cleanDelta;
-                echo "data: " . json_encode(["content" => $cleanDelta]) . "\n\n";
-                if (ob_get_level()) { ob_flush(); flush(); }
+                if ($emitNow !== '') {
+                    $fullResponse .= $emitNow;
+                    echo "data: " . json_encode(["content" => $emitNow]) . "\n\n";
+                    if (ob_get_level()) { ob_flush(); flush(); }
+                }
             }
 
             return $len;
