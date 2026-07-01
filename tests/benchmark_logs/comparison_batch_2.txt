@@ -1,0 +1,6 @@
+Model Comparison — Batch 2
+Timestamp: 2026-07-01T16:01:21.138780
+
+mistral-small-4-119b-2603: batch Q=0, S=0, cum Q=7.2, S=8.6
+gpt-5.4-mini: batch Q=0, S=0, cum Q=8.7, S=5.1
+gpt-5.5: batch Q=8.8, S=3.2, cum Q=8.6, S=2.4
