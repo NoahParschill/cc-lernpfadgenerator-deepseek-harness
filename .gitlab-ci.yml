@@ -55,7 +55,7 @@ docker-integration:
 pages:
   stage: deploy
   script:
-    - pip install mkdocs mkdocs-material -q --break-system-packages 2>/dev/null || pip3 install mkdocs mkdocs-material -q --break-system-packages
+    - pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin mkdocs-git-revision-date-localized-plugin mkdocs-minify-plugin -q --break-system-packages 2>/dev/null || pip3 install mkdocs mkdocs-material mkdocs-mermaid2-plugin mkdocs-git-revision-date-localized-plugin mkdocs-minify-plugin -q --break-system-packages
     - python3 -m mkdocs build --site-dir public 2>&1
   artifacts:
     paths:
