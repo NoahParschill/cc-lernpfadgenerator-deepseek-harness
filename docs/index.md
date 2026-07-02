@@ -107,7 +107,7 @@ Dokumentation des **KI-gestützten Lernpfadgenerators** für den [SDG Campus](ht
 git clone https://git.rwth-aachen.de/annaginter/cc-lernpfadgenerator.git
 cd cc-lernpfadgenerator
 cp .env.example .env
-# .env editieren → MISTRAL_API_KEY setzen
+# .env editieren → API_KEY setzen
 docker compose -p cc-lernpfadgenerator-e2e up -d --build
 curl http://localhost:5000/health
 # => {"status":"healthy","database":"connected"}

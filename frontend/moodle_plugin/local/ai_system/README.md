@@ -10,7 +10,7 @@ Moodle-Plugin für den KI-gestützten Lernpfadgenerator des SDG Campus.
 
 ```bash
 AI_BACKEND_URL=http://ihr-server:5000/execute
-MISTRAL_API_KEY=ihr_api_key
+API_KEY=ihr_api_key
 CHAT_MODEL=gpt-5.4-mini
 ```
 

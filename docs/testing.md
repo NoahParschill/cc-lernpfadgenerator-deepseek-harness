@@ -24,7 +24,7 @@
 python -m pytest tests/ -k TestFileSystem -v
 
 # All tests (Docker + API key required)
-$env:MISTRAL_API_KEY="your-username:your-password"
+$env:API_KEY="your-username:your-password"
 $env:BACKEND_URL="http://localhost:5000"
 python -m pytest tests/ -v -k "not TestPHPSyntax and not TestMoodleFrontend"
 ```

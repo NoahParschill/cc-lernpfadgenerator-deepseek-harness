@@ -15,7 +15,7 @@
 ### PHP & Moodle (Frontend)
 
 -   `defined('MOODLE_INTERNAL') || die();` at the top of every Moodle PHP file
--   API keys via `getenv('MISTRAL_API_KEY')` — never hardcoded
+-   API keys via `getenv('API_KEY')` — never hardcoded
 -   External API calls through `api_client.php` only
 -   `context.md` must remain protected via `.htaccess`
 
@@ -66,5 +66,5 @@ git push origin feature/your-feature-name
 ```
 
 -   `.env` is in `.gitignore`
--   `docker-compose.yml` references `${MISTRAL_API_KEY}` — never the actual value
+-   `docker-compose.yml` references `${API_KEY}` — never the actual value
 -   CI: set `API_KEY` as GitLab CI/CD variable

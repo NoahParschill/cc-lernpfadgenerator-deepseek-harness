@@ -22,7 +22,7 @@ set -euo pipefail
 # Wenn du diese Werte leer laesst, fragt das Script interaktiv danach.
 
 # API-Key von KIconnect NRW (https://chat.kiconnect.nrw/app → API Key Management)
-CONFIG_MISTRAL_API_KEY="${CONFIG_MISTRAL_API_KEY:-}"
+CONFIG_API_KEY="${CONFIG_API_KEY:-}"
 
 # Optional: KI-Modell (leer lassen fuer Standard "mistral-small-4-119b-2603")
 CONFIG_CHAT_MODEL="${CONFIG_CHAT_MODEL:-}"
@@ -108,16 +108,16 @@ collect_config() {
     step "Konfiguration sammeln..."
 
     # API Key
-    if [ -z "${CONFIG_MISTRAL_API_KEY:-}" ]; then
+    if [ -z "${CONFIG_API_KEY:-}" ]; then
         echo ""
         echo -e "  ${BOLD}KIconnect API-Key${NC}"
         echo "  Zu finden unter: https://chat.kiconnect.nrw/app → API Key Management"
         echo "  Format: username:password"
-        read -r -p "  API-Key eingeben: " CONFIG_MISTRAL_API_KEY
+        read -r -p "  API-Key eingeben: " CONFIG_API_KEY
         echo ""
     fi
 
-    if [ -z "${CONFIG_MISTRAL_API_KEY:-}" ] || [ "$CONFIG_MISTRAL_API_KEY" = "your-api-key-here" ]; then
+    if [ -z "${CONFIG_API_KEY:-}" ] || [ "$CONFIG_API_KEY" = "your-api-key-here" ]; then
         error "Kein API-Key angegeben. Ohne Key kann der Chatbot nicht funktionieren."
         echo "  Bitte einen gueltigen KIconnect-API-Key eintragen."
         exit 1
@@ -151,7 +151,7 @@ create_env_file() {
 # SDG Campus Lernpfadgenerator — Automatisch generiert von deploy.sh
 # Generiert am: $(date)
 
-MISTRAL_API_KEY=${CONFIG_MISTRAL_API_KEY}
+API_KEY=${CONFIG_API_KEY}
 CHAT_MODEL=${CONFIG_CHAT_MODEL}
 
 POSTGRES_PASSWORD=${CONFIG_POSTGRES_PASSWORD}

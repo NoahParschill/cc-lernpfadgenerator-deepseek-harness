@@ -30,7 +30,7 @@ cp .env.example .env
 `.env` editieren:
 
 ```ini
-MISTRAL_API_KEY=ihr_api_key
+API_KEY=ihr_api_key
 CHAT_MODEL=gpt-5.4-mini
 POSTGRES_PASSWORD=sicheres_passwort
 MARIADB_PASSWORD=sicheres_passwort
@@ -41,7 +41,7 @@ MARIADB_ROOT_PASSWORD=sicheres_passwort
     `.env` ist in `.gitignore` — wird **niemals** versioniert.
 
 !!! warning "Docker Compose `=`-Bug"
-    Docker Compose verschluckt das letzte `=` in `.env`-Werten. **Workaround:** `export MISTRAL_API_KEY="..."` vor `docker compose up` im Terminal setzen.
+    Docker Compose verschluckt das letzte `=` in `.env`-Werten. **Workaround:** `export API_KEY="..."` vor `docker compose up` im Terminal setzen.
 
 ### 3. Container bauen & starten
 
@@ -108,7 +108,7 @@ docker-compose.yml
 pip install -r tests/requirements.txt
 
 # Umgebungsvariablen setzen
-export MISTRAL_API_KEY="ihr_key"
+export API_KEY="ihr_key"
 export BACKEND_URL="http://localhost:5000"
 
 # Alle Tests (außer PHP-Lint und Moodle-Frontend)

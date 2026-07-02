@@ -60,7 +60,7 @@ docker compose ps --format "table {{.Names}}\t{{.Status}}"
 |---------|-------------|-----|
 | Bot not responding | Env var missing | Check `.env`, restart: `docker compose restart moodle` |
 | 429 Rate Limit | API quota exceeded | Switch model in `api_client.php` or upgrade Mistral plan |
-| CI pipeline failure | Missing CI variable | Set `MISTRAL_API_KEY` as GitLab CI/CD masked variable |
+| CI pipeline failure | Missing CI variable | Set `API_KEY` as GitLab CI/CD masked variable |
 | Container crash | Port conflict | Check ports: `netstat -ano \| findstr :<PORT>` |
 | Black sidebar visible | Browser cache | ++ctrl+f5++ hard refresh |
 | Black bar on right edge | Old CSS version | Run `git pull` to get the transform-based fix |

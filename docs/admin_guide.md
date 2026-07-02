@@ -42,7 +42,7 @@ private $baseUrl = 'https://chat.kiconnect.nrw/api/v1';
 private $modelName = 'mistral-small-4-119b-2603';
 ```
 
-The key is loaded from the environment variable `MISTRAL_API_KEY` via `getenv()`.
+The key is loaded from the environment variable `API_KEY` via `getenv()`.
 
 ### CI/CD Variable
 
@@ -116,10 +116,10 @@ docker compose logs mcp_backend
 
 **Common causes:**
 
--   **API key missing** — verify `MISTRAL_API_KEY` in `.env` or Windows env vars
+-   **API key missing** — verify `API_KEY` in `.env` or Windows env vars
 -   **Backend down** — `docker compose up -d --build mcp_backend`
 -   **KIconnect unreachable** — check network / firewall
--   **Windows env var override** — Docker reads Process env before `.env`. Remove stale `MISTRAL_API_KEY` from system vars
+-   **Windows env var override** — Docker reads Process env before `.env`. Remove stale `API_KEY` from system vars
 
 ### Chat UI Issues
 
