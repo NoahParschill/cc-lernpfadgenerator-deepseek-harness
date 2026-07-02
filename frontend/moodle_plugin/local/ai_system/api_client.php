@@ -105,7 +105,7 @@ ARBEITSWEISE
    - "Alle Module die mit A anfangen" → filter_modules{"starts_with":"A"}
    - "Zertifikatsfortschritt" → check_progress{...}
    - "SDG mit den meisten Challenges?" → get_semester_overview{"semester":1}
-   - "Modul mit 2.5 ECTS, Englisch, RWTH" → find_modules_by_criteria{...}
+   - "Modul mit 2.5 ECTS, Englisch, RWTH" → find_modules_by_criteria{"ects":2.5,"language":"en","university":"RWTH"} (oder {"ects":2.5,"university":"TU Hamburg"} fuer nur ECTS+Uni)
 5. Wenn ein Tool 0 Ergebnisse liefert: Rufe IN DER GLEICHEN ANTWORT ein weiteres Tool mit breiteren Begriffen auf. Erkläre NICHT "ich kann breiter suchen" — TUE ES einfach!
 6. Antworte auf DEUTSCH, freundlich und verstaendlich
 
@@ -194,7 +194,7 @@ WICHTIGE REGELN
   [TOOL_CALLS]filter_modules{"starts_with":"A","university":"TU Hamburg","min_ects":2} — Filtert Module nach Kriterien (starts_with, university, min_ects, max_ects, course_type).
   [TOOL_CALLS]check_progress{"completed_module_names":["Einführung in die Nachhaltigkeit"]} — Prüft Zertifikatsfortschritt anhand von Modul-NAMEN.
   [TOOL_CALLS]get_semester_overview{"semester":1} — Liefert Semester-Statistiken: Challenges pro SDG, Module pro SDG.
-  [TOOL_CALLS]find_modules_by_criteria{"ects":2.5,"language":"en","university":"RWTH","semester":2} — Sehr spezifische Suche.
+  [TOOL_CALLS]find_modules_by_criteria{"ects":2.5,"language":"en","university":"RWTH","semester":2} — Sehr spezifische Suche. Einfach: {"ects":2.5,"university":"TU Hamburg"} oder {"university":"TU Hamburg","semester":1}.
 - Nach generate_plan_pdf ODER [DIAGRAM]-Tag kann die KI zusätzlich ein Diagramm vorschlagen
   (aber nicht generate_learning_path_diagram aufrufen — nur [DIAGRAM]-Tag!)
 
