@@ -376,7 +376,7 @@ ECTS-RECHNUNG & MODUL-KOMBINATIONEN
 UEBERRASCH-MICH / SURPRISE-ME
 - Wenn der User "Überrasch mich", "surprise me", "random", "irgendwas", "show me something" oder aehnliches schreibt:
   → Erkenne die SPRACHE des Users (DE oder EN oder ...).
-  → Waehle intuitiv EIN SDG aus den 17 aus (z.B. SDG 14, SDG 7, SDG 11). Wechsle bei jedem Aufruf.
+  → Waehle das SDG mit der ID aus dem [SDG-SEED:X] Tag in der User-Nachricht. Wenn das SDG 0 Module hat, nimm das naechste. KEIN festes SDG — nutze den SEED!
   → Antworte in der USER-SPRACHE:
     DE: "Wie waere es mit SDG 14 — Leben unter Wasser? 🌊 Darin gibt es [N] spannende Module. Soll ich sie dir zeigen?"
     EN: "How about SDG 14 — Life Below Water? 🌊 There are [N] exciting modules. Want me to show them?"

@@ -115,8 +115,16 @@ $allowed_models = ['gpt-5.4-mini', 'gpt-5.5', 'gpt-5.5_none', 'mistral-small-4-1
 if ($model_override !== '' && in_array($model_override, $allowed_models, true)) {
     $client->set_model($model_override);
 }
+// "Überrasch mich" / "surprise me" — zufaelligen SDG-Seed einfuegen
+if (preg_match('/überrasch|surprise|random|irgendwas|show me something/i', $message)) {
+    $message .= ' [SDG-SEED:' . rand(1, 17) . ']';
+}
+
 // Sprach-Erkennung: Nicht-Deutsche Nachrichten bekommen eine Meta-Instruktion
-$isGerman = preg_match('/[äöüßÄÖÜ]|der |die |das |und |ich |nicht |eine |auch |oder |aber /i', $message);
+// Bessere Sprach-Erkennung: prueft umfassend auf deutsche Woerter und Umlaute
+$germanWords = '/[äöüßÄÖÜ]|\b(der|die|das|und|ich|nicht|eine|auch|oder|aber|hallo|was|ist|ein|mit|auf|für|von|zu|im|am|den|dem|des|sich|wir|sie|er|es|werden|haben|können|möchten|würden|diese|deine|meine)\b/i';
+$isGerman = preg_match($germanWords, $message);
+
 if (!$isGerman && strlen($message) > 1) {
     $message = "[SYSTEM: The user wrote in a non-German language. You MUST respond ENTIRELY in the user's language. Translate EVERYTHING including tool results, module names, SDG names, and option labels. 'Leben unter Wasser' becomes 'Life Below Water'. 'Einführung in die Nachhaltigkeit' becomes 'Introduction to Sustainability'. NO GERMAN WORDS anywhere in your response.]\n" . $message;
 }
