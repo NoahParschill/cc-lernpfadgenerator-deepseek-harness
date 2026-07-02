@@ -118,7 +118,7 @@ if ($model_override !== '' && in_array($model_override, $allowed_models, true)) 
 // Sprach-Erkennung: Nicht-Deutsche Nachrichten bekommen eine Meta-Instruktion
 $isGerman = preg_match('/[äöüßÄÖÜ]|der |die |das |und |ich |nicht |eine |auch |oder |aber /i', $message);
 if (!$isGerman && strlen($message) > 1) {
-    $message = "[SYSTEM: The user wrote in a non-German language. You MUST respond ENTIRELY in the user's language. Every word, module name, and label must be translated. NO German in your response.]\n" . $message;
+    $message = "[SYSTEM: The user wrote in a non-German language. You MUST respond ENTIRELY in the user's language. Translate EVERYTHING including tool results, module names, SDG names, and option labels. 'Leben unter Wasser' becomes 'Life Below Water'. 'Einführung in die Nachhaltigkeit' becomes 'Introduction to Sustainability'. NO GERMAN WORDS anywhere in your response.]\n" . $message;
 }
 
 $full_response = $client->send_to_ai_stream($message, $session_id);
