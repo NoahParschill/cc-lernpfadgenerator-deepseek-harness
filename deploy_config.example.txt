@@ -11,11 +11,11 @@
 
 # API-Key von KIconnect NRW (Pflicht!)
 # Format: username:password
-# Zu finden: https://chat.kiconnect.nrw/app → API Key Management
-MISTRAL_API_KEY=your-api-key-here
+# Zu finden: https://chat.kiconnect.nrw/app -> API Key Management
+API_KEY=your-api-key-here
 
-# Optional: KI-Modell (wenn auskommentiert: Standard)
-# CHAT_MODEL=mistral-small-4-119b-2603
+# Optional: KI-Modell (Standard: gpt-5.4-mini)
+# CHAT_MODEL=gpt-5.4-mini
 
 # Optional: Eigene Passwoerter (wenn auskommentiert: automatisch generiert)
 # POSTGRES_PASSWORD=your_postgres_password

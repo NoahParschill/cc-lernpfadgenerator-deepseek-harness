@@ -68,7 +68,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      API_KEY: ${API_KEY}
       CHAT_MODEL: ${CHAT_MODEL}
       CUSTOM_API_KEY: ${CUSTOM_API_KEY}
       BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}

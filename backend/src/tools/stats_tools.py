@@ -1,12 +1,9 @@
 """
 stats_tools.py — Spezialisierte Statistik- und Filter-Tools.
-
 Entlastet das KI-Modell von Berechnungen, indem Aggregationen
-und Filter direkt in der Datenbank ausgeführt werden.
-
+und Filter direkt in der Datenbank ausgefuehrt werden.
 Design-Prinzip: Berechnung im Backend, Formulierung im Model.
 """
-
 from db_manager import get_db_cursor
 
 
@@ -24,17 +21,14 @@ def get_sdg_statistics():
             ORDER BY avg_ects DESC
         """)
         rows = cur.fetchall()
-
     sdgs = []
     for r in rows:
         sdgs.append({
-            "sdg_id": r["id"],
-            "title": r["title"],
+            "sdg_id": r["id"], "title": r["title"],
             "module_count": r["module_count"],
             "avg_ects": round(r["avg_ects"], 1),
             "total_ects": r["total_ects"],
         })
-
     sorted_by_avg = sorted(sdgs, key=lambda x: x["avg_ects"], reverse=True)
     return {
         "sdgs": sdgs,
@@ -45,17 +39,11 @@ def get_sdg_statistics():
     }
 
 
-def filter_modules(
-    starts_with=None,
-    university=None,
-    min_ects=None,
-    max_ects=None,
-    course_type=None,
-):
-    """Filtert Module nach Kriterien. Gibt gefilterte Liste + Statistik zurück."""
+def filter_modules(starts_with=None, university=None, min_ects=None,
+                   max_ects=None, course_type=None):
+    """Filtert Module nach Kriterien."""
     query = "SELECT * FROM modules WHERE 1=1"
     params = []
-
     if starts_with:
         query += " AND module_name ILIKE %s"
         params.append(f"{starts_with}%")
@@ -71,37 +59,26 @@ def filter_modules(
     if course_type:
         query += " AND course_type ILIKE %s"
         params.append(f"%{course_type}%")
-
     with get_db_cursor() as cur:
         cur.execute(query, params)
         rows = cur.fetchall()
-
     modules = []
     for r in rows:
         modules.append({
-            "code": r["module_code"],
-            "name": r["module_name"],
-            "ects": r["ects_credits"],
-            "university": r["origin_university"],
+            "code": r["module_code"], "name": r["module_name"],
+            "ects": r["ects_credits"], "university": r["origin_university"],
             "course_type": r["course_type"],
         })
-
     return {
-        "count": len(modules),
-        "modules": modules,
-        "total_ects": sum(m["ects"] for m in modules),
+        "count": len(modules), "modules": modules,
+        "total_ects": sum(m["ects"] for m in modules if m["ects"] is not None),
     }
 
 
 def check_progress(completed_module_names=None):
-    """Prüft Zertifikatsfortschritt anhand von Modul-NAMEN (nicht Codes).
-
-    Wandelt Modul-Namen in Codes um und prüft, wie viele ECTS
-    für das Certificate of Basic Studies noch fehlen.
-    """
+    """Zertifikatsfortschritt aus Modul-NAMEN (nicht Codes)."""
     from tools.cert_tools import check_certificate_progress
     from tools.module_tools import search_modules
-
     completed_codes = []
     if completed_module_names:
         for name in completed_module_names:
@@ -110,9 +87,7 @@ def check_progress(completed_module_names=None):
                 code = results[0].get("module_code")
                 if code:
                     completed_codes.append(code)
-
     progress = check_certificate_progress(1, completed_codes)
-
     return {
         "completed_ects": progress.get("completed_ects", 0),
         "required_ects": progress.get("required_ects", 10),
@@ -123,10 +98,9 @@ def check_progress(completed_module_names=None):
 
 
 def get_semester_overview(semester=1):
-    """Liefert SDG-Uebersicht: Challenges, Module pro SDG (alle Semester)."""
+    """SDG-Uebersicht: Challenges, Module pro SDG."""
     with get_db_cursor() as cur:
-        cur.execute(
-            """
+        cur.execute("""
             SELECT m.sdg_id, s.title,
                    COUNT(*) FILTER (WHERE m.course_type ILIKE '%%challenge%%') AS challenges,
                    COUNT(*) AS total_modules
@@ -136,18 +110,13 @@ def get_semester_overview(semester=1):
             ORDER BY challenges DESC
         """)
         rows = cur.fetchall()
-
     sdg_data = []
     for r in rows:
         sdg_data.append({
-            "sdg_id": r["sdg_id"],
-            "title": r["title"],
-            "challenges": r["challenges"],
-            "modules": r["total_modules"],
+            "sdg_id": r["sdg_id"], "title": r["title"],
+            "challenges": r["challenges"], "modules": r["total_modules"],
         })
-
     best = max(rows, key=lambda r: r["challenges"]) if rows else None
-
     return {
         "semester": semester,
         "total_modules": sum(r["total_modules"] for r in rows),
@@ -159,10 +128,9 @@ def get_semester_overview(semester=1):
 
 
 def find_modules_by_criteria(ects=None, language=None, university=None, semester=None):
-    """Sehr spezifische Suche nach Kombination (ECTS, Sprache, Uni, Semester)."""
+    """Spezifische Suche nach Kombination (ECTS, Sprache, Uni)."""
     query = "SELECT * FROM modules WHERE 1=1"
     params = []
-
     if ects is not None:
         query += " AND ects_credits = %s"
         params.append(float(ects))
@@ -175,17 +143,11 @@ def find_modules_by_criteria(ects=None, language=None, university=None, semester
     if semester is not None:
         query += " AND semester ILIKE %s"
         params.append(f"%{semester}%")
-
     with get_db_cursor() as cur:
         cur.execute(query, params)
         rows = cur.fetchall()
-
     results = [
-        f"{r['module_name']} — {r['ects_credits']} ECTS — {r['origin_university']}"
+        f"{r['module_name']} - {r['ects_credits']} ECTS - {r['origin_university']}"
         for r in rows
     ]
-
-    return {
-        "count": len(rows),
-        "results": results,
-    }
+    return {"count": len(rows), "results": results}

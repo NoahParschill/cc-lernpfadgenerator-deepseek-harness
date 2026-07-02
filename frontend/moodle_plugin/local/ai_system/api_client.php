@@ -23,9 +23,9 @@ class api_client {
     private $apiKey;
 
     public function __construct() {
-        $this->apiKey = getenv('MISTRAL_API_KEY') ?: AI_API_KEY;
+        $this->apiKey = getenv('API_KEY') ?: getenv('MISTRAL_API_KEY') ?: AI_API_KEY;
         if (empty($this->apiKey)) {
-            throw new \Exception('MISTRAL_API_KEY or AI_API_KEY environment variable is not set');
+            throw new \Exception('API_KEY environment variable is not set');
         }
         $envModel = getenv('CHAT_MODEL') ?: AI_MODEL;
         if (!empty($envModel)) {
