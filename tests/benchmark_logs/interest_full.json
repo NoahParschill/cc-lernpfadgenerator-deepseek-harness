@@ -1,0 +1,1014 @@
+[
+  {
+    "nr": 1,
+    "cat": 1,
+    "interest": "Wasserstoff",
+    "modules": [
+      "Green Hydrogen for Clean Energy",
+      "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+      "PtX-Lab-Challenge",
+      "Energiewandlung am Beispiel von Power-to-liquid",
+      "Bezahlbare und saubere Energie",
+      "Challenge",
+      "Vertiefung"
+    ],
+    "ans_len": 678
+  },
+  {
+    "nr": 2,
+    "cat": 1,
+    "interest": "Solarenergie",
+    "modules": [
+      "Solarenergie und Photovoltaik",
+      "Erneuerbare Energien",
+      "Energieversorgung der Zukunft",
+      "SDG 7 – Bezahlbare und saubere Energie"
+    ],
+    "ans_len": 519
+  },
+  {
+    "nr": 3,
+    "cat": 1,
+    "interest": "Windkraft",
+    "modules": [
+      "Windkraftwerke",
+      "Technologiebewertung",
+      "SDG 7 – Bezahlbare und saubere Energie"
+    ],
+    "ans_len": 409
+  },
+  {
+    "nr": 4,
+    "cat": 1,
+    "interest": "Biomasse",
+    "modules": [
+      "Biomassekraftwerke",
+      "Bezahlbare und saubere Energie",
+      "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+      "Biogas",
+      "erneuerbaren Energien",
+      "Energieversorgung"
+    ],
+    "ans_len": 540
+  },
+  {
+    "nr": 5,
+    "cat": 1,
+    "interest": "Klimaschutz",
+    "modules": [
+      "Maßnahmen zum Klimaschutz - SDG 13 Grundlage"
+    ],
+    "ans_len": 432
+  },
+  {
+    "nr": 6,
+    "cat": 1,
+    "interest": "Nachhaltigkeit",
+    "modules": [],
+    "ans_len": 300
+  },
+  {
+    "nr": 7,
+    "cat": 1,
+    "interest": "Biodiversitaet",
+    "modules": [
+      "Campus Grün"
+    ],
+    "ans_len": 334
+  },
+  {
+    "nr": 8,
+    "cat": 1,
+    "interest": "Artenschutz",
+    "modules": [
+      "Lärmschutz",
+      "Städten",
+      "Umwelt",
+      "Gesundheit"
+    ],
+    "ans_len": 370
+  },
+  {
+    "nr": 9,
+    "cat": 1,
+    "interest": "Meeresschutz",
+    "modules": [
+      "Leben unter Wasser"
+    ],
+    "ans_len": 336
+  },
+  {
+    "nr": 10,
+    "cat": 1,
+    "interest": "Ozeane",
+    "modules": [
+      "Leben unter Wasser"
+    ],
+    "ans_len": 360
+  },
+  {
+    "nr": 11,
+    "cat": 1,
+    "interest": "Fledermaeuse",
+    "modules": [
+      "Biodiversität",
+      "Artenschutz",
+      "Ökologie",
+      "Naturschutz"
+    ],
+    "ans_len": 323
+  },
+  {
+    "nr": 12,
+    "cat": 1,
+    "interest": "Regenwald",
+    "modules": [
+      "Biodiversität",
+      "Naturschutz",
+      "Ökosystemen"
+    ],
+    "ans_len": 321
+  },
+  {
+    "nr": 13,
+    "cat": 1,
+    "interest": "Korallen",
+    "modules": [
+      "Campus Acker",
+      "Campus Grün",
+      "ETC-Challenge",
+      "Keine Armut",
+      "Einführung Nachhaltigkeit & Technologie",
+      "Campus Acker",
+      "Campus Grün"
+    ],
+    "ans_len": 679
+  },
+  {
+    "nr": 14,
+    "cat": 1,
+    "interest": "Treibhausgase",
+    "modules": [
+      "Klimaschutz",
+      "Energie"
+    ],
+    "ans_len": 309
+  },
+  {
+    "nr": 15,
+    "cat": 1,
+    "interest": "Kreislaufwirtschaft",
+    "modules": [
+      "Einführung Nachhaltigkeit & Technologie",
+      "Gesundheit und Wohlergehen"
+    ],
+    "ans_len": 491
+  },
+  {
+    "nr": 16,
+    "cat": 1,
+    "interest": "Fahrrad",
+    "modules": [
+      "Neue Mobilitätsformen",
+      "Mobilität",
+      "Verkehr"
+    ],
+    "ans_len": 277
+  },
+  {
+    "nr": 17,
+    "cat": 1,
+    "interest": "Mobilitaet",
+    "modules": [
+      "Mobilität und Verkehr der nachhaltigen Stadt",
+      "Neue Mobilitätsformen",
+      "Mobility and Transport in the Sustainable City",
+      "Städtebau im Zeichen der Nachhaltigkeit",
+      "Challenge - Collaborative Ideation"
+    ],
+    "ans_len": 726
+  },
+  {
+    "nr": 18,
+    "cat": 1,
+    "interest": "Stadtplanung",
+    "modules": [
+      "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+      "Nachhaltige Städte und Gemeinden",
+      "Neue Mobilitätsformen",
+      "Weniger Ungleichheiten",
+      "SDG 11",
+      "Grundlagen",
+      "Vertiefungen"
+    ],
+    "ans_len": 721
+  },
+  {
+    "nr": 19,
+    "cat": 1,
+    "interest": "Gruene Staedte",
+    "modules": [
+      "grünen Städten",
+      "Nachhaltige Stadtentwicklung",
+      "Mobilität und Verkehrswende",
+      "Klimaanpassung in Städten",
+      "Stadtökologie und Biodiversität",
+      "Ressourcenmanagement in urbanen Räumen",
+      "Module zu SDG 11",
+      "Module mit Stadt-Bezug"
+    ],
+    "ans_len": 495
+  },
+  {
+    "nr": 20,
+    "cat": 1,
+    "interest": "Abfall",
+    "modules": [
+      "Abfall",
+      "(Un)Just Cities",
+      "Gesundheit und Wohlergehen",
+      "Kreislaufwirtschaft",
+      "Recycling",
+      "Ressourcenmanagement"
+    ],
+    "ans_len": 471
+  },
+  {
+    "nr": 21,
+    "cat": 1,
+    "interest": "Plastik",
+    "modules": [
+      "Leben unter Wasser",
+      "Meeresschutz",
+      "Biodiversität",
+      "Gewässern"
+    ],
+    "ans_len": 350
+  },
+  {
+    "nr": 22,
+    "cat": 1,
+    "interest": "Trinkwasser",
+    "modules": [
+      "Leben unter Wasser"
+    ],
+    "ans_len": 313
+  },
+  {
+    "nr": 23,
+    "cat": 1,
+    "interest": "Sanitaer",
+    "modules": [
+      "Sanitär",
+      "Wasser",
+      "Gebäudetechnik",
+      "Wasser, Abwasser und Infrastruktur",
+      "Gebäudetechnik und Haustechnik",
+      "Sanitärtechnik und Wasserversorgung",
+      "Wasser",
+      "Infrastruktur",
+      "Technik im Gebäude"
+    ],
+    "ans_len": 489
+  },
+  {
+    "nr": 24,
+    "cat": 1,
+    "interest": "Hunger",
+    "modules": [
+      "Ernährung",
+      "Landwirtschaft",
+      "Gesundheit"
+    ],
+    "ans_len": 274
+  },
+  {
+    "nr": 25,
+    "cat": 1,
+    "interest": "Landwirtschaft",
+    "modules": [
+      "Campus Acker",
+      "SDG 11 – Nachhaltige Städte und Gemeinden",
+      "Challenge"
+    ],
+    "ans_len": 367
+  },
+  {
+    "nr": 26,
+    "cat": 1,
+    "interest": "Ernaehrung",
+    "modules": [
+      "Einführung Nachhaltigkeit & Technologie"
+    ],
+    "ans_len": 247
+  },
+  {
+    "nr": 27,
+    "cat": 1,
+    "interest": "Gesundheit",
+    "modules": [
+      "Gesundheit und Wohlergehen",
+      "Lärmschutz"
+    ],
+    "ans_len": 404
+  },
+  {
+    "nr": 28,
+    "cat": 1,
+    "interest": "Bildung",
+    "modules": [],
+    "ans_len": 256
+  },
+  {
+    "nr": 29,
+    "cat": 1,
+    "interest": "Gleichstellung",
+    "modules": [
+      "Gleichstellung",
+      "Diversität",
+      "Gender",
+      "soziale Gerechtigkeit",
+      "Menschenrechte"
+    ],
+    "ans_len": 365
+  },
+  {
+    "nr": 30,
+    "cat": 1,
+    "interest": "Menschenrechte",
+    "modules": [
+      "Menschenrechte und Nachhaltigkeit",
+      "Globale Gerechtigkeit",
+      "Soziale Verantwortung und Ethik",
+      "Nachhaltige Entwicklung und Gesellschaft"
+    ],
+    "ans_len": 495
+  },
+  {
+    "nr": 31,
+    "cat": 1,
+    "interest": "Frieden",
+    "modules": [
+      "Social Sustainability"
+    ],
+    "ans_len": 283
+  },
+  {
+    "nr": 32,
+    "cat": 1,
+    "interest": "Gerechtigkeit",
+    "modules": [
+      "Gerechtigkeit",
+      "Social Sustainability",
+      "(Un)Just Cities",
+      "Hochwertige Bildung",
+      "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+      "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+      "Social Sustainability"
+    ],
+    "ans_len": 684
+  },
+  {
+    "nr": 33,
+    "cat": 1,
+    "interest": "Armut",
+    "modules": [
+      "Keine Armut",
+      "SDG 1 – Keine Armut"
+    ],
+    "ans_len": 386
+  },
+  {
+    "nr": 34,
+    "cat": 1,
+    "interest": "Ungleichheit",
+    "modules": [
+      "Ungleichheit",
+      "Weniger Ungleichheiten",
+      "(Un)Just Cities",
+      "Keine Armut",
+      "Ungerechte Städte",
+      "Hochwertige Bildung",
+      "Weniger Ungleichheiten"
+    ],
+    "ans_len": 545
+  },
+  {
+    "nr": 35,
+    "cat": 1,
+    "interest": "Wirtschaft",
+    "modules": [],
+    "ans_len": 311
+  },
+  {
+    "nr": 36,
+    "cat": 1,
+    "interest": "Innovation",
+    "modules": [
+      "Industrie, Innovation und Infrastruktur",
+      "Campus Acker",
+      "Neue Mobilitätsformen",
+      "Challenge - Collaborative Ideation",
+      "Industrie, Innovation und Infrastruktur",
+      "Technologie",
+      "Mobilität",
+      "Unternehmertum"
+    ],
+    "ans_len": 652
+  },
+  {
+    "nr": 37,
+    "cat": 1,
+    "interest": "Infrastruktur",
+    "modules": [
+      "Blau-grüne Infrastrukturen",
+      "Industrie, Innovation und Infrastruktur",
+      "Bezahlbare und saubere Energie",
+      "Sauberes Wasser und Sanitärreinrichtungen",
+      "Campus Acker",
+      "Blau-grüne Infrastrukturen",
+      "Industrie, Innovation und Infrastruktur",
+      "Verkehr",
+      "Stadtentwicklung"
+    ],
+    "ans_len": 776
+  },
+  {
+    "nr": 38,
+    "cat": 1,
+    "interest": "Digitalisierung",
+    "modules": [
+      "Gesundheit und Wohlergehen",
+      "Nachhaltige Stadtentwicklung durch digitale Planungstools"
+    ],
+    "ans_len": 317
+  },
+  {
+    "nr": 39,
+    "cat": 1,
+    "interest": "Kuenstliche Intelligenz",
+    "modules": [],
+    "ans_len": 115
+  },
+  {
+    "nr": 40,
+    "cat": 1,
+    "interest": "Technologie",
+    "modules": [
+      "Einführung Nachhaltigkeit & Technologie",
+      "Technologiebewertung",
+      "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+      "Energiewandlung am Beispiel von Power-to-liquid",
+      "Green Hydrogen for Clean Energy"
+    ],
+    "ans_len": 737
+  },
+  {
+    "nr": 41,
+    "cat": 1,
+    "interest": "Elektromobilitaet",
+    "modules": [
+      "Mobilität",
+      "Verkehr",
+      "Nachhaltige Mobilität",
+      "Verkehrswende und Stadtentwicklung",
+      "Elektromobilität und Ladeinfrastruktur",
+      "Energie",
+      "Stadtentwicklung",
+      "Klimaschutz"
+    ],
+    "ans_len": 566
+  },
+  {
+    "nr": 42,
+    "cat": 1,
+    "interest": "Batterien",
+    "modules": [
+      "Solarkraftwerke"
+    ],
+    "ans_len": 249
+  },
+  {
+    "nr": 43,
+    "cat": 1,
+    "interest": "Wasser",
+    "modules": [
+      "Sauberes Wasser und Sanitärreinrichtungen",
+      "Leben unter Wasser",
+      "Blau-grüne Infrastrukturen",
+      "Bezahlbare und saubere Energie",
+      "Green Hydrogen for Clean Energy",
+      "nur Wasser-Module",
+      "nur Meer/Ozean",
+      "nur RWTH-Module"
+    ],
+    "ans_len": 730
+  },
+  {
+    "nr": 44,
+    "cat": 1,
+    "interest": "Energieeffizienz",
+    "modules": [
+      "Energieeffizienz",
+      "Städtebau im Zeichen der Nachhaltigkeit",
+      "Entwurfsprinzipien zum klimasensitiven Bauen",
+      "Nachhaltige Städte und Gemeinden"
+    ],
+    "ans_len": 532
+  },
+  {
+    "nr": 45,
+    "cat": 1,
+    "interest": "Permakultur",
+    "modules": [
+      "Permakultur und nachhaltige Landnutzung",
+      "Nachhaltige Landwirtschaft und Ernährungssysteme",
+      "Biodiversität und Ökosysteme"
+    ],
+    "ans_len": 331
+  },
+  {
+    "nr": 46,
+    "cat": 1,
+    "interest": "Tierschutz",
+    "modules": [
+      "Lärmschutz",
+      "nachhaltigen Städten und Gemeinden",
+      "Tieren",
+      "Artenschutz",
+      "Biodiversität"
+    ],
+    "ans_len": 450
+  },
+  {
+    "nr": 47,
+    "cat": 1,
+    "interest": "Umwelt",
+    "modules": [
+      "Leben unter Wasser",
+      "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+      "Windkraftwerke",
+      "(Un)Just Cities",
+      "Campus Grün"
+    ],
+    "ans_len": 675
+  },
+  {
+    "nr": 48,
+    "cat": 1,
+    "interest": "Konsum",
+    "modules": [
+      "Konsum",
+      "Kreislaufwirtschaft",
+      "Produktion",
+      "Nachhaltigkeit im Alltag"
+    ],
+    "ans_len": 377
+  },
+  {
+    "nr": 49,
+    "cat": 1,
+    "interest": "Produktion",
+    "modules": [
+      "Green Hydrogen for Clean Energy"
+    ],
+    "ans_len": 258
+  },
+  {
+    "nr": 50,
+    "cat": 1,
+    "interest": "Handel",
+    "modules": [
+      "Bezahlbare und saubere Energie",
+      "ETC-Challenge",
+      "Einführung Nachhaltigkeit & Technologie",
+      "Energiewandlung am Beispiel von Power-to-liquid",
+      "Leben unter Wasser",
+      "Energie",
+      "Technologie",
+      "Meeresschutz"
+    ],
+    "ans_len": 654
+  },
+  {
+    "nr": 51,
+    "cat": 1,
+    "interest": "Tourismus",
+    "modules": [
+      "Reisen",
+      "Mobilität",
+      "Stadtentwicklung",
+      "Klimawandel"
+    ],
+    "ans_len": 305
+  },
+  {
+    "nr": 52,
+    "cat": 1,
+    "interest": "Fluechtlinge",
+    "modules": [
+      "Migration, Integration und gesellschaftlicher Wandel",
+      "Menschenrechte und globale Gerechtigkeit",
+      "Flucht und Migration"
+    ],
+    "ans_len": 531
+  },
+  {
+    "nr": 53,
+    "cat": 1,
+    "interest": "Inklusion",
+    "modules": [
+      "Hochwertige Bildung"
+    ],
+    "ans_len": 380
+  },
+  {
+    "nr": 54,
+    "cat": 1,
+    "interest": "Behinderung",
+    "modules": [
+      "Inklusion",
+      "Barrierefreiheit",
+      "Teilhabe"
+    ],
+    "ans_len": 310
+  },
+  {
+    "nr": 55,
+    "cat": 1,
+    "interest": "Gender",
+    "modules": [
+      "(Un)Just Cities",
+      "Ungerechte Städte"
+    ],
+    "ans_len": 400
+  },
+  {
+    "nr": 56,
+    "cat": 1,
+    "interest": "Hochwasser",
+    "modules": [
+      "Wasser",
+      "Klimaanpassung",
+      "Wasserwirtschaft und Ressourcenschutz",
+      "Klimaanpassung in Städten",
+      "Nachhaltige Stadtentwicklung",
+      "Starkregen",
+      "Hochwasserschutz",
+      "Stadtplanung"
+    ],
+    "ans_len": 566
+  },
+  {
+    "nr": 57,
+    "cat": 1,
+    "interest": "Duerre",
+    "modules": [
+      "Blau-grüne Infrastrukturen",
+      "Sauberes Wasser und Sanitärreinrichtungen",
+      "Campus Grün",
+      "Leben unter Wasser",
+      "Städtebau im Zeichen der Nachhaltigkeit",
+      "Blau-grüne Infrastrukturen",
+      "Sauberes Wasser und Sanitärreinrichtungen"
+    ],
+    "ans_len": 637
+  },
+  {
+    "nr": 58,
+    "cat": 1,
+    "interest": "Waldbraende",
+    "modules": [
+      "Wald und Klima",
+      "Klimawandel und Anpassung",
+      "Naturgefahren und Risikomanagement",
+      "Ökosysteme und Biodiversität",
+      "Klimaschutz",
+      "Naturgefahren"
+    ],
+    "ans_len": 452
+  },
+  {
+    "nr": 59,
+    "cat": 1,
+    "interest": "Erdbeben",
+    "modules": [
+      "Geologie",
+      "Naturgefahren",
+      "Katastrophenschutz"
+    ],
+    "ans_len": 317
+  },
+  {
+    "nr": 60,
+    "cat": 1,
+    "interest": "Vulkan",
+    "modules": [
+      "Geowissenschaften",
+      "Naturgefahren"
+    ],
+    "ans_len": 89
+  },
+  {
+    "nr": 61,
+    "cat": 2,
+    "interest": "Wasserstoff, Klimaschutz",
+    "modules": [
+      "Erneuerbare Energien",
+      "Klimaschutz und Klimaanpassung",
+      "Nachhaltige Energieversorgung",
+      "Technologien für die Energiewende",
+      "Nachhaltigkeit in Unternehmen",
+      "Wasserstoff",
+      "Klimaschutz"
+    ],
+    "ans_len": 578
+  },
+  {
+    "nr": 62,
+    "cat": 2,
+    "interest": "Solarenergie, Nachhaltigkeit",
+    "modules": [
+      "Einführung Nachhaltigkeit & Technologie",
+      "Digitale Bildung für nachhaltige Entwicklung",
+      "Städtebau im Zeichen der Nachhaltigkeit",
+      "Nachhaltige Städte und Gemeinden",
+      "Keine Armut",
+      "Einführung Nachhaltigkeit & Technologie",
+      "Digitale Bildung für nachhaltige Entwicklung"
+    ],
+    "ans_len": 855
+  },
+  {
+    "nr": 63,
+    "cat": 2,
+    "interest": "Windkraft, Energieeffizienz",
+    "modules": [
+      "Windkraftwerke",
+      "Technologiebewertung",
+      "Städtebau im Zeichen der Nachhaltigkeit",
+      "Entwurfsprinzipien zum klimasensitiven Bauen",
+      "Windkraftwerke"
+    ],
+    "ans_len": 691
+  },
+  {
+    "nr": 64,
+    "cat": 2,
+    "interest": "Meeresschutz, Biodiversitaet",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 65,
+    "cat": 2,
+    "interest": "Stadtplanung, Mobilitaet",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 66,
+    "cat": 2,
+    "interest": "Landwirtschaft, Ernaehrung",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 67,
+    "cat": 2,
+    "interest": "Digitalisierung, Bildung",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 68,
+    "cat": 2,
+    "interest": "Gesundheit, Ungleichheit",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 69,
+    "cat": 2,
+    "interest": "Kreislaufwirtschaft, Abfall",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 70,
+    "cat": 2,
+    "interest": "Batterien, Innovation",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 71,
+    "cat": 2,
+    "interest": "Tierschutz, Regenwald",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 72,
+    "cat": 2,
+    "interest": "Fluechtlinge, Menschenrechte",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 73,
+    "cat": 2,
+    "interest": "Gruene Staedte, Infrastruktur",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 74,
+    "cat": 2,
+    "interest": "Fahrrad, Tourismus",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 75,
+    "cat": 2,
+    "interest": "Konsum, Produktion",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 76,
+    "cat": 2,
+    "interest": "Gender, Inklusion",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 77,
+    "cat": 2,
+    "interest": "Trinkwasser, Sanitaer",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 78,
+    "cat": 2,
+    "interest": "Elektromobilitaet, Technologie",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 79,
+    "cat": 2,
+    "interest": "Umwelt, Gerechtigkeit",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 80,
+    "cat": 2,
+    "interest": "Permakultur, Handel",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 81,
+    "cat": 3,
+    "interest": "Wasserstoff, Solarenergie, Windkraft",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 82,
+    "cat": 3,
+    "interest": "Meeresschutz, Ozeane, Korallen",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 83,
+    "cat": 3,
+    "interest": "Stadtplanung, Mobilitaet, Gruene Staedte",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 84,
+    "cat": 3,
+    "interest": "Landwirtschaft, Ernaehrung, Permakultur",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 85,
+    "cat": 3,
+    "interest": "Gesundheit, Bildung, Inklusion",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 86,
+    "cat": 3,
+    "interest": "Digitalisierung, Technologie, Innovation",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 87,
+    "cat": 3,
+    "interest": "Klimaschutz, Biodiversitaet, Umwelt",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 88,
+    "cat": 3,
+    "interest": "Armut, Ungleichheit, Gerechtigkeit",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 89,
+    "cat": 3,
+    "interest": "Kreislaufwirtschaft, Konsum, Produktion",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 90,
+    "cat": 3,
+    "interest": "Wasser, Trinkwasser, Sanitaer",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 91,
+    "cat": 3,
+    "interest": "Batterien, Elektromobilitaet, Infrastruktur",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 92,
+    "cat": 3,
+    "interest": "Tiere, Tierschutz, Artenschutz",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 93,
+    "cat": 3,
+    "interest": "Frieden, Menschenrechte, Gender",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 94,
+    "cat": 3,
+    "interest": "Fluechtlinge, Ungleichheit, Inklusion",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 95,
+    "cat": 3,
+    "interest": "Fahrrad, Mobilitaet, Tourismus",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 96,
+    "cat": 3,
+    "interest": "Nachhaltigkeit, Energieeffizienz, Klimaschutz",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 97,
+    "cat": 3,
+    "interest": "Hochwasser, Dueerre, Waldbraende",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 98,
+    "cat": 3,
+    "interest": "Wirtschaft, Handel, Innovation",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 99,
+    "cat": 3,
+    "interest": "Bildung, Digitalisierung, Technologie",
+    "modules": [],
+    "ans_len": 0
+  },
+  {
+    "nr": 100,
+    "cat": 3,
+    "interest": "Plastik, Abfall, Meeresschutz",
+    "modules": [],
+    "ans_len": 0
+  }
+]
