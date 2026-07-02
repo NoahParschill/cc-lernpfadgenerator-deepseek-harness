@@ -3,9 +3,9 @@
 require_once(__DIR__ . '/auth_helper.php');
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
-$plan = urldecode(str_replace(',', '|', $_GET['plan'] ?? ''));
-$done = urldecode(str_replace(',', '|', $_GET['done'] ?? ''));
-$theme = $_GET['theme'] ?? 'light';
+$plan = preg_replace('/[^a-zA-Z0-9|_-]/', '', urldecode(str_replace(',', '|', $_GET['plan'] ?? '')));
+$done = preg_replace('/[^a-zA-Z0-9|_-]/', '', urldecode(str_replace(',', '|', $_GET['done'] ?? '')));
+$theme = in_array($_GET['theme'] ?? 'light', ['light', 'dark']) ? $_GET['theme'] : 'light';
 
 if ($cert_id <= 0) {
     header('Content-Type: image/svg+xml');
@@ -20,6 +20,9 @@ $url = "http://backend:5000/render-diagram?cert_id=$cert_id"
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: ''),
+]);
 curl_setopt($ch, CURLOPT_TIMEOUT, 15);
 curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 $svg = curl_exec($ch);

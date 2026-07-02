@@ -6,8 +6,8 @@ services:
       POSTGRES_USER: sdg_user
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sdg_password}
       POSTGRES_DB: sdg_campus
-    ports:
-      - "5432:5432"
+    expose:
+      - "5432"
     volumes:
       - ./database/init:/docker-entrypoint-initdb.d
       - postgres_data:/var/lib/postgresql/data
@@ -27,9 +27,9 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-sdg_user}:${POSTGRES_PASSWORD:-sdg_password}@db:5432/sdg_campus
       HOST: 0.0.0.0
       PORT: 5000
-      BACKEND_SECRET: ${BACKEND_SECRET}
-    ports:
-      - "5000:5000"
+      BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
+    expose:
+      - "5000"
     depends_on:
       - db
     volumes:
@@ -71,7 +71,7 @@ services:
       MISTRAL_API_KEY: ${MISTRAL_API_KEY}
       CHAT_MODEL: ${CHAT_MODEL}
       CUSTOM_API_KEY: ${CUSTOM_API_KEY}
-      BACKEND_SECRET: ${BACKEND_SECRET}
+      BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
     # Fix: config.php permissions — Moodle installer schreibt 640 root:root,
     # aber Apache (www-data) braucht Leserechte. Vor Apache-Start chmod'en.
     command: sh -c 'chmod 644 /var/www/html/config.php 2>/dev/null || true; exec apache2-foreground'

@@ -4,8 +4,31 @@ require_once(__DIR__ . '/auth_helper.php');
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $completed = $_GET['completed'] ?? '';
-$codes = $_GET['codes'] ?? '';
-$done_codes = $_GET['done'] ?? '';
+$codes_raw = $_GET['codes'] ?? '';
+// Nur SDG-Codes erlauben: SDG7-V1, SDG13-CH-FLEX etc.
+$codes = '';
+if ($codes_raw) {
+    $parts = explode(',', $codes_raw);
+    $valid = [];
+    foreach ($parts as $p) {
+        if (preg_match('/^SDG\d+-[A-Z0-9-]+$/i', trim($p))) {
+            $valid[] = trim($p);
+        }
+    }
+    $codes = implode(',', $valid);
+}
+$done_codes_raw = $_GET['done'] ?? '';
+$done_codes = '';
+if ($done_codes_raw) {
+    $parts = explode(',', $done_codes_raw);
+    $valid = [];
+    foreach ($parts as $p) {
+        if (preg_match('/^SDG\d+-[A-Z0-9-]+$/i', trim($p))) {
+            $valid[] = trim($p);
+        }
+    }
+    $done_codes = implode(',', $valid);
+}
 
 if ($cert_id <= 0) {
     header('HTTP/1.0 400 Bad Request');
@@ -25,6 +48,9 @@ if ($codes) {
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: ''),
+]);
 curl_setopt($ch, CURLOPT_TIMEOUT, 15);
 curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 $pdf = curl_exec($ch);

@@ -160,9 +160,10 @@ def get_recommendations_by_keywords(keywords: str, limit: int = 10):
         if not kw_list:
             kw_list = [keywords.strip()]
 
+        max_keywords = 5
         where_clauses = []
         params = []
-        for kw in kw_list:
+        for kw in kw_list[:max_keywords]:
             clause = """(
                 m.module_name ILIKE %s OR
                 COALESCE(md.abstract, '') ILIKE %s OR
@@ -177,7 +178,7 @@ def get_recommendations_by_keywords(keywords: str, limit: int = 10):
 
         where = " OR ".join(where_clauses)
         cur.execute(
-            f"""
+            """
             SELECT DISTINCT m.module_code, m.module_name, m.ects_credits,
                    s.title AS sdg_name,
                    (CASE WHEN m.module_name ILIKE %s THEN 3
@@ -186,7 +187,7 @@ def get_recommendations_by_keywords(keywords: str, limit: int = 10):
             FROM modules m
             LEFT JOIN module_details md ON m.id = md.module_id
             LEFT JOIN sdgs s ON m.sdg_id = s.id
-            WHERE {where}
+            WHERE """ + where + """
             ORDER BY rank DESC, m.module_name
             LIMIT %s
             """,
@@ -249,9 +250,10 @@ def match_modules_by_interests(interests: str, limit: int = 5):
         params = []
 
         # Score mit allen Keywords (Original + Stämme), Filter blockt False Positives
-        for kw in stem_kws:
+        max_keywords = 5
+        for kw in stem_kws[:max_keywords]:
             p = f"%{kw}%"
-            score_parts.append(f"""
+            score_parts.append("""
                 (CASE WHEN m.module_name ILIKE %s THEN 5
                       WHEN s.title ILIKE %s THEN 4
                       WHEN COALESCE(md.abstract, '') ILIKE %s AND COALESCE(md.abstract, '') !~* '(spezifisch|wissenschaftlich|pazifisch|quartier|drittel|optimier)' THEN 3
@@ -262,7 +264,7 @@ def match_modules_by_interests(interests: str, limit: int = 5):
             """)
             params.extend([p, p, p, p, p, p])
 
-        for kw in stem_kws:
+        for kw in stem_kws[:max_keywords]:
             p = f"%{kw}%"
             match_parts.append("""(
                 m.module_name ILIKE %s OR
@@ -278,15 +280,15 @@ def match_modules_by_interests(interests: str, limit: int = 5):
         where_expr = " OR ".join(match_parts)
 
         cur.execute(
-            f"""
+            """
             SELECT DISTINCT m.module_code, m.module_name, m.ects_credits,
                    m.origin_university, m.course_type,
                    s.title AS sdg_name, s.id AS sdg_id,
-                   ({score_expr}) AS relevance_score
+                   (""" + score_expr + """) AS relevance_score
             FROM modules m
             LEFT JOIN module_details md ON m.id = md.module_id
             LEFT JOIN sdgs s ON m.sdg_id = s.id
-            WHERE {where_expr}
+            WHERE """ + where_expr + """
             ORDER BY relevance_score DESC, m.module_name
             LIMIT %s
             """,

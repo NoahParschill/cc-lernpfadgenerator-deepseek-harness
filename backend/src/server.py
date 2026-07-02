@@ -57,8 +57,15 @@ app.add_middleware(
 )
 
 # ─── Security Headers Middleware ───────────────────────────────────
+BACKEND_SECRET = os.getenv("BACKEND_SECRET", "")
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
+    # Shared-Secret: Alle schreibenden Endpoints pruefen
+    if request.method in ("POST", "DELETE", "PUT"):
+        provided = request.headers.get("X-Backend-Secret", "")
+        if not BACKEND_SECRET or provided != BACKEND_SECRET:
+            return JSONResponse(status_code=403, content={"error": "Forbidden"})
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"

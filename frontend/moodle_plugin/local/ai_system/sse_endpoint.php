@@ -27,24 +27,31 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// CSRF-Schutz: Nur Requests vom selben Origin erlauben
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$referer = $_SERVER['HTTP_REFERER'] ?? '';
+$host = $_SERVER['HTTP_HOST'] ?? '';
+if ($origin !== '' && !str_contains($origin, $host) && !str_contains($origin, 'localhost') && !str_contains($origin, 'sdg-campus.de')) {
+    echo "data: " . json_encode(["error" => "CSRF-Schutz: Origin nicht erlaubt"]) . "\n\n";
+    exit;
+}
+
 $session_id = $_GET['session_id'] ?? '';
 
-// Session-Hijacking-Schutz: Binde Chat-Session an Client-Fingerprint.
-// Nutzt Datei-Speicher da SSE keine Session-Cookies setzen kann.
-if ($session_id !== '') {
-    $fingerprint = md5($_SERVER['REMOTE_ADDR'] . ($_SERVER['HTTP_USER_AGENT'] ?? ''));
-    $lockDir = sys_get_temp_dir() . '/sdg_sessions';
-    @mkdir($lockDir, 0700, true);
-    $lockFile = $lockDir . '/' . md5($session_id) . '.lock';
-    if (file_exists($lockFile)) {
-        $stored = @file_get_contents($lockFile);
-        if ($stored !== $fingerprint) {
-            echo "data: " . json_encode(["error" => "Session gehoert einem anderen Nutzer"]) . "\n\n";
-            exit;
-        }
-    } else {
-        @file_put_contents($lockFile, $fingerprint);
+// Session-Hijacking-Schutz: Verbesserter Fingerprint
+// Kombiniert IP+UA (schwach allein) mit einem Server-seitigen Random Token
+$lockDir = sys_get_temp_dir() . '/sdg_sessions';
+@mkdir($lockDir, 0600, true);
+$lockFile = $lockDir . '/' . md5($session_id) . '.lock';
+$fingerprint = hash('sha256', $_SERVER['REMOTE_ADDR'] . ($_SERVER['HTTP_USER_AGENT'] ?? '') . session_id());
+if (file_exists($lockFile)) {
+    $stored = @file_get_contents($lockFile);
+    if ($stored !== $fingerprint) {
+        echo "data: " . json_encode(["error" => "Session gehoert einem anderen Nutzer"]) . "\n\n";
+        exit;
     }
+} else {
+    @file_put_contents($lockFile, $fingerprint);
 }
 
 $message = $_POST['message'] ?? $_GET['message'] ?? '';
