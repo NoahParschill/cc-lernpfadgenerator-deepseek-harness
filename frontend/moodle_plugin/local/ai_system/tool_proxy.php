@@ -7,12 +7,20 @@ if (!$data || empty($data['function'])) {
     exit;
 }
 
+// Stell sicher dass arguments ein Objekt ist (nicht leeres Array)
+if (!isset($data['arguments']) || !is_array($data['arguments']) || empty($data['arguments'])) {
+    $data['arguments'] = new stdClass();
+}
+
 $url = defined('AI_BACKEND_URL') ? AI_BACKEND_URL : 'http://backend:5000/execute';
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Content-Type: application/json',
+    'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: ''),
+]);
 curl_setopt($ch, CURLOPT_TIMEOUT, 10);
 $response = curl_exec($ch);
 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);

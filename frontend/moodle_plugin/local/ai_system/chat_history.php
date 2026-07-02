@@ -11,6 +11,10 @@ function load_chat_history($session_id) {
     $db = try_get_moodle_db();
     if (!$db) return null;
 
+    // session_id validieren
+    $session_id = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $session_id), 0, 100);
+    if (empty($session_id)) return [];
+
     $records = $db->get_records('local_ai_mcp_messages', ['session_id' => $session_id], 'timecreated ASC');
     if (!$records) return [];
 
@@ -31,6 +35,13 @@ function save_message_db($session_id, $role, $content) {
     $db = try_get_moodle_db();
     if (!$db) return;
 
+    // Input-Validierung
+    if (!in_array($role, ['user', 'assistant'], true)) return;
+    if (mb_strlen($content) > 4000) return;
+    $content = htmlspecialchars($content, ENT_QUOTES, 'UTF-8');
+    $session_id = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $session_id), 0, 100);
+    if (empty($session_id)) return;
+
     $record = new stdClass();
     $record->session_id = $session_id;
     $record->role = $role;
@@ -46,6 +57,8 @@ function save_message_db($session_id, $role, $content) {
 function delete_chat_history_db($session_id) {
     $db = try_get_moodle_db();
     if (!$db) return;
+    $session_id = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $session_id), 0, 100);
+    if (empty($session_id)) return;
     $db->delete_records('local_ai_mcp_messages', ['session_id' => $session_id]);
 }
 

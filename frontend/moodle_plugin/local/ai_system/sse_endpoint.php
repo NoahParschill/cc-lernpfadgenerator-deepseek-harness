@@ -76,9 +76,18 @@ $historyParam = $_GET['history'] ?? '';
 if ($historyParam !== '' && $session_id !== '') {
     $decoded = json_decode(urldecode($historyParam), true);
     if (is_array($decoded) && count($decoded) > 0) {
-        $client = new api_client();
-        $client->set_history($session_id, $decoded);
-        unset($client);
+        // SECURITY: Filter role:system aus history — nur user/assistant erlaubt
+        $safeHistory = [];
+        foreach ($decoded as $msg) {
+            if (isset($msg['role']) && in_array($msg['role'], ['user', 'assistant'], true)) {
+                $safeHistory[] = $msg;
+            }
+        }
+        if (count($safeHistory) > 0) {
+            $client = new api_client();
+            $client->set_history($session_id, $safeHistory);
+            unset($client);
+        }
     }
 }
 
@@ -102,7 +111,8 @@ session_write_close();
 
 $client = new api_client();
 $model_override = $_GET['model'] ?? '';
-if ($model_override !== '') {
+$allowed_models = ['gpt-5.4-mini', 'gpt-5.5', 'gpt-5.5_none', 'mistral-small-4-119b-2603'];
+if ($model_override !== '' && in_array($model_override, $allowed_models, true)) {
     $client->set_model($model_override);
 }
 $full_response = $client->send_to_ai_stream($message, $session_id);
