@@ -38,6 +38,7 @@ from tools.cert_tools import (
 from tools.pdf_tools import generate_plan_pdf
 from tools.diagram_tools import generate_learning_path_diagram
 from tools.saved_paths_tools import save_learning_path, get_saved_learning_paths, delete_learning_path
+from tools.stats_tools import get_sdg_statistics, filter_modules, check_progress, get_semester_overview, find_modules_by_criteria
 
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="SDG-Campus Tool Server")
@@ -100,6 +101,11 @@ TOOLS = {
     "calculate_workload": calculate_workload,
     "certificate_dashboard": certificate_dashboard,
     "match_modules_by_interests": match_modules_by_interests,
+    "get_sdg_statistics": get_sdg_statistics,
+    "filter_modules": filter_modules,
+    "check_progress": check_progress,
+    "get_semester_overview": get_semester_overview,
+    "find_modules_by_criteria": find_modules_by_criteria,
 }
  
 class ToolCall(BaseModel):
