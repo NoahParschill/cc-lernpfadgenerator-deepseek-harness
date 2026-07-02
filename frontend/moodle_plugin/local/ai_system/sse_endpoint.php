@@ -23,6 +23,35 @@ flush();
 
 define('MAX_MESSAGE_LENGTH', 4000);
 
+
+// translate_response: Ruft das Backend translate_text Tool auf
+function translate_response($text, $target_lang) {
+    $url = 'http://backend:5000/execute';
+    $payload = json_encode([
+        'function' => 'translate_text',
+        'arguments' => ['text' => $text, 'target_lang' => $target_lang]
+    ]);
+    
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'Content-Type: application/json',
+        'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: '')
+    ]);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    
+    $response = curl_exec($ch);
+    curl_close($ch);
+    
+    $data = json_decode($response, true);
+    if (isset($data['data']['translated'])) {
+        return $data['data']['translated'];
+    }
+    return null;
+}
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -120,16 +149,20 @@ if (preg_match('/überrasch|surprise|random|irgendwas|show me something/i', $mes
     $message .= ' [SDG-SEED:' . rand(1, 17) . ']';
 }
 
-// Sprach-Erkennung: Nicht-Deutsche Nachrichten bekommen eine Meta-Instruktion
-// Bessere Sprach-Erkennung: prueft umfassend auf deutsche Woerter und Umlaute
-$germanWords = '/[äöüßÄÖÜ]|\b(der|die|das|und|ich|nicht|eine|auch|oder|aber|hallo|was|ist|ein|mit|auf|für|von|zu|im|am|den|dem|des|sich|wir|sie|er|es|werden|haben|können|möchten|würden|diese|deine|meine)\b/i';
+// Sprach-Erkennung: Merken ob User nicht-Deutsch schreibt
+$germanWords = '/[äöüßÄÖÜ]|\\b(der|die|das|und|ich|nicht|eine|auch|oder|aber|hallo|was|ist|ein|mit|auf|für|von|zu|im|am|den|dem|des|sich|wir|sie|er|es|werden|haben|können|möchten|würden|diese|deine|meine)\\b/i';
 $isGerman = preg_match($germanWords, $message);
-
-if (!$isGerman && strlen($message) > 1) {
-    $message = "[SYSTEM: The user wrote in a non-German language. You MUST respond ENTIRELY in the user's language. Translate EVERYTHING including tool results, module names, SDG names, and option labels. 'Leben unter Wasser' becomes 'Life Below Water'. 'Einführung in die Nachhaltigkeit' becomes 'Introduction to Sustainability'. NO GERMAN WORDS anywhere in your response.]\n" . $message;
-}
-
+$userLanguage = $isGerman ? 'de' : 'en';
 $full_response = $client->send_to_ai_stream($message, $session_id);
+
+// Post-Translation: Wenn User nicht Deutsch spricht, uebersetze die Antwort
+if (!$isGerman && !empty($full_response) && strlen($full_response) > 10) {
+    $translated = translate_response($full_response, $userLanguage);
+    if ($translated !== null && !empty($translated)) {
+        // Ersetze nur wenn Uebersetzung erfolgreich
+        $full_response = $translated;
+    }
+}
 
 // Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
 if (empty(trim($full_response ?? ''))) {

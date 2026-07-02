@@ -28,6 +28,7 @@ services:
       HOST: 0.0.0.0
       PORT: 5000
       BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
+      API_KEY: ${API_KEY}
     expose:
       - "5000"
     depends_on:

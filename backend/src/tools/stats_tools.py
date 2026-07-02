@@ -151,3 +151,78 @@ def find_modules_by_criteria(ects=None, language=None, university=None, semester
         for r in rows
     ]
     return {"count": len(rows), "results": results}
+
+
+def translate_text(text="", target_lang="en"):
+    """Uebersetzt Text in die Zielsprache via kiconnect API (gpt-5.4-mini).
+    
+    Behaelt Formatierung, Markdown, Tool-Tags und Zeilenumbrueche bei.
+    Uebersetzt NUR natuerliche Sprache — Code, JSON, Tags bleiben unveraendert.
+    
+    Args:
+        text: Der zu uebersetzende Text
+        target_lang: Zielsprache (en, de, es, fr, ...)
+    """
+    import os, json
+    from urllib import request as urllib_request
+    
+    if not text or not text.strip():
+        return {"translated": text}
+    
+    api_key = os.getenv("API_KEY", "") or os.getenv("MISTRAL_API_KEY", "")
+    if not api_key:
+        return {"error": "API_KEY not configured for translation"}
+    
+    # Chunk text into ~2000 char pieces to avoid token limits
+    chunks = []
+    current = ""
+    for line in text.split("\n"):
+        if len(current) + len(line) > 1800:
+            if current:
+                chunks.append(current)
+            current = line
+        else:
+            current += "\n" + line if current else line
+    if current:
+        chunks.append(current)
+    
+    translated_chunks = []
+    translate_prompt = (
+        f"You are a translator. Translate the following text to {target_lang}. "
+        "Keep ALL formatting, markdown, lists, options, tool calls, linebreaks, and emoji exactly as-is. "
+        "Only translate natural language words. Do NOT change code, JSON, URLs, or tool tags. "
+        "The text may contain module names and SDG titles - translate those too. "
+        "Return ONLY the translated text. No explanations."
+    )
+    for i, chunk in enumerate(chunks):
+        messages = [
+            {"role": "system", "content": translate_prompt},
+            {"role": "user", "content": chunk}
+        ]
+        
+        payload = json.dumps({
+            "model": "gpt-5.4-mini",
+            "messages": messages,
+            "temperature": 0.1,
+            "max_tokens": 3000
+        }).encode("utf-8")
+        
+        req = urllib_request.Request(
+            "https://chat.kiconnect.nrw/api/v1/chat/completions",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}"
+            }
+        )
+        
+        try:
+            resp = urllib_request.urlopen(req, timeout=30)
+            data = json.loads(resp.read().decode("utf-8"))
+            translated = data["choices"][0]["message"]["content"]
+            translated_chunks.append(translated)
+        except Exception as e:
+            return {"error": f"Translation failed: {str(e)}"}
+    
+    result = "\n".join(translated_chunks)
+    return {"translated": result, "source_lang": "auto", "target_lang": target_lang}
