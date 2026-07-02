@@ -706,3 +706,13 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333
 .chat-overlay.dark .chat-select-done .chat-select { opacity: .4; border-color: rgba(255,255,255,0.05); }
 .chat-overlay.dark .chat-export-btn { color: #666; }
 .chat-overlay.dark .chat-export-btn:hover { background: rgba(76,175,80,0.15); color: #4CAF50; }
+
+
+/* Scroll-Lock: Hintergrund scrollt nicht wenn Chat offen */
+.chat-overlay.open ~ body,
+body:has(.chat-overlay.open) {
+  overflow: hidden;
+}
+.chat-overlay-body {
+  overscroll-behavior: contain;
+}

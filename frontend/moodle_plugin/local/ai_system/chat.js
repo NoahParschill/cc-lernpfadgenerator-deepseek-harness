@@ -117,6 +117,7 @@ function toggleSidebar() {
 }
 
 function openChat() {
+  document.body.style.overflow = 'hidden';
   document.getElementById('chatOverlay').classList.add('open');
   document.getElementById('chatBackdrop').classList.add('open');
   document.getElementById('chatSidebar').classList.remove('open');
@@ -136,6 +137,7 @@ function openChat() {
 }
 
 function closeChat() {
+  document.body.style.overflow = '';
   fabClicked = false;
   document.getElementById('chatOverlay').classList.remove('open');
   document.getElementById('chatBackdrop').classList.remove('open');
