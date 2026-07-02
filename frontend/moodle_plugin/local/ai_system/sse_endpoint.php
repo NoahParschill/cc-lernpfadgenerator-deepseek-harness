@@ -115,6 +115,12 @@ $allowed_models = ['gpt-5.4-mini', 'gpt-5.5', 'gpt-5.5_none', 'mistral-small-4-1
 if ($model_override !== '' && in_array($model_override, $allowed_models, true)) {
     $client->set_model($model_override);
 }
+// Sprach-Erkennung: Nicht-Deutsche Nachrichten bekommen eine Meta-Instruktion
+$isGerman = preg_match('/[äöüßÄÖÜ]|der |die |das |und |ich |nicht |eine |auch |oder |aber /i', $message);
+if (!$isGerman && strlen($message) > 1) {
+    $message = "[SYSTEM: The user wrote in a non-German language. You MUST respond ENTIRELY in the user's language. Every word, module name, and label must be translated. NO German in your response.]\n" . $message;
+}
+
 $full_response = $client->send_to_ai_stream($message, $session_id);
 
 // Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
