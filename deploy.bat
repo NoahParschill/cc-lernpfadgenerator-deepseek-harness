@@ -193,6 +193,8 @@ if %errorlevel% neq 0 (
     echo        admin / !MOODLE_ADMIN_PASS!
 ) else (
     echo        Moodle erfolgreich installiert.
+    REM config.php permissions fixen (Apache braucht Leserechte)
+    %DOCKER_COMPOSE% exec -T moodle chmod 644 /var/www/html/config.php 2>nul
 )
 
 REM =============================================================================

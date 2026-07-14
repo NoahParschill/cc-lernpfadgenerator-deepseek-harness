@@ -124,5 +124,5 @@ python -m pytest tests/ -v
 | Container starten nicht | `docker compose logs` — Port-Konflikt? `.env` fehlt? |
 | Backend unhealthy | `docker compose logs backend` — DB-Verbindung? |
 | Chatbot antwortet nicht | Key in `.env` hat `=` am Ende? → Shell-Export nutzen |
-| `config.php` Permission | `chmod 644 /var/www/html/config.php` (wird von docker-compose automatisch gefixt) |
+| `config.php` Permission | `docker compose exec moodle chmod 644 /var/www/html/config.php` (wird von docker-compose + deploy.bat automatisch gefixt) |
 | CI Pipeline fehlgeschlagen | `API_KEY` als GitLab CI/CD Variable setzen |

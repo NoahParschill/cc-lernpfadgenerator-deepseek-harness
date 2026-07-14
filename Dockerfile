@@ -20,3 +20,8 @@ RUN mkdir /var/www/moodledata \
     && chown -R www-data:www-data /var/www/html /var/www/moodledata \
     && chmod -R 755 /var/www/html \
     && chmod -R 770 /var/www/moodledata
+
+# 5. Apache umask setzen: 022 = neue Dateien werden 644 (world-readable)
+#    PHP (via mod_php/Apache) respektiert den Apache-umask.
+#    Verhindert Permission-Denied auf config.php nach Moodle-Installation.
+RUN echo "umask 022" >> /etc/apache2/envvars
