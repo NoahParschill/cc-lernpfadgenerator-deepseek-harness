@@ -73,28 +73,9 @@ services:
       CHAT_MODEL: ${CHAT_MODEL}
       CUSTOM_API_KEY: ${CUSTOM_API_KEY}
       BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
-    # Fix: config.php permissions — Moodle installer erstellt config.php mit
-    # restriktiven Rechten (640), aber Apache (www-data) braucht Leserechte.
-    # Zweistufig: (1) Sofort-Check falls Datei schon existiert,
-    #             (2) Hintergrund-Watcher falls sie erst spaeter erstellt wird.
-    command: >
-      sh -c '
-        # Stufe 1: Sofort fixen (falls config.php schon existiert)
-        chmod 644 /var/www/html/config.php 2>/dev/null || true
-
-        # Stufe 2: Hintergrund-Watcher (alle 3s poll, max 5 Minuten)
-        (
-          for i in $(seq 1 100); do
-            if [ -f /var/www/html/config.php ]; then
-              chmod 644 /var/www/html/config.php 2>/dev/null
-              break
-            fi
-            sleep 3
-          done
-        ) &
-
-        exec apache2-foreground
-      '
+    # Fix: config.php permissions — Moodle installer schreibt 640 root:root,
+    # aber Apache (www-data) braucht Leserechte. Vor Apache-Start chmod'en.
+    command: sh -c 'chmod 644 /var/www/html/config.php 2>/dev/null || true; exec apache2-foreground'
     volumes:
       - 'moodle_data:/var/www/moodledata'
       - 'moodle_html:/var/www/html'
