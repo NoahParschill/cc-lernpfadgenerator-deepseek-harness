@@ -73,3 +73,9 @@ site/
 sdg_*.txt
 start.sh
 .hermes/
+
+# TLS-Dev-Zertifikate (private keys - niemals committen!)
+deploy/certs/
+
+# Plugin Tool-Schema Cache (generiert)
+frontend/moodle_plugin/local/ai_system/tools_cache.json

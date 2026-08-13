@@ -12,9 +12,12 @@ RUN apt-get update && apt-get install -y \
 
 COPY pyproject.toml .
 COPY src/ src/
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 RUN pip install --no-cache-dir -e .
 
 EXPOSE 5000
 
-CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "5000"]
+# TLS optional via env (TLS_CERT_FILE/TLS_KEY_FILE) — sonst HTTP für lokale Entwicklung
+ENTRYPOINT ["/entrypoint.sh"]

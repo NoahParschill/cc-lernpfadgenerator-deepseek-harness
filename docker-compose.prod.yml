@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────
+# docker-compose.prod.yml — Live-Deployment mit TLS-Reverse-Proxy
+#
+# Ergänzt die Basis-docker-compose.yml um einen nginx-Container, der
+# TLS terminiert und Requests an das Backend weiterreicht.
+#
+# Nutzung:
+#   1. Zertifikate nach ./deploy/certs ablegen:
+#        fullchain.pem  +  privkey.pem   (z. B. via Let's Encrypt/certbot)
+#   2. Starten:
+#        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#   3. Backend ist erreichbar unter:
+#        https://<ihre-domain>/health   (Port 443)
+#
+# Das Backend selbst bleibt intern auf HTTP (backend:5000) — TLS macht
+# der Proxy. Die Moodle-Plugin-URL (AI_BACKEND_URL) muss dann auf
+# https://<ihre-domain>/execute zeigen.
+# ─────────────────────────────────────────────────────────────────────
+services:
+  # nginx Reverse Proxy — TLS-Terminierung vor dem Backend
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: sdg-campus-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+    networks:
+      - ai_system_net
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+networks:
+  ai_system_net:
+    external: true
+    name: cc-lernpfadgenerator_ai_system_net

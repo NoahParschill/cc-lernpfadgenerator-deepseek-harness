@@ -9,7 +9,7 @@ $functions = [
         'description' => 'Sendet eine Nachricht an das KI-Backend.',
         'type'        => 'write',
         'ajax'        => true,
-        'loginrequired' => false,
+        'loginrequired' => true,
     ],
     'local_ai_system_send_message_stream' => [
         'classname'   => 'local_ai_system\external\chatbot_api',
@@ -18,7 +18,7 @@ $functions = [
         'description' => 'Sendet eine Nachricht mit SSE-Streaming.',
         'type'        => 'write',
         'ajax'        => false,
-        'loginrequired' => false,
+        'loginrequired' => true,
     ],
     'local_ai_system_load_chat_list' => [
         'classname'   => 'local_ai_system\external\chatbot_api',

@@ -38,7 +38,8 @@ function save_message_db($session_id, $role, $content) {
     // Input-Validierung
     if (!in_array($role, ['user', 'assistant'], true)) return;
     if (mb_strlen($content) > 4000) return;
-    $content = htmlspecialchars($content, ENT_QUOTES, 'UTF-8');
+    // KEIN htmlspecialchars hier — die Nachricht wird später im Frontend
+    // per DOMPurify gerendert; doppeltes Escaping verfälscht den KI-Kontext.
     $session_id = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $session_id), 0, 100);
     if (empty($session_id)) return;
 

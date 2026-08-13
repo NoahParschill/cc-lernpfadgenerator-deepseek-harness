@@ -127,8 +127,14 @@ def get_semester_overview(semester=1):
     }
 
 
-def find_modules_by_criteria(ects=None, language=None, university=None, semester=None):
-    """Spezifische Suche nach Kombination (ECTS, Sprache, Uni)."""
+def find_modules_by_criteria(ects=None, university=None, course_type=None):
+    """Sehr spezifische Suche nach ECTS, Universität und Kurstyp.
+
+    Args:
+        ects: Genauer ECTS-Wert (z.B. 2.5)
+        university: Universität (z.B. 'RWTH', 'TU Hamburg')
+        course_type: Kurstyp (Grundlage, Vertiefung, Challenge, Einführung)
+    """
     query = "SELECT * FROM modules WHERE 1=1"
     params = []
     if ects is not None:
@@ -137,12 +143,9 @@ def find_modules_by_criteria(ects=None, language=None, university=None, semester
     if university:
         query += " AND origin_university ILIKE %s"
         params.append(f"%{university}%")
-    if language:
-        query += " AND COALESCE(language, 'de') ILIKE %s"
-        params.append(f"%{language}%")
-    if semester is not None:
-        query += " AND semester ILIKE %s"
-        params.append(f"%{semester}%")
+    if course_type:
+        query += " AND course_type ILIKE %s"
+        params.append(f"%{course_type}%")
     with get_db_cursor() as cur:
         cur.execute(query, params)
         rows = cur.fetchall()

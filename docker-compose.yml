@@ -13,6 +13,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - ai_system_net
+    restart: unless-stopped
     deploy:
       resources:
         limits:
@@ -27,7 +28,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-sdg_user}:${POSTGRES_PASSWORD:-sdg_password}@db:5432/sdg_campus
       HOST: 0.0.0.0
       PORT: 5000
-      BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
+      BACKEND_SECRET: ${BACKEND_SECRET:?BACKEND_SECRET in .env setzen (openssl rand -hex 32)}
       API_KEY: ${API_KEY}
     expose:
       - "5000"
@@ -37,6 +38,7 @@ services:
       - ./backend/src:/app/src
     networks:
       - ai_system_net
+    restart: unless-stopped
     deploy:
       resources:
         limits:
@@ -54,6 +56,7 @@ services:
       - 'mariadb_data:/var/lib/mysql'
     networks:
       - ai_system_net
+    restart: unless-stopped
     deploy:
       resources:
         limits:
@@ -70,9 +73,19 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       API_KEY: ${API_KEY}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
       CHAT_MODEL: ${CHAT_MODEL}
       CUSTOM_API_KEY: ${CUSTOM_API_KEY}
-      BACKEND_SECRET: ${BACKEND_SECRET:-sdg_ca...2026}
+      BACKEND_SECRET: ${BACKEND_SECRET:?BACKEND_SECRET in .env setzen (openssl rand -hex 32)}
+      # Backend-URL für das Plugin: lokal 'http://backend:5000/execute',
+      # live 'https://<domain>/execute' (siehe docs/tls.md)
+      AI_BACKEND_URL: ${AI_BACKEND_URL:-http://backend:5000/execute}
+      # TLS-Verify im Plugin abschalten NUR für lokale Dev-Tests (0/false)
+      AI_CURL_SSL_VERIFY: ${AI_CURL_SSL_VERIFY:-}
+      # Auth: AI_ALLOW_GUEST=1 -> Chat ist öffentlich (Gäste ohne Login).
+      # Kostenschutz läuft über Rate-Limits: PHP-seitig pro Client-IP
+      # (sse_endpoint.php), Backend-seitig pro Session via X-Client-Id.
+      AI_ALLOW_GUEST: ${AI_ALLOW_GUEST:-}
     # Fix: config.php permissions — Moodle installer schreibt 640 root:root,
     # aber Apache (www-data) braucht Leserechte. Vor Apache-Start chmod'en.
     command: sh -c 'chmod 644 /var/www/html/config.php 2>/dev/null || true; exec apache2-foreground'
@@ -83,6 +96,7 @@ services:
       - ./frontend/moodle_plugin/local/ai_system:/var/www/html/local/ai_system
     networks:
       - ai_system_net
+    restart: unless-stopped
     deploy:
       resources:
         limits:

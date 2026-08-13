@@ -1,6 +1,42 @@
 <?php
 // frontend/moodle_plugin/local/ai_system/sse_endpoint.php
+require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
+
+// Session MUSS vor jedem Header-Output gestartet werden — wird weiter unten
+// für den Session-Fingerprint (session_id()) benötigt.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_moodle_auth();  // Live: nur eingeloggte Moodle-User (LLM-Kosten-Schutz)
+
+// PHP-seitiges Rate-Limit (LLM-Kosten-Schutz): max X Requests/min pro IP.
+// Zusätzlich zum Backend-Limit — das Backend sieht nur die Container-IP,
+// hier zählen wir die echte Client-IP.
+$rlFile = rtrim(sys_get_temp_dir(), '/\\') . '/ai_system_rl_' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown') . '.json';
+$rlLimit = (int)(getenv('AI_RATE_LIMIT_PER_MINUTE') ?: 15);
+$rlWindow = 60;
+$rlNow = time();
+$rlData = ['count' => 0, 'window_start' => $rlNow];
+if (is_file($rlFile)) {
+    $cached = @json_decode(@file_get_contents($rlFile), true);
+    if (is_array($cached)) {
+        $rlData = $cached;
+        if (($rlNow - $rlData['window_start']) >= $rlWindow) {
+            $rlData = ['count' => 0, 'window_start' => $rlNow];
+        }
+    }
+}
+$rlData['count']++;
+if ($rlData['count'] > $rlLimit) {
+    http_response_code(429);
+    header('Content-Type: application/json');
+    echo json_encode(['error' => 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.']);
+    exit;
+}
+@file_put_contents($rlFile, json_encode($rlData));
+
 @add_auth_header_if_available();
 
 header('Content-Type: text/event-stream');
@@ -24,9 +60,11 @@ flush();
 define('MAX_MESSAGE_LENGTH', 4000);
 
 
-// translate_response: Ruft das Backend translate_text Tool auf
+// translate_response: NICHT MEHR GENUTZT — die KI antwortet direkt in der
+// Sprache des Nutzers (Post-Translation abgeschafft). Funktion bleibt als
+// Fallback-Utility erhalten (wird nirgends aufgerufen).
 function translate_response($text, $target_lang) {
-    $url = 'http://backend:5000/execute';
+    $url = ai_backend_url('/execute');
     $payload = json_encode([
         'function' => 'translate_text',
         'arguments' => ['text' => $text, 'target_lang' => $target_lang]
@@ -50,10 +88,6 @@ function translate_response($text, $target_lang) {
         return $data['data']['translated'];
     }
     return null;
-}
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
 }
 
 // CSRF-Schutz: Nur Requests vom selben Origin erlauben
@@ -96,7 +130,9 @@ if (mb_strlen($message) > MAX_MESSAGE_LENGTH) {
     exit;
 }
 
-$message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+// KEIN htmlspecialchars hier! Die Nachricht geht an die KI (muss unverändert
+// sein) und wird später im Frontend per DOMPurify beim Rendern escaped.
+$message = trim($message);
 
 require_once(__DIR__ . '/api_client.php');
 
@@ -149,20 +185,9 @@ if (preg_match('/überrasch|surprise|random|irgendwas|show me something/i', $mes
     $message .= ' [SDG-SEED:' . rand(1, 17) . ']';
 }
 
-// Sprach-Erkennung: Merken ob User nicht-Deutsch schreibt
-$germanWords = '/[äöüßÄÖÜ]|\\b(der|die|das|und|ich|nicht|eine|auch|oder|aber|hallo|was|ist|ein|mit|auf|für|von|zu|im|am|den|dem|des|sich|wir|sie|er|es|werden|haben|können|möchten|würden|diese|deine|meine)\\b/i';
-$isGerman = preg_match($germanWords, $message);
-$userLanguage = $isGerman ? 'de' : 'en';
+// Sprach-Erkennung ist NICHT mehr nötig für Post-Translation:
+// Die KI antwortet direkt in der Sprache des Nutzers (siehe System-Prompt).
 $full_response = $client->send_to_ai_stream($message, $session_id);
-
-// Post-Translation: Wenn User nicht Deutsch spricht, uebersetze die Antwort
-if (!$isGerman && !empty($full_response) && strlen($full_response) > 10) {
-    $translated = translate_response($full_response, $userLanguage);
-    if ($translated !== null && !empty($translated)) {
-        // Ersetze nur wenn Uebersetzung erfolgreich
-        $full_response = $translated;
-    }
-}
 
 // Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
 if (empty(trim($full_response ?? ''))) {

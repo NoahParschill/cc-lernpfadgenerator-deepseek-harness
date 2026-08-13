@@ -32,10 +32,18 @@ cp .env.example .env
 ```ini
 API_KEY=ihr_api_key
 CHAT_MODEL=gpt-5.4-mini
+BACKEND_SECRET=generieren_mit_openssl_rand_-hex_32
 POSTGRES_PASSWORD=sicheres_passwort
 MARIADB_PASSWORD=sicheres_passwort
 MARIADB_ROOT_PASSWORD=sicheres_passwort
 ```
+
+!!! warning "BACKEND_SECRET Pflicht"
+    `BACKEND_SECRET` ist Pflicht und darf **nicht** leer bleiben — der
+    Docker-Start bricht sonst ab (Fail-Closed). Generieren:
+    `openssl rand -hex 32` (bzw. unter Windows:
+    `python -c "import secrets; print(secrets.token_hex(32))"`).
+    Das Secret schützt alle Backend-Endpoints (X-Backend-Secret-Header).
 
 !!! warning "Sicherheit"
     `.env` ist in `.gitignore` — wird **niemals** versioniert.
@@ -126,3 +134,20 @@ python -m pytest tests/ -v
 | Chatbot antwortet nicht | Key in `.env` hat `=` am Ende? → Shell-Export nutzen |
 | `config.php` Permission | `chmod 644 /var/www/html/config.php` (wird von docker-compose automatisch gefixt) |
 | CI Pipeline fehlgeschlagen | `API_KEY` als GitLab CI/CD Variable setzen |
+
+---
+
+## TLS / Live-Deployment
+
+Das Backend läuft lokal ohne TLS (HTTP im Docker-Netz). Für den
+Live-Betrieb (HTTPS, TLS 1.2+, HSTS) gibt es zwei Optionen — Details in
+[docs/tls.md](tls.md):
+
+1. **Empfohlen:** nginx-Reverse-Proxy (TLS-Terminierung) via
+   `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`
+2. **Direkt im Backend:** Env-Vars `TLS_CERT_FILE`/`TLS_KEY_FILE` setzen —
+   uvicorn startet dann mit HTTPS.
+
+Dev-Zertifikate für lokale TLS-Tests: `deploy/gen_dev_certs.sh` (bzw.
+`.bat` unter Windows). Das Moodle-Plugin verifiziert Zertifikate
+standardmäßig strikt (`AI_CURL_SSL_VERIFY=0` nur für lokale Tests).

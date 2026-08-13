@@ -1,6 +1,8 @@
 <?php
 // diagram_proxy.php — Lädt SVG-Lernpfad-Diagramm vom Backend und serviert es als image/svg+xml
+require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
+require_moodle_auth();  // Live: nur eingeloggte Moodle-User
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $plan = preg_replace('/[^a-zA-Z0-9|_-]/', '', urldecode(str_replace(',', '|', $_GET['plan'] ?? '')));
@@ -13,7 +15,7 @@ if ($cert_id <= 0) {
     exit;
 }
 
-$url = "http://backend:5000/render-diagram?cert_id=$cert_id"
+$url = ai_backend_url('/render-diagram') . "?cert_id=$cert_id"
      . "&plan=" . urlencode($plan)
      . "&done=" . urlencode($done)
      . "&theme=" . urlencode($theme);

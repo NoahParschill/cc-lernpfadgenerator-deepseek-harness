@@ -1,6 +1,8 @@
 <?php
 // download_plan.php — Lädt PDF-Lernplan vom Backend und serviert ihn dem Browser
+require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
+require_moodle_auth();  // Live: nur eingeloggte Moodle-User
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $completed = $_GET['completed'] ?? '';
@@ -38,12 +40,12 @@ if ($cert_id <= 0) {
 
 if ($codes) {
     if ($done_codes) {
-        $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($done_codes) . "&plan=" . urlencode($codes);
+        $url = ai_backend_url('/download-plan') . "?cert_id=$cert_id&codes=" . urlencode($done_codes) . "&plan=" . urlencode($codes);
     } else {
-        $url = "http://backend:5000/download-plan?cert_id=$cert_id&codes=" . urlencode($codes);
+        $url = ai_backend_url('/download-plan') . "?cert_id=$cert_id&codes=" . urlencode($codes);
     }
 } else {
-    $url = "http://backend:5000/download-plan?cert_id=$cert_id&completed=" . urlencode($completed);
+    $url = ai_backend_url('/download-plan') . "?cert_id=$cert_id&completed=" . urlencode($completed);
 }
 
 $ch = curl_init($url);

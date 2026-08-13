@@ -60,6 +60,15 @@ docker compose -p cc-lernpfadgenerator-e2e up -d --build
 # Backend: http://localhost:5000/health
 ```
 
+## TLS / Live-Betrieb
+
+- Backend-URL im Live-Betrieb auf HTTPS umstellen:
+  `AI_BACKEND_URL=https://<ihre-domain>/execute`
+- Das Plugin verifiziert TLS-Zertifikate standardmäßig strikt.
+  Nur für lokale Tests mit selbstsignierten Zertifikaten:
+  `AI_CURL_SSL_VERIFY=0` (wird im Log gemeldet, niemals in Produktion).
+- Details: siehe `docs/tls.md` im Repository-Root.
+
 ## CI/CD
 
 GitLab CI mit 3 Stages: Lint (PHP + File-Check) → Test (API + Docker + E2E) → Deploy (GitLab Pages)
