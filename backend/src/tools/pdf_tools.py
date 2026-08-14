@@ -1,35 +1,101 @@
 """PDF-Tools für den SDG Campus Lernpfadgenerator.
-Erzeugt PDF-Lernpläne aus Zertifikats- und Moduldaten (ohne fpdf2-Import hier).
-"""
-import json
-import os
+Erzeugt moderne, korrekte PDF-Lernpläne (deepseekHarness Redesign 2026-08).
 
-from tools.utils import convert_ids_to_codes, filter_modules_and_calculate_ects
+Seite 1: Kopfband, ECTS-Summen-Karten, Fortschritt, Lernpfad gruppiert nach Stufen.
+Seite 2: Das 5-Stufen-Lernpfad-Diagramm als Bild.
+"""
+import base64
+import os
+import tempfile
+from datetime import datetime
+
+from fpdf import FPDF
+
+from tools.utils import convert_ids_to_codes
+
+# ─── Design-Palette (abgestimmt auf das 5-Karten-SVG-Template) ─────────
+C_BLUE_DARK = (0, 63, 116)      # SDG-Blau (Kopfband)
+C_TEXT = (15, 23, 42)           # fast schwarz (slate-900)
+C_GRAY = (100, 116, 139)       # slate-500
+C_LIGHT = (241, 245, 249)      # slate-100 (Hintergründe)
+C_WHITE = (255, 255, 255)
+C_GREEN = (16, 185, 129)       # erledigt
+C_ORANGE = (249, 115, 22)      # offen
+
+# Reihenfolge/Farben identisch zum 5-Karten-SVG-Template
+STAGES = [
+    {"key": "Einführung", "label": "STUFE 1 · EINFÜHRUNG", "c": (59, 130, 246), "light": (239, 246, 255)},
+    {"key": "Grundlage",  "label": "STUFE 2 · GRUNDLAGE",   "c": (16, 185, 129), "light": (236, 253, 245)},
+    {"key": "Challenge",  "label": "STUFE 3 · CHALLENGE",   "c": (249, 115, 22), "light": (255, 247, 237)},
+    {"key": "Vertiefung", "label": "STUFE 4 · VERTIEFUNG",  "c": (139, 92, 246), "light": (245, 243, 255)},
+]
+
+
+def _ects(v):
+    """ECTS ohne überflüssige Nachkommastellen: 1, 2, 2,5, 3."""
+    v = float(v or 0)
+    if abs(v - round(v)) < 1e-6:
+        return str(int(round(v)))
+    return ("%.1f" % v).replace(".", ",")
+
+
+def _load_cert_modules(cert_id):
+    """Alle Zertifikats-Module inkl. Typ/SDG/Uni laden (gleiche Quelle wie Diagramm)."""
+    from db_manager import get_db_cursor
+    with get_db_cursor() as cur:
+        cur.execute(
+            """
+            SELECT m.module_code, m.module_name, m.ects_credits,
+                   m.course_type, m.sdg_id, m.origin_university
+            FROM certificates c
+            JOIN certificate_modules cm ON c.id = cm.certificate_id
+            JOIN modules m ON cm.module_id = m.id
+            WHERE c.id = %s
+            """,
+            (cert_id,),
+        )
+        return cur.fetchall()
+
+
+class _PlanPDF(FPDF):
+    """FPDF mit Footer auf jeder Seite."""
+
+    def footer(self):
+        self.set_y(-14)
+        self.set_draw_color(*C_LIGHT)
+        self.set_line_width(0.3)
+        self.line(12, self.get_y(), 198, self.get_y())
+        self.set_font("DejaVu", "", 7)
+        self.set_text_color(*C_GRAY)
+        self.set_xy(12, self.get_y() + 1.5)
+        self.cell(0, 4, "Generiert vom SDG Campus Lernpfadgenerator  ·  https://sdg-campus.de", new_x="LMARGIN", new_y="NEXT")
+
+
+def _draw_check(pdf, x, y, color, s=3.2):
+    """Vektor-Häkchen statt Emoji."""
+    pdf.set_draw_color(*color)
+    pdf.set_line_width(0.6)
+    pdf.line(x, y + s * 0.55, x + s * 0.35, y + s * 0.95)
+    pdf.line(x + s * 0.35, y + s * 0.95, x + s * 1.05, y + s * 0.05)
 
 
 def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_module_ids: list = None, email: str = "") -> dict:
-    """Erzeugt einen PDF-Lernplan als Base64. Gibt dict mit base64 + metadata zurück.
-    
-    Args:
-        cert_id: Zertifikats-ID
-        completed_module_ids: Liste abgeschlossener Modul-IDs oder -Codes (grün)
-        plan_module_ids: Nur diese Module anzeigen. Wenn None, werden alle angezeigt.
-        email: Optional E-Mail-Adresse für Versand
-    
-    Returns:
-        dict mit base64-PDF, filename, metadata
+    """Erzeugt einen modernen PDF-Lernplan als Base64.
+
+    Korrekte Logik:
+      - required_ects = Zertifikatsschwelle (10), wird NICHT durch den Plan verändert
+      - completed_ects = Summe der erledigten Module (innerhalb des Plans)
+      - planned_ects   = Summe aller Module im Plan
+      - missing_ects   = max(0, required - completed)
+      - Keine Modul-Codes sichtbar, keine abgeschnittenen Namen, keine Emojis
     """
     from fpdf import FPDF
-    
-    # Daten laden
-    from tools.cert_tools import get_certificate_structure, list_certificates
-    from tools.module_tools import get_module_full_details
-    from tools.sdg_tools import get_modules_by_sdg
+    from tools.cert_tools import list_certificates
+    from tools.diagram_tools import generate_learning_path_diagram
 
     if completed_module_ids is None:
         completed_module_ids = []
 
-    # Zertifikat-Infos
     certs = list_certificates()
     cert_info = None
     for c in certs:
@@ -39,226 +105,257 @@ def generate_plan_pdf(cert_id: int, completed_module_ids: list = None, plan_modu
     if not cert_info:
         return {"error": f"Zertifikat mit ID {cert_id} nicht gefunden"}
 
-    cert_name = cert_info.get("name", cert_info.get("title", "Unbekannt"))
-    required_ects = float(cert_info.get("required_ects", cert_info.get("ects_credits", 0)))
+    cert_name = cert_info.get("name", "Certificate of Basic Studies")
+    required_ects = float(cert_info.get("required_ects", 10) or 10)
 
-    # Module des Zertifikats
-    structure = get_certificate_structure(cert_id)
-    modules = structure if isinstance(structure, list) else structure.get("modules", [])
+    plan_codes = set(convert_ids_to_codes(plan_module_ids or [], None)) if plan_module_ids else None
+    done_codes = set(convert_ids_to_codes(completed_module_ids, None))
 
-    # IDs zu Codes konvertieren
-    completed_module_ids = convert_ids_to_codes(completed_module_ids, get_module_full_details)
-    plan_module_ids = convert_ids_to_codes(plan_module_ids, get_module_full_details)
-
-    # ─── PDF bauen ───
-    pdf = FPDF(orientation='P', unit='mm', format='A4')
-    pdf.add_page()
-    pdf.set_auto_page_break(auto=True, margin=20)
-    
-    # Unicode-Schriftart für Umlaute/Sonderzeichen
-    FONT = "DejaVu"
-    pdf.add_font(FONT, "", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", uni=True)
-    pdf.add_font(FONT, "B", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", uni=True)
-    pdf.add_font(FONT, "I", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf", uni=True)
-
-    # Farbpalette
-    blue = (0, 63, 116)      # SDG-Campus Blau
-    green = (27, 41, 21)     # SDG-Campus Grün
-    gray = (100, 100, 100)
-    light_gray = (240, 240, 240)
-
-    # Titel
-    pdf.set_font(FONT, "B", 22)
-    pdf.set_text_color(*blue)
-    pdf.cell(0, 14, "SDG Campus", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font(FONT, "", 16)
-    pdf.set_text_color(*green)
-    pdf.cell(0, 10, "Mein Lernplan", new_x="LMARGIN", new_y="NEXT")
-
-    pdf.ln(4)
-
-    # Zertifikats-Info
-    pdf.set_font(FONT, "B", 13)
-    pdf.set_text_color(*blue)
-    pdf.cell(0, 8, f"Zertifikat: {cert_name}", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font(FONT, "", 11)
-    pdf.set_text_color(0, 0, 0)
-    completed_ects = 0
-    planned_ects = 0
-    module_rows = []
-    for m in modules:
+    all_mods = _load_cert_modules(cert_id)
+    rows = []
+    for m in all_mods:
         code = m.get("module_code", "")
-        name = m.get("module_name", m.get("name", "Unbekannt"))
-        uni = m.get("origin_university", "") or ""
-        ects = float(m.get("ects_credits") or 0)
-        # Fallback: wenn plan_module_ids fehlt aber completed_module_ids übergeben wurde,
-        # nimm completed_module_ids als Plan (alle geplanten Module = erledigt)
-        if plan_module_ids is None and completed_module_ids:
-            plan_module_ids = completed_module_ids.copy()
-        # Nur Module anzeigen die im Plan sind (oder alle wenn kein Plan)
-        if plan_module_ids and code not in plan_module_ids:
+        if plan_codes is not None and code not in plan_codes:
             continue
-        done = code in (completed_module_ids or [])
-        if done:
-            completed_ects += ects
-        planned_ects += ects
-        module_rows.append((code, name, uni, ects, done))
-    
-    # Wenn ein Plan gesetzt ist, zählen nur geplante ECTS
-    if plan_module_ids:
-        required_ects = max(required_ects, planned_ects)
-    
-    missing_ects = max(0, required_ects - completed_ects)
+        rows.append({
+            "code": code,
+            "name": m.get("module_name", ""),
+            "ects": float(m.get("ects_credits") or 0),
+            "type": (m.get("course_type") or "").strip(),
+            "sdg": m.get("sdg_id"),
+            "uni": (m.get("origin_university") or "").strip(),
+            "done": code in done_codes,
+        })
 
-    pdf.cell(0, 7, f"Erforderliche ECTS: {required_ects}", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_text_color(*green)
-    pdf.cell(0, 7, f"Bereits erreicht: {completed_ects} ECTS", new_x="LMARGIN", new_y="NEXT")
-    if missing_ects > 0:
-        pdf.set_text_color(200, 100, 0)
-        pdf.cell(0, 7, f"Noch offen: {missing_ects} ECTS", new_x="LMARGIN", new_y="NEXT")
-    else:
-        pdf.set_text_color(*green)
-        pdf.set_font(FONT, "B", 13)
-        pdf.cell(0, 10, "Gratulation! Alle ECTS erreicht!", new_x="LMARGIN", new_y="NEXT")
+    if not rows:
+        return {"error": "Keine Module für dieses Zertifikat ausgewählt"}
 
-    pdf.set_text_color(0, 0, 0)
-    pdf.ln(5)
+    completed_ects = round(sum(r["ects"] for r in rows if r["done"]), 1)
+    planned_ects = round(sum(r["ects"] for r in rows), 1)
+    missing_ects = round(max(0.0, required_ects - completed_ects), 1)
+    pct = min(completed_ects / required_ects, 1.0) if required_ects > 0 else 0.0
 
-    # Fortschrittsbalken
-    if required_ects > 0:
-        bar_w = 160
-        pct = min(completed_ects / required_ects, 1.0)
-        pdf.set_fill_color(*light_gray)
-        pdf.rect(20, pdf.get_y(), bar_w, 8, style="F")
-        pdf.set_fill_color(*green)
-        pdf.rect(20, pdf.get_y(), int(bar_w * pct), 8, style="F")
-        pdf.set_font(FONT, "", 8)
-        pdf.set_text_color(255, 255, 255)
-        pdf.set_xy(20 + int(bar_w * pct) - 15, pdf.get_y() + 1)
-        pdf.cell(15, 6, f"{int(pct * 100)}%", align="C")
-        pdf.set_xy(20, pdf.get_y() + 10)
-        pdf.set_text_color(0, 0, 0)
+    pdf = _PlanPDF(orientation="P", unit="mm", format="A4")
+    pdf.set_margins(12, 12, 12)
+    pdf.set_auto_page_break(auto=True, margin=16)
+    pdf.add_font("DejaVu", "", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", uni=True)
+    pdf.add_font("DejaVu", "B", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", uni=True)
+    pdf.add_page()
 
-    pdf.ln(10)
+    # ── Kopfband (full-bleed) ──
+    pdf.set_fill_color(*C_BLUE_DARK)
+    pdf.rect(0, 0, 210, 34, style="F")
+    pdf.set_text_color(*C_WHITE)
+    pdf.set_font("DejaVu", "B", 19)
+    pdf.set_xy(12, 7)
+    pdf.cell(120, 10, "SDG CAMPUS", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "", 11)
+    pdf.set_xy(12, 18)
+    pdf.cell(120, 6, "Lernpfadgenerator  ·  Mein Lernplan", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "B", 10)
+    pdf.set_fill_color(255, 255, 255)
+    pdf.set_text_color(*C_BLUE_DARK)
+    pdf.rect(160, 9.5, 38, 11, style="F", round_corners=True, corner_radius=5.5)
+    pdf.set_xy(160, 12.5)
+    pdf.cell(38, 6, "LERNPLAN", align="C", new_x="LMARGIN", new_y="NEXT")
 
-    # Modul-Tabelle
-    # Sortiere: erledigte Module zuerst, dann offene
-    module_rows.sort(key=lambda r: (not r[4], r[0]))
-    
-    pdf.set_font(FONT, "B", 11)
-    pdf.set_fill_color(*blue)
-    pdf.set_text_color(255, 255, 255)
-    col_w = [30, 75, 35, 15, 15]  # Code, Name, Uni, ECTS, Status
-    headers = ["Code", "Modul", "Hochschule", "ECTS", "Status"]
-    for i, h in enumerate(headers):
-        pdf.cell(col_w[i], 8, h, border=1, fill=True, align="C")
-    pdf.ln()
+    # ── Zertifikatszeile ──
+    pdf.set_text_color(*C_TEXT)
+    pdf.set_font("DejaVu", "B", 12.5)
+    pdf.set_xy(12, 41)
+    pdf.cell(0, 7, cert_name, new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "", 9)
+    pdf.set_text_color(*C_GRAY)
+    pdf.set_xy(12, 48.5)
+    pdf.cell(0, 5, "Zertifikatsschwelle: " + _ects(required_ects) + " ECTS  ·  Stand: " + datetime.now().strftime("%d.%m.%Y"), new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_font(FONT, "", 9)
-    
-    # Section 1: Bereits erledigte Module (grün)
-    done_rows = [r for r in module_rows if r[4]]
-    if done_rows:
-        pdf.set_fill_color(0, 120, 50)
-        pdf.set_text_color(255, 255, 255)
-        pdf.set_font(FONT, "B", 9)
-        pdf.cell(sum(col_w), 6, "  ✅  Bereits erledigt", border=1, fill=True)
-        pdf.ln()
-        pdf.set_font(FONT, "", 9)
-        for row in done_rows:
-            code, name, uni, ects, done = row
-            pdf.set_fill_color(220, 245, 220)
-            pdf.set_text_color(0, 100, 0)
-            pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
-            pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
-            pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
-            pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
-            pdf.cell(col_w[4], 7, "✅ Erledigt", border=1, fill=True, align="C")
-            pdf.ln()
-        pdf.ln(3)
-    
-    # Section 2: Noch zu erledigende Module (rot)
-    open_rows = [r for r in module_rows if not r[4]]
-    if open_rows:
-        pdf.set_fill_color(180, 30, 30)
-        pdf.set_text_color(255, 255, 255)
-        pdf.set_font(FONT, "B", 9)
-        pdf.cell(sum(col_w), 6, "  ❌  Noch zu erledigen", border=1, fill=True)
-        pdf.ln()
-        pdf.set_font(FONT, "", 9)
-        for row in open_rows:
-            code, name, uni, ects, done = row
-            pdf.set_fill_color(255, 235, 235)
-            pdf.set_text_color(160, 30, 30)
-            pdf.cell(col_w[0], 7, code[:12], border=1, fill=True, align="C")
-            pdf.cell(col_w[1], 7, name[:35], border=1, fill=True)
-            pdf.cell(col_w[2], 7, uni[:18], border=1, fill=True)
-            pdf.cell(col_w[3], 7, f"{ects}", border=1, fill=True, align="C")
-            pdf.cell(col_w[4], 7, "❌ Offen", border=1, fill=True, align="C")
-            pdf.ln()
+    # ── Summen-Karten ──
+    cards = [
+        ("ERFORDERLICH", _ects(required_ects), C_BLUE_DARK, (239, 246, 255)),
+        ("ERREICHT", _ects(completed_ects), C_GREEN, (236, 253, 245)),
+        ("NOCH OFFEN", _ects(missing_ects), C_ORANGE, (255, 247, 237)),
+    ]
+    cx = 12
+    for label, val, color, light in cards:
+        pdf.set_fill_color(*light)
+        pdf.rect(cx, 56, 59, 21, style="F", round_corners=True, corner_radius=3)
+        pdf.set_fill_color(*color)
+        pdf.rect(cx, 56, 2.2, 21, style="F", round_corners=True, corner_radius=1.1)
+        pdf.set_text_color(*C_GRAY)
+        pdf.set_font("DejaVu", "", 7.5)
+        pdf.set_xy(cx + 6, 58.5)
+        pdf.cell(50, 4, label, new_x="LMARGIN", new_y="NEXT")
+        pdf.set_text_color(*C_TEXT)
+        pdf.set_font("DejaVu", "B", 15)
+        pdf.set_xy(cx + 6, 63.5)
+        pdf.cell(50, 8, val, new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("DejaVu", "", 8)
+        pdf.set_text_color(*C_GRAY)
+        pdf.set_xy(cx + 14, 67.5)
+        pdf.cell(40, 6, "ECTS", new_x="LMARGIN", new_y="NEXT")
+        cx += 62
 
-    pdf.ln(8)
+    # ── Fortschrittsbalken ──
+    py = 81
+    pdf.set_font("DejaVu", "B", 8.5)
+    pdf.set_text_color(*C_TEXT)
+    pdf.set_xy(12, py)
+    pdf.cell(150, 5, "FORTSCHRITT RICHTUNG ZERTIFIKAT", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(*C_GRAY)
+    pdf.set_font("DejaVu", "", 8.5)
+    pdf.set_xy(184, py)
+    pdf.cell(14, 5, str(int(round(pct * 100))) + "%", align="R", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_fill_color(226, 232, 240)
+    pdf.rect(12, py + 6, 186, 4.6, style="F", round_corners=True, corner_radius=2.3)
+    if pct > 0:
+        pdf.set_fill_color(*C_GREEN)
+        pdf.rect(12, py + 6, max(4.6, 186 * pct), 4.6, style="F", round_corners=True, corner_radius=2.3)
 
-    # Footer
-    pdf.set_font(FONT, "I", 8)
-    pdf.set_text_color(*gray)
-    pdf.cell(0, 5, "Generiert von KI-Studienberater | SDG Campus", new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 5, "https://sdg-campus.de", new_x="LMARGIN", new_y="NEXT")
+    # ── Lernpfad-Abschnitt ──
+    y = 100
+    pdf.set_font("DejaVu", "B", 13)
+    pdf.set_text_color(*C_TEXT)
+    pdf.set_xy(12, y)
+    pdf.cell(0, 7, "Dein Lernpfad", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_fill_color(*C_BLUE_DARK)
+    pdf.rect(12, y + 7.5, 16, 1.2, style="F")
+    y += 12
 
-    # ─── Zweite Seite: SVG-Lernpfad-Diagramm ───
-    if plan_module_ids:
-        from tools.diagram_tools import generate_learning_path_diagram
-        diagram = generate_learning_path_diagram(cert_id, plan_module_ids, completed_module_ids)
-        if "svg" in diagram and diagram["svg"]:
-            pdf.add_page()
-            try:
-                import tempfile, os
-                from cairosvg import svg2png
-                # SVG in PNG konvertieren
-                png_bytes = svg2png(
-                    bytestring=diagram["svg"].encode("utf-8"),
-                    scale=2.0,  # 2x für bessere Druckqualität
-                )
-                # Temporäre Datei für die PNG
-                tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
-                tmp.write(png_bytes)
-                tmp_path = tmp.name
-                tmp.close()
-                # PNG in PDF einfügen (A4: 210x297mm, margin 10mm → 190mm breit)
-                pdf.image(tmp_path, x=10, y=10, w=190)
-                os.unlink(tmp_path)  # Temp-Datei löschen
-            except Exception as e:
-                # Fallback: SVG als Text notieren falls Einbettung fehlschlägt
-                pdf.set_font(FONT, "", 10)
-                pdf.cell(0, 10, f"Lernpfad-Diagramm: ({type(e).__name__}: {e})", new_x="LMARGIN", new_y="NEXT")
+    by_type = {}
+    stage_keys = [s["key"] for s in STAGES]
+    for r in rows:
+        key = r["type"] if r["type"] in stage_keys else "Weitere"
+        by_type.setdefault(key, []).append(r)
 
-    # PDF als Base64
+    order = stage_keys + ["Weitere"]
+    for key in order:
+        stage_rows = by_type.get(key, [])
+        if not stage_rows:
+            continue
+        st = next((s for s in STAGES if s["key"] == key), None)
+        color = st["c"] if st else C_GRAY
+        light = st["light"] if st else C_LIGHT
+        stage_sum = round(sum(r["ects"] for r in stage_rows), 1)
+
+        pdf.set_fill_color(*color)
+        pdf.rect(12, y, 186, 8, style="F", round_corners=True, corner_radius=2)
+        pdf.set_text_color(*C_WHITE)
+        pdf.set_font("DejaVu", "B", 9)
+        pdf.set_xy(15, y + 1.2)
+        pdf.cell(120, 5.5, st["label"] if st else "WEITERE MODULE", new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("DejaVu", "", 8.5)
+        pdf.set_xy(168, y + 1.2)
+        pdf.cell(27, 5.5, _ects(stage_sum) + " ECTS", align="R", new_x="LMARGIN", new_y="NEXT")
+        y += 9.5
+
+        for i, r in enumerate(stage_rows):
+            bg = (255, 255, 255) if i % 2 == 0 else C_LIGHT
+            pdf.set_font("DejaVu", "B", 9.5)
+            name_w = 118
+            width = pdf.get_string_width(r["name"])
+            lines = max(1, int(width // name_w) + 1)
+            row_h = max(11, lines * 4.6 + 7.5)
+            if y + row_h > 281:
+                pdf.add_page()
+                y = 15
+            pdf.set_fill_color(*bg)
+            pdf.rect(12, y, 186, row_h, style="F", round_corners=True, corner_radius=2)
+            pdf.set_draw_color(226, 232, 240)
+            pdf.set_line_width(0.2)
+            pdf.rect(12, y, 186, row_h, style="D", round_corners=True, corner_radius=2)
+
+            pdf.set_text_color(*C_TEXT)
+            pdf.set_font("DejaVu", "B", 9.5)
+            pdf.set_xy(17, y + 2.2)
+            pdf.multi_cell(name_w, 4.6, r["name"], new_x="LMARGIN", new_y="NEXT")
+
+            uni_txt = r["uni"] or ""
+            if r["sdg"]:
+                uni_txt = uni_txt + ("  ·  " if uni_txt else "") + "SDG " + str(r["sdg"])
+            pdf.set_text_color(*C_GRAY)
+            pdf.set_font("DejaVu", "", 7.5)
+            pdf.set_xy(17, y + 2.2 + lines * 4.6 + 0.4)
+            pdf.cell(name_w, 4, uni_txt, new_x="LMARGIN", new_y="NEXT")
+
+            bx, bw = 138, 26
+            pdf.set_fill_color(*light)
+            pdf.rect(bx, y + row_h / 2 - 4, bw, 8, style="F", round_corners=True, corner_radius=4)
+            pdf.set_text_color(*color)
+            pdf.set_font("DejaVu", "B", 8.5)
+            pdf.set_xy(bx, y + row_h / 2 - 2.4)
+            pdf.cell(bw, 5, _ects(r["ects"]) + " ECTS", align="C", new_x="LMARGIN", new_y="NEXT")
+
+            if r["done"]:
+                _draw_check(pdf, 172, y + row_h / 2 - 1.8, C_GREEN)
+                pdf.set_text_color(*C_GREEN)
+                pdf.set_font("DejaVu", "B", 7.5)
+                pdf.set_xy(177, y + row_h / 2 - 1.6)
+                pdf.cell(19, 4.5, "Erledigt", new_x="LMARGIN", new_y="NEXT")
+            else:
+                pdf.set_draw_color(*C_GRAY)
+                pdf.set_line_width(0.4)
+                pdf.circle(173.6, y + row_h / 2, 1.6)
+                pdf.set_text_color(*C_GRAY)
+                pdf.set_font("DejaVu", "", 7.5)
+                pdf.set_xy(177, y + row_h / 2 - 1.6)
+                pdf.cell(19, 4.5, "Offen", new_x="LMARGIN", new_y="NEXT")
+            y += row_h + 2
+        y += 1
+
+    # ── Seite 2: Visueller Lernpfad ──
+    pdf.add_page()
+    pdf.set_font("DejaVu", "B", 13)
+    pdf.set_text_color(*C_TEXT)
+    pdf.set_xy(12, 12)
+    pdf.cell(0, 7, "Visueller Lernpfad", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "", 9)
+    pdf.set_text_color(*C_GRAY)
+    pdf.set_xy(12, 19)
+    pdf.cell(0, 5, "Deine 5 Stufen vom Einstieg bis zum Zertifikat", new_x="LMARGIN", new_y="NEXT")
+
+    diagram = generate_learning_path_diagram(cert_id, [r["code"] for r in rows], done_codes)
+    if "svg" in diagram and diagram.get("svg"):
+        try:
+            from cairosvg import svg2png
+            png_bytes = svg2png(bytestring=diagram["svg"].encode("utf-8"), scale=2.0)
+            tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+            tmp.write(png_bytes)
+            tmp_path = tmp.name
+            tmp.close()
+            img_h = 186 * 1280 / 2400
+            pdf.set_draw_color(226, 232, 240)
+            pdf.set_line_width(0.3)
+            pdf.rect(11, 27.5, 188, img_h + 3, style="D", round_corners=True, corner_radius=3)
+            pdf.image(tmp_path, x=12.5, y=29, w=185)
+            os.unlink(tmp_path)
+        except Exception as e:
+            pdf.set_font("DejaVu", "", 9)
+            pdf.set_text_color(*C_GRAY)
+            pdf.set_xy(12, 30)
+            pdf.multi_cell(0, 5, "Hinweis: Das Diagramm konnte nicht eingebettet werden (" + type(e).__name__ + ").", new_x="LMARGIN", new_y="NEXT")
+
     pdf_bytes = pdf.output()
-    import base64
     b64 = base64.b64encode(pdf_bytes).decode("ascii")
+    done_list = sorted(done_codes)
+    plan_list = [r["code"] for r in rows]
 
     result = {
         "base64": b64,
-        "filename": f"lernplan_{cert_name[:20].replace(' ', '_')}.pdf",
+        "filename": "lernplan_sdg_campus.pdf",
         "cert_name": cert_name,
         "completed_ects": completed_ects,
         "required_ects": required_ects,
         "missing_ects": missing_ects,
-        "total_modules": len(module_rows),
-        "completed_modules": len([r for r in module_rows if r[4]]),
+        "total_modules": len(rows),
+        "completed_modules": sum(1 for r in rows if r["done"]),
         "planned_ects": planned_ects,
-        "message": f"PDF-Lernplan fuer '{cert_name}' erstellt. {completed_ects}/{required_ects} ECTS, {missing_ects} fehlen noch.",
-        "download_url": f"/local/ai_system/download_plan.php?cert_id={cert_id}&codes={chr(124).join(str(c) for c in completed_module_ids)}"
+        "message": "PDF-Lernplan erstellt: " + _ects(completed_ects) + "/" + _ects(required_ects) + " ECTS erreicht, " + _ects(missing_ects) + " ECTS noch offen.",
+        "download_url": ("/local/ai_system/download_plan.php?cert_id=" + str(cert_id)
+                         + "&plan=" + "|".join(plan_list)
+                         + "&codes=" + "|".join(done_list)),
     }
-
-    # Optional: E-Mail-Versand (nur wenn email gesetzt)
     if email:
         result["email_sent"] = False
         result["email"] = email
-        # Versuch E-Mail via send_message — scheitert wenn nicht konfiguriert
-        try:
-            from hermes_tools import send_message as hermes_send
-        except ImportError:
-            pass  # Kein Hermes-Kontext — E-Mail später versendbar
-
     return result
+
