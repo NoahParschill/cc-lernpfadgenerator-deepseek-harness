@@ -288,7 +288,7 @@ function sendMessage() {
       var tlMatchStream = fullResponse.match(/\[TIMELINE:(\d+)\]/i);
       if (tlMatchStream) renderTimeline(parseInt(tlMatchStream[1]), botDiv);
       // [DIAGRAM] rendern (live während SSE, nicht erst beim Neuladen)
-      var diagMatchStream = fullResponse.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\])/i);
+      var diagMatchStream = fullResponse.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]*))?(?:&done=([^&\]\[]*))?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/i);
       if (diagMatchStream) renderDiagramInChat(botDiv, diagMatchStream[1], diagMatchStream[2]||'', diagMatchStream[3]||'');
       return;
     }
@@ -321,6 +321,7 @@ function sendMessage() {
         cleanHtml = cleanHtml.replace(/^.*\[OPTIONS\].*$\n?|^.*\[\/OPTIONS\].*$\n?/gm, '');
         cleanHtml = cleanHtml.replace(/\[SDG_GRID\]/gi, '');
         cleanHtml = cleanHtml.replace(/\[TIMELINE:\d+\]/gi, '');
+        cleanHtml = cleanHtml.replace(/\[DIAGRAM\].*?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/gi, '');
         contentDiv.innerHTML=DOMPurify.sanitize(marked.parse(cleanHtml));
         // [OPTIONS]-Buttons rendern (einmalig, am Ende)
         if (fullResponse.indexOf('[/OPTIONS]') > -1 && !botDiv.querySelector('.chat-options')) {
@@ -534,7 +535,7 @@ function renderDiagramInChat(parentEl, certId, plan, done) {
   if (!bubble || bubble.querySelector('.diagram-preview')) return;
   // currentCompletedIds kumulativ sammeln (nicht ueberschreiben)
   if (done) {
-    var newDone = done.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s !== ''; });
+    var newDone = done.split(/[,|]/).map(function(s) { return s.trim(); }).filter(function(s) { return s !== ''; });
     // Merge: bestehende + neue IDs, Duplikate entfernen
     var merged = currentCompletedIds.slice();
     newDone.forEach(function(id) {
@@ -728,7 +729,7 @@ addBotMsg = function(text) {
   }
   
   // [DIAGRAM]-Tag parsen (VOR Options, damit Diagramm über den Buttons erscheint)
-  var diagMatch = text.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]+))?(?:&done=([^&\]\[]+))?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/i);
+  var diagMatch = text.replace(/&amp;/g, '&').match(/\[DIAGRAM\]cert_id=(\d+)(?:&plan=([^&\]\[]*))?(?:&done=([^&\]\[]*))?(?:\[\/DIAGRAM\]|\]|\/DIAGRAM\]?)/i);
   if (diagMatch) {
     var dCertId = diagMatch[1];
     var dPlan = diagMatch[2] || '';
