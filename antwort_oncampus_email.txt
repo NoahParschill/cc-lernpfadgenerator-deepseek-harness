@@ -1,0 +1,108 @@
+Betreff: Antworten auf eure Rückfragen — Datenbank-Schnittstelle & Routing
+
+Hallo zusammen,
+
+vielen Dank für die ausführlichen Antworten und die Rückfragen — das
+hilft uns sehr weiter. Hier unsere Antworten zu den beiden offenen
+Punkten:
+
+================================================================
+1. Rückfrage zur Datenbank-Schnittstelle
+================================================================
+
+Was genau damit gemeint ist: Es geht um beides, der Kern ist aber der
+Live-Betrieb. Unser Chatbot beantwortet Fragen nicht aus
+Trainingswissen, sondern ruft bei jeder Antwort Tools auf, die live
+aus unserer Kursdatenbank lesen (Modulnamen, ECTS, SDG-Zuordnung,
+Beschreibungen, Zertifikatsstruktur). Ohne diese Daten kann der Bot
+keine sinnvollen Antworten liefern. Für die Entwicklung und das
+Testen brauchen wir daher ebenfalls realistische Kursdaten, sonst
+können wir die Tools und Antworten nicht validieren.
+
+Zur Einordnung: Wir benötigen keinen Zugriff auf eure Moodle-Datenbank
+selbst und keine personenbezogenen Daten. Benötigt werden
+ausschließlich die Kurs-Metadaten (Modulkatalog, ECTS, SDG-Zuordnung,
+Zertifikatsstruktur) — also genau die Inhalte, die der SDG Campus
+öffentlich anbietet. Datenschutztechnisch sollte das unkritisch sein.
+
+Unser Vorschlag, gestaffelt:
+
+(1) Sofort für Entwicklung und Testing: Ein Export der Kursdaten in
+    einem einfachen Format (JSON, CSV oder SQL-Dump der Kurs-Tabellen)
+    würde uns vollständig ausreichen. Wir laden diese Daten in unsere
+    lokale PostgreSQL und können sofort parallel weiterentwickeln und
+    testen.
+
+(2) Später für den Live-Betrieb: Eine regelmäßig aktualisierte Kopie
+    (z. B. täglicher oder wöchentlicher Export) oder eine
+    schreibgeschützte Schnittstelle, über die unser Backend die
+    aktuellen Kursdaten abrufen kann. Da sich Kursdaten nur selten
+    ändern, ist ein Export-Zyklus völlig ausreichend — eine
+    Live-Verbindung zu eurer Datenbank ist nicht nötig.
+
+(3) Alternativ: Ein eigenes Moodle-System wäre nur dann erforderlich,
+    wenn wir auch gegen die Moodle-Oberfläche selbst entwickeln
+    wollten. Für unseren Chatbot genügt der Datenexport — wir können
+    beides aber gerne kombinieren.
+
+Könntet ihr uns dafür eine Kopie bzw. einen Export der Kursdaten
+(Modulkatalog inkl. SDG- und Zertifikatszuordnung) zur Verfügung
+stellen?
+
+================================================================
+2. Rückfragen zum Routing
+================================================================
+
+Was wir mit "Routing" meinen: Es geht um genau eine Verbindung — der
+Moodle-Server bei euch (sdg-campus.de) muss ausgehende HTTPS-Requests
+an unser Backend senden können. Das Moodle-Plugin ruft über einen
+Proxy (PHP/cURL) unseren Tool-Server auf. Das ist eine reine
+Server-zu-Server-Kommunikation; der Browser der Studierenden ist
+daran nicht beteiligt. In eurem Szenario B heißt das konkret:
+Frontend (Moodle-Plugin) bei oncampus, Backend (FastAPI + PostgreSQL)
+bei uns — genau eure bevorzugte Variante, und sie passt zu unserer
+Architektur.
+
+Zu euren Einzelfragen:
+
+- Ports: Nur ausgehender Port 443 (HTTPS) vom Moodle-Server zu
+  unserem Backend. Unser Backend hört intern auf Port 5000 (Docker)
+  und wird für den Live-Betrieb nach außen ausschließlich über einen
+  Reverse Proxy mit TLS auf 443 exponiert. Weitere Ports sind nicht
+  nötig.
+
+- Protokoll: HTTPS (REST/JSON). Konkret: POST /execute für
+  Tool-Aufrufe (JSON-Body) und GET /health für Statuschecks.
+  Zusätzlich sendet das Plugin bei jedem Request einen
+  Shared-Secret-Header (X-Backend-Secret), sodass nur autorisierte
+  Aufrufer durchkommen.
+
+- IP-Adressbereich: Feste IPs können wir grundsätzlich bereitstellen,
+  empfehlen aber die Kommunikation über eine feste Domain mit
+  TLS-Zertifikat (z. B. api.<unsere-domain>), damit IP-Änderungen
+  keine manuellen Anpassungen bei euch erfordern. Falls ihr feste
+  IPs für eine Firewall-Freischaltung benötigt, nennen wir euch die
+  aktuelle IP und den DNS-Namen gerne.
+
+- Verschlüsselung: Volle TLS-Verschlüsselung (TLS 1.2+) — das ist
+  bei uns fest eingeplant und deckt sich mit eurer Vorgabe. Für den
+  Live-Betrieb stellen wir einen Reverse Proxy (z. B. nginx) mit
+  gültigem Zertifikat vor das Backend; die Kommunikation zwischen
+  eurem Moodle-Server und unserem Backend läuft dann ausschließlich
+  über HTTPS. Unser Backend setzt darüber hinaus HSTS,
+  X-Frame-Options und weitere Security-Header und erlaubt CORS
+  ausschließlich für eure Domain (sdg-campus.de).
+
+- Sonstige Einschränkungen: Unser Backend hat ein Rate-Limiting
+  (30 Requests/Minute pro Client) — für den Chatbot-Betrieb mit
+  wenigen Nutzern mehr als ausreichend und bei Bedarf konfigurierbar.
+
+Unser konkreter Bedarf für eure Firewall-Regeln in einem Satz:
+Ausgehender HTTPS-Zugriff (Port 443, TLS 1.2+) vom
+oncampus-Moodle-Server auf unsere Backend-Domain, nur REST/JSON
+(POST /execute, GET /health), authentifiziert per Shared Secret.
+
+================================================================
+
+Viele Grüße
+[Euer Team / Namen einfügen]

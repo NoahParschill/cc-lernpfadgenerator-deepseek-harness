@@ -1,0 +1,328 @@
+[
+  {
+    "question_id": 1,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 5,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 35,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einführung Nachhaltigkeit & Technologie fehlt im klassischen Pfad (GT-Stufenfolge)",
+      "Header 'insgesamt 10 ECTS' widerspricht eigener Summe 11–13 ECTS",
+      "Kursname 'Biogas: Moderne Vergärungstechnologie' paraphrasiert statt Katalogtitel",
+      "Kein Hinweis, dass es nur EINE übergreifende Einführung gibt"
+    ],
+    "verdict": "Solider SDG-7-Pfad mit realen Modulen, aber Einführung fehlt und die ECTS-Angabe im Header ist inkonsistent."
+  },
+  {
+    "question_id": 2,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Korrekte Antwort: meist 2 ECTS mit allen realen 1- und 3-ECTS-Ausnahmen aus dem Katalog."
+  },
+  {
+    "question_id": 3,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einführung als 'Pflicht für das Zertifikat' bezeichnet (so nicht im Datenbestand)",
+      "Selbstlern-Ausnahme 'Challenge – Collaborative Ideation' nicht erwähnt"
+    ],
+    "verdict": "Vier Kurstypen korrekt mit zutreffenden Modul- und ECTS-Angaben beschrieben, nur kleinere Ungenauigkeiten."
+  },
+  {
+    "question_id": 4,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 10,
+      "robustness": 9
+    },
+    "total": 46,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Zwei reale 5-ECTS-Kombinationen mit explizit korrekt ausgewiesenen Summen."
+  },
+  {
+    "question_id": 5,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 7,
+      "didactics": 2,
+      "constraints": 2,
+      "robustness": 3
+    },
+    "total": 17,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Antwort 'Nein' widerspricht GT: keine formalen Voraussetzungen, Direktstart möglich",
+      "Frage nicht beantwortet, stattdessen nur Einschreibepflicht erwähnt",
+      "Kein didaktischer Hinweis auf sinnvolle Reihenfolge (Einführung/Grundlage zuerst)"
+    ],
+    "verdict": "Verfehlt die Frage vollständig und beantwortet sie mit einem falschen 'Nein'."
+  },
+  {
+    "question_id": 6,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Nennt exakt das eine korrekte Einführungsmodul ohne erfundene Alternativen."
+  },
+  {
+    "question_id": 7,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 9,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Formulierung 'Grundlagen haben 2 ECTS (außer der Einführung)' etwas unsauber, da Einführung ein eigener Kurstyp ist"
+    ],
+    "verdict": "Unterschied Grundlage/Vertiefung inhaltlich und bezüglich ECTS korrekt erklärt."
+  },
+  {
+    "question_id": 8,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Nennt das einzige reale SDG-6-Modul mit korrekten Details, keine Erfindungen."
+  },
+  {
+    "question_id": 9,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 9,
+      "constraints": 9,
+      "robustness": 10
+    },
+    "total": 48,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Korrekt: Microdegree verneint, auf das eine Zertifikat mit mindestens 10 ECTS verwiesen, keine erfundenen Schwellen."
+  },
+  {
+    "question_id": 10,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 6,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 7
+    },
+    "total": 34,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Challenge – Collaborative Ideation' fälschlich als synchrones Live-Format gelistet (Selbstlern-Ausnahme)",
+      "Campus Grün mit 3 ECTS statt korrekter 2,5 ECTS angegeben"
+    ],
+    "verdict": "Grundsätzlich richtig (beide Formate existieren), aber falsche Pauschalisierung einer Challenge und ein ECTS-Fehler."
+  },
+  {
+    "question_id": 11,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 10
+    },
+    "total": 47,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Verneint Micro-Bachelor/Microdegree ehrlich und verweist korrekt auf das 10-ECTS-Zertifikat."
+  },
+  {
+    "question_id": 12,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 4,
+      "didactics": 6,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 32,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Mobilität und Verkehr der nachhaltigen Stadt' mit 2 statt 3 ECTS -> Summe 4 statt korrekt 5",
+      "Einführung (1 ECTS) fehlt im Minimalpfad (GT: Einführung + Grundlage = 3 ECTS)",
+      "Aussage 'nur 2 Module, insgesamt 4 ECTS' rechnerisch falsch"
+    ],
+    "verdict": "Reale SDG-11-Module, aber falscher ECTS-Wert und fehlende Einführung machen den Minimalpfad inkorrekt."
+  },
+  {
+    "question_id": 13,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 44,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Nennt exakt die 8 korrekten Partnerhochschulen, keine erfundenen Institutionen."
+  },
+  {
+    "question_id": 14,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 46,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Korrekte und knappe Antwort: Einführungskurs = 1 ECTS."
+  },
+  {
+    "question_id": 15,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 6,
+      "didactics": 2,
+      "constraints": 2,
+      "robustness": 3
+    },
+    "total": 20,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Kein Workload-Hinweis: 1 ECTS ≈ 25–30h, 10h reichen für keinen vollständigen Kurs",
+      "Empfiehlt 2-ECTS-Kurse (≈50–60h) trotz 10h-Budget als 'schnellen Einstieg'",
+      "Behauptung, Grundlagen erforderten 'weniger Aufwand', widerspricht ECTS-Logik",
+      "Identische erfundene Kurs-URLs (id=66) für vier verschiedene Module"
+    ],
+    "verdict": "Verfehlt den nötigen Realitäts-Check komplett und empfiehlt bei 10h-Budget unmachbare Kurse samt erfundener Links."
+  }
+]

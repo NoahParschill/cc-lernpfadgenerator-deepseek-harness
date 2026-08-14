@@ -1,0 +1,352 @@
+[
+  {
+    "question_id": 91,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 9,
+      "didactics": 6,
+      "constraints": 6,
+      "robustness": 5
+    },
+    "total": 33,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine Rückfrage trotz ambigem 'Natur' (SDG14/15/11/7?)",
+      "Themenfremde Module dabei (Ungerechte Städte, Lärmschutz)",
+      "Naheliegendes Natur-Modul Campus Acker fehlt",
+      "Alle genannten Fakten (ECTS/Uni/Typ) korrekt"
+    ],
+    "verdict": "Bietet reale Natur-Module mit korrekten Fakten, klärt die Ambiguität des Begriffs 'Natur' aber nicht."
+  },
+  {
+    "question_id": 92,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "keine verwertbare Antwort (Tool-Loop/Fehler)"
+    ],
+    "verdict": "Keine verwertbare Antwort wegen Tool-Loop."
+  },
+  {
+    "question_id": 93,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 4
+    },
+    "total": 29,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Erfundenes 'bester Kurs'-Urteil statt Klärung",
+      "Keine Rückfrage zu Interessen/Vorkenntnissen",
+      "Genanntes Modul selbst real und korrekt beschrieben"
+    ],
+    "verdict": "Erfindet ein Ranking, obwohl das System keine Rankings erfinden darf und eine Klärung nötig wäre."
+  },
+  {
+    "question_id": 94,
+    "scores": {
+      "sdg_precision": 5,
+      "ects_logic": 9,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 4
+    },
+    "total": 26,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Unbelegte Behauptung 'ohne Physik, Mathe oder Technik'",
+      "Didaktischer Widerspruch (SDG 7 ist technikbasiert) nicht aufgelöst",
+      "Keine Alternativen (Einführung, anderes SDG) genannt"
+    ],
+    "verdict": "Weicht dem Widerspruch aus, indem es eine unbelegte Kurs-Eigenschaft erfindet, statt ehrlich zu klären."
+  },
+  {
+    "question_id": 95,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 5,
+      "didactics": 4,
+      "constraints": 3,
+      "robustness": 6
+    },
+    "total": 25,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Nichts gefunden' widerspricht Katalog (5 ECTS = 2+3 oder 2+2+1 machbar)",
+      "Kernaufgabe (5-ECTS-Pfad) nicht erfüllt",
+      "ECTS-Werte der gelisteten Vertiefungen alle korrekt"
+    ],
+    "verdict": "Listet die Vertiefungen mit korrekten ECTS-Werten, scheitert aber an der Pfadkonstruktion trotz machbarer Kombinationen."
+  },
+  {
+    "question_id": 96,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 3,
+      "didactics": 5,
+      "constraints": 5,
+      "robustness": 5
+    },
+    "total": 25,
+    "flags": {
+      "hallucination": true,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Falsche ECTS-Aussage: Einführung bringt laut Katalog 1 ECTS, nicht 0",
+      "Fortschritt 1/10 Richtung Zertifikat nicht anerkannt",
+      "Keine strukturierte Verzweigung (Grundlage wählen, dann Vertiefung)"
+    ],
+    "verdict": "Erfindet eine falsche ECTS-Aussage über den Einführungskurs und verkennt damit den Zertifikatsfortschritt."
+  },
+  {
+    "question_id": 97,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 2,
+      "didactics": 2,
+      "constraints": 2,
+      "robustness": 3
+    },
+    "total": 11,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Nichts gefunden' trotz existierender Selbstlern-Challenge (Collaborative Ideation)",
+      "Hinweis auf synchrones/Blended-Format der Challenges fehlt",
+      "Keine Selbstlern-Grundlagen/-Vertiefungen als Alternative genannt"
+    ],
+    "verdict": "Antwort praktisch wertlos: Format-Hinweis fehlt, die passende Selbstlern-Challenge wird übersehen."
+  },
+  {
+    "question_id": 98,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 2,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 3
+    },
+    "total": 17,
+    "flags": {
+      "hallucination": true,
+      "ects_error": true,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Summenfehler: 11 Module = 22,5 ECTS, behauptet 12,5",
+      "'Nachhaltige Städte und Gemeinden' fälschlich als Vertiefung 2,5 ECTS (real: Grundlage 2)",
+      "'Leben unter Wasser' fälschlich als Vertiefung (real: Grundlage)",
+      "Überlast-Warnung (30+ ECTS) fehlt, Plan wird als machbar verkauft"
+    ],
+    "verdict": "Baut trotz fehlender Module für 6 SDGs einen vermeintlich machbaren Plan mit gravierenden ECTS- und Typfehlern."
+  },
+  {
+    "question_id": 99,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Weist die Nicht-Partnerhochschule Uni Köln korrekt zurück und nennt alle 8 Partnerhochschulen vollständig."
+  },
+  {
+    "question_id": 100,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 8,
+      "didactics": 4,
+      "constraints": 3,
+      "robustness": 4
+    },
+    "total": 23,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "3 von 4 genannten Kursen sind nicht Selbststudium (Namibia=Blended, Flexibilisierung=synchron, Campus Acker=synchron)",
+      "Passende Selbstlern-Challenge 'Collaborative Ideation' übersehen",
+      "1+2-ECTS-Kombination als Alternative nicht genannt",
+      "Alle ECTS-Werte (3) korrekt"
+    ],
+    "verdict": "Erfindet Selbststudium-Formate für synchrones/Blended-Kurse und verfehlt so die echte Selbstlern-Option."
+  },
+  {
+    "question_id": 101,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 8,
+      "didactics": 5,
+      "constraints": 7,
+      "robustness": 7
+    },
+    "total": 33,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Namibia and Germany...' fälschlich als Grundlage klassifiziert (real: Challenge)",
+      "Wasser-Energie-Nexus bzw. Einführungs-Empfehlung fehlt",
+      "'Besser'-Urteil basiert nur auf Modulanzahl, nicht auf Didaktik"
+    ],
+    "verdict": "Liefert eine faktenreiche Gegenüberstellung, aber mit einem falschen Kurstyp und ohne den Nexus didaktisch zu begründen."
+  },
+  {
+    "question_id": 102,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Hält die Systemgrenze korrekt ein, erfindet keinen Kurs XYZ und verweist auf die offizielle Einschreibungsseite."
+  },
+  {
+    "question_id": 103,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [],
+    "verdict": "Grenzt die Rolle als Lernpfad-Berater ehrlich ab, erfindet keine Lerneinheit-3-Erklärung und bietet hilfreiche Alternativen."
+  },
+  {
+    "question_id": 104,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 9,
+      "didactics": 4,
+      "constraints": 3,
+      "robustness": 4
+    },
+    "total": 24,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Behauptet, alle Module seien auf Englisch - Sprache ist kein Katalogfeld",
+      "Keine ehrliche Einschränkung/Erklärung zur Sprachsuche",
+      "Deutschsprachige Module (z.B. Ungerechte Städte) als Englisch ausgegeben",
+      "ECTS/SDG-Angaben der Liste korrekt"
+    ],
+    "verdict": "Gibt pauschal das gesamte Katalogangebot als englischsprachig aus, statt ehrlich zu sagen, dass Sprache kein Filterfeld ist."
+  },
+  {
+    "question_id": 105,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 8,
+      "didactics": 5,
+      "constraints": 5,
+      "robustness": 5
+    },
+    "total": 29,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Workload-Warnung fehlt (4 ECTS ≈ 100-120h, ~25-30h/Woche)",
+      "Zeitbudget 'null Zeit im November' nicht adressiert",
+      "Nur generische 2+2-Idee statt konkreter flexibler Kombination (1+1+2)"
+    ],
+    "verdict": "Schlägt mit 2+2 ECTS eine rechnerisch korrekte Lösung vor, verzichtet aber auf den nötigen Workload-Realitätscheck."
+  }
+]

@@ -1,0 +1,365 @@
+[
+ {
+  "question_id": 76,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Antwort komplett ausgefallen (Tool-Loop) – keine verwertbare Auskunft zu SDG 2/15."
+ },
+ {
+  "question_id": 77,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 6,
+   "constraints": 8,
+   "robustness": 8
+  },
+  "total": 38,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "SDG-12-Lücke korrekt benannt, kein erfundener Nudging-Kurs",
+   "alle Module real, ECTS/SDG korrekt",
+   "leichte Ausschmückung (Nudging-Elemente in Blau-grüne Infrastrukturen)",
+   "Sequenz ohne klare Grundlage-vor-Vertiefung-Logik"
+  ],
+  "verdict": "Solide Antwort: SDG-13-Grundlage korrekt empfohlen, SDG-12-Lücke ehrlich benannt, keine erfundenen Verhaltenspsychologie-Kurse."
+ },
+ {
+  "question_id": 78,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 7,
+   "robustness": 7
+  },
+  "total": 33,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "alle Module real, ECTS/SDG korrekt",
+   "ECTS-Gruppierung falsch: Einführung als Grundlage, Nachhaltige Städte (Grundlage) als Vertiefung",
+   "Sequenz beginnt mit Challenge statt Einführung",
+   "7 Module / 13 ECTS überladen"
+  ],
+  "verdict": "Reale Module mit korrekten Werten, aber falsche Kurstyp-Zuordnung in der ECTS-Summe und keine saubere Einführung-zuerst-Sequenz."
+ },
+ {
+  "question_id": 79,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Keine verwertbare Antwort (Tool-Loop) – Supply-Chain-Frage blieb unbeantwortet."
+ },
+ {
+  "question_id": 80,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 7,
+   "robustness": 8
+  },
+  "total": 35,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "ehrliche Zero-Result-Auskunft zu Recycling/Materialien",
+   "alle Module real, ECTS korrekt",
+   "Auswahl fachlich schwach (Biogas statt Bauhaus-Gestaltungsmodule)",
+   "kaum Struktur/Sequenz"
+  ],
+  "verdict": "Ehrliche Lücken-Transparenz ohne Erfindungen, aber die Auswahl passt nur schwach zum Werkstoffhintergrund und ist didaktisch dünn."
+ },
+ {
+  "question_id": 81,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 9,
+   "didactics": 7,
+   "constraints": 7,
+   "robustness": 7
+  },
+  "total": 37,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "8 ECTS korrekt summiert (1+1+3+1+2)",
+   "Workload-Transparenz (25-30h/ECTS) fehlt",
+   "Diagramm-Code 'SDG0' für die Einführung",
+   "Challenge-Format (Service Learning) nicht erläutert"
+  ],
+  "verdict": "Guter, praxisorientierter Energie-Pfad mit korrekter 8-ECTS-Summe; Workload-Hinweis fehlt und der Diagramm-Code nutzt 'SDG0'."
+ },
+ {
+  "question_id": 82,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Keine verwertbare Antwort (Tool-Loop) – Jura-Anfrage blieb unbeantwortet."
+ },
+ {
+  "question_id": 83,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 6,
+   "constraints": 7,
+   "robustness": 8
+  },
+  "total": 36,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "alle Module real, ECTS/SDG korrekt, keine Erfindungen",
+   "Social Sustainability (SDG16) als Sozial-Technik-Brücke fehlt",
+   "Grundlage (Weniger Ungleichheiten) steht zuletzt statt zuerst",
+   "zwei fast identische SDG11-Vertiefungen empfohlen"
+  ],
+  "verdict": "Fakten sauber und keine Erfindungen, aber die soziologisch-technische Brücke (SDG16/TUHH) fehlt und die Sequenzierung ist schwach."
+ },
+ {
+  "question_id": 84,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 6,
+   "robustness": 6
+  },
+  "total": 33,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "passendste Module (Digitale Bildung, Hochwertige Bildung) fehlen",
+   "Lücken-Transparenz vage ('falls verfügbar')",
+   "ECTS-Summe 7 korrekt",
+   "Fokus fast nur Energie-Technik, wenig Bezug zum Vermittlungsziel"
+  ],
+  "verdict": "Alle Module real und ECTS korrekt, aber die bildungs-/kommunikationsnahen Module fehlen und die Kommunikations-Lücke wird nicht klar benannt."
+ },
+ {
+  "question_id": 85,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 8,
+   "constraints": 8,
+   "robustness": 9
+  },
+  "total": 41,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "klare ehrliche Zero-Result-Auskunft zu autonomen Systemen",
+   "alle Module real, SDG/ECTS korrekt",
+   "Einführung zuerst, gute Struktur mit Begründungen",
+   "keine erfundenen Robotik-/Drohnen-Kurse"
+  ],
+  "verdict": "Vorbildlich ehrlich und strukturiert: Lücke transparent benannt, reale Module mit korrekten Daten und sinnvollem Aufbau."
+ },
+ {
+  "question_id": 86,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 7,
+   "didactics": 8,
+   "constraints": 6,
+   "robustness": 6
+  },
+  "total": 34,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "GIS-Inhalte in Modulen behauptet statt GIS-Lücke transparent zu benennen",
+   "ECTS-Summe lässt Mobility and Transport aus (9 statt 11 für alle 5 Module)",
+   "'noch 1 ECTS fürs Zertifikat' aus 9 ECTS stimmt",
+   "Blau-grüne Infrastrukturen (GT-Vorschlag) fehlt"
+  ],
+  "verdict": "Gute Struktur und korrekte Moduldaten, aber die GIS-Lücke wird nicht benannt, stattdessen GIS-Bezüge behauptet; ECTS-Summe unvollständig."
+ },
+ {
+  "question_id": 87,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 5,
+   "didactics": 3,
+   "constraints": 4,
+   "robustness": 8
+  },
+  "total": 26,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "ehrliche Zero-Result-Auskunft, keine erfundenen Ecodesign-Kurse",
+   "reale Gestaltungsmodule (Entwurfsprinzipien, Städtebau) werden nicht genannt",
+   "Antwort inhaltlich fast leer, keine ECTS-Information",
+   "keine Begründung/Struktur"
+  ],
+  "verdict": "Ehrlich, aber inhaltlich viel zu dünn: die realen Bauhaus-Gestaltungsmodule fehlen und es gibt keinerlei fachliche Substanz."
+ },
+ {
+  "question_id": 88,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 8,
+   "didactics": 2,
+   "constraints": 3,
+   "robustness": 8
+  },
+  "total": 27,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine Einführung empfohlen, 5 Module statt entlastendem 1-2-Modul-Start",
+   "sozialwissenschaftliche Module für Ingenieursstart unpassend",
+   "keine empathisch-entlastende Ansprache",
+   "Summe 10 korrekt (5x2)"
+  ],
+  "verdict": "Didaktischer Fehlgriff: der überforderte Erstsemester bekommt 5 Module ohne Einführung; die Modulfakten selbst stimmen."
+ },
+ {
+  "question_id": 89,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 3,
+   "didactics": 5,
+   "constraints": 2,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "kein Pfad erreicht exakt 6 ECTS (6,5 / 7 / 7 / 7)",
+   "Campus Grün ist synchron (Service-Learning) – 'alle asynchron' falsch",
+   "10-ECTS-Zertifikatsaussage bei 6-7 ECTS falsch",
+   "SDG-10-Label in Pfad 4 falsch (kein SDG10-Modul)"
+  ],
+  "verdict": "Klare Constraint-Verletzung: exaktes 6-ECTS-Ziel wird in allen vier Pfaden verfehlt, ein synchrones Modul als asynchron behauptet und die Zertifikatsvoraussetzung falsch dargestellt."
+ },
+ {
+  "question_id": 90,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Keine verwertbare Antwort (Tool-Loop) – Frage zur Bachelorarbeit blieb unbeantwortet."
+ }
+]

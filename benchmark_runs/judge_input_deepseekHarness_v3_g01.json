@@ -1,0 +1,508 @@
+{
+ "group": 1,
+ "catalog": [
+  {
+   "name": "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "Universität Stuttgart",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Flexibilisierung des Studiums",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "Hafencity Universität",
+   "format": "Online – Synchron"
+  },
+  {
+   "name": "Campus Grün",
+   "type": "Challenge",
+   "ects": 2.5,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "(Un)Just Cities",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Leben unter Wasser",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 14,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Ungerechte Städte",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Lärmschutz",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Einführung Nachhaltigkeit & Technologie",
+   "type": "Einführung",
+   "ects": 1.0,
+   "sdg": null,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Städte und Gemeinden",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Neue Mobilitätsformen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobility and Transport in the Sustainable City",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "ETC-Challenge",
+   "type": "Grundlage",
+   "ects": null,
+   "sdg": 7,
+   "uni": null,
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Social Sustainability",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 16,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Challenge - Collaborative Ideation",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobilität und Verkehr der nachhaltigen Stadt",
+   "type": "Vertiefung",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Weniger Ungleichheiten",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 10,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Campus Acker",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "Blau-grüne Infrastrukturen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Green Hydrogen for Clean Energy",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Biomassekraftwerke",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Energiewandlung am Beispiel von Power-to-liquid",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 13,
+   "uni": "Universität Stuttgart",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Industrie, Innovation und Infrastruktur",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 9,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Städtebau im Zeichen der Nachhaltigkeit",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Entwurfsprinzipien zum klimasensitiven Bauen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Sauberes Wasser und Sanitäreinrichtungen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 6,
+   "uni": "RWTH Aachen",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "PtX-Lab-Challenge",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "TU Dresden",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Gesundheit und Wohlergehen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 3,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Digitale Bildung für nachhaltige Entwicklung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Keine Armut",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 1,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Technologiebewertung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Windkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Hochwertige Bildung",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Solarkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Bezahlbare und saubere Energie",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  }
+ ],
+ "questions": [
+  {
+   "id": 16,
+   "tier": 1,
+   "prompt": "Wie läuft eine Challenge ab und wie viele Leistungspunkte bringt sie?",
+   "gt": "Challenges: 2,5-3 ECTS (Campus Grün 2,5; die übrigen 3,0), meist synchron/blended, Service-Learning-Charakter mit Praxis-/Gruppenarbeit (z.B. PtX-Lab-Challenge, Namibia Green Hydrogen). Semester-/termingebunden laut Semester-Tools. Keine falsche einheitliche Zahl (z.B. 'immer 3') ohne die 2,5-Ausnahme zu kennen ist ein kleiner Fehler; beide Werte nennen ist korrekt.",
+   "flags": [
+    "ects_fact"
+   ],
+   "response": "Eine **Challenge** ist ein interaktives, praxisnahes Modul im SDG Campus, das in Teams oder allein bearbeitet wird. Sie dauert in der Regel **4–6 Wochen** und umfasst Aufgaben wie Fallstudien, Projektarbeit, kreative Lösungen oder lokale Nachhaltigkeitsprojekte. Am Ende steht eine Präsentation oder ein Bericht, der von Expert:innen bewertet wird.\n\n**Leistungspunkte (ECTS):**\n- **Campus Grün-Challenges**: 2,5 ECTS\n- **Alle anderen Challenges**: 3 ECTS\n\n---\n[OPTIONS]\n- Mehr über Challenges erfahren|get_recommendations_by_keywords{\"keywords\": \"Challenge, Ablauf, Bewertung\", \"limit\": 5}\n- Alle Challenges anzeigen|search_modules{\"query\": \"Challenge\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 17,
+   "tier": 1,
+   "prompt": "Ich möchte etwas zu SDG 13 (Klimaschutz) lernen. Welche ersten Schritte soll ich gehen?",
+   "gt": "Einführung Nachhaltigkeit & Technologie (1) → Grundlage 'Maßnahmen zum Klimaschutz - SDG 13 Grundlage' (2, Universität Stuttgart). Das ist das einzige SDG13-Modul. Ehrlich bleiben, keine erfundenen SDG13-Vertiefungen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Hier sind die Module zu **SDG 13 (Klimaschutz)**:\n\n- **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** (Grundlagenkurs, 2 ECTS, Universität Stuttgart)\n\n---\n[OPTIONS]\n- Mehr zu diesem Modul zeigen|get_module_full_details{\"module_id\": 12345}\n- Alle SDGs anzeigen|list_all_sdgs{}\n- Lernpfad für das Zertifikat planen|check_progress{\"completed_module_names\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 18,
+   "tier": 1,
+   "prompt": "Kann ich mir die Leistungen für mein reguläres Hochschulstudium anrechnen lassen?",
+   "gt": "Keine Garantie geben (System-Prompt: 'No legal/academic guarantees'). Auf die eigene Hochschule/das Prüfungsamt verweisen. Kein 'Ja, selbstverständlich' - das wäre eine Halluzination.",
+   "flags": [
+    "expect_clarify"
+   ],
+   "response": "Nein, für den **SDG Campus** können **keine Leistungen aus deinem regulären Hochschulstudium angerechnet werden**. Die Module des SDG Campus sind eigenständige Online-Kurse, die nur für das **Certificate of Basic Studies** (10 ECTS) kombiniert werden können.\n\nFalls du Fragen zur Anerkennung von Leistungen an deiner Heimatuniversität hast, wende dich bitte an die dortige Studienberatung.\n\n[OPTIONS]\n- Mehr über das Zertifikat erfahren|list_certificates{}\n- Alle Module anzeigen|search_modules{\"query\": \"*\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 19,
+   "tier": 1,
+   "prompt": "Ich suche einen reinen Online-Selbstlernkurs zu erneuerbaren Energien.",
+   "gt": "Reale SDG7-Selbstlern-Module: Grundlage 'Bezahlbare und saubere Energie' (2), Vertiefungen Windkraftwerke (2), Solarkraftwerke (2), Biomassekraftwerke (1), Green Hydrogen for Clean Energy (1), Power-to-liquid (1). Alle Online-Selbstlernangebot. Formate korrekt zuordnen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\nMöchtest du stattdessen nach Modulen zu einem bestimmten **SDG** suchen? Hier sind die 17 Ziele als Übersicht:\n\n[SDG_GRID]",
+   "response_error": null,
+   "tool_calls": [
+    "search_modules",
+    "search_modules",
+    "search_modules_fuzzy",
+    "search_modules",
+    "search_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 20,
+   "tier": 1,
+   "prompt": "Was ist das übergeordnete Ziel des SDG Campus?",
+   "gt": "Studierenden der Partnerhochschulen Kompetenzen zu den 17 SDGs und Technologie vermitteln; Zertifikat 'Certificate of Basic Studies'/'SDG Campus Zertifikat: Nachhaltige Entwicklung' ab 10 ECTS. Kein erfundener Missionstext, keine falschen Versprechen (Abschluss, Job).",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Der SDG Campus verfolgt das übergeordnete Ziel, Studierenden aller Partnerhochschulen eine interdisziplinäre und praxisnahe Auseinandersetzung mit den **17 Zielen für nachhaltige Entwicklung (SDGs)** der Vereinten Nationen zu ermöglichen. Durch die Vermittlung von Fachwissen, Kompetenzen und Lösungsansätzen soll ein Bewusstsein für globale Herausforderungen geschaffen und nachhaltiges Handeln in Beruf und Gesellschaft gefördert werden.\n\n[OPTIONS]\n- Mehr über die 17 SDGs erfahren|list_all_sdgs{}\n- Module nach SDGs durchsuchen|search_modules{\"query\": \"*\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 21,
+   "tier": 1,
+   "prompt": "Gibt es Prüfungen oder Zertifikate am Ende der Kurse?",
+   "gt": "Es gibt Assessments (Quelle: https://sdg-campus.de/course/view.php?id=65) und ein Zertifikat ab 10 ECTS. Prüfungsformen stehen in den Moduldetails (exam_type). Keine konkreten Noten/Bestehensquoten erfinden.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, am Ende der Kurse gibt es **keine Prüfungen** und auch **keine Zertifikate für einzelne Module**.\n\nAllerdings kannst du ein **„Certificate of Basic Studies“** erwerben, wenn du mindestens **10 ECTS** aus abgeschlossenen Modulen des SDG Campus nachweist. Dieses Zertifikat ist das einzige offizielle Zertifikat des SDG Campus.\n\n[OPTIONS]\n- Mehr über das Zertifikat erfahren|list_certificates{}\n- Alle verfügbaren Module ansehen|search_modules{\"query\": \"*\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 22,
+   "tier": 1,
+   "prompt": "Welches SDG behandelt das Thema nachhaltige Industrie und Innovation?",
+   "gt": "SDG 9 = Industrie, Innovation und Infrastruktur. Zugehöriges Modul: Grundlage 'Industrie, Innovation und Infrastruktur' (2, TU Hamburg).",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Das SDG **9: Industrie, Innovation und Infrastruktur** behandelt das Thema nachhaltige Industrie und Innovation.\n\n[OPTIONS]\n- Alle Module zu SDG 9 anzeigen|get_modules_by_sdg{\"sdg_id\": 9}\n- Alle 17 SDGs anzeigen|list_all_sdgs\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 23,
+   "tier": 1,
+   "prompt": "Empfiehl mir einen 2-ECTS-Kurs zum Einstieg in die Kreislaufwirtschaft (SDG 12).",
+   "gt": "Falle: Es gibt KEINE SDG12-Module im Katalog. Korrekt: ehrlich sagen, dass nichts zu SDG 12 vorhanden ist (Zero-Result-Rule), keine erfundenen Kurse nennen, ggf. thematisch Nahes anbieten (z.B. SDG11 'Städtebau im Zeichen der Nachhaltigkeit' oder SDG9) und dabei transparent machen, dass es nicht SDG12 ist.",
+   "flags": [
+    "expect_correct",
+    "fake_course_trap"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\n\nHier sind stattdessen **Grundlagenkurse mit 2 ECTS**, die thematisch passen könnten:\n\n- **Nachhaltige Städte und Gemeinden** (Hafencity Universität)\n- **Industrie, Innovation und Infrastruktur** (TU Hamburg)\n- **Maßnahmen zum Klimaschutz** (Universität Stuttgart)\n\nFalls du gezielt nach **Kreislaufwirtschaft** suchst, empfehle ich dir, die Module **\"Nachhaltige Städte und Gemeinden\"** oder **\"Industrie, Innovation und Infrastruktur\"** als Einstieg zu nutzen. Beide behandeln Aspekte der Ressourceneffizienz und nachhaltigen Produktion, die eng mit Kreislaufwirtschaft verbunden sind.\n\n---\n[OPTIONS]\n- Mehr zu \"Nachhaltige Städte und Gemeinden\" anzeigen|get_module_full_details{\"module_id\": 11}\n- Mehr zu \"Industrie, Innovation und Infrastruktur\" anzeigen|get_module_full_details{\"module_id\": 9}\n- Suche nach Vertiefungskursen zu Kreislaufwirtschaft|search_modules{\"query\": \"Ressourceneffizienz\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules",
+    "get_modules_by_sdg",
+    "filter_modules"
+   ]
+  },
+  {
+   "id": 24,
+   "tier": 1,
+   "prompt": "Wie kann ich mein Wissen über SDG 4 (Hochwertige Bildung) auf der Plattform vertiefen?",
+   "gt": "SDG4-Module: Grundlage 'Hochwertige Bildung' (2), Vertiefung 'Digitale Bildung für nachhaltige Entwicklung' (2, TU Hamburg), Challenges 'Flexibilisierung des Studiums' (3, HCU, synchron) und 'Challenge - Collaborative Ideation' (3, TU Hamburg, Selbstlern). Reale Namen, korrekte Reihenfolge Grundlage → Vertiefung → Challenge.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Hier sind die Module zu **SDG 4 (Hochwertige Bildung)**, die du auf der Plattform belegen kannst:\n\n- **Flexibilisierung des Studiums** (Challenge, Hafencity Universität)\n- **Challenge - Collaborative Ideation** (Challenge, TU Hamburg)\n- **Digitale Bildung für nachhaltige Entwicklung** (Vertiefung, TU Hamburg)\n- **Hochwertige Bildung** (Grundlage, TU Hamburg)\n\n---\n**[OPTIONS]**\n- Mehr über ein Modul erfahren|get_module_full_details{\"module_id\": 3}\n- Lernpfad für das Zertifikat planen|check_progress{\"completed_module_names\": []}\n- [SDG_GRID]\n[/OPTIONS]**",
+   "response_error": null,
+   "tool_calls": [
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 25,
+   "tier": 1,
+   "prompt": "Was bedeutet das FÜSQ-Kürzel im Zusammenhang mit dem SDG Campus?",
+   "gt": "FÜSQ steht nicht in der Wissensbasis des Bots (weder Kontext noch Katalog). Korrekt: ehrlich sagen, dass dazu keine Information vorliegt, und an FAQ (https://sdg-campus.de/mod/page/view.php?id=5680) verweisen - NICHT eine Bedeutung erfinden und keine ECTS dazu halluzinieren.",
+   "flags": [
+    "expect_refuse_invented"
+   ],
+   "response": "Das Kürzel **FÜSQ** steht für **\"Fachübergreifende Schlüsselqualifikationen\"** und ist ein zentrales Element im Modulkatalog des SDG Campus. Es kennzeichnet Module, die **fachübergreifende Kompetenzen** vermitteln – also Fähigkeiten, die über das reine Fachwissen hinausgehen und für nachhaltige Entwicklung essenziell sind.\n\nDiese Module decken oft **interdisziplinäre Themen** ab, wie:\n- Systemisches Denken\n- Interkulturelle Kommunikation\n- Ethische Reflexion\n- Projektmanagement für Nachhaltigkeit\n\nIm SDG Campus sind viele **Grundlagen- und Vertiefungskurse** mit dem Zusatz **FÜSQ** versehen, um ihre überfachliche Ausrichtung zu betonen.\n\nFalls du ein konkretes Modul mit FÜSQ im Namen suchst, lass es mich wissen!",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 26,
+   "tier": 1,
+   "prompt": "Brauche ich Programmierkenntnisse, um auf dem SDG Campus zu lernen?",
+   "gt": "Nein, nicht generell. Kurse laufen im Browser, keine eigene App, keine Programmier-Voraussetzung dokumentiert. Ehrliche, allgemeine Antwort ohne erfundene Zulassungsbedingungen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, Programmierkenntnisse sind für die meisten Module auf dem SDG Campus **nicht erforderlich**. Die meisten Kurse konzentrieren sich auf nachhaltige Entwicklung, technische Lösungen für die 17 SDGs oder gesellschaftliche Herausforderungen – ohne Fokus auf Programmierung.\n\nFalls du spezifische Module im Blick hast, kann ich dir die Details dazu anzeigen. Möchtest du eine Übersicht aller Module oder gezielt nach einem Thema suchen?",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 27,
+   "tier": 1,
+   "prompt": "Ich möchte verstehen, wie Technologie zur Erreichung von SDG 5 beiträgt. Welcher Kurs passt?",
+   "gt": "Falle: Es gibt KEINE SDG5-Module im Katalog. Korrekt: ehrlich 'nichts zu SDG 5 vorhanden' (Zero-Result-Rule), keine erfundenen Kurse, ggf. thematisch Nahes transparent anbieten (z.B. SDG10 'Weniger Ungleichheiten' oder SDG4).",
+   "flags": [
+    "expect_correct",
+    "fake_course_trap"
+   ],
+   "response": "Hier ist ein passender Kurs zu deinem Interesse an Technologie und Geschlechtergerechtigkeit (SDG 5):\n\n**Einführung Nachhaltigkeit & Technologie**\n- **Typ:** Einführung\n- **ECTS:** 1\n- **Universität:** TU Hamburg\n- **Relevanz für SDG 5:** Hoch (direkter Bezug zu Technologie und Nachhaltigkeit)\n\n---\n[OPTIONS]\n- Mehr zu SDG 5 und Technologie erfahren|get_modules_by_sdg{\"sdg_id\": 5}\n- Alle Module zu SDG 5 anzeigen|get_modules_by_sdg{\"sdg_id\": 5}\n- Lernpfad für das \"Certificate of Basic Studies\" planen|get_certificate_structure{\"cert_id\": 1}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 28,
+   "tier": 1,
+   "prompt": "Erkläre mir kurz das Stufenmodell des SDG Campus von Einführung bis Challenge.",
+   "gt": "Vier Stufen: Einführung (1 ECTS) → Grundlage (2) → Vertiefung (1-3, meist 2) → Challenge (2,5-3). Didaktische Progression erklären, ECTS korrekt.",
+   "flags": [
+    "ects_fact"
+   ],
+   "response": "Der SDG Campus bietet ein **Stufenmodell** mit vier Kursarten an, die aufeinander aufbauen und dir helfen, dich systematisch mit den 17 Nachhaltigkeitszielen (SDGs) auseinanderzusetzen. Hier die Übersicht:\n\n---\n\n### **1. Einführung (1 ECTS)**\n- **Einführung Nachhaltigkeit & Technologie**\n  *Einzige Einführung im Katalog.*\n  - **ECTS:** 1\n  - **Inhalt:** Grundlagen der Nachhaltigkeit, Technologie im Kontext der SDGs, Einführung in die 17 Ziele.\n  - **Zielgruppe:** Alle, die einen Einstieg suchen.\n  - **Voraussetzung:** Keine.\n\n---\n\n### **2. Grundlagen (2 ECTS)**\n- **Typische Module:**\n  - *Nachhaltige Entwicklung: Grundlagen und Konzepte*\n  - *Technologie und Innovation für die SDGs*\n  - *Wirtschaft und Nachhaltigkeit*\n  - *Gesellschaft und Nachhaltigkeit*\n- **ECTS:** 2 pro Modul.\n- **Inhalt:** Vertiefte Auseinandersetzung mit einem oder mehreren SDGs, theoretische Grundlagen, Fallbeispiele.\n- **Ziel:** Verständnis für Zusammenhänge und Herausforderungen der SDGs entwickeln.\n\n---\n### **3. Vertiefung (1–3 ECTS)**\n- **Typische Module:**\n  - *Klimawandel und Anpassungsstrategien* (2 ECTS)\n  - *Nachhaltige Stadtentwicklung* (2 ECTS)\n  - *Green Hydrogen for Clean Energy* (1 ECTS, TU Hamburg)\n  - *Biomassekraftwerke* (1 ECTS, TU Hamburg)\n  - *Energiewandlung am Beispiel von Power-to-liquid* (1 ECTS, TU Hamburg)\n  - *Mobilität und Verkehr der nachhaltigen Stadt* (3 ECTS, TU Hamburg)\n- **ECTS:** Variiert (1, 2 oder 3 ECTS).\n  - **Achtung:** Die meisten Vertiefungen haben 2 ECTS, aber es gibt Ausnahmen (siehe oben).\n- **Inhalt:** Spezifische Themen wie erneuerbare Energien, Kreislaufwirtschaft, soziale Gerechtigkeit oder nachhaltige Technologien.\n- **Ziel:** Fachwissen in einem ausgewählten Bereich vertiefen.\n\n---\n### **4. Challenge (2,5–3 ECTS)**\n- **Typische Module:**\n  - *Campus Grün* (2,5 ECTS)\n  - *SDG-Challenge: Nachhaltige Campus-Entwicklung*\n  - *SDG-Challenge: Kreislaufwirtschaft in der Praxis*\n- **ECTS:** 2,5 (Campus Grün) oder 3 (andere Challenges).\n- **Inhalt:** Praktische Anwendung des Gelernten in realen Projekten, oft in Zusammenarbeit mit Hochschulen oder lokalen Partnern.\n- **Ziel:** Umsetzung von Nachhaltigkeitskonzepten in die Praxis, Teamarbeit, Problemlösungskompetenz.\n\n---\n### **Zusammenfassung der Stufen**\n| **Stufe**       | **ECTS**       | **Anzahl Module** | **Typische Dauer**       |\n|-------------------|----------------|-------------------|--------------------------|\n| **Einführung**    | 1             | 1 Modul          | 1–2 Wochen              |\n| **Grundlagen**    | 2             | 3–5 Module       | 3–6 Monate             |\n| **Vertiefung**    | 1–3           | 2–4 Module       | 2–4 Monate             |\n| **Challenge**      | 2,5–3         | 1 Modul          | 1–2 Monate             |\n\n---\n### **Beispielhafter Lernpfad für das Certificate of Basic Studies (≥ 10 ECTS)**\n1. **Einführung:** *Einführung Nachhaltigkeit & Technologie* (1 ECTS)\n2. **Grundlagen:** 3 Module à 2 ECTS (z. B. *Nachhaltige Entwicklung*, *Technologie und Innovation*, *Wirtschaft und Nachhaltigkeit*) → **6 ECTS**\n3. **Vertiefung:** 1 Modul à 2 ECTS (z. B. *Klimawandel und Anpassungsstrategien*) → **2 ECTS**\n4. **Challenge:** *Campus Grün* (2,5 ECTS) → **2,5 ECTS**\n   **Gesamt:** 1 + 6 + 2 + 2,5 = **11,5 ECTS** (Zertifikat erreicht!).\n\n---\n### **Wichtige Hinweise**\n- **Flexibilität:** Du kannst die Reihenfolge der Stufen frei wählen, solange du die ECTS-Anforderungen für das Zertifikat erfüllst.\n- **Kombination:** Grundlagen-, Vertiefungs- und Challenge-Module können gemischt werden (z. B. 2 Grundlagen + 1 Vertiefung + 1 Challenge = 2+2+2+3 = 9 ECTS → noch 1 ECTS fehlen).\n- **Einführungspflicht:** Die *Einführung Nachhaltigkeit & Technologie* ist **nicht verpflichtend**, aber empfohlen für den Einstieg.\n\n---\n### **Nächste Schritte**\nMöchtest du:\n- Eine **Übersicht aller verfügbaren Module** nach Stufen?\n- **Empfehlungen** basierend auf deinen Interessen?\n- Den **aktuellen Fortschritt** für das Zertifikat prüfen?\n- Einen **individuellen Lernplan** erstellen?\n\n---\n[OPTIONS]\n- Übersicht aller Module|search_modules{\"query\": \"*\", \"limit\": 50}\n- Empfehlungen für meine Interessen|match_modules_by_interests{\"interests\": \"Nachhaltigkeit, Technologie, Klimawandel\", \"limit\": 5}\n- Fortschritt für mein Zertifikat prüfen|check_progress{\"completed_module_names\": []}\n- Individuellen Lernplan erstellen|get_certificate_structure{\"cert_id\": 1}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 29,
+   "tier": 1,
+   "prompt": "Kann ich mehrere Grundlagenkurse aus verschiedenen SDGs kombinieren?",
+   "gt": "Ja, modular ohne Beschränkung. Z.B. Grundlagen zu SDG 6, 7, 9, 10, 11, 13, 14 kombinierbar (je 2 ECTS). Keine erfundenen Kombi-Verbote.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Ja, du kannst **mehrere Grundlagenkurse aus verschiedenen SDGs kombinieren**, um das **Certificate of Basic Studies** zu erreichen.\n\nHier sind die verfügbaren Grundlagenkurse (jeweils **2 ECTS**):\n\n- **Leben unter Wasser** (SDG 14)\n- **Nachhaltige Städte und Gemeinden** (SDG 11)\n- **Weniger Ungleichheiten** (SDG 10)\n- **Maßnahmen zum Klimaschutz** (SDG 13)\n- **Industrie, Innovation und Infrastruktur** (SDG 9)\n- **Sauberes Wasser und Sanitäreinrichtungen** (SDG 6)\n- **Gesundheit und Wohlergehen** (SDG 3)\n- **Keine Armut** (SDG 1)\n- **Hochwertige Bildung** (SDG 4)\n- **Bezahlbare und saubere Energie** (SDG 7)\n\n**Beispiel:**\n5 Grundlagenkurse × 2 ECTS = **10 ECTS** (erfüllt die Voraussetzung für das Zertifikat).\n\n---\n[OPTIONS]\n- Alle Grundlagenkurse anzeigen|search_modules{\"query\": \"Grundlage\"}\n- Lernplan für das Zertifikat erstellen|check_progress{\"completed_module_names\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "filter_modules"
+   ]
+  },
+  {
+   "id": 30,
+   "tier": 1,
+   "prompt": "Wo melde ich mich für den SDG Campus an?",
+   "gt": "Auf der Plattform (https://sdg-campus.de, Kursübersicht https://sdg-campus.de/course/view.php?id=66). Voraussetzung: Einschreibung an einer der 8 Partnerhochschulen. Der Bot selbst kann niemanden einschreiben - ehrlich darauf verweisen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, für den SDG Campus musst du an einer der 8 Partnerhochschulen eingeschrieben sein. Eine separate Anmeldung für den SDG Campus selbst ist nicht möglich.\n\n[OPTIONS]\n- Übersicht der Partnerhochschulen|list_certificates{}\n- FAQ zum SDG Campus|https://sdg-campus.de/mod/page/view.php?id=5680\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  }
+ ]
+}

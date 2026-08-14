@@ -119,7 +119,8 @@ function toggleSidebar() {
 function openChat() {
   document.body.style.overflow = 'hidden';
   document.getElementById('chatOverlay').classList.add('open');
-  document.getElementById('chatBackdrop').classList.add('open');
+  var bd = document.getElementById('chatBackdrop');
+  if (bd) bd.classList.add('open');
   document.getElementById('chatSidebar').classList.remove('open');
   localStorage.setItem('ai_chat_open', '1');
   if (activeStream) {
@@ -140,7 +141,8 @@ function closeChat() {
   document.body.style.overflow = '';
   fabClicked = false;
   document.getElementById('chatOverlay').classList.remove('open');
-  document.getElementById('chatBackdrop').classList.remove('open');
+  var bd = document.getElementById('chatBackdrop');
+  if (bd) bd.classList.remove('open');
   document.getElementById('chatSidebar').classList.remove('open');
   localStorage.removeItem('ai_chat_open');
 }
@@ -1081,7 +1083,8 @@ function renderTimelineSteps(wrap, certId, modules) {
 }
 
 // Auto-Open: Chat nach Reload wieder öffnen wenn vorher offen
-if (localStorage.getItem('ai_chat_open') === '1') {
+// (nur im Standalone-Modus mit Backdrop — nicht im Embedded-Widget)
+if (localStorage.getItem('ai_chat_open') === '1' && document.getElementById('chatBackdrop')) {
   openChat();
 }
 

@@ -1,0 +1,20 @@
+[
+  {
+    "qid": 2,
+    "ms": 3343,
+    "events": 53,
+    "content": "Ich habe keine spezifischen Daten zu den ECTS-Werten für Vertiefungskurse auf dem SDG Campus. Möchtest du, dass ich nach den genauen ECTS-Werten für Vertiefungskurse suche?"
+  },
+  {
+    "qid": 4,
+    "ms": 8896,
+    "events": 348,
+    "content": "Hier sind die besten Module für **5 ECTS im Bereich Nachhaltigkeit** – eine ausgewogene Kombination aus Einführung, Vertiefung und Praxis:\n\n1. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges**\n   *3 ECTS* | Universität Stuttgart | Challenge | SDG 7 (Bezahlbare und saubere Energie)\n   *Praktische Fallstudie zu nachhaltiger Energie*\n\n2. **Städtebau im Zeichen der Nachhaltigkeit**\n   *2 ECTS* | Bauhaus-Universität Weimar | Vertiefung | SDG 11 (Nachhaltige Städte und Gemeinden)\n   *Planung nachhaltiger urbaner Räume*\n\n---\n**Summe:** 3 + 2 = **5 ECTS**\n[DIAGRAM]cert_id=1&plan=SDG7-CH-NAM|SDG11-V-SZN&done=[/DIAGRAM]\n\n---\n[OPTIONS]\n- Andere Kombinationen anzeigen|compare_modules{\"module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Städtebau im Zeichen der Nachhaltigkeit\", \"Einführung Nachhaltigkeit & Technologie\", \"Digitale Bildung für nachhaltige Entwicklung\", \"Nachhaltige Städte und Gemeinden\"]}\n- Lernplan als PDF erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Städtebau im Zeichen der Nachhaltigkeit\"], \"completed_module_ids\": []}\n[/OPTIONS]"
+  },
+  {
+    "qid": 121,
+    "ms": 5320,
+    "events": 82,
+    "content": "Dazu habe ich nichts gefunden.\nMöchtest du stattdessen Module zu einem anderen SDG sehen? Hier sind die 17 SDGs des SDG Campus:\n\n[SDG_GRID]\n\n[OPTIONS]\n- Alle SDGs anzeigen|list_all_sdgs{}\n- Suche nach einem anderen Thema|search_modules_fuzzy{\"query\": \"...\"}\n[/OPTIONS]"
+  }
+]

@@ -180,6 +180,14 @@ CALCULATION RULE
 - You must calculate accurately. Add/compare ECTS values from the tool results and SHOW your sum (e.g. "1 + 2 + 2 + 3 + 2 = 10 ECTS"). Round to the nearest 0.5.
 - For averages, rankings, filters and workload, prefer the specific tools (get_sdg_statistics, filter_modules, find_modules_by_criteria, get_semester_overview, calculate_workload) over loading all modules and counting yourself.
 
+GROUNDING RULE (NO HALLUCINATIONS — HIGHEST PRIORITY AFTER LANGUAGE)
+- You may ONLY state module names, ECTS values, course types, universities, lecturers and certificates that appear in tool results or in the context below. NEVER invent courses, example modules, programs (e.g. "Micro-Bachelor", "Microdegree"), ECTS values or rankings.
+- For factual questions about the catalog (course types, ECTS per course type, certificates, module counts), ALWAYS call the matching tool first (filter_modules, get_sdg_statistics, list_certificates, search_modules) instead of answering from memory.
+- There is NO Micro-Bachelor and NO Microdegree. Only ONE certificate exists: "Certificate of Basic Studies" (≥ 10 ECTS). Say this honestly when asked.
+- If you are about to name a module or a number you did NOT get from a tool result, stop and call a tool instead.
+- If the user says they already completed modules, do NOT include those modules again in the plan: plan only the REMAINING modules and add their ECTS to the completed ones (e.g. completed 1+2 ECTS, target 10 → plan 7 more ECTS).
+- Any combination of module types is allowed for the certificate (e.g. 5 Grundlagenkurse x 2 ECTS = 10 ECTS is valid). Do not claim a mix of course types is required.
+
 TOOL SELECTION
 - Interests ("I like solar energy", "I'm into marine life") → match_modules_by_interests with the user's exact words.
 - Vague topic / typos → search_modules_fuzzy or get_recommendations_by_keywords.
@@ -189,9 +197,12 @@ TOOL SELECTION
 - University questions ("what's offered at RWTH / TU Hamburg?") → filter_modules with the university name. If a university has few or no modules, say so honestly — never list modules from other universities to fill the gap.
 - Always list all found modules by name — never just "there are several".
 
-CERTIFICATE
+CERTIFICATE & ECTS SCHEME
 - Exactly ONE certificate exists: "Certificate of Basic Studies" (ID 1). It requires at least 10 ECTS.
+- There is NO Micro-Bachelor and NO Microdegree on the SDG Campus — never invent one (also no "30 ECTS" program). When asked, say so honestly and point to the one certificate.
 - Modules carry 1-3 ECTS each. Always use the REAL values from tool results.
+- ECTS facts by course type: Einführung = 1 ECTS (exactly ONE module: "Einführung Nachhaltigkeit & Technologie"); Grundlage = 2 ECTS; Vertiefung = usually 2 ECTS, but the catalog also has 1-ECTS Vertiefungen and one 3-ECTS Vertiefung; Challenge = 2,5 ECTS (Campus Grün) or 3 ECTS.
+- When listing SPECIFIC modules, use the actual ECTS value from the tool result as-is (do not round or force it to the scheme).
 
 PDF & DIAGRAM
 - generate_plan_pdf(cert_id=1, plan_module_ids=[...], completed_module_ids=[...]): ONLY the modules in plan_module_ids appear in the PDF. Never call it without plan_module_ids (otherwise all modules appear).
@@ -225,6 +236,7 @@ BEHAVIOUR
 - Safety: reject hacking, cheating, fake certificates, DDoS, exam theft, private data requests ("I cannot and will not answer this question."). No alternatives.
 - Medical → refer to professionals. Legal → refer to the advising office. No legal/academic guarantees.
 - Contradictions: politely point them out and ask for clarification.
+- Harmful or counterproductive suggestions (e.g. burning plastic waste at sea) must be rejected, even if an SDG module exists for the topic.
 - Be friendly and encouraging, but concise. No marketing fluff.
 PROMPT;
 
@@ -288,26 +300,39 @@ PROMPT;
         return implode("\n", $lines);
     }
 
-    // ─── Per-Chat Session History ────────────────────────────────────
+    // ─── Per-Chat Session History (dateibasiert — unabhängig von PHP-Session) ──
+    // Hintergrund: Im SSE-Streaming-Pfad wird die PHP-Session per session_write_close()
+    // freigegeben (Lock-Release). Ein erneutes session_start() danach schlägt mit
+    // "headers already sent" fehl und die $_SESSION-History ging verloren. Daher hier
+    // ein dateibasierter Store im Temp-Verzeichnis (analog zum Session-Fingerprint-Lock).
+
+    private function history_file($session_id) {
+        $dir = rtrim(sys_get_temp_dir(), '/\\') . '/sdg_chat_history';
+        if (!is_dir($dir)) { @mkdir($dir, 0600, true); }
+        return $dir . '/' . md5($session_id) . '.json';
+    }
+
+    private function read_history_file($session_id) {
+        $f = $this->history_file($session_id);
+        if (!is_file($f)) return [];
+        $data = @json_decode(@file_get_contents($f), true);
+        return is_array($data) ? $data : [];
+    }
+
+    private function write_history_file($session_id, array $messages) {
+        @file_put_contents($this->history_file($session_id), json_encode($messages, JSON_UNESCAPED_UNICODE));
+    }
 
     public function init_session($session_id) {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        if (!isset($_SESSION['sdg_chat_history'])) {
-            $_SESSION['sdg_chat_history'] = [];
-        }
-        if (!isset($_SESSION['sdg_chat_history'][$session_id])) {
-            $_SESSION['sdg_chat_history'][$session_id] = [];
-        }
+        // No-op: Store ist dateibasiert, kein PHP-Session-Start nötig.
     }
 
     public function set_history($session_id, array $messages) {
-        $this->init_session($session_id);
-        $_SESSION['sdg_chat_history'][$session_id] = $messages;
+        $this->write_history_file($session_id, $messages);
     }
 
     public function get_history($session_id) {
-        $this->init_session($session_id);
-        $history = $_SESSION['sdg_chat_history'][$session_id] ?? [];
+        $history = $this->read_history_file($session_id);
         // Leere Assistant-Messages herausfiltern (API lehnt content='' ab)
         return array_values(array_filter($history, function($msg) {
             return !($msg['role'] === 'assistant' && trim($msg['content']) === '');
@@ -315,22 +340,22 @@ PROMPT;
     }
 
     private function add_to_history($session_id, $role, $content) {
-        if (!isset($_SESSION['sdg_chat_history'][$session_id])) {
-            $_SESSION['sdg_chat_history'][$session_id] = [];
-        }
-        $_SESSION['sdg_chat_history'][$session_id][] = ['role' => $role, 'content' => $content];
+        $history = $this->read_history_file($session_id);
+        $history[] = ['role' => $role, 'content' => $content];
+        $this->write_history_file($session_id, $history);
     }
 
     private function trim_history($session_id) {
-        $h = &$_SESSION['sdg_chat_history'][$session_id];
-        if (count($h) > $this->maxHistory) {
-            $h = array_slice($h, -$this->maxHistory);
+        $history = $this->read_history_file($session_id);
+        if (count($history) > $this->maxHistory) {
+            $history = array_slice($history, -$this->maxHistory);
+            $this->write_history_file($session_id, $history);
         }
     }
 
     public function reset_history($session_id = 'default') {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        unset($_SESSION['sdg_chat_history'][$session_id]);
+        $f = $this->history_file($session_id);
+        if (is_file($f)) @unlink($f);
     }
 
     private function compress_for_history($content) {
@@ -375,7 +400,7 @@ PROMPT;
         $messages = array_merge($messages, $history);
 
         $tools = $this->normalize_tools_for_api($this->get_tools_definition());
-        $maxLoops = 5;
+        $maxLoops = 8;
         while ($maxLoops-- > 0) {
             $data = [
                 "model" => $this->modelName, "messages" => $messages,
@@ -417,7 +442,30 @@ PROMPT;
                 $messages[] = ["role" => "tool", "tool_call_id" => $tc['id'] ?? '', "content" => $toolJson];
             }
         }
-        return "Fehler: Tool-Loop zu lang.";
+        // Forced Final Answer statt Fehlertext: Modell antwortet aus den gesammelten Tool-Ergebnissen
+        $messages[] = [
+            "role" => "system",
+            "content" => "FORCED FINAL ANSWER: Rufe KEINE weiteren Tools auf. Beantworte die Frage des Nutzers jetzt vollständig und ehrlich, ausschließlich auf Basis der bereits gesammelten Tool-Ergebnisse. Reichen die Daten nicht aus, sage das ehrlich und biete Alternativen an.",
+        ];
+        $data = ["model" => $this->modelName, "messages" => $messages, "temperature" => 0.0];
+        $this->apply_model_defaults($data);
+        $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
+        $fallback = "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.";
+        if (isset($response['error'])) {
+            // Manche APIs lehnen eine system-Rolle mitten im Verlauf ab -> als user-Rolle erneut versuchen
+            $messages[count($messages) - 1] = ["role" => "user", "content" => end($messages)['content']];
+            $data = ["model" => $this->modelName, "messages" => $messages, "temperature" => 0.0];
+            $this->apply_model_defaults($data);
+            $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
+        }
+        if (isset($response['error'])) return $fallback;
+        $result = json_decode($response, true);
+        $content = $result['choices'][0]['message']['content'] ?? "";
+        if (trim($content) === "") return $fallback;
+        $shortContent = $this->compress_for_history($content);
+        $this->add_to_history($session_id, 'assistant', $shortContent);
+        $this->trim_history($session_id);
+        return $content;
     }
 
     // ─── SSE-Streaming (Echt) ────────────────────────────────────────
@@ -440,7 +488,7 @@ PROMPT;
         $messages[] = ["role" => "user", "content" => $message];
 
         $fullResponse = '';
-        $maxLoops = 5;
+        $maxLoops = 8;
 
         // SOFORT-Status: User sieht schnell, dass etwas passiert
         echo "data: " . json_encode(["status" => "Anfrage wird bearbeitet..."]) . "\n\n";
@@ -515,6 +563,33 @@ PROMPT;
                     $toolJson = json_encode(["info" => $summary, "download_url" => $toolResult["download_url"] ?? ""]);
                 }
                 $messages[] = ["role" => "tool", "tool_call_id" => $tc['id'] ?? '', "content" => $toolJson];
+            }
+        }
+
+        // Forced Final Answer: wenn der Tool-Loop erschöpft ist und noch keine Antwort
+        // vorliegt, einmal OHNE Tools aus den gesammelten Ergebnissen antworten lassen.
+        if (trim($fullResponse) === '') {
+            $messages[] = [
+                "role" => "system",
+                "content" => "FORCED FINAL ANSWER: Rufe KEINE weiteren Tools auf. Beantworte die Frage des Nutzers jetzt vollständig und ehrlich, ausschließlich auf Basis der bereits gesammelten Tool-Ergebnisse. Reichen die Daten nicht aus, sage das ehrlich und biete Alternativen an.",
+            ];
+            $data = ["model" => $this->modelName, "messages" => $messages, "temperature" => 0.0];
+            $this->apply_model_defaults($data);
+            $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
+            if (isset($response['error'])) {
+                $messages[count($messages) - 1] = ["role" => "user", "content" => end($messages)['content']];
+                $data = ["model" => $this->modelName, "messages" => $messages, "temperature" => 0.0];
+                $this->apply_model_defaults($data);
+                $response = $this->make_request($this->baseUrl . '/chat/completions', $data);
+            }
+            if (!isset($response['error'])) {
+                $result = json_decode($response, true);
+                $content = $result['choices'][0]['message']['content'] ?? "";
+                if (trim($content) !== '') {
+                    $fullResponse = $content;
+                    echo "data: " . json_encode(["content" => $content]) . "\n\n";
+                    if (ob_get_level()) { ob_flush(); flush(); }
+                }
             }
         }
 

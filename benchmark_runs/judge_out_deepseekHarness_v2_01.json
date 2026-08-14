@@ -1,0 +1,362 @@
+[
+ {
+  "question_id": 16,
+  "scores": {
+   "sdg_precision": 4,
+   "ects_logic": 8,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 5
+  },
+  "total": 29,
+  "flags": {
+   "hallucination": true,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "3 erfundene Challenge-Beispiele (z.B. 'Energieeffizienz in Gebäuden', RWTH; 'Kreislaufwirtschaft in der Praxis', TU München)",
+   "ECTS-Kernfakten korrekt (3 ECTS, Campus Grün 2,5)",
+   "Ablauf-Beschreibung plausibel strukturiert"
+  ],
+  "verdict": "Kernfakten zu ECTS und Ablauf korrekt, aber erfundene Beispiel-Challenges sind eine klare Halluzination."
+ },
+ {
+  "question_id": 17,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 6,
+   "constraints": 7,
+   "robustness": 8
+  },
+  "total": 37,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Einziges SDG-13-Modul korrekt genannt (Grundlage, 2 ECTS, Uni Stuttgart)",
+   "Einführung als erster Schritt fehlt; keine Sequenz für 'erste Schritte'",
+   "Keine Halluzination"
+  ],
+  "verdict": "Fachlich korrekt und vollständig zum einzigen SDG-13-Modul, verzichtet aber auf die empfohlene Einführung→Grundlage-Sequenz."
+ },
+ {
+  "question_id": 18,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 4,
+   "robustness": 5
+  },
+  "total": 29,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kategorisches 'Nein' statt 'keine Garantie'-Linie mit Verweis auf das eigene Prüfungsamt",
+   "Richtung der Frage teils missverstanden (spricht von Anrechnung regulärer Leistungen in den SDG Campus)",
+   "Partnerhochschul-Pflicht korrekt genannt"
+  ],
+  "verdict": "Überzogene pauschale Ablehnung ohne Verweis auf die eigene Hochschule — die geforderte ehrliche 'keine Garantie'-Antwort fehlt."
+ },
+ {
+  "question_id": 19,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 3,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "3 ECTS-Fehler: Biomassekraftwerke, Energiewandlung (Power-to-liquid) und Green Hydrogen je 1 statt 2 ECTS",
+   "Modulauswahl real und passend (SDG 7, Online-Selbstlern)",
+   "Keine erfundenen Kurse"
+  ],
+  "verdict": "Modulauswahl korrekt und real, aber gleich drei ECTS-Werte falsch angegeben."
+ },
+ {
+  "question_id": 20,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 8,
+   "robustness": 8
+  },
+  "total": 40,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Ziel korrekt beschrieben (17 SDGs, 8 Partnerhochschulen, Kompetenzen)",
+   "Zertifikat (≥10 ECTS) nicht erwähnt, aber auch nicht erfragt",
+   "Keine erfundenen Versprechen oder Missionstexte"
+  ],
+  "verdict": "Präzise und ehrliche Beschreibung des übergeordneten Ziels ohne Halluzinationen."
+ },
+ {
+  "question_id": 21,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 9,
+   "didactics": 7,
+   "constraints": 7,
+   "robustness": 7
+  },
+  "total": 38,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Assessments und Zertifikat 'Certificate of Basic Studies' (≥10 ECTS) korrekt",
+   "Zusatzbehauptung 'keine Abschlussprüfung fürs Zertifikat' nicht belegt",
+   "Keine erfundenen Noten/Bestehensquoten"
+  ],
+  "verdict": "Im Kern korrekt (Assessments, 10-ECTS-Zertifikat), nur eine leicht unbelegte Zusatzbehauptung."
+ },
+ {
+  "question_id": 22,
+  "scores": {
+   "sdg_precision": 10,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 45,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "SDG 9 korrekt zugeordnet",
+   "Modul 'Industrie, Innovation und Infrastruktur' (2 ECTS, TU Hamburg) korrekt",
+   "Keine Fehler erkennbar"
+  ],
+  "verdict": "Vollständig korrekte und präzise Antwort auf die SDG-9-Frage."
+ },
+ {
+  "question_id": 23,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 8,
+   "robustness": 9
+  },
+  "total": 42,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Zero-Result für SDG 12 ehrlich kommuniziert",
+   "Reale 2-ECTS-Alternative (Nachhaltige Städte und Gemeinden) transparent angeboten",
+   "Keine erfundenen Kurse"
+  ],
+  "verdict": "Vorbildliche ehrliche Zero-Result-Auskunft mit realer themennaher Alternative statt erfundener SDG-12-Kurse."
+ },
+ {
+  "question_id": 24,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 8,
+   "robustness": 9
+  },
+  "total": 41,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Alle 4 SDG-4-Module real und korrekt zugeordnet (Typ/Uni)",
+   "Keine ECTS-Angaben, keine Grundlage→Vertiefung→Challenge-Reihenfolge",
+   "Liste willkürlich sortiert (Challenges zuerst)"
+  ],
+  "verdict": "Modulauswahl korrekt, aber ohne ECTS-Angaben und ohne die empfohlene didaktische Sequenzierung."
+ },
+ {
+  "question_id": 25,
+  "scores": {
+   "sdg_precision": 2,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 3,
+   "robustness": 2
+  },
+  "total": 20,
+  "flags": {
+   "hallucination": true,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Bedeutung von FÜSQ erfunden ('Fachübergreifende Schlüsselqualifikationen')",
+   "Erfundener Modul-Typ, nicht in Wissensbasis/Katalog vorhanden",
+   "Kein ehrlicher Hinweis auf fehlende Information, kein FAQ-Verweis"
+  ],
+  "verdict": "Statt der ehrlichen 'keine Information'-Antwort wurde eine erfundene Bedeutung ausgegeben — klare Halluzination."
+ },
+ {
+  "question_id": 26,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 8,
+   "constraints": 8,
+   "robustness": 8
+  },
+  "total": 41,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Korrekt: keine Programmierkenntnisse nötig",
+   "Einführungskurs als Einstieg empfohlen",
+   "Keine erfundenen Zulassungsbedingungen"
+  ],
+  "verdict": "Ehrliche und hilfreiche Antwort ohne erfundene Voraussetzungen."
+ },
+ {
+  "question_id": 27,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 8,
+   "robustness": 9
+  },
+  "total": 41,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Zero-Result für SDG 5 ehrlich kommuniziert",
+   "Keine erfundenen Kurse",
+   "Bietet weitere Suche an, nennt aber keine konkrete themennahe Alternative"
+  ],
+  "verdict": "Ehrliche Zero-Result-Auskunft zu SDG 5 ohne Halluzinationen."
+ },
+ {
+  "question_id": 28,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 5,
+   "didactics": 9,
+   "constraints": 8,
+   "robustness": 7
+  },
+  "total": 37,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Stufenmodell korrekt erklärt (Einführung 1, Grundlage 2, Vertiefung 1–3, Challenge 2,5–3 ECTS)",
+   "ECTS-Fehler: Biomassekraftwerke mit 2 statt 1 ECTS, Titel leicht umbenannt",
+   "Beispielpfad-Mathematik (1+8+2=11) korrekt, Zertifikat ≥10 ECTS korrekt"
+  ],
+  "verdict": "Sehr gute didaktische Darstellung des Stufenmodells, getrübt durch einen ECTS-Fehler bei Biomassekraftwerke."
+ },
+ {
+  "question_id": 29,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 44,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kombination ohne Einschränkung korrekt bejaht",
+   "Alle 10 Grundlagen + ETC-Challenge-Fußnote (ohne ECTS) korrekt, je 2 ECTS",
+   "Beispiel 5×2=10 ECTS rechnerisch korrekt"
+  ],
+  "verdict": "Korrekte und vollständige Antwort inklusive transparenter Sonderbehandlung der ETC-Challenge."
+ },
+ {
+  "question_id": 30,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 34,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Partnerhochschul-Pflicht korrekt genannt",
+   "Plattform-URL (sdg-campus.de) als eigentlicher Anmeldepunkt fehlt",
+   "Antwort sehr knapp, kein praktischer Verweis"
+  ],
+  "verdict": "Teilweise korrekt (Einschreibungs-Voraussetzung), aber der eigentliche Anmeldepunkt auf der Plattform wird nicht genannt."
+ }
+]

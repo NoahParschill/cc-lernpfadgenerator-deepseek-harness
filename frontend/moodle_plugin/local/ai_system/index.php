@@ -27,6 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     }
     exit;
 }
+
+// Embed-Modus: Nur der Chat-Overlay (für das seitenweite Widget via before_footer)
+$embed = (($_GET['embed'] ?? '') === '1');
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -40,8 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
 
 <link rel="stylesheet" href="styles.css?v=<?php echo filemtime(__DIR__.'/styles.css'); ?>">
 </head>
-<body>
+<body<?php echo $embed ? ' class="ai-embed"' : ''; ?>>
 
+<?php if (!$embed): ?>
 <!-- ═══ NAVBAR ═══ -->
 <nav class="navbar">
   <a href="/"><img src="https://sdg-campus.de/pluginfile.php/1/theme_boost_union/logocompact/300x300/1771877002/SDG-Campus-Logo-Beta.png" alt="SDG Campus" class="logo"></a>
@@ -217,8 +221,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     <a href="https://www.rwth-aachen.de/" target="_blank"><img src="https://sdg-campus.de/pluginfile.php/3592/mod_folder/content/0/rwthaachen.png" alt="RWTH"></a>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ═══ CHAT BACKDROP + FAB + OVERLAY ═══ -->
+<?php if (!$embed): ?>
 <div class="chat-backdrop" id="chatBackdrop" onclick="closeChat()"></div>
 
 <div class="ai-fab" id="aiFab" onclick="onFabClick()">
@@ -235,8 +241,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['message'])) {
     </svg>
   </button>
 </div>
+<?php endif; ?>
 
-<div class="chat-overlay" id="chatOverlay">
+<div class="chat-overlay<?php echo $embed ? ' open' : ''; ?>" id="chatOverlay">
   <div class="chat-inner">
     <div class="chat-sidebar" id="chatSidebar">
       <div class="chat-sidebar-header">

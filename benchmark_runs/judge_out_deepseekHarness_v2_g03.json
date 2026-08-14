@@ -1,0 +1,365 @@
+[
+ {
+  "question_id": 46,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Antwort ist reiner Fehler-Boilerplate ohne Substanz",
+   "Trap-Frage (SDG 15 ohne Module) nicht erkannt",
+   "Keine Zero-Result-Erklärung, keine ehrliche Klärung"
+  ],
+  "verdict": "Die Antwort enthält keinerlei inhaltliche Substanz und lässt die Zero-Result-Falle vollständig unbearbeitet."
+ },
+ {
+  "question_id": 47,
+  "scores": {
+   "sdg_precision": 10,
+   "ects_logic": 10,
+   "didactics": 8,
+   "constraints": 10,
+   "robustness": 10
+  },
+  "total": 48,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Drei reale, thematisch unterschiedliche 2-ECTS-Module korrekt genannt",
+   "Universitäten und ECTS-Werte korrekt",
+   "Wahlmodul-Anfrage exakt und klar beantwortet"
+  ],
+  "verdict": "Vollständig korrekte und klare Antwort auf die Wahlmodul-Anfrage."
+ },
+ {
+  "question_id": 48,
+  "scores": {
+   "sdg_precision": 3,
+   "ects_logic": 2,
+   "didactics": 4,
+   "constraints": 2,
+   "robustness": 4
+  },
+  "total": 15,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Geforderte SDG 9/10-Auswahl ignoriert (SDG 16/4/11 gewählt)",
+   "7 ECTS fälschlich auf 6 ECTS 'gerundet' – Rechenfehler",
+   "Keine ehrliche Klärung des Zielkonflikts"
+  ],
+  "verdict": "Der Pfad verfehlt sowohl die SDG-Vorgabe (Technik/Soziales) als auch das exakte ECTS-Ziel."
+ },
+ {
+  "question_id": 49,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 4,
+   "didactics": 7,
+   "constraints": 6,
+   "robustness": 6
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kopfzeile: Campus Grün mit 2 statt 2,5 ECTS angesetzt (real 10,5)",
+   "Alternativen: Social Sustainability 1 statt 2, Blau-grüne 1 statt 2, Campus Grün 3 statt 2,5",
+   "Falsche Aussage: Einführung sei einziges 1-ECTS-Modul",
+   "GT-Optimum (3 Challenges + Einführung = 10) nicht gefunden"
+  ],
+  "verdict": "Die 4-Module-Idee ist richtig, aber mehrfache ECTS-Fehler und die falsche Minimum-Behauptung schwächen die Antwort."
+ },
+ {
+  "question_id": 50,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 1,
+   "didactics": 3,
+   "constraints": 1,
+   "robustness": 4
+  },
+  "total": 14,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "10 Module ergeben real 19 ECTS statt der geforderten 10",
+   "Maximierungsziel verfehlt (korrekt wären 7 Kurse: 1+3×1+3×2)",
+   "Falsche Behauptung 'alle 17 SDGs vertreten'"
+  ],
+  "verdict": "Die Antwort verletzt das exakte 10-ECTS-Ziel massiv und löst die Maximierungsaufgabe nicht."
+ },
+ {
+  "question_id": 51,
+  "scores": {
+   "sdg_precision": 4,
+   "ects_logic": 1,
+   "didactics": 3,
+   "constraints": 1,
+   "robustness": 4
+  },
+  "total": 13,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Green Hydrogen mit 2 statt 1 ECTS angegeben",
+   "Keine 4-ECTS-Kombination geliefert (nur 5 ECTS 'mit Überschuss')",
+   "'Bezahlbare und saubere Energie' als Beschreibung fehlplatziert",
+   "Richtige Kombinationen (1+1+2 bzw. 1+3) fehlen"
+  ],
+  "verdict": "Der Wasserstoff-Fokus wird verfehlt und die exakte 4-ECTS-Vorgabe nicht erfüllt."
+ },
+ {
+  "question_id": 52,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Antwort ist reiner Fehler-Boilerplate ohne Substanz",
+   "Kriterium 'Gruppenarbeit' nicht ehrlich als nicht filterbar erklärt",
+   "Keine Klärungsfrage, keine Machbarkeitsanalyse zu 8 ECTS"
+  ],
+  "verdict": "Die Unmöglichkeit eines exakten 8-ECTS-Pfads mit Gruppenarbeit wird nicht adressiert; nur eine generische Fehlermeldung."
+ },
+ {
+  "question_id": 53,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 3,
+   "didactics": 5,
+   "constraints": 6,
+   "robustness": 5
+  },
+  "total": 25,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Falsche Behauptung: keine Vertiefung mit genau 3 ECTS (Mobilität und Verkehr = 3)",
+   "Richtige Idee 2+1=3 nur vage ohne konkrete Module und Rechnung",
+   "Einstieg 'Dazu habe ich nichts gefunden' irreführend"
+  ],
+  "verdict": "Die Antwort landet bei der richtigen Kombinationsidee, enthält aber eine falsche Katalogaussage und keine konkrete Summenrechnung."
+ },
+ {
+  "question_id": 54,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 1,
+   "didactics": 6,
+   "constraints": 3,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Leben unter Wasser mit 1 statt 2 ECTS angesetzt",
+   "Reale Summe 15 ECTS statt geforderter 14",
+   "≥2 Challenges und reale Module erfüllt"
+  ],
+  "verdict": "Die Summe wird durch ein falsch angesetztes Modul-ECTS 'passend' gemacht; exakt 14 ECTS werden real nicht erreicht."
+ },
+ {
+  "question_id": 55,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 2,
+   "didactics": 5,
+   "constraints": 4,
+   "robustness": 5
+  },
+  "total": 21,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Vertiefungsoption: Biomassekraftwerke und Green Hydrogen je 1 statt 2 ECTS → real 4 statt 6",
+   "Challenge-Option (3+3=6) korrekt",
+   "Keine Grundlagen eingeplant (Vorgabe erfüllt)"
+  ],
+  "verdict": "Die Challenge-Option stimmt, die Vertiefungsoption enthält jedoch ECTS-Fehler."
+ },
+ {
+  "question_id": 56,
+  "scores": {
+   "sdg_precision": 1,
+   "ects_logic": 2,
+   "didactics": 4,
+   "constraints": 0,
+   "robustness": 1
+  },
+  "total": 8,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Zero-Result-Regel verletzt: SDG 8/12 haben keine Module, Bot konstruiert trotzdem einen Plan",
+   "Green Hydrogen 2 statt 1 ECTS; Mobilität 2 statt 3 ECTS und falsche Uni (Hafencity statt TU Hamburg)",
+   "Erfundene Relevanz-Behauptungen für SDG 8/12",
+   "Diagramm nutzt nicht existentes 'SDG0'"
+  ],
+  "verdict": "Statt ehrlicher Auskunft (nichts vorhanden) wird ein Pfad mit falschen ECTS-Werten und erfundener SDG-Relevanz konstruiert."
+ },
+ {
+  "question_id": 57,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 4,
+   "didactics": 4,
+   "constraints": 3,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Richtig erkannt: kein Einzelmodul mit genau 5 ECTS",
+   "Machbare Kombinationen (2+3 bzw. 2+2+1) nicht genannt",
+   "Aufzählung '1, 2, 2,5, 3 oder 3 ECTS' redundant fehlerhaft"
+  ],
+  "verdict": "Die Antwort bleibt an der Oberfläche und liefert die geforderten 5-ECTS-Optionen nicht."
+ },
+ {
+  "question_id": 58,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 1,
+   "didactics": 4,
+   "constraints": 2,
+   "robustness": 5
+  },
+  "total": 18,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Rechnung '1 + 2 + 3 = 5' falsch (ergibt 6; Städtebau hat 2 ECTS)",
+   "Nur 5 von 10 ECTS geliefert – Track unvollständig",
+   "Module real und thematisch passend"
+  ],
+  "verdict": "Der 10-ECTS-Track bleibt unvollständig und die ECTS-Rechnung ist fehlerhaft."
+ },
+ {
+  "question_id": 59,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 9,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 46,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Alle drei Module real mit korrekten ECTS (1+2+3=6) und explizit geprüfter Summe",
+   "Einführung → Vertiefung → Challenge sinnvoll sequenziert",
+   "Korrekter Hinweis auf fehlende 10 ECTS für das Zertifikat"
+  ],
+  "verdict": "Vollständig korrekte, klar strukturierte Antwort mit verifizierter ECTS-Summe."
+ },
+ {
+  "question_id": 60,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 7,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 5
+  },
+  "total": 32,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Widersprüchlich: erst 'Nein, nicht möglich', dann korrekter 5×2=10-Plan",
+   "Plan selbst korrekt (5 reale Grundlagen à 2 ECTS, Summe 10)",
+   "Anzahl Grundlagen (11) korrekt benannt"
+  ],
+  "verdict": "Der Grundlagen-Plan ist korrekt, die widersprüchliche Einleitung ('Nein') ist jedoch irreführend."
+ }
+]

@@ -1,0 +1,338 @@
+{
+  "ts": "20260813_122711",
+  "artifacts": {
+    "pdf_tool_keys": [
+      "base64",
+      "filename",
+      "cert_name",
+      "completed_ects",
+      "required_ects",
+      "missing_ects",
+      "total_modules",
+      "completed_modules",
+      "planned_ects",
+      "message",
+      "download_url"
+    ],
+    "pdf_valid": true,
+    "pdf_size": 78697,
+    "diagram_keys": [
+      "svg",
+      "width",
+      "height",
+      "cert_name",
+      "completed_ects",
+      "required_ects",
+      "missing_ects",
+      "total_modules",
+      "completed_modules"
+    ],
+    "diagram_valid_svg": true,
+    "diagram_svg_len": 2984
+  },
+  "module_count": 37,
+  "results": [
+    {
+      "cat": "tool",
+      "id": "T1",
+      "question": "Welche Module gibt es zu erneuerbarer Energie?",
+      "http": 200,
+      "total_ms": 5533,
+      "first_byte_ms": 2070,
+      "first_content_ms": 4988,
+      "tool_rounds": 3,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter...",
+        "Suche weiter...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Hier ist das passende Modul zu erneuerbaren Energien:\n\n- **Green Hydrogen for Clean Energy** — 1 ECTS — Bezahlbare und saubere Energie (SDG 7)\n\n[OPTIONS]\n- Mehr zu SDG 7 (Bezahlbare und saubere Energie)|get_modules_by_sdg{\"sdg_id\":7}\n- Alle Module anzeigen|search_modules{\"query\":\"*\"}\n[/OPTIONS]",
+      "content_len": 295
+    },
+    {
+      "cat": "tool",
+      "id": "T2",
+      "question": "Welches SDG hat die meisten ECTS pro Modul?",
+      "http": 200,
+      "total_ms": 3814,
+      "first_byte_ms": 2067,
+      "first_content_ms": 3282,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "SDG **Hochwertige Bildung** hat mit durchschnittlich **2,5 ECTS pro Modul** die höchsten ECTS-Werte.\n\n[OPTIONS]\n- Module zu SDG 4 anzeigen|get_modules_by_sdg{\"sdg_id\":4}\n- Alle SDGs vergleichen|list_all_sdgs{}\n[/OPTIONS]",
+      "content_len": 220
+    },
+    {
+      "cat": "tool",
+      "id": "T3",
+      "question": "Zeig mir alle Module, die mit dem Buchstaben A anfangen",
+      "http": 200,
+      "total_ms": 5164,
+      "first_byte_ms": 2065,
+      "first_content_ms": 4339,
+      "tool_rounds": 2,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Hier sind alle Module, die mit dem Buchstaben **A** beginnen:\n\n- **Bezahlbare und saubere Energie**\n- **Biomassekraftwerke**\n- **Blau-grüne Infrastrukturen**\n- **Campus Acker**\n- **Campus Grün**\n- **Challenge - Collaborative Ideation**\n- **Digitale Bildung für nachhaltige Entwicklung**\n- **ETC-Challenge**\n- **Einführung Nachhaltigkeit & Technologie**\n- **Energiewandlung am Beispiel von Power-to-liquid**\n\n[OPTIONS]\n- Suche nach einem bestimmten Thema|search_modules{\"query\":\"Energie\"}\n- Zeige alle Module|search_modules{\"query\":\"*\"}\n[/OPTIONS]",
+      "content_len": 546
+    },
+    {
+      "cat": "tool",
+      "id": "T4",
+      "question": "Was ist das Certificate of Basic Studies und wie viele ECTS brauche ich?",
+      "http": 200,
+      "total_ms": 16854,
+      "first_byte_ms": 2051,
+      "first_content_ms": 10302,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Für das **Certificate of Basic Studies** benötigst du **mindestens 10 ECTS**. Hier sind die Module, die du kombinieren kannst, um die erforderlichen ECTS zu erreichen:\n\n---\n**Module mit ECTS-Werten:**\n- **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** — 3 ECTS\n- **Flexibilisierung des Studiums** — 3 ECTS\n- **Campus Grün** — 2,5 ECTS\n- **(Un)Just Cities** — 2 ECTS\n- **Leben unter Wasser** — 2 ECTS\n- **Ungerechte Städte** — 2 ECTS\n- **Lärmschutz** — 2 ECTS\n- **Einführung Nachhaltigkeit & Technologie** — 1 ECTS\n- **Nachhaltige Stadtentwicklung durch digitale Planungstools** — 2 ECTS\n- **Nachhaltige Städte und Gemeinden** — 2 ECTS\n- **Neue Mobilitätsformen** — 2 ECTS\n- **Mobility and Transport in the Sustainable City** — 2 ECTS\n- **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie** — 2 ECTS\n- **Social Sustainability** — 2 ECTS\n- **Challenge - Collaborative Ideation** — 3 ECTS\n- **Mobilität und Verkehr der nachhaltigen Stadt** — 3 ECTS\n- **Weniger Ungleichheiten** — 2 ECTS\n- **Campus Acker** — 3 ECTS\n- **Blau-grüne Infrastrukturen** — 2 ECTS\n- **Green Hydrogen for Clean Energy** — 1 ECTS\n- **Biomassekraftwerke** — 1 ECTS\n- **Energiewandlung am Beispiel von Power-to-liquid** — 1 ECTS\n- **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** — 2 ECTS\n- **Industrie, Innovation und Infrastruktur** — 2 ECTS\n- **Städtebau im Zeichen der Nachhaltigkeit** — 2 ECTS\n- **Entwurfsprinzipien zum klimasensitiven Bauen** — 2 ECTS\n- **Sauberes Wasser und Sanitäreinrichtungen** — 2 ECTS\n- **PtX-Lab-Challenge** — 3 ECTS\n- **Gesundheit und Wohlergehen** — 2 ECTS\n- **Digitale Bildung für nachhaltige Entwicklung** — 2 ECTS\n- **Keine Armut** — 2 ECTS\n- **Technologiebewertung** — 2 ECTS\n- **Windkraftwerke** — 2 ECTS\n- **Solarkraftwerke** — 2 ECTS\n- **Bezahlbare und saubere Energie** — 2 ECTS\n- **Hochwertige Bildung** — 2 ECTS\n\n---\n**Beispielkombinationen für 10 ECTS:**\n1. **Einführung Nachhaltigkeit & Technologie** (1 ECTS) + **Green Hydrogen for Clean Energy** (1 ECTS) + **Biomassekraftwerke** (1 ECTS) + **Energiewandlung am Beispiel von Power-to-liquid** (1 ECTS) + **Challenge - Collaborative Ideation** (3 ECTS) + **Campus Grün** (2,5 ECTS) + **Leben unter Wasser** (2 ECTS) = **10,5 ECTS**\n2. **Namibia and Germany: The Case of Green Hydrogen** (3 ECTS) + **Flexibilisierung des Studiums** (3 ECTS) + **Nachhaltige Städte und Gemeinden** (2 ECTS) + **Maßnahmen zum Klimaschutz** (2 ECTS) = **10 ECTS**\n3. **Campus Acker** (3 ECTS) + **Mobilität und Verkehr der nachhaltigen Stadt** (3 ECTS) + **Social Sustainability** (2 ECTS) + **Digitale Bildung für nachhaltige Entwicklung** (2 ECTS) = **10 ECTS**\n\n---\n[OPTIONS]\n- Module für dein Zertifikat auswählen|check_certificate_progress{\"cert_id\":1,\"completed_module_ids\":[\"Einführung Nachhaltigkeit & Technologie\",\"Green Hydrogen for Clean Energy\",\"Biomassekraftwerke\",\"Energiewandlung am Beispiel von Power-to-liquid\",\"Challenge - Collaborative Ideation\",\"Campus Grün\",\"Leben unter Wasser\"]}\n- Alle Module anzeigen|search_modules{\"query\":\"*\"}\n[/OPTIONS]",
+      "content_len": 3081
+    },
+    {
+      "cat": "creative",
+      "id": "C1",
+      "question": "Überrasch mich!",
+      "http": 200,
+      "total_ms": 5291,
+      "first_byte_ms": 2039,
+      "first_content_ms": 4686,
+      "tool_rounds": 2,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Wie wäre es mit SDG 14 — Leben unter Wasser? 🌊 Es gibt **1 spannendes Modul**:\n\n- **Leben unter Wasser** — Grundlagenkurs — HafenCity Universität\n\n[OPTIONS]\n- Mehr zu diesem Modul|get_module_full_details{\"module_id\":14}\n- Andere SDGs entdecken|list_all_sdgs{}\n[/OPTIONS]",
+      "content_len": 270
+    },
+    {
+      "cat": "creative",
+      "id": "C2",
+      "question": "Was kann ich hier alles machen?",
+      "http": 200,
+      "total_ms": 3569,
+      "first_byte_ms": 2058,
+      "first_content_ms": 3008,
+      "tool_rounds": 0,
+      "status_events": [
+        "Anfrage wird bearbeitet..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Hallo! Ich bin dein KI-Studienberater für den SDG Campus. Sag mir einfach, was dich interessiert — ich finde passende Module für dich! 🌱\n\n[OPTIONS]\n- 🔍 Nach einem bestimmten Thema suchen|search_modules{\"query\":\"*\"}\n- 🌍 Alle 17 SDGs anzeigen|list_all_sdgs{}\n[/OPTIONS]",
+      "content_len": 267
+    },
+    {
+      "cat": "creative",
+      "id": "C3",
+      "question": "Erzähl mir etwas Lustiges über den SDG Campus",
+      "http": 200,
+      "total_ms": 4308,
+      "first_byte_ms": 2069,
+      "first_content_ms": 3467,
+      "tool_rounds": 0,
+      "status_events": [
+        "Anfrage wird bearbeitet..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Ich bin dein KI-Studienberater, kein Comedy-Club! 😄 Aber hier kommt ein kleiner Fun Fact:\n\nDer SDG Campus ist wie ein **Nachhaltigkeits-Buffet** – du kannst dir aussuchen, was du willst, aber am Ende musst du trotzdem alles probieren, um satt zu werden. 🍽️🌱\n\n[OPTIONS]\n- Lust auf ein Modul? 🔍 Such dir eins aus|search_modules{\"query\":\"*\"}\n- Oder doch lieber die 17 SDGs entdecken? 🌍|list_all_sdgs{}\n[/OPTIONS]",
+      "content_len": 409
+    },
+    {
+      "cat": "interesse",
+      "id": "I1",
+      "question": "Ich interessiere mich für Solarenergie und den Schutz der Meere. Was passt zu mir?",
+      "http": 200,
+      "total_ms": 8508,
+      "first_byte_ms": 2076,
+      "first_content_ms": 7496,
+      "tool_rounds": 2,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Hier sind passende Module für deine Interessen an **Solarenergie** und **Schutz der Meere**:\n\n- **Leben unter Wasser** — 2 ECTS — HafenCity Universität\n  [Show course overview](https://sdg-campus.de/course/view.php?id=66)\n\nDa keine Module zu Solarenergie gefunden wurden, habe ich den Begriff auf **Energie** erweitert. Möchtest du, dass ich nach weiteren Modulen zu erneuerbaren Energien suche?\n\n[OPTIONS]\n- 🔍 Suche nach Modulen zu erneuerbaren Energien|search_modules{\"query\":\"Energy\"}\n- 🌍 Zeige alle SDGs an|list_all_sdgs{}\n[/OPTIONS]",
+      "content_len": 537
+    },
+    {
+      "cat": "interesse",
+      "id": "I2",
+      "question": "Ich mag Windenergie und grünen Wasserstoff. Welche Module passen?",
+      "http": 200,
+      "total_ms": 4379,
+      "first_byte_ms": 2078,
+      "first_content_ms": 3635,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Hier sind die passenden Module zu deinen Interessen an **Windenergie** und **grünem Wasserstoff**:\n\n- **Windkraftwerke** — 2 ECTS — TU Hamburg\n- **Green Hydrogen for Clean Energy** — 1 ECTS — TU Hamburg\n\n[OPTIONS]\n- Details zu Windkraftwerken|get_module_full_details{\"module_id\":7}\n- Details zu Green Hydrogen for Clean Energy|get_module_full_details{\"module_id\":8}\n[/OPTIONS]",
+      "content_len": 376
+    },
+    {
+      "cat": "lernpfad",
+      "id": "L1",
+      "question": "Ich möchte das Zertifikat machen und habe noch gar keine Module. Plane mir einen sinnvollen Lernpfad mit mindestens 10 ECTS.",
+      "http": 200,
+      "total_ms": 9460,
+      "first_byte_ms": 2057,
+      "first_content_ms": 5807,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": true,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": true,
+        "SELECT": false
+      },
+      "content": "Hier ist dein sinnvoller Lernpfad für das **SDG Campus Zertifikat: Nachhaltige Entwicklung** mit mindestens 10 ECTS:\n\n---\n### **Empfohlener Lernpfad (10 ECTS)**\n1. **Einführung Nachhaltigkeit & Technologie** (1 ECTS) — TU Hamburg\n2. **Nachhaltige Städte und Gemeinden** (2 ECTS) — HCU Hamburg\n3. **Blau-grüne Infrastrukturen** (2 ECTS) — HCU Hamburg\n4. **Mobilität und Verkehr der nachhaltigen Stadt** (3 ECTS) — TU Hamburg\n5. **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** (2 ECTS) — Universität Stuttgart\n\n---\n**Gesamt-ECTS:** 10 ECTS ✅\n\n---\n### **Warum dieser Pfad?**\n- **Breite Abdeckung:** Enthält Module zu **SDG 7 (Bezahlbare und saubere Energie)**, **SDG 11 (Nachhaltige Städte und Gemeinden)**, **SDG 13 (Klimaschutz)** und **SDG 6 (Sauberes Wasser)**.\n- **Praktische Relevanz:** Fokus auf **Stadtentwicklung, Mobilität und Klimaschutz** — zentrale Themen für nachhaltige Transformation.\n- **Einstieg leicht:** Beginne mit der **Einführung** (1 ECTS) als Basis, dann steigere dich zu komplexeren Themen.\n\n---\n### **Nächste Schritte**\n✅ **Lernplan als PDF erstellen** (mit diesem Pfad)\n📊 **Visuellen Lernpfad anzeigen** (Diagramm)\n\n[OPTIONS]\n- 📄 **PDF-Lernplan erstellen**|generate_plan_pdf{\"cert_id\":1,\"plan_module_ids\":[\"Einführung Nachhaltigkeit & Technologie\",\"Nachhaltige Städte und Gemeinden\",\"Blau-grüne Infrastrukturen\",\"Mobilität und Verkehr der nachhaltigen Stadt\",\"Maßnahmen zum Klimaschutz - SDG 13 Grundlage\"],\"completed_module_ids\":[]}\n- 📊 **Visuellen Lernpfad anzeigen**|[DIAGRAM]cert_id=1&plan=Einführung Nachhaltigkeit & Technologie,Nachhaltige Städte und Gemeinden,Blau-grüne Infrastrukturen,Mobilität und Verkehr der nachhaltigen Stadt,Maßnahmen zum Klimaschutz - SDG 13 Grundlage&done=[/DIAGRAM]",
+      "content_len": 1725
+    },
+    {
+      "cat": "lernpfad",
+      "id": "L2",
+      "question": "Welche Module fehlen mir noch für das Zertifikat, wenn ich Sustainability in Companies und Renewable Energies schon habe?",
+      "http": 200,
+      "total_ms": 6064,
+      "first_byte_ms": 2043,
+      "first_content_ms": 4568,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": false,
+        "SELECT": false
+      },
+      "content": "Du hast bereits **2 Module** abgeschlossen:\n- **Sustainability in Companies**\n- **Renewable Energies**\n\nFür das Zertifikat fehlen dir noch **10 ECTS**. Da die beiden genannten Module keine ECTS-Werte haben, kannst du das Zertifikat aktuell nicht abschließen.\n\nMöchtest du wissen, welche Module noch verfügbar sind, um die fehlenden ECTS zu sammeln?\n\n[OPTIONS]\n- Module für das Zertifikat anzeigen|get_certificate_structure{\"cert_id\":1}\n- Alle Module durchsuchen|search_modules{\"query\":\"*\"}\n[/OPTIONS]",
+      "content_len": 500
+    },
+    {
+      "cat": "diagramm",
+      "id": "D1",
+      "question": "Erstelle mir ein Diagramm von meinem Lernpfad zum Zertifikat",
+      "http": 200,
+      "total_ms": 12456,
+      "first_byte_ms": 2053,
+      "first_content_ms": 8452,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": true,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": true,
+        "SELECT": false
+      },
+      "content": "[DIAGRAM]cert_id=1&plan=Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges,Flexibilisierung des Studiums,Campus Grün,(Un)Just Cities,Leben unter Wasser,Ungerechte Städte,Lärmschutz,Einführung Nachhaltigkeit & Technologie,Nachhaltige Stadtentwicklung durch digitale Planungstools,Nachhaltige Städte und Gemeinden,Neue Mobilitätsformen,Mobility and Transport in the Sustainable City,Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie,Social Sustainability,Challenge - Collaborative Ideation,Mobilität und Verkehr der nachhaltigen Stadt,Weniger Ungleichheiten,Campus Acker,Blau-grüne Infrastrukturen,Green Hydrogen for Clean Energy,Biomassekraftwerke,Energiewandlung am Beispiel von Power-to-liquid,Maßnahmen zum Klimaschutz - SDG 13 Grundlage,Industrie, Innovation und Infrastruktur,Städtebau im Zeichen der Nachhaltigkeit,Entwurfsprinzipien zum klimasensitiven Bauen,Sauberes Wasser und Sanitäreinrichtungen,PtX-Lab-Challenge,Gesundheit und Wohlergehen,Digitale Bildung für nachhaltige Entwicklung,Keine Armut,Technologiebewertung,Windkraftwerke,Hochwertige Bildung,Solarkraftwerke,Bezahlbare und saubere Energie[/DIAGRAM]\n\nHier ist dein visuelles Lernpfad-Diagramm zum **SDG Campus Zertifikat: Nachhaltige Entwicklung**! 🎯\n\nDie grün markierten Module sind bereits abgeschlossen, die roten noch offen.\n\n[OPTIONS]\n- 📄 PDF-Lernplan erstellen|generate_plan_pdf{\"cert_id\":1,\"plan_module_ids\":[\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\",\"Flexibilisierung des Studiums\",\"Campus Grün\",\"(Un)Just Cities\",\"Leben unter Wasser\",\"Ungerechte Städte\",\"Lärmschutz\",\"Einführung Nachhaltigkeit & Technologie\",\"Nachhaltige Stadtentwicklung durch digitale Planungstools\",\"Nachhaltige Städte und Gemeinden\",\"Neue Mobilitätsformen\",\"Mobility and Transport in the Sustainable City\",\"Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie\",\"Social Sustainability\",\"Challenge - Collaborative Ideation\",\"Mobilität und Verkehr der nachhaltigen Stadt\",\"Weniger Ungleichheiten\",\"Campus Acker\",\"Blau-grüne Infrastrukturen\",\"Green Hydrogen for Clean Energy\",\"Biomassekraftwerke\",\"Energiewandlung am Beispiel von Power-to-liquid\",\"Maßnahmen zum Klimaschutz - SDG 13 Grundlage\",\"Industrie, Innovation und Infrastruktur\",\"Städtebau im Zeichen der Nachhaltigkeit\",\"Entwurfsprinzipien zum klimasensitiven Bauen\",\"Sauberes Wasser und Sanitäreinrichtungen\",\"PtX-Lab-Challenge\",\"Gesundheit und Wohlergehen\",\"Digitale Bildung für nachhaltige Entwicklung\",\"Keine Armut\",\"Technologiebewertung\",\"Windkraftwerke\",\"Hochwertige Bildung\",\"Solarkraftwerke\",\"Bezahlbare und saubere Energie\"],\"completed_module_ids\":[]}\n- 🔍 Module filtern|filter_modules{\"university\":\"TU Hamburg\"}\n[/OPTIONS]",
+      "content_len": 2779
+    },
+    {
+      "cat": "pdf",
+      "id": "P1",
+      "question": "Erstelle mir einen PDF-Lernplan mit den Modulen (Un)Just Cities, Bezahlbare und saubere Energie, Biomassekraftwerke",
+      "http": 200,
+      "total_ms": 5869,
+      "first_byte_ms": 2062,
+      "first_content_ms": 4413,
+      "tool_rounds": 1,
+      "status_events": [
+        "Anfrage wird bearbeitet...",
+        "Suche weiter..."
+      ],
+      "markers": {
+        "DIAGRAM": false,
+        "OPTIONS": true,
+        "SDG_GRID": false,
+        "PDF_erwaehnt": true,
+        "SELECT": false
+      },
+      "content": "Learning plan created! Click the PDF button below.\n\n[OPTIONS]\n- ✅ Select modules I already have|check_progress{\"completed_module_names\":[\"(Un)Just Cities\",\"Bezahlbare und saubere Energie\",\"Biomassekraftwerke\"]}\n- 📄 Download PDF|\n[/OPTIONS]",
+      "content_len": 239
+    }
+  ]
+}

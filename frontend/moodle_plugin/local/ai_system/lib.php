@@ -24,3 +24,38 @@ function local_ai_system_extend_navigation(global_navigation $nav) {
     // 3. Soll der Link auch in der flachen Navigation (Boost Theme) sichtbar sein? Ja!
     $node->showinflatnavigation = true;
 }
+/**
+ * Seitenweiter Chatbot-Button (FAB) + Overlay auf JEDER Moodle-Seite.
+ * Klick öffnet den Chat als Overlay (iframe -> index.php?embed=1).
+ * Ergänzt von deepseekHarness für den Live-Betrieb auf sdg-campus.de.
+ */
+function local_ai_system_before_footer() {
+    // Chat-Seite selbst (Embed) nicht doppelt bestücken
+    if (optional_param('embed', '', PARAM_ALPHA) === '1') {
+        return '';
+    }
+    global $PAGE;
+    if (!empty($PAGE) && in_array($PAGE->pagelayout, ['embedded', 'popup', 'frametop'], true)) {
+        return '';
+    }
+    $chat_url = new moodle_url('/local/ai_system/index.php', ['embed' => '1']);
+    $css_url = new moodle_url('/local/ai_system/widget_deepseekHarness.css');
+    $js_url  = new moodle_url('/local/ai_system/widget_deepseekHarness.js');
+
+    $html = '<link rel="stylesheet" href="' . $css_url . '">';
+    $html .= '<div class="ai-widget-backdrop" id="aiWidgetBackdrop"></div>';
+    $html .= '<button class="ai-widget-fab" id="aiWidgetFab" aria-label="KI Chatbot öffnen" title="KI Studienberater">';
+    $html .= '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
+    $html .= '<line x1="12" y1="2" x2="12" y2="5"/><circle cx="12" cy="1.5" r="1" fill="#fff" stroke="none"/>';
+    $html .= '<rect x="5" y="6" width="14" height="12" rx="2"/>';
+    $html .= '<circle cx="9" cy="11" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="11" r="1.2" fill="#fff" stroke="none"/>';
+    $html .= '<line x1="9" y1="15" x2="15" y2="15"/>';
+    $html .= '<rect x="3" y="9" width="2" height="4" rx="0.5"/><rect x="19" y="9" width="2" height="4" rx="0.5"/>';
+    $html .= '</svg></button>';
+    $html .= '<div class="ai-widget-overlay" id="aiWidgetOverlay">';
+    $html .= '<button class="ai-widget-close" id="aiWidgetClose" aria-label="Chatbot schließen">&times;</button>';
+    $html .= '<div class="ai-widget-frame-wrap"><iframe id="aiWidgetFrame" title="KI Studienberater" data-src="' . $chat_url . '"></iframe></div>';
+    $html .= '</div>';
+    $html .= '<script src="' . $js_url . '"></script>';
+    return $html;
+}

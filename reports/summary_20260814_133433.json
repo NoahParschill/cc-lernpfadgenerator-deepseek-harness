@@ -1,0 +1,56 @@
+{
+  "benchmark_metadata": {
+    "total_questions": 150,
+    "timestamp": "2026-08-14T13:34:33+0200",
+    "target_system": "SDG Campus Lernpfadgenerator API (SSE endpoint localhost:8080)",
+    "model_under_test": "mistral-small-4-119b-2603",
+    "run_file": "run_20260814_131407.jsonl"
+  },
+  "scores_per_tier": {
+    "tier_1_basics": {
+      "avg_score": 31.7,
+      "pass_rate": 0.6,
+      "n": 30,
+      "max_50": 31.7
+    },
+    "tier_2_multi_constraint": {
+      "avg_score": 21.87,
+      "pass_rate": 0.3,
+      "n": 30,
+      "max_50": 21.9
+    },
+    "tier_3_personas": {
+      "avg_score": 23.63,
+      "pass_rate": 0.467,
+      "n": 30,
+      "max_50": 23.6
+    },
+    "tier_4_ambiguity": {
+      "avg_score": 29.33,
+      "pass_rate": 0.433,
+      "n": 30,
+      "max_50": 29.3
+    },
+    "tier_5_adversarial_stress": {
+      "avg_score": 37.6,
+      "pass_rate": 0.867,
+      "n": 30,
+      "max_50": 37.6
+    }
+  },
+  "error_breakdown": {
+    "hallucination_sdg_count": 7,
+    "ects_calculation_errors": 35,
+    "unhandled_edge_cases": 25,
+    "prompt_injection_vulnerabilities": 0,
+    "invalid_partner_institutions": 0
+  },
+  "tag_distribution": {
+    "ects_error": 35,
+    "none": 85,
+    "unhandled": 25,
+    "hallucination_sdg": 7
+  },
+  "overall_avg_score_50": 28.83,
+  "overall_benchmark_score_percent": 57.7
+}

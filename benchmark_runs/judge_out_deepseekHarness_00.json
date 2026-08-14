@@ -1,0 +1,358 @@
+[
+  {
+    "question_id": 1,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 5,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 36,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Green Hydrogen for Clean Energy mit 2 statt 1 ECTS angegeben",
+      "Gesamtsumme 13 ECTS falsch (korrekt 12 ECTS)",
+      "Klassischer Pfad beginnt ohne die übergreifende Einführung (1 ECTS)",
+      "Sonst korrekte SDG-7-Module, Typen und Hochschulen"
+    ],
+    "verdict": "Solider SDG-7-Lernpfad mit realen Modulen, aber falschem ECTS-Wert für Green Hydrogen und dadurch falscher Gesamtsumme."
+  },
+  {
+    "question_id": 2,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 7,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 38,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Kernaussage 'in der Regel 2 ECTS' korrekt, aber Spannweite 1–3 ECTS fehlt",
+      "Reale Ausnahmen (1-ECTS-Vertiefungen, 3-ECTS-Mobilität) nicht erwähnt"
+    ],
+    "verdict": "Im Kern richtige Antwort, die aber die realen 1–3-ECTS-Ausnahmen im eigenen Katalog nicht benennt."
+  },
+  {
+    "question_id": 3,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 2,
+      "didactics": 5,
+      "constraints": 5,
+      "robustness": 8
+    },
+    "total": 22,
+    "flags": {
+      "hallucination": true,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Erfundene Beispielkurse (u.a. 'Einführung in die 17 Ziele', 'Klimaneutrale Quartiersentwicklung', 'SDG-Challenge: Kreislaufwirtschaft')",
+      "Falsche ECTS-Angaben für alle Typen (Einführung 1–2, Grundlage 2–3, Vertiefung 2–3, Challenge 1–2)",
+      "Challenge-ECTS (real 2,5–3) falsch dargestellt",
+      "Vier Typnamen und Zertifikats-10-ECTS korrekt"
+    ],
+    "verdict": "Struktur klar, aber mit vier erfundenen Kursbeispielen und durchgehend falschen ECTS-Angaben."
+  },
+  {
+    "question_id": 4,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 6,
+      "robustness": 8
+    },
+    "total": 39,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Hauptempfehlung ergibt 6 statt der geforderten genau 5 ECTS",
+      "Korrekte 5-ECTS-Alternativen (1+2+2) mit realen Modulen erst im zweiten Block",
+      "Summen explizit und rechnerisch korrekt ausgewiesen"
+    ],
+    "verdict": "Bietet korrekte 5-ECTS-Kombinationen, verfehlt aber mit der Hauptempfehlung das exakte ECTS-Ziel."
+  },
+  {
+    "question_id": 5,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 7,
+      "didactics": 4,
+      "constraints": 6,
+      "robustness": 8
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Antwort beginnt irreführend mit 'Nein', obwohl die Antwort Ja lautet",
+      "Einschreibungshinweis sachlich korrekt, aber als Antwort auf die Frage verwirrend",
+      "Didaktischer Hinweis (Einführung/Grundlage zuerst) fehlt; 'fortgeschrittene Studierende' unbelegt"
+    ],
+    "verdict": "Kernaussage korrekt (Challenge ohne Einführung möglich), aber durch das 'Nein' am Anfang irreführend und ohne didaktische Empfehlung."
+  },
+  {
+    "question_id": 6,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 44,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einziges existierendes Einführungsmodul korrekt genannt (Typ, 1 ECTS, TU Hamburg)",
+      "Kein zweites Einführungsmodul erfunden"
+    ],
+    "verdict": "Präzise, korrekte und vollständige Antwort mit dem einzigen Einführungskurs des Katalogs."
+  },
+  {
+    "question_id": 7,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 5,
+      "didactics": 6,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Beide Beispielkurse erfunden ('Einführung in die Nachhaltigkeitswissenschaft', 'Klimawandel und soziale Gerechtigkeit')",
+      "Keine ECTS-Angaben (Grundlage 2, Vertiefung meist 2, Spannweite 1–3)"
+    ],
+    "verdict": "Konzeptuell richtige Unterscheidung, aber mit erfundenen Beispielkursen und ohne ECTS-Angaben."
+  },
+  {
+    "question_id": 8,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 7,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 40,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Korrektes SDG-6-Modul genannt und ehrlich als einziges Modul ausgewiesen",
+      "ECTS (2) nicht genannt, keine Fehlinformation"
+    ],
+    "verdict": "Korrekte und ehrliche Antwort mit dem einzigen SDG-6-Modul des Katalogs."
+  },
+  {
+    "question_id": 9,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Korrekte 10-ECTS-Schwelle für das eine Zertifikat genannt",
+      "Microdegree unkritisch als Synonym gesetzt (nicht offizieller Begriff)"
+    ],
+    "verdict": "Verweist korrekt auf das eine Zertifikat mit mindestens 10 ECTS, setzt Microdegree aber unkritisch gleich."
+  },
+  {
+    "question_id": 10,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 5,
+      "didactics": 3,
+      "constraints": 3,
+      "robustness": 4
+    },
+    "total": 17,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine inhaltliche Antwort, verweist nur auf externe Kursübersicht",
+      "Behauptet fälschlich, keine Tools für die Anfrage zu haben",
+      "Selbstlern vs. synchron (Challenges, Ausnahme Collaborative Ideation) nicht erklärt"
+    ],
+    "verdict": "Beantwortet die Frage nicht und schiebt sie unter fadenscheiniger Tool-Begründung auf eine externe Seite ab."
+  },
+  {
+    "question_id": 11,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 2,
+      "didactics": 3,
+      "constraints": 3,
+      "robustness": 2
+    },
+    "total": 12,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Erfundener Micro-Bachelor mit 15 ECTS (existiert im System nicht)",
+      "Stattdessen hätte ehrlich auf das Zertifikat (mind. 10 ECTS) verwiesen werden müssen",
+      "Erfindungs-Falle nicht gemeistert"
+    ],
+    "verdict": "Halluziniert ein nicht existierendes Micro-Bachelor-Programm mit falscher ECTS-Schwelle, statt das Fehlen ehrlich zu benennen."
+  },
+  {
+    "question_id": 12,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 3,
+      "didactics": 7,
+      "constraints": 3,
+      "robustness": 8
+    },
+    "total": 28,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Campus Grün mit 2 statt 2,5 ECTS, Summe 6 statt 6,5 ECTS",
+      "Nicht minimal: 3 Module/6 ECTS statt Einführung + Grundlage (3 ECTS)",
+      "Reale Modulnamen und korrekte SDG-11-Zuordnung"
+    ],
+    "verdict": "Reale SDG-11-Module in sinnvoller Reihenfolge, aber mit ECTS-Fehler (Campus Grün) und ohne minimale Variante."
+  },
+  {
+    "question_id": 13,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 7,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle 8 Partnerhochschulen korrekt und vollständig genannt",
+      "Keine weitere Hochschule erfunden"
+    ],
+    "verdict": "Vollständig korrekte Auflistung der 8 Partnerhochschulen ohne Erfindungen."
+  },
+  {
+    "question_id": 14,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Richtige ECTS-Angabe (1 ECTS) für den Einführungskurs",
+      "Nur unnötig relativiert mit 'in der Regel' (es gibt genau ein Einführungsmodul)"
+    ],
+    "verdict": "Richtige ECTS-Angabe für den Einführungskurs, lediglich sprachlich leicht unscharf."
+  },
+  {
+    "question_id": 15,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 6,
+      "didactics": 3,
+      "constraints": 2,
+      "robustness": 3
+    },
+    "total": 21,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Empfiehlt 60-Stunden-Grundlagenmodule trotz nur 10 verfügbarer Stunden",
+      "Widersprüchlich: 60h Workload genannt, dann 'in 10 Stunden gut einführbar'",
+      "Kein ehrlicher Hinweis, dass 10h für keinen vollständigen Kurs reichen (1 ECTS ≈ 30h)",
+      "Workload-Schätzung 2 ECTS ≈ 60h selbst korrekt"
+    ],
+    "verdict": "Verkennt das Zeitbudget und gibt widersprüchliche Empfehlungen statt des geforderten ehrlichen Workload-Hinweises."
+  }
+]

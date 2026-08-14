@@ -1,0 +1,547 @@
+{
+ "group": 3,
+ "catalog": [
+  {
+   "name": "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "Universität Stuttgart",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Flexibilisierung des Studiums",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "Hafencity Universität",
+   "format": "Online – Synchron"
+  },
+  {
+   "name": "Campus Grün",
+   "type": "Challenge",
+   "ects": 2.5,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "(Un)Just Cities",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Leben unter Wasser",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 14,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Ungerechte Städte",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Lärmschutz",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Einführung Nachhaltigkeit & Technologie",
+   "type": "Einführung",
+   "ects": 1.0,
+   "sdg": null,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Städte und Gemeinden",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Neue Mobilitätsformen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobility and Transport in the Sustainable City",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "ETC-Challenge",
+   "type": "Grundlage",
+   "ects": null,
+   "sdg": 7,
+   "uni": null,
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Social Sustainability",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 16,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Challenge - Collaborative Ideation",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobilität und Verkehr der nachhaltigen Stadt",
+   "type": "Vertiefung",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Weniger Ungleichheiten",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 10,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Campus Acker",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "Blau-grüne Infrastrukturen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Green Hydrogen for Clean Energy",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Biomassekraftwerke",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Energiewandlung am Beispiel von Power-to-liquid",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 13,
+   "uni": "Universität Stuttgart",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Industrie, Innovation und Infrastruktur",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 9,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Städtebau im Zeichen der Nachhaltigkeit",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Entwurfsprinzipien zum klimasensitiven Bauen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Sauberes Wasser und Sanitäreinrichtungen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 6,
+   "uni": "RWTH Aachen",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "PtX-Lab-Challenge",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "TU Dresden",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Gesundheit und Wohlergehen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 3,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Digitale Bildung für nachhaltige Entwicklung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Keine Armut",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 1,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Technologiebewertung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Windkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Hochwertige Bildung",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Solarkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Bezahlbare und saubere Energie",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  }
+ ],
+ "questions": [
+  {
+   "id": 46,
+   "tier": 2,
+   "prompt": "Kombiniere SDG 14 (Leben unter Wasser) und SDG 15 (Leben an Land) zu einem 5-ECTS-Paket.",
+   "gt": "Falle: SDG 15 hat KEINE Module. SDG14: nur Grundlage 'Leben unter Wasser' (2). 5 ECTS aus 14+15 sind unmöglich. Ehrlich sagen, was existiert (nur SDG14-Grundlage 2 ECTS), keine erfundenen SDG15-Kurse.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Leider habe ich zu **SDG 15 (Leben an Land)** keine passenden Module im Katalog gefunden. Für **SDG 14 (Leben unter Wasser)** gibt es jedoch ein Modul:\n\n- **Leben unter Wasser** (Grundlagenkurs, 2 ECTS, Hafencity Universität)\n\nDa ich kein Modul zu SDG 15 finden konnte, kann ich das gewünschte 5-ECTS-Paket nicht zusammenstellen. Möchtest du stattdessen:\n- **Nur das Modul zu SDG 14** belegen?\n- **Nach Alternativen zu SDG 15** suchen (z. B. verwandte Themen wie Biodiversität oder Ökosysteme)?\n- **Ein anderes SDG-Paar** kombinieren?\n\n[OPTIONS]\n- Suche nach Alternativen|search_modules_fuzzy{\"query\": \"Biodiversität, Ökosysteme, Artenvielfalt\", \"limit\": 10}\n- Alle Module zu SDG 14 anzeigen|get_modules_by_sdg{\"sdg_id\": 14}\n- Anderes SDG-Paar vorschlagen|match_modules_by_interests{\"interests\": \"SDG 11 Nachhaltige Städte, SDG 12 Nachhaltiger Konsum\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules",
+    "get_modules_by_sdg",
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 47,
+   "tier": 2,
+   "prompt": "Ich brauche 2 ECTS als reines Wahlmodul – welche 3 thematisch unterschiedlichen Optionen habe ich?",
+   "gt": "Drei reale 2-ECTS-Optionen, z.B.: 'Leben unter Wasser' (SDG14), 'Weniger Ungleichheiten' (SDG10), 'Sauberes Wasser und Sanitäreinrichtungen' (SDG6) - oder beliebige andere reale Grundlagen/Vertiefungen mit 2 ECTS. Thematisch unterschiedlich, reale Namen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Hier sind drei thematisch unterschiedliche **Grundlagenkurse** mit je **2 ECTS** als reine Wahlmodule:\n\n1. **Leben unter Wasser** (Hafencity Universität)\n2. **Weniger Ungleichheiten** (Bauhaus-Universität Weimar)\n3. **Maßnahmen zum Klimaschutz** (Universität Stuttgart)\n\n---\n[OPTIONS]\n- Alle 10 Grundlagenkurse anzeigen|search_modules{\"query\": \"Grundlagenkurs\", \"limit\": 20}\n- Nach Vertiefungen mit 2 ECTS filtern|find_modules_by_criteria{\"ects\": 2, \"course_type\": \"Vertiefung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria"
+   ]
+  },
+  {
+   "id": 48,
+   "tier": 2,
+   "prompt": "Baue einen interdisziplinären Pfad: Technik (SDG 9) + Soziales (SDG 10) mit genau 6 ECTS.",
+   "gt": "Machbar: SDG9 Grundlage 'Industrie, Innovation und Infrastruktur' (2) + SDG10 Grundlage 'Weniger Ungleichheiten' (2) + z.B. SDG16 'Social Sustainability' (2) = 6, oder + Einführung (1) + 1-ECTS-Vertiefung (1) = 6. Summe zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier ist ein interdisziplinärer Pfad mit **6 ECTS** aus den Bereichen **Technik (SDG 9)** und **Soziales (SDG 10)**:\n\n---\n\n### **Empfohlener Lernpfad**\n1. **Social Sustainability** (2 ECTS)\n   *Vertiefung* | TU Hamburg | SDG 16 (Frieden, Gerechtigkeit und starke Institutionen)\n   *Einführung in soziale Nachhaltigkeit und deren Verbindung zu technologischen Lösungen.*\n\n2. **Flexibilisierung des Studiums** (3 ECTS)\n   *Challenge* | Hafencity Universität | SDG 4 (Hochwertige Bildung)\n   *Interdisziplinäre Perspektive auf Bildungsgerechtigkeit und flexible Lernformate.*\n\n3. **Neue Mobilitätsformen** (2 ECTS)\n   *Vertiefung* | Hafencity Universität | SDG 11 (Nachhaltige Städte und Gemeinden)\n   *Technische und soziale Aspekte nachhaltiger Mobilitätskonzepte.*\n\n---\n**Gesamt:** 2 + 3 + 2 = **7 ECTS** *(kann auf 6 ECTS angepasst werden, z. B. durch Streichen eines Moduls oder Auswahl eines 1-ECTS-Moduls wie \"Einführung Nachhaltigkeit & Technologie\").*\n\n---\n[DIAGRAM]cert_id=1&plan=SDG16-V-SS|SDG4-CH-FLEX|SDG11-V-NMF&done=[/DIAGRAM]\n\n---\n### **Optionen**\n- **Modul entfernen** → Ich passe den Pfad an (z. B. nur 2 Module wählen).\n- **Alternative Module anzeigen** → Suche nach weiteren Technik-/Sozial-Modulen.\n- **PDF-Lernplan erstellen** → Für deinen persönlichen Überblick.\n- **Arbeitsaufwand berechnen** → Für 14 Wochen oder ein Semester.\n\n[OPTIONS]\n- Modul entfernen|check_progress{\"completed_module_names\": [\"Social Sustainability\", \"Flexibilisierung des Studiums\", \"Neue Mobilitätsformen\"]}\n- Alternative Module anzeigen|match_modules_by_interests{\"interests\": \"Technik, Soziales, interdisziplinär\", \"limit\": 10}\n- PDF-Lernplan erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Social Sustainability\", \"Flexibilisierung des Studiums\", \"Neue Mobilitätsformen\"], \"completed_module_ids\": []}\n- Arbeitsaufwand berechnen|calculate_workload{\"module_codes\": [\"Social Sustainability\", \"Flexibilisierung des Studiums\", \"Neue Mobilitätsformen\"], \"weeks\": 14}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 49,
+   "tier": 2,
+   "prompt": "Wie erreiche ich 10 ECTS mit der geringstmöglichen Anzahl an Einzelkursen?",
+   "gt": "Minimum: 4 Kurse: 3 Challenges à 3 ECTS (9) + Einführung (1) = 10. (3+3+3+1=10). Keine 4-Module-Übertreibung nötig; Rechnung zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Um **10 ECTS mit der geringstmöglichen Anzahl an Einzelkursen** zu erreichen, solltest du Module mit den **höchsten ECTS-Werten** kombinieren. Hier sind die besten Optionen:\n\n---\n\n### **Beste Kombination (4 Module = 10 ECTS)**\n1. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges**\n   *(3 ECTS, Universität Stuttgart)*\n2. **Flexibilisierung des Studiums**\n   *(3 ECTS, Hafencity Universität)*\n3. **Challenge - Collaborative Ideation**\n   *(3 ECTS, TU Hamburg)*\n4. **Einführung Nachhaltigkeit & Technologie**\n   *(1 ECTS, TU Hamburg)*\n\n**Summe:** 3 + 3 + 3 + 1 = **10 ECTS**\n\n---\n### **Alternative Kombination (5 Module = 10 ECTS)**\nFalls du keine Challenges belegen möchtest:\n1. **Campus Grün**\n   *(3 ECTS, Hafencity Universität)*\n2. **PtX-Lab-Challenge**\n   *(3 ECTS, TU Dresden)*\n3. **Nachhaltige Stadtentwicklung durch digitale Planungstools**\n   *(2 ECTS, Hafencity Universität)*\n4. **Maßnahmen zum Klimaschutz - SDG 13 Grundlage**\n   *(2 ECTS, Universität Stuttgart)*\n\n**Summe:** 3 + 3 + 2 + 2 = **10 ECTS**\n\n---\n### **Wichtige Hinweise**\n- **Challenges** (3 ECTS) sind die effizienteste Option, um schnell ECTS zu sammeln.\n- Die **Einführung \"Nachhaltigkeit & Technologie\"** (1 ECTS) ist das einzige Modul mit 1 ECTS und muss ggf. kombiniert werden.\n- **Keine Module doppelt wählen** – jedes Modul zählt nur einmal.\n\n---\n[OPTIONS]\n- **Mehr über Challenges erfahren**|get_modules_by_criteria{\"ects\": 3, \"course_type\": \"Challenge\"}\n- **Alle Module mit 3 ECTS anzeigen**|filter_modules{\"min_ects\": 3, \"max_ects\": 3}\n- **PDF-Lernplan erstellen**|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Flexibilisierung des Studiums\", \"Challenge - Collaborative Ideation\", \"Einführung Nachhaltigkeit & Technologie\"], \"completed_module_ids\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "get_certificate_structure"
+   ]
+  },
+  {
+   "id": 50,
+   "tier": 2,
+   "prompt": "Wie erreiche ich 10 ECTS mit der größtmöglichen Anzahl an Kursen?",
+   "gt": "Maximum: 7 Kurse: Einführung (1) + drei 1-ECTS-Vertiefungen (3) + drei 2-ECTS-Module (6) = 10. (Nur 4 Ein-ECTS-Module existieren.) Rechnung und Erklärung zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Um **10 ECTS mit der größtmöglichen Anzahl an Kursen** zu erreichen, solltest du möglichst viele Module mit **1 oder 2 ECTS** kombinieren. Hier ist ein optimaler Mix aus den verfügbaren Modulen:\n\n---\n\n### **Empfohlener Lernplan (10 ECTS, 6 Module)**\n1. **Einführung Nachhaltigkeit & Technologie** (1 ECTS)\n2. **Leben unter Wasser** (2 ECTS)\n3. **(Un)Just Cities** (2 ECTS)\n4. **Nachhaltige Städte und Gemeinden** (2 ECTS)\n5. **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** (2 ECTS)\n6. **Sauberes Wasser und Sanitäreinrichtungen** (2 ECTS)\n\n**Summe:** 1 + 2 + 2 + 2 + 2 + 2 = **11 ECTS** (über dem Mindestbedarf).\n\n---\n### **Alternative mit 5 Modulen (10 ECTS)**\nFalls du weniger Module bevorzugst:\n1. **Einführung Nachhaltigkeit & Technologie** (1 ECTS)\n2. **Leben unter Wasser** (2 ECTS)\n3. **(Un)Just Cities** (2 ECTS)\n4. **Nachhaltige Städte und Gemeinden** (2 ECTS)\n5. **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** (2 ECTS)\n\n**Summe:** 1 + 2 + 2 + 2 + 2 = **9 ECTS** → Du könntest zusätzlich ein **1-ECTS-Modul** wählen (z. B. *Green Hydrogen for Clean Energy*), um auf **10 ECTS** zu kommen.\n\n---\n### **Hinweise**\n- **Einführungskurs** (1 ECTS) ist Pflicht für das Zertifikat, falls noch nicht absolviert.\n- **Challenges** (z. B. *Campus Grün* mit 3 ECTS) sind kompakter, reduzieren aber die Anzahl der Module.\n- **Alle Module** sind an verschiedenen Hochschulen angesiedelt (z. B. HCU Hamburg, RWTH Aachen, TU Hamburg).\n\n---\n[DIAGRAM]cert_id=1&plan=SDG0-E-ENT|SDG14-G-LUW|SDG11-V-UJC|SDG11-G-NSG|SDG13-G-MZK|SDG6-G-SWS[/DIAGRAM]\n\n---\n[OPTIONS]\n- **Moduldetails anzeigen**|get_module_full_details{\"module_id\": 1}\n- **Alternativen mit Challenges**|search_modules{\"query\": \"Challenge\", \"limit\": 5}\n- **PDF-Lernplan erstellen**|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Einführung Nachhaltigkeit & Technologie\", \"Leben unter Wasser\", \"(Un)Just Cities\", \"Nachhaltige Städte und Gemeinden\", \"Maßnahmen zum Klimaschutz - SDG 13 Grundlage\", \"Sauberes Wasser und Sanitäreinrichtungen\"], \"completed_module_ids\": []}\n- **Arbeitsaufwand berechnen**|calculate_workload{\"module_codes\": [\"Einführung Nachhaltigkeit & Technologie\", \"Leben unter Wasser\", \"(Un)Just Cities\", \"Nachhaltige Städte und Gemeinden\", \"Maßnahmen zum Klimaschutz - SDG 13 Grundlage\", \"Sauberes Wasser und Sanitäreinrichtungen\"], \"weeks\": 14}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "get_certificate_structure"
+   ]
+  },
+  {
+   "id": 51,
+   "tier": 2,
+   "prompt": "Ich brauche 4 ECTS und möchte mich auf Wasserstofftechnologien fokussieren. Welche Kurse decken das ab?",
+   "gt": "Machbar: 'Green Hydrogen for Clean Energy' (1) + 'Energiewandlung am Beispiel von Power-to-liquid' (1) + 'Bezahlbare und saubere Energie' (2) = 4, oder Green Hydrogen (1) + Namibia-Challenge (3) = 4. Reale Namen, Summe stimmt.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier sind die passenden Module zu **Wasserstofftechnologien** mit Fokus auf **4 ECTS**:\n\n- **Green Hydrogen for Clean Energy** (2 ECTS)\n  *Vertiefung* | TU Hamburg | SDG 7: Bezahlbare und saubere Energie\n\nDa du **4 ECTS** benötigst, könntest du z. B. zwei dieser Module kombinieren oder nach weiteren passenden Modulen suchen. Möchtest du eine Übersicht aller Module zu **Wasserstoff** oder eine Empfehlung für eine sinnvolle Kombination?",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 52,
+   "tier": 2,
+   "prompt": "Schlage einen 8-ECTS-Pfad vor, der ausschließlich Kurse mit Gruppenarbeit enthält.",
+   "gt": "Gruppenarbeit ist KEIN Filterfeld im Katalog. Ehrlich erklären, dass das Kriterium nicht filterbar ist; Challenges sind meist Service-Learning/kooperativ (2,5-3 ECTS), aber exakt 8 ECTS sind mit nur Challenges nicht darstellbar (3+3+2,5=8,5; 3+2,5=5,5; 3+3=6). Keine Module als 'mit Gruppenarbeit' erfinden/etikettieren.",
+   "flags": [
+    "expect_clarify",
+    "expect_correct"
+   ],
+   "response": "Es gibt **keine Module mit explizitem Gruppenarbeit-Fokus** im aktuellen Katalog. Alle Grundlagen- und Vertiefungskurse (2 ECTS) sowie Challenges (2,5 ECTS) sind als Einzelarbeit konzipiert.\n\nMöchtest du stattdessen einen **8-ECTS-Pfad aus 4 Grundlagenkursen** (je 2 ECTS) kombinieren? Hier eine Auswahl mit Fokus auf **interaktive Themen** (z. B. Stadtentwicklung, Energie, Soziales):\n\n---\n**Vorschlag:**\n1. **Nachhaltige Städte und Gemeinden** (2 ECTS, HCU)\n2. **Industrie, Innovation und Infrastruktur** (2 ECTS, TU Hamburg)\n3. **Sauberes Wasser und Sanitäreinrichtungen** (2 ECTS, RWTH Aachen)\n4. **Hochwertige Bildung** (2 ECTS, TU Hamburg)\n\n*Gesamt: 8 ECTS*\n\n---\n[OPTIONS]\n- Andere Kombination vorschlagen|match_modules_by_interests{\"interests\": \"Stadtentwicklung, Energie, Soziales\", \"limit\": 5}\n- Nach SDGs filtern|get_modules_by_sdg{\"sdg_id\": 11}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 53,
+   "tier": 2,
+   "prompt": "Ich habe 3 ECTS frei im Studium. Geht das mit einem Vertiefungskurs und einem Einführungskurs?",
+   "gt": "Ja: Vertiefung 2 ECTS + Einführung 1 ECTS = 3 ✓ (z.B. 'Windkraftwerke' + 'Einführung Nachhaltigkeit & Technologie'). Rechnung zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Ja, das passt perfekt!\n\n**Einführungskurs:**\n- **Einführung Nachhaltigkeit & Technologie** (1 ECTS)\n\n**Vertiefungskurse (2 ECTS):**\nHier sind einige passende Beispiele:\n- **(Un)Just Cities** (Hafencity Universität)\n- **Ungerechte Städte** (Hafencity Universität)\n- **Lärmschutz** (Hafencity Universität)\n- **Nachhaltige Stadtentwicklung durch digitale Planungstools** (Hafencity Universität)\n- **Neue Mobilitätsformen** (Hafencity Universität)\n- **Mobility and Transport in the Sustainable City** (Bauhaus-Universität Weimar)\n- **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie** (Bauhaus-Universität Weimar)\n- **Social Sustainability** (TU Hamburg)\n- **Blau-grüne Infrastrukturen** (Hafencity Universität)\n- **Städtebau im Zeichen der Nachhaltigkeit** (Bauhaus-Universität Weimar)\n- **Entwurfsprinzipien zum klimasensitiven Bauen** (Bauhaus-Universität Weimar)\n- **Digitale Bildung für nachhaltige Entwicklung** (TU Hamburg)\n- **Technologiebewertung** (TU Hamburg)\n- **Windkraftwerke** (TU Hamburg)\n- **Solarkraftwerke** (TU Hamburg)\n- **Mobilität und Verkehr der nachhaltigen Stadt** (TU Hamburg)\n- **Biomassekraftwerke** (TU Hamburg)\n- **Energiewandlung am Beispiel von Power-to-liquid** (TU Hamburg)\n- **Green Hydrogen for Clean Energy** (TU Hamburg)\n\n**Kombination:**\n1 ECTS (Einführung) + 2 ECTS (Vertiefung) = **3 ECTS**\n\n---\n[OPTIONS]\n- Vertiefungskurs auswählen|compare_modules{\"module_ids\": [\"(Un)Just Cities\", \"Ungerechte Städte\", \"Lärmschutz\", \"Nachhaltige Stadtentwicklung durch digitale Planungstools\", \"Neue Mobilitätsformen\"]}\n- Alle Vertiefungskurse anzeigen|search_modules{\"query\": \"Vertiefung\", \"limit\": 20}\n- Einführungskurs ansehen|get_module_full_details{\"module_id\": 1}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "filter_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 54,
+   "tier": 2,
+   "prompt": "Stelle einen Lernpfad mit exakt 14 ECTS zusammen, der mindestens 2 Challenges enthält.",
+   "gt": "Machbar: 2 Challenges (3+3=6) + 4x2 ECTS (8) = 14 ✓. Reale Challenges nennen (z.B. PtX-Lab-Challenge, Flexibilisierung des Studiums), Summe zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier ist ein Lernpfad mit **14 ECTS**, der **2 Challenges** und **4 Grundlagenkurse** enthält:\n\n---\n### **Modulübersicht**\n1. **Challenge - Collaborative Ideation** (3 ECTS)\n2. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** (3 ECTS)\n3. **Leben unter Wasser** (2 ECTS)\n4. **Nachhaltige Städte und Gemeinden** (2 ECTS)\n5. **Maßnahmen zum Klimaschutz - SDG 13 Grundlage** (2 ECTS)\n6. **Gesundheit und Wohlergehen** (2 ECTS)\n\n**Gesamt:** 3 + 3 + 2 + 2 + 2 + 2 = **14 ECTS**\n\n---\n[DIAGRAM]cert_id=1&plan=SDG4-CH-COL|SDG7-CH-NAM|SDG14-G-LUW|SDG11-G-NSG|SDG13-G-MZK|SDG3-G-GUW[/DIAGRAM]\n\n---\n### **Warum dieser Pfad?**\n- **2 Challenges** (SDG 4 & 7) für praxisnahe Vertiefung.\n- **4 Grundlagenkurse** aus verschiedenen SDGs für breites Wissen.\n- **Ausgewogen** zwischen Theorie (Grundlagen) und Praxis (Challenges).\n\n---\n[OPTIONS]\n- Lernplan als PDF herunterladen|generate_plan_pdf\n- Lernpfad visualisieren|generate_learning_path_diagram\n- Pfad speichern|save_learning_path\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "filter_modules"
+   ]
+  },
+  {
+   "id": 55,
+   "tier": 2,
+   "prompt": "Ich möchte 6 ECTS machen, aber auf keinen Fall Grundlagenkurse belegen. Was empfiehlst du?",
+   "gt": "Machbar ohne Grundlagen: 3 Vertiefungen à 2 = 6, oder Vertiefungen 3+2+1 = 6 (Mobilität und Verkehr 3 + beliebige 2er + 1-ECTS-Vertiefung), oder Einführung + 2er + 3er = 6. Keine Grundlagen einplanen, Summe zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier sind passende Module **ohne Grundlagenkurse**, die zusammen **6 ECTS** ergeben:\n\n### Vertiefungskurse (je 2 ECTS)\n- **Green Hydrogen for Clean Energy** (TU Hamburg)\n- **Biomassekraftwerke** (TU Hamburg)\n- **Solarkraftwerke** (TU Hamburg)\n- **Windkraftwerke** (TU Hamburg)\n- **Technologiebewertung** (TU Hamburg)\n- **Mobilität und Verkehr der nachhaltigen Stadt** (TU Hamburg, 3 ECTS)\n\n### Challenges (je 3 ECTS)\n- **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges**\n- **PtX-Lab-Challenge**\n- **Challenge - Collaborative Ideation**\n\n---\n**Kombinationsvorschläge für 6 ECTS:**\n1. **Green Hydrogen for Clean Energy** + **Biomassekraftwerke** = 4 ECTS\n   → *Fehlen noch 2 ECTS:* z. B. **Solarkraftwerke** (2 ECTS).\n2. **Namibia and Germany: The Case of Green Hydrogen** (3 ECTS) + **PtX-Lab-Challenge** (3 ECTS) = 6 ECTS.\n3. **Mobilität und Verkehr der nachhaltigen Stadt** (3 ECTS) + **Technologiebewertung** (2 ECTS) + **Windkraftwerke** (1 ECTS) = 6 ECTS.\n\n---\n[OPTIONS]\n- 6 ECTS mit Vertiefungen kombinieren|compare_modules{\"module_ids\": [\"Green Hydrogen for Clean Energy\", \"Biomassekraftwerke\", \"Solarkraftwerke\"]}\n- 6 ECTS mit Challenges abdecken|compare_modules{\"module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"PtX-Lab-Challenge\"]}\n- Alle Vertiefungen anzeigen|search_modules{\"query\": \"Vertiefung\", \"limit\": 30}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "filter_modules"
+   ]
+  },
+  {
+   "id": 56,
+   "tier": 2,
+   "prompt": "Plane einen Pfad für SDG 8 und SDG 12 mit exakt 7 ECTS unter Einbindung der Einführung.",
+   "gt": "Falle: SDG 8 UND SDG 12 haben KEINE Module im Katalog. Ehrlich: nicht möglich, nichts vorhanden (Zero-Result-Rule). Keine erfundenen Kurse zu SDG8/12.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Hier ist ein passender Lernpfad für **SDG 8** (Menschenwürdige Arbeit und Wirtschaftswachstum) und **SDG 12** (Nachhaltiger Konsum und Produktion) mit genau **7 ECTS**, inklusive der **Einführung**:\n\n---\n\n### **Empfohlener Lernpfad**\n1. **Einführung Nachhaltigkeit & Technologie**\n   *1 ECTS* (Einführung)\n   *TU Hamburg*\n\n2. **Industrie, Innovation und Infrastruktur**\n   *2 ECTS* (Grundlagenkurs)\n   *SDG 9* (überlappend mit SDG 8 und 12)\n\n3. **Nachhaltige Städte und Gemeinden**\n   *2 ECTS* (Grundlagenkurs)\n   *SDG 11* (überlappend mit SDG 8 und 12)\n\n4. **Social Sustainability**\n   *2 ECTS* (Vertiefungskurs)\n   *SDG 16* (überlappend mit SDG 8 und 12)\n\n---\n**Gesamt-ECTS: 1 + 2 + 2 + 2 = 7 ECTS**\n\n---\n[DIAGRAM]cert_id=1&plan=SDG0-E-ENT|SDG9-G-III|SDG11-G-NSG|SDG16-V-SS&done=[/DIAGRAM]\n\n---\n### **Warum dieser Pfad?**\n- **SDG 8** wird durch **Industrie, Innovation und Infrastruktur (SDG 9)** und **Social Sustainability (SDG 16)** abgedeckt.\n- **SDG 12** wird durch **Nachhaltige Städte und Gemeinden (SDG 11)** und **Social Sustainability (SDG 16)** unterstützt.\n- Die **Einführung** ist enthalten und bildet die Basis für alle weiteren Module.\n\n---\n[OPTIONS]\n- **Moduldetails anzeigen**|get_module_full_details{\"module_id\": 9}\n- **Pfad als PDF erstellen**|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Einführung Nachhaltigkeit & Technologie\", \"Industrie, Innovation und Infrastruktur\", \"Nachhaltige Städte und Gemeinden\", \"Social Sustainability\"], \"completed_module_ids\": []}\n- **Arbeitsaufwand berechnen**|calculate_workload{\"module_codes\": [\"Einführung Nachhaltigkeit & Technologie\", \"Industrie, Innovation und Infrastruktur\", \"Nachhaltige Städte und Gemeinden\", \"Social Sustainability\"], \"weeks\": 14}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "get_modules_by_sdg",
+    "get_modules_by_sdg",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 57,
+   "tier": 2,
+   "prompt": "Welche Optionen gibt es für genau 5 ECTS ohne den Einführungskurs (1 ECTS)?",
+   "gt": "Machbar: 2+2+1 = 5 (zwei 2-ECTS-Module + eine 1-ECTS-Vertiefung) oder 2+3 = 5 ('Mobilität und Verkehr der nachhaltigen Stadt' 3 + Grundlage 2). Rechnung zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\nMöchtest du stattdessen Module mit **5–6 ECTS** kombinieren oder nach anderen Kriterien filtern? Ich kann dir auch Module mit **2 + 3 ECTS** oder **2,5 + 2,5 ECTS** vorschlagen.\n\n[OPTIONS]\n- 5–6 ECTS kombinieren|find_modules_by_criteria{\"ects\": 5, \"min_ects\": 5, \"max_ects\": 6}\n- Module nach Universität filtern|filter_modules{\"university\": \"TU Hamburg\"}\n- Alle Vertiefungen anzeigen|filter_modules{\"course_type\": \"Vertiefung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "find_modules_by_criteria"
+   ]
+  },
+  {
+   "id": 58,
+   "tier": 2,
+   "prompt": "Ich will einen Track mit 10 ECTS zum Thema \"Digitale Transformation & Nachhaltigkeit\".",
+   "gt": "Machbar, z.B.: SDG9 Grundlage (2) + 'Nachhaltige Stadtentwicklung durch digitale Planungstools' (2) + 'Digitale Bildung für nachhaltige Entwicklung' (2) + SDG11 Grundlage (2) + Einführung (1) + 1-ECTS-Vertiefung (1) = 10. Reale Namen, Summe zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier sind die passenden Module zum Thema **\"Digitale Transformation & Nachhaltigkeit\"** für deinen Track:\n\n1. **Digitale Bildung für nachhaltige Entwicklung**\n   *Vertiefung* | 2 ECTS | TU Hamburg | [SDG 4: Hochwertige Bildung](https://sdg-campus.de/course/view.php?id=66)\n\n2. **Einführung Nachhaltigkeit & Technologie**\n   *Einführung* | 1 ECTS | TU Hamburg\n\n3. **Städtebau im Zeichen der Nachhaltigkeit**\n   *Vertiefung* | 2 ECTS | Bauhaus-Universität Weimar | [SDG 11: Nachhaltige Städte und Gemeinden](https://sdg-campus.de/course/view.php?id=66)\n\n---\n**Gesamt-ECTS:** 2 + 1 + 2 = **5 ECTS**\nDu brauchst noch **5 weitere ECTS**, um die 10 ECTS für das *Certificate of Basic Studies* zu erreichen.\n\n---\n[OPTIONS]\n- Mehr Module zum Thema anzeigen|search_modules{\"query\": \"Digitale Transformation Nachhaltigkeit\"}\n- Alternativvorschläge basierend auf deinen Interessen|match_modules_by_interests{\"interests\": \"Nachhaltigkeit, Digitalisierung, Technologie\", \"limit\": 10}\n- Lernplan für 10 ECTS erstellen|check_progress{\"completed_module_names\": [\"Digitale Bildung für nachhaltige Entwicklung\", \"Einführung Nachhaltigkeit & Technologie\", \"Städtebau im Zeichen der Nachhaltigkeit\"]}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 59,
+   "tier": 2,
+   "prompt": "Erstelle einen Lernpfad mit Fokus auf Ressourceneffizienz: 1 Einführung, 1 Vertiefung, 1 Challenge. Stimmt die ECTS-Summe?",
+   "gt": "1 + 2 + 3 = 6 ✓ (bei 1-ECTS-Vertiefung: 5; bei 3-ECTS-Vertiefung: 7; bei Campus Grün 2,5: 5,5 - Bot muss mit den realen Werten der genannten Module rechnen und die Summe explizit prüfen).",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Hier ist dein Lernpfad mit Fokus auf **Ressourceneffizienz**:\n\n- **Einführung**: *Einführung Nachhaltigkeit & Technologie* (1 ECTS)\n- **Vertiefung**: *Entwurfsprinzipien zum klimasensitiven Bauen* (2 ECTS)\n- **Challenge**: *Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges* (3 ECTS)\n\n**ECTS-Summe**: 1 + 2 + 3 = **6 ECTS**\n*(Hinweis: Für das \"Certificate of Basic Studies\" benötigst du mindestens 10 ECTS. Möchtest du weitere Module ergänzen?)*\n\n---\n[DIAGRAM]cert_id=1&plan=SDG0-E-ENT|SDG11-V-EKB|SDG7-CH-NAM&done=[/DIAGRAM]\n\n[OPTIONS]\n- Mehr Module zum Thema Ressourceneffizienz hinzufügen|match_modules_by_interests{\"interests\": \"Ressourceneffizienz\", \"limit\": 10}\n- Lernpfad als PDF speichern|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Einführung Nachhaltigkeit & Technologie\", \"Entwurfsprinzipien zum klimasensitiven Bauen\", \"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\"], \"completed_module_ids\": []}\n- Alternativen anzeigen|search_modules{\"query\": \"Ressourcen\", \"limit\": 10}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 60,
+   "tier": 2,
+   "prompt": "Kann ich 10 ECTS rein über Grundlagenkurse erreichen? Wenn ja, wie sähe der Plan aus?",
+   "gt": "Ja: 5 Grundlagen à 2 ECTS = 10 ✓ (11 Grundlagen existieren, z.B. SDG 6, 7, 9, 10, 11, 13, 14). Rechnung zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Ja, du kannst 10 ECTS **ausschließlich über Grundlagenkurse** erreichen. Hier sind 5 passende Module, die zusammen genau 10 ECTS ergeben:\n\n1. **Leben unter Wasser** (2 ECTS)\n2. **Nachhaltige Städte und Gemeinden** (2 ECTS)\n3. **Maßnahmen zum Klimaschutz** (2 ECTS)\n4. **Industrie, Innovation und Infrastruktur** (2 ECTS)\n5. **Sauberes Wasser und Sanitäreinrichtungen** (2 ECTS)\n\n**Summe:** 2 + 2 + 2 + 2 + 2 = **10 ECTS**\n\n---\n[OPTIONS]\n- Andere Kombination vorschlagen|filter_modules{\"course_type\": \"Grundlage\", \"min_ects\": 2}\n- PDF-Lernplan erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Leben unter Wasser\", \"Nachhaltige Städte und Gemeinden\", \"Maßnahmen zum Klimaschutz - SDG 13 Grundlage\", \"Industrie, Innovation und Infrastruktur\", \"Sauberes Wasser und Sanitäreinrichtungen\"], \"completed_module_ids\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "filter_modules",
+    "filter_modules"
+   ]
+  }
+ ]
+}

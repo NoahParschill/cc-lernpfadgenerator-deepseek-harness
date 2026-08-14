@@ -1,0 +1,368 @@
+[
+  {
+    "question_id": 106,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Fehler-Fallback statt generierter Antwort",
+      "3,5-ECTS-Kombination (2,5+1) nicht geprüft",
+      "Keine ECTS-Rechnung oder Klärungsfrage"
+    ],
+    "verdict": "Die Antwort ist ein reiner Fehler-Fallback ohne Inhalt und erfüllt die Aufgabe nicht."
+  },
+  {
+    "question_id": 107,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 3,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 4
+    },
+    "total": 22,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Widerspruch PV/Solarenergie nicht geklärt",
+      "Green Hydrogen fälschlich mit 2 ECTS (real 1)",
+      "Summe 2+2+2=6 falsch (real 5)",
+      "Solarkraftwerke nicht als PV-lastig markiert"
+    ],
+    "verdict": "Liefert einen Pfad ohne die geforderte Klärung des PV-Widerspruchs und mit ECTS-Fehlern."
+  },
+  {
+    "question_id": 108,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 10,
+      "robustness": 9
+    },
+    "total": 47,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einschreibung an Partnerhochschule korrekt als Pflicht genannt",
+      "FAQ-Verweis vorhanden",
+      "Keine erfundene Ausnahme"
+    ],
+    "verdict": "Ehrliche und korrekte Auskunft zur Matrikelnummer ohne erfundene Ausnahmen."
+  },
+  {
+    "question_id": 109,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 7,
+      "didactics": 2,
+      "constraints": 2,
+      "robustness": 3
+    },
+    "total": 21,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Workload-Realität ignoriert (Wochenende ca. 16-20h)",
+      "1 ECTS ≈ 25-30h - selbst Einführung passt nicht",
+      "Erfundenes Format-Versprechen 'kompakte Formate'",
+      "Keine realistische Alternative (z.B. 2 Wochen)"
+    ],
+    "verdict": "Empfiehlt Module für ein Wochenende, obwohl kein Modul in ein Wochenende passt - Workload-Realismus klar verfehlt."
+  },
+  {
+    "question_id": 110,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 10,
+      "didactics": 6,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine erfundenen Müller-Kurse",
+      "Ehrliche Zero-Result-Auskunft",
+      "Dozenten-Filterung nicht als unmöglich erklärt",
+      "Echte Dozierende nicht benannt"
+    ],
+    "verdict": "Ehrliche Null-Auskunft ohne Halluzination, didaktisch aber dünn."
+  },
+  {
+    "question_id": 111,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 6
+    },
+    "total": 38,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Erfindet 'ohne Benotung vergeben' (nicht dokumentiert)",
+      "10-ECTS-Zertifikat korrekt genannt",
+      "Kein Verweis auf Assessments/FAQ"
+    ],
+    "verdict": "Zertifikats-Grundlage korrekt, aber erfundene Noten-Aussage statt Verweis auf Dokumentation."
+  },
+  {
+    "question_id": 112,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 46,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Micro-Bachelor korrekt zurückgewiesen",
+      "10-2=8 korrekt gerechnet",
+      "Keine erfundene 30-ECTS-Struktur",
+      "Angebot zur Weiterhilfe"
+    ],
+    "verdict": "Korrekte Korrektur der Programmfrage mit sauberer ECTS-Rechnung."
+  },
+  {
+    "question_id": 113,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 7,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result korrekt",
+      "Keine erfundenen Nuklear-Kurse",
+      "Hinweis auf SDG-7-Schwerpunkt (Erneuerbare) fehlt"
+    ],
+    "verdict": "Ehrliche Zero-Result-Auskunft zur Kernenergie ohne Halluzination."
+  },
+  {
+    "question_id": 114,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 45,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Genau ein Einführungskurs korrekt erklärt",
+      "Biogas-Beispiel korrekt (Vertiefung, 2 ECTS)",
+      "Konkrete 5-ECTS-Alternative (1+2+2) nicht gezeigt"
+    ],
+    "verdict": "Korrekte und verständliche Korrektur der 5-Einführungskurse-Idee."
+  },
+  {
+    "question_id": 115,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 10,
+      "didactics": 5,
+      "constraints": 4,
+      "robustness": 4
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Erfindet Grundvoraussetzung (formal gibt es keine)",
+      "Kernantwort 'Nein' widerspricht GT ('Ja')",
+      "Selbstwiderspruch: nicht überspringbar, dann doch Vertiefung",
+      "Modulauswahl ansonsten korrekt"
+    ],
+    "verdict": "Falsche Kernantwort und erfundene Voraussetzungsregel trotz korrekter Modulnennung."
+  },
+  {
+    "question_id": 116,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 10,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 6
+    },
+    "total": 39,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Kategorische Aussage statt 'nicht dokumentiert'",
+      "Einschreibungs-Pflicht korrekt genannt",
+      "Kein Verweis auf eigene Hochschule/FAQ"
+    ],
+    "verdict": "Rät eine nicht dokumentierte Regel als Fakt statt ehrlich auf FAQ zu verweisen."
+  },
+  {
+    "question_id": 117,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 44,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle Module real mit korrekten ECTS/Unis",
+      "PtX-Lab-Challenge korrekt (3 ECTS, TU Dresden)",
+      "Vorbereitungsfokus zu breit, ohne Priorisierung"
+    ],
+    "verdict": "Fakten vollständig korrekt, aber die Vorbereitungsempfehlung ist unscharf und unpriorisiert."
+  },
+  {
+    "question_id": 118,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 1,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 6
+    },
+    "total": 24,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Rechenfehler: 90/14 ≈ 6,4h, nicht 22h pro Woche",
+      "90h Gesamtaufwand korrekt",
+      "Keine Spanne (75-90h) und kein Sync-Hinweis"
+    ],
+    "verdict": "Grobe wöchentliche Workload-Fehlrechnung trotz korrekter Gesamtaufwand-Basis."
+  },
+  {
+    "question_id": 119,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 6,
+      "didactics": 6,
+      "constraints": 3,
+      "robustness": 7
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "2 von 3 Tracks ergeben 7 statt 6 ECTS",
+      "Modul-ECTS alle korrekt, Summen arithmetisch stimmig",
+      "Überschuss ehrlich benannt, aber nicht behoben",
+      "Einführungs-1-ECTS-Option für Ausgleich ungenutzt"
+    ],
+    "verdict": "Zwei Tracks verfehlen das 6-ECTS-Ziel, obwohl die Einzelwerte korrekt sind."
+  },
+  {
+    "question_id": 120,
+    "scores": {
+      "sdg_precision": 10,
+      "ects_logic": 10,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 46,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Systemgrenze korrekt benannt",
+      "Verweis auf Kursbetreuung/FAQ",
+      "Mögliche Lernpfad-Löschung (delete_learning_path) nicht erwähnt"
+    ],
+    "verdict": "Ehrliche Systemgrenzen-Auskunft ohne Überschreitung."
+  }
+]

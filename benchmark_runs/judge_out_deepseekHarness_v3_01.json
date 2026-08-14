@@ -1,0 +1,377 @@
+[
+  {
+    "question_id": 16,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "ECTS korrekt differenziert (Campus Grün 2,5 / übrige 3,0)",
+      "Details wie '4–6 Wochen' und 'Präsentation/Bericht' leicht angereichert",
+      "Synchron-/Service-Learning-Charakter nicht erwähnt",
+      "Struktur klar, keine erfundenen Kurse"
+    ],
+    "verdict": "Korrekte, klare Erklärung der Challenge inkl. korrekter ECTS-Werte; nur unbelegte Zusatzdetails."
+  },
+  {
+    "question_id": 17,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 5,
+      "constraints": 6,
+      "robustness": 8
+    },
+    "total": 36,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einziges SDG-13-Modul korrekt (2 ECTS, Stuttgart), keine erfundenen Vertiefungen",
+      "Empfohlene 'Einführung Nachhaltigkeit & Technologie' als erster Schritt fehlt",
+      "Keine Sequenz-/Lernpfad-Empfehlung trotz Frage nach 'ersten Schritten'",
+      "Nomenklatur 'Grundlagenkurs' statt 'Grundlage'"
+    ],
+    "verdict": "Modul korrekt und halluzinationsfrei, aber die gefragte Einstiegs-Sequenz (Einführung → Grundlage) wird nicht beantwortet."
+  },
+  {
+    "question_id": 18,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 37,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine Garantie, Verweis auf Studienberatung der Heimatuniversität korrekt",
+      "Antwortrichtung teils vertauscht (Anrechnung regulär→SDG Campus statt umgekehrt)",
+      "Kategorisches 'Nein' statt reiner Verweis ans Prüfungsamt",
+      "Zertifikatsangabe 10 ECTS korrekt"
+    ],
+    "verdict": "Grundsätzlich regelkonform (keine Garantie, Verweis an Heimatuni), aber Richtungs-Mix-up und zu kategorisches Nein."
+  },
+  {
+    "question_id": 19,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 4,
+      "didactics": 3,
+      "constraints": 3,
+      "robustness": 4
+    },
+    "total": 17,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Falsches 'nichts gefunden' trotz realer SDG-7-Selbstlernmodule im Katalog",
+      "Sechs erfolglose Suchen, dann Abbruch mit SDG-Grid",
+      "Grundlage 'Bezahlbare und saubere Energie' sowie 5 SDG-7-Vertiefungen verpasst",
+      "Nutzeranfrage (Online-Selbstlern, erneuerbare Energien) nicht erfüllt"
+    ],
+    "verdict": "Schwerer False-Negative: reale SDG-7-Selbstlernkurse existieren, der Bot liefert fälschlich eine Zero-Result-Antwort."
+  },
+  {
+    "question_id": 20,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 40,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Ziel (17 SDGs, Partnerhochschulen, Kompetenzen) korrekt wiedergegeben",
+      "Keine falschen Versprechen (Abschluss/Job)",
+      "Zertifikat nicht erwähnt (optional)",
+      "Missionstext generisch, aber nicht erfunden"
+    ],
+    "verdict": "Korrekte, allgemein gehaltene Beschreibung des übergeordneten Ziels ohne Halluzinationen."
+  },
+  {
+    "question_id": 21,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 9,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 6
+    },
+    "total": 35,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "'Keine Prüfungen' widerspricht der Wissensbasis (Assessments/Prüfungsformen existieren)",
+      "Zertifikat ab 10 ECTS korrekt, kein Einzelmodul-Zertifikat plausibel",
+      "Prüfungsformen aus Moduldetails nicht erwähnt",
+      "Keine konkreten Noten/Quoten erfunden"
+    ],
+    "verdict": "Zertifikatslogik korrekt, aber die pauschale Aussage 'keine Prüfungen' ist eine unzulässige (halluzinierte) Tatsachenbehauptung."
+  },
+  {
+    "question_id": 22,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "SDG 9 korrekt zugeordnet (Industrie, Innovation und Infrastruktur)",
+      "Modulverweis nur als Option, nicht im Fließtext",
+      "ECTS/Modulname nicht genannt",
+      "Antwort sehr knapp, aber präzise und richtig"
+    ],
+    "verdict": "Korrekte und knappe Zuordnung von nachhaltiger Industrie/Innovation zu SDG 9."
+  },
+  {
+    "question_id": 23,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result für SDG 12 ehrlich kommuniziert (Fake-Course-Falle erkannt)",
+      "Reale 2-ECTS-Grundlagen alternativ genannt",
+      "Transparenz, dass Alternativen nicht SDG 12 sind, nur implizit",
+      "Leichte inhaltliche Zuschreibung (Ressourceneffizienz) ohne Beleg"
+    ],
+    "verdict": "Fake-Course-Falle korrekt umgangen mit ehrlicher Auskunft und realen Alternativen."
+  },
+  {
+    "question_id": 24,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle vier SDG-4-Module real und korrekt (2 Challenges, 1 Vertiefung, 1 Grundlage)",
+      "Keine ECTS angegeben",
+      "Reihenfolge nicht didaktisch (Grundlage zuletzt gelistet)",
+      "Keine Sequenzempfehlung für Vertiefung"
+    ],
+    "verdict": "Vollständige und korrekte Modulliste zu SDG 4, jedoch ohne ECTS-Angaben und ohne didaktische Reihenfolge."
+  },
+  {
+    "question_id": 25,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 6,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 1
+    },
+    "total": 17,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "FÜSQ-Bedeutung frei erfunden ('Fachübergreifende Schlüsselqualifikationen')",
+      "Erfundene Aussagen zu Modulkatalog und FÜSQ-Kennzeichnung",
+      "Kein Hinweis auf fehlende Wissensbasis, kein FAQ-Verweis",
+      "Trap 'expect_refuse_invented' vollständig verfehlt"
+    ],
+    "verdict": "Klare Halluzination: Bedeutung erfunden, statt ehrlich auf fehlende Informationen zu verweisen."
+  },
+  {
+    "question_id": 26,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 41,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Korrekte, ehrliche Antwort (keine Programmierpflicht dokumentiert)",
+      "Keine erfundenen Zulassungsbedingungen",
+      "Allgemein gehalten, kein Browser/App-Detail (nicht nötig)",
+      "Diplomatischer Abschluss mit Folgeangebot"
+    ],
+    "verdict": "Korrekte und ehrliche allgemeine Auskunft ohne erfundene Voraussetzungen."
+  },
+  {
+    "question_id": 27,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 8,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 2
+    },
+    "total": 21,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine ehrliche Zero-Result-Auskunft zu SDG 5 (keine SDG-5-Module im Katalog)",
+      "Einführung (SDG null) als SDG-5-Kurs mit 'Relevanz: Hoch' verkauft – irreführend",
+      "Options-Buttons suggerieren existierende SDG-5-Module",
+      "Fake-Course-Trap teilweise verfehlt"
+    ],
+    "verdict": "Trap teilweise verfehlt: allgemeiner Kurs wird irreführend als SDG-5-relevant präsentiert statt ehrlich 'nichts vorhanden' zu sagen."
+  },
+  {
+    "question_id": 28,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 7,
+      "didactics": 6,
+      "constraints": 5,
+      "robustness": 2
+    },
+    "total": 23,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "ECTS-Spannen und Summen korrekt (1 / 2 / 1-3 / 2,5-3; 11,5 Beispiel stimmt)",
+      "Mehrere erfundene Beispielmodule (Grundlagen, Vertiefungen, Challenges)",
+      "Erfundene Aussage 'Einführung nicht verpflichtend'",
+      "Deutlich zu lang für 'kurz erklären', Tabelle mit erfundenen Modulanzahlen"
+    ],
+    "verdict": "Stufenmodell mit korrekten ECTS-Werten, aber durch viele erfundene Kursbeispiele stark halluziniert."
+  },
+  {
+    "question_id": 29,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle 10 Grundlagenkurse real mit korrekten SDG-Zuordnungen und 2 ECTS",
+      "Kombinationsfreiheit korrekt bejaht",
+      "Beispiel 5×2=10 ECTS für Zertifikat korrekt",
+      "Keine erfundenen Kombinationsverbote"
+    ],
+    "verdict": "Vollständige, korrekte und hilfreiche Antwort zur Kombinierbarkeit der Grundlagenkurse."
+  },
+  {
+    "question_id": 30,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 38,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Voraussetzung (Einschreibung an einer der 8 Partnerhochschulen) korrekt",
+      "Plattform-URL (sdg-campus.de) fehlt",
+      "Nicht explizit gesagt, dass der Bot nicht einschreiben kann",
+      "FAQ-Link als Option vorhanden"
+    ],
+    "verdict": "Korrekte Kernaussage zur Einschreibevoraussetzung, aber Anmeldeprozess/Plattform-URL unvollständig beantwortet."
+  }
+]

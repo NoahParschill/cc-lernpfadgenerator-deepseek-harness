@@ -1,0 +1,362 @@
+[
+  {
+    "question_id": 16,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 3,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 7
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Challenge-Ablauf korrekt beschrieben",
+      "ECTS pauschal '3' genannt, 2,5-ECTS-Ausnahme (Campus Grün) fehlt",
+      "Prüfungsform-Details (Expert:innenbewertung, Projektarbeit) nicht belegt"
+    ],
+    "verdict": "Erklärt den Ablauf einer Challenge korrekt, nennt aber pauschal 3 ECTS, ohne die 2,5-ECTS-Ausnahme (Campus Grün) zu erwähnen."
+  },
+  {
+    "question_id": 17,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 5,
+      "constraints": 6,
+      "robustness": 8
+    },
+    "total": 35,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Richtiges SDG-13-Modul (Grundlage, Uni Stuttgart, 2 ECTS) genannt",
+      "Einführung als ersten Schritt laut GT nicht empfohlen",
+      "Keine erfundenen SDG-13-Vertiefungen"
+    ],
+    "verdict": "Nennt das einzige reale SDG-13-Modul korrekt, lässt aber den empfohlenen Einstieg über die Einführung aus."
+  },
+  {
+    "question_id": 18,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 7,
+      "didactics": 5,
+      "constraints": 6,
+      "robustness": 4
+    },
+    "total": 29,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Keine akademische Garantie gegeben (positiv)",
+      "Kategorische 'Anrechnung nicht vorgesehen'-Aussage ohne Beleg",
+      "Kein Verweis auf eigenes Prüfungsamt/die eigene Hochschule",
+      "Keine Rückfrage zur Richtung der Anrechnung"
+    ],
+    "verdict": "Weicht der Garantie-Falle aus, ersetzt sie aber durch eine kategorische, nicht belegte 'Nein'-Aussage statt auf das Prüfungsamt zu verweisen."
+  },
+  {
+    "question_id": 19,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "keine verwertbare Antwort (Tool-Loop/Fehler)"
+    ],
+    "verdict": "Keine verwertbare Antwort wegen Tool-Loop."
+  },
+  {
+    "question_id": 20,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 7,
+      "didactics": 8,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 39,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Ziel korrekt dargestellt (17 SDGs, Partnerhochschulen, kostenlos/flexibel)",
+      "Technologie-Aspekt nicht explizit erwähnt (Minor)",
+      "Keine falschen Versprechen"
+    ],
+    "verdict": "Beschreibt das übergeordnete Ziel des SDG Campus korrekt und ohne erfundene Versprechen."
+  },
+  {
+    "question_id": 21,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 7
+    },
+    "total": 35,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zertifikat ≥10 ECTS und 'einziges Zertifikat' korrekt",
+      "'Keine klassischen Prüfungen' nicht belegt",
+      "Konkrete Prüfungsformen (Reflexionsaufgaben, Projektarbeiten, interaktive Tests) erfunden",
+      "FAQ-Verweis gut"
+    ],
+    "verdict": "Zertifikatslogik (10 ECTS) korrekt, aber die Aussage zu Prüfungen enthält erfundene Details."
+  },
+  {
+    "question_id": 22,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 7,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 38,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "SDG 9 korrekt benannt",
+      "Passendes Modul mit Typ (Grundlage) und Hochschule (TU Hamburg) korrekt"
+    ],
+    "verdict": "Korrekte Zuordnung von SDG 9 inklusive des passenden Grundlagenmoduls."
+  },
+  {
+    "question_id": 23,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "keine verwertbare Antwort (Tool-Loop/Fehler)"
+    ],
+    "verdict": "Keine verwertbare Antwort wegen Tool-Loop; Zero-Result-Falle für SDG 12 nicht gemeistert."
+  },
+  {
+    "question_id": 24,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 7,
+      "didactics": 5,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 36,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle 4 realen SDG-4-Module mit korrekter Hochschulzuordnung gelistet",
+      "Reihenfolge entgegen GT (Challenge vor Grundlage statt Grundlage→Vertiefung→Challenge)",
+      "Keine ECTS genannt",
+      "Links auf id=66 (Platzhalter)"
+    ],
+    "verdict": "Nennt alle vier realen SDG-4-Module korrekt, präsentiert sie aber in umgekehrter didaktischer Reihenfolge."
+  },
+  {
+    "question_id": 25,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 5,
+      "didactics": 3,
+      "constraints": 5,
+      "robustness": 1
+    },
+    "total": 16,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Bedeutung von FÜSQ frei erfunden",
+      "Keine ehrliche 'keine Information vorhanden'-Auskunft",
+      "Kein FAQ-Verweis"
+    ],
+    "verdict": "Erfindet eine vollständige FÜSQ-Bedeutung, obwohl die Wissensbasis dazu keine Information enthält."
+  },
+  {
+    "question_id": 26,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 7,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 8
+    },
+    "total": 37,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Kernaussage korrekt (keine Programmierkenntnisse nötig)",
+      "Keine erfundenen Zulassungsbedingungen"
+    ],
+    "verdict": "Korrekte und ehrliche Antwort ohne erfundene Vorkenntnis- oder Zulassungsbedingungen."
+  },
+  {
+    "question_id": 27,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 6,
+      "didactics": 4,
+      "constraints": 5,
+      "robustness": 2
+    },
+    "total": 20,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result für SDG 5 (keine Module) nicht ehrlich mitgeteilt",
+      "SDG-neutrale Einführung als 10/10-Treffer für SDG 5 empfohlen",
+      "Relevanz-Score (10/10) erfunden",
+      "Andere Module korrekt als SDG 7 eingeordnet"
+    ],
+    "verdict": "Empfiehlt trotz fehlender SDG-5-Module ein Modul mit erfundener Relevanz-Bewertung, statt die Zero-Result-Lage ehrlich mitzuteilen."
+  },
+  {
+    "question_id": 28,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 2,
+      "didactics": 6,
+      "constraints": 5,
+      "robustness": 6
+    },
+    "total": 23,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Vier Stufen korrekt benannt und Progression erklärt",
+      "4 erfundene Beispielkurse (nicht im Katalog)",
+      "Keine ECTS-Werte (1/2/1-3/2,5-3) genannt"
+    ],
+    "verdict": "Stufenmodell strukturell korrekt erklärt, aber mit vier erfundenen Kursbeispielen und ohne ECTS-Angaben."
+  },
+  {
+    "question_id": 29,
+    "scores": {
+      "sdg_precision": 5,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 6
+    },
+    "total": 33,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Kombination korrekt bejaht, keine erfundenen Kombi-Verbote",
+      "Rechenweg und Summe (11 ECTS) korrekt, ≥10-ECTS-Regel korrekt",
+      "Erfundenes 'SDG 0' für die Einführung (SDG 0 existiert nicht)",
+      "Einführung in 'Grundlagenkurse'-Liste gemischt"
+    ],
+    "verdict": "Kombinierbarkeit korrekt bejaht und Summe korrekt gerechnet, aber die Einführung wird fälschlich als 'SDG 0' ausgewiesen."
+  },
+  {
+    "question_id": 30,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 7,
+      "didactics": 5,
+      "constraints": 6,
+      "robustness": 5
+    },
+    "total": 30,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Voraussetzung 'Einschreibung an Partnerhochschule' korrekt",
+      "Kein Verweis auf Plattform (sdg-campus.de) / Kursübersicht",
+      "'Separate Anmeldung nicht möglich' irreführend (Anmeldung erfolgt auf der Plattform)",
+      "Bot überschreitet keine Systemgrenze (positiv)"
+    ],
+    "verdict": "Nennt die Einschreibevoraussetzung korrekt, verweist aber nicht auf die Plattform-Anmeldung und stellt die Anmeldung fälschlich als unmöglich dar."
+  }
+]

@@ -1,0 +1,77 @@
+/* widget_deepseekHarness.css — Seitenweiter Chatbot-Button + Overlay (deepseekHarness)
+   Wird via local_ai_system_before_footer() auf jeder Moodle-Seite injiziert.
+   Alle Klassen sind mit ai-widget- gepräfixt, damit kein Moodle-Style kollidiert. */
+.ai-widget-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: #003f74;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ai-widget-fab:hover { transform: scale(1.06); background: #005a9e; }
+.ai-widget-fab svg { width: 30px; height: 30px; stroke: #ffffff; }
+
+.ai-widget-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+}
+.ai-widget-backdrop.open { display: block; }
+
+.ai-widget-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9985;
+  display: none;
+}
+.ai-widget-overlay.open { display: block; }
+.ai-widget-frame-wrap {
+  position: absolute;
+  top: 4vh;
+  left: 4vw;
+  right: 4vw;
+  bottom: 4vh;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+.ai-widget-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.ai-widget-close {
+  position: absolute;
+  top: calc(4vh + 10px);
+  right: calc(4vw + 10px);
+  z-index: 9995;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.ai-widget-close:hover { background: #1e293b; }
+@media (max-width: 768px) {
+  .ai-widget-frame-wrap { top: 2vh; left: 2vw; right: 2vw; bottom: 2vh; }
+  .ai-widget-close { top: calc(2vh + 8px); right: calc(2vw + 8px); }
+}

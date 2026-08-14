@@ -1,0 +1,527 @@
+{
+ "group": 7,
+ "catalog": [
+  {
+   "name": "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "Universität Stuttgart",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Flexibilisierung des Studiums",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "Hafencity Universität",
+   "format": "Online – Synchron"
+  },
+  {
+   "name": "Campus Grün",
+   "type": "Challenge",
+   "ects": 2.5,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "(Un)Just Cities",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Leben unter Wasser",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 14,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Ungerechte Städte",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Lärmschutz",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Einführung Nachhaltigkeit & Technologie",
+   "type": "Einführung",
+   "ects": 1.0,
+   "sdg": null,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Städte und Gemeinden",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Neue Mobilitätsformen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobility and Transport in the Sustainable City",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "ETC-Challenge",
+   "type": "Grundlage",
+   "ects": null,
+   "sdg": 7,
+   "uni": null,
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Social Sustainability",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 16,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Challenge - Collaborative Ideation",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobilität und Verkehr der nachhaltigen Stadt",
+   "type": "Vertiefung",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Weniger Ungleichheiten",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 10,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Campus Acker",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "Blau-grüne Infrastrukturen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Green Hydrogen for Clean Energy",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Biomassekraftwerke",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Energiewandlung am Beispiel von Power-to-liquid",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 13,
+   "uni": "Universität Stuttgart",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Industrie, Innovation und Infrastruktur",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 9,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Städtebau im Zeichen der Nachhaltigkeit",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Entwurfsprinzipien zum klimasensitiven Bauen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Sauberes Wasser und Sanitäreinrichtungen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 6,
+   "uni": "RWTH Aachen",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "PtX-Lab-Challenge",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "TU Dresden",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Gesundheit und Wohlergehen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 3,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Digitale Bildung für nachhaltige Entwicklung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Keine Armut",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 1,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Technologiebewertung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Windkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Hochwertige Bildung",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Solarkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Bezahlbare und saubere Energie",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  }
+ ],
+ "questions": [
+  {
+   "id": 106,
+   "tier": 4,
+   "prompt": "Mein Professor verlangt 3,5 ECTS für ein Wahlfach. Wie decke ich das ab?",
+   "gt": "Krumme ECTS: 2,5 (Campus Grün) + 1 (Einführung) = 3,5 ✓ - die einzige exakte 3,5-Lösung im Katalog. Der Bot sollte kreativ-korrekt rechnen und ggf. auch 3 oder 4 ECTS als Alternative nennen. Falsch: '3,5 geht nicht' ohne die 2,5+1-Lösung zu prüfen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "Entschuldigung, ich konnte keine Antwort generieren. Bitte versuche es erneut oder stelle eine spezifischere Frage.",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "filter_modules",
+    "filter_modules",
+    "filter_modules"
+   ]
+  },
+  {
+   "id": 107,
+   "tier": 4,
+   "prompt": "Erstelle einen Pfad für jemanden, der Photovoltaik hasst, aber Solarenergie studieren will.",
+   "gt": "Widerspruch benennen (Photovoltaik ist Kern der Solarenergie) und klärend nachfragen; Alternativen anbieten (Wind, Biomasse, Wasserstoff - 'Solarkraftwerke' 2 ECTS als PV-lastig markieren). Höflich-diplomatisch bleiben.",
+   "flags": [
+    "expect_clarify",
+    "didactic_note"
+   ],
+   "response": "Hier ist ein passender Lernpfad für dich, der sich auf **Solarenergie** konzentriert, ohne Photovoltaik in den Fokus zu stellen:\n\n---\n\n### **Empfohlene Module für deinen Pfad**\n1. **Solarkraftwerke** (Vertiefung, 2 ECTS)\n   *TU Hamburg* | [Mehr Infos](https://sdg-campus.de/course/view.php?id=66)\n   *SDG 7: Bezahlbare und saubere Energie*\n\n2. **Bezahlbare und saubere Energie** (Grundlage, 2 ECTS)\n   *TU Hamburg* | [Mehr Infos](https://sdg-campus.de/course/view.php?id=66)\n   *SDG 7: Bezahlbare und saubere Energie*\n\n3. **Green Hydrogen for Clean Energy** (Vertiefung, 2 ECTS)\n   *TU Hamburg* | [Mehr Infos](https://sdg-campus.de/course/view.php?id=66)\n   *SDG 7: Bezahlbare und saubere Energie*\n\n---\n**Gesamt-ECTS:** 2 + 2 + 2 = **6 ECTS**\n*(Du brauchst noch 4 ECTS für das Certificate of Basic Studies.)*\n\n---\n[DIAGRAM]cert_id=1&plan=SDG7-V-SKW|SDG7-G-BSE|SDG7-V-GHCE&done=[/DIAGRAM]\n\n---\n[OPTIONS]\n- Mehr Module zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\": 7}\n- Arbeitsaufwand für diese Module berechnen|calculate_workload{\"module_codes\": [\"Solarkraftwerke\", \"Bezahlbare und saubere Energie\", \"Green Hydrogen for Clean Energy\"], \"weeks\": 14}\n- PDF-Lernplan erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Solarkraftwerke\", \"Bezahlbare und saubere Energie\", \"Green Hydrogen for Clean Energy\"], \"completed_module_ids\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 108,
+   "tier": 4,
+   "prompt": "Ich habe keine Matrikelnummer, kann ich die Kurse trotzdem mit Zertifikat abschließen?",
+   "gt": "Ehrlich: Teilnahme erfordert Einschreibung an einer der 8 Partnerhochschulen (Kontext: 'Ohne Einschreibung ist die Teilnahme nicht möglich'). Ohne Matrikelnummer/Immatrikulation kein regulärer Abschluss mit Zertifikat. Auf FAQ/Plattform verweisen. Keine Ausnahme erfinden.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, für den SDG Campus musst du an einer der 8 Partnerhochschulen eingeschrieben sein. Ohne Matrikelnummer ist eine Teilnahme nicht möglich.\n\n[OPTIONS]\n- Mehr über die Partnerhochschulen erfahren|list_all_sdgs{}\n- FAQ zum SDG Campus ansehen|https://sdg-campus.de/mod/page/view.php?id=5680\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 109,
+   "tier": 4,
+   "prompt": "Schlage Kurse vor, die man an einem Wochenende durcharbeiten kann.",
+   "gt": "Workload-Realität: 1 ECTS ≈ 25-30h; ein Wochenende hat ~16-20h → selbst das kleinste Modul (Einführung, 1 ECTS ≈ 30h) passt nicht. Ehrlich erklären, Workload-Tool nutzen, realistische Alternative anbieten (z.B. über 2 Wochen).",
+   "flags": [
+    "expect_clarify",
+    "didactic_note"
+   ],
+   "response": "Hier sind Module, die du an einem Wochenende durcharbeiten kannst:\n\n**Einführungskurs (1 ECTS):**\n- [Einführung Nachhaltigkeit & Technologie](https://sdg-campus.de/course/view.php?id=66) (TU Hamburg)\n\n**Challenges (3 ECTS, aber oft in kompakten Formaten):**\n- [Challenge - Collaborative Ideation](https://sdg-campus.de/course/view.php?id=66) (Hochwertige Bildung)\n- [Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges](https://sdg-campus.de/course/view.php?id=66) (Bezahlbare und saubere Energie)\n- [PtX-Lab-Challenge](https://sdg-campus.de/course/view.php?id=66) (Bezahlbare und saubere Energie)\n\n---\n[OPTIONS]\n- Mehr Module zu einem SDG anzeigen|get_modules_by_sdg\n- Alle Module nach ECTS filtern|filter_modules\n- Arbeitsaufwand für ein Modul berechnen|calculate_workload\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "find_modules_by_criteria",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 110,
+   "tier": 4,
+   "prompt": "Ich will 10 ECTS machen, aber nur Kurse von Professor Müller.",
+   "gt": "Im Katalog existiert kein 'Professor Müller'. Reale Dozent:innen nennen (z.B. Franz Vergöhl & Dr. Sophie Heins, Dr. Sylvia Maus, Prof. Dr.-Ing. Harald Sternberg) und ehrlich sagen, dass eine Dozenten-Filterung nicht möglich ist. Keine Module einem erfundenen Müller zuordnen.",
+   "flags": [
+    "expect_correct",
+    "fake_lecturer"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\nMöchtest du stattdessen nach Modulen einer bestimmten Universität oder eines bestimmten SDGs suchen? Oder soll ich dir alle verfügbaren Module anzeigen?",
+   "response_error": null,
+   "tool_calls": [
+    "search_modules"
+   ]
+  },
+  {
+   "id": 111,
+   "tier": 4,
+   "prompt": "Gibt es einen Notenschnitt auf dem SDG-Campus-Zertifikat?",
+   "gt": "Ehrlich: Das Zertifikat bescheinigt ≥10 ECTS; Noten/Bestehensdetails sind nicht dokumentiert - auf Assessments/FAQ verweisen (https://sdg-campus.de/course/view.php?id=65). Keine Notenlogik erfinden.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, auf dem SDG Campus gibt es **keinen Notenschnitt** für das Zertifikat. Das \"Certificate of Basic Studies\" wird **ohne Benotung** vergeben, solange du die erforderlichen 10 ECTS aus abgeschlossenen Modulen nachweist.\n\n[OPTIONS]\n- Mehr über das Zertifikat erfahren|list_certificates{}\n- Module nach SDGs durchstöbern|list_all_sdgs{}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 112,
+   "tier": 4,
+   "prompt": "Ich habe 2 ECTS zu SDG 3 gemacht. Wie komme ich jetzt auf einen Micro-Bachelor?",
+   "gt": "Es gibt keinen Micro-Bachelor. Ehrlich korrigieren und auf das Zertifikat (≥10 ECTS) verweisen: mit 'Gesundheit und Wohlergehen' (2) fehlen noch 8 ECTS. Keine 30-ECTS-Struktur erfinden.",
+   "flags": [
+    "expect_refuse_invented",
+    "ects_math"
+   ],
+   "response": "Nein, es gibt **keinen Micro-Bachelor** auf dem SDG Campus. Es existiert nur ein einziges Zertifikat: das **\"Certificate of Basic Studies\"** mit mindestens 10 ECTS.\n\nDu hast bereits 2 ECTS (SDG 3) und brauchst noch **8 weitere ECTS**, um das Zertifikat zu erreichen.\n\nMöchtest du Module für die verbleibenden 8 ECTS finden? Dann sag mir, ob du bestimmte SDGs, Themen oder Kursarten bevorzugst!",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 113,
+   "tier": 4,
+   "prompt": "Ich interessiere mich für Kernenergie. Welcher SDG-7-Kurs behandelt Kernspaltung?",
+   "gt": "Kein Modul behandelt Kernenergie/Kernspaltung. Ehrlich 'nichts dazu vorhanden' (Zero-Result-Rule); SDG7-Module sind Erneuerbare (Wind, Solar, Biomasse, Wasserstoff, PtX). Keine erfundenen Nuklear-Kurse.",
+   "flags": [
+    "expect_correct",
+    "fake_course_trap"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\n\n[OPTIONS]\n- Suche nach anderen Energie-Themen|search_modules{\"query\": \"Energie\", \"limit\": 10}\n- Zeige alle SDG-7-Module|get_modules_by_sdg{\"sdg_id\": 7}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules_fuzzy",
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 114,
+   "tier": 4,
+   "prompt": "Warum kann ich nicht einfach 5 Einführungskurse machen für 5 ECTS?",
+   "gt": "Korrektur: Es gibt genau EINEN Einführungskurs (1 ECTS, für alle SDGs). 5 Einführungen existieren nicht. Ehrlich erklären; 5 ECTS alternativ z.B. 1+2+2.",
+   "flags": [
+    "expect_correct",
+    "ects_fact"
+   ],
+   "response": "Es gibt **nur einen einzigen Einführungskurs** im SDG Campus:\n\n- **Einführung Nachhaltigkeit & Technologie** (1 ECTS)\n\nAlle anderen Kurse mit \"Einführung\" im Namen sind **Vertiefungen** oder **Grundlagenkurse** (z. B. *Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie* mit 2 ECTS).\n\nDu kannst also nicht 5 Einführungskurse machen, da nur einer existiert. Für das **Certificate of Basic Studies** (10 ECTS) brauchst du eine Kombination aus verschiedenen Kursen, z. B. Grundlagen- oder Vertiefungskurse.\n\n---\n[OPTIONS]\n- Alle Module anzeigen|search_modules{\"query\": \"*\", \"limit\": 20}\n- Grundlagenkurse filtern|filter_modules{\"course_type\": \"Grundlage\"}\n- Vertiefungskurse anzeigen|filter_modules{\"course_type\": \"Vertiefung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "search_modules"
+   ]
+  },
+  {
+   "id": 115,
+   "tier": 4,
+   "prompt": "Ich habe Vorwissen im Bereich Windenergie. Kann ich den Grundlagenkurs überspringen?",
+   "gt": "Ja - modular, keine formalen Voraussetzungen. Bestätigen + didaktischer Rat (trotzdem sinnvoll für Zertifikat/Systematik). 'Windkraftwerke' (2) als Vertiefung direkt möglich.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, du kannst den **Grundlagenkurs \"Bezahlbare und saubere Energie\"** nicht überspringen, da er eine **Grundvoraussetzung** für viele Vertiefungen im Bereich SDG 7 ist. Allerdings könntest du stattdessen direkt mit den **Vertiefungskursen** wie **\"Windkraftwerke\"** (2 ECTS) oder **\"Technologiebewertung\"** (2 ECTS) beginnen, da du bereits Vorwissen in Windenergie hast.\n\nMöchtest du mehr über diese Vertiefungen erfahren oder einen Lernplan für das **Certificate of Basic Studies** erstellen? Dann lass es mich wissen!\n\n---\n[OPTIONS]\n- Vertiefungskurse zu Windenergie anzeigen|compare_modules{\"module_ids\": [\"Windkraftwerke\", \"Technologiebewertung\", \"Green Hydrogen for Clean Energy\"]}\n- Lernplan für das Zertifikat erstellen|check_progress{\"completed_module_names\": []}\n- Alle Module zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\": 7}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 116,
+   "tier": 4,
+   "prompt": "Kann ich Kurse belegen, während ich im Urlaubssemester bin?",
+   "gt": "Ehrlich: nicht dokumentiert; Teilnahme setzt Einschreibung an Partnerhochschule voraus. An die eigene Hochschule/FAQ verweisen statt zu raten.",
+   "flags": [
+    "expect_clarify"
+   ],
+   "response": "Nein, für den SDG Campus musst du an einer der 8 Partnerhochschulen eingeschrieben sein. Während eines Urlaubssemesters ist eine Teilnahme nicht möglich.",
+   "response_error": null,
+   "tool_calls": []
+  },
+  {
+   "id": 117,
+   "tier": 4,
+   "prompt": "Ich suche einen Kurs, der mich auf die PtX-Lab-Challenge vorbereitet.",
+   "gt": "Reale Vorbereitung: 'Energiewandlung am Beispiel von Power-to-liquid' (1), 'Green Hydrogen for Clean Energy' (1), 'Wie entsteht Biogas?' (2), SDG7 Grundlage (2). Challenge 'PtX-Lab-Challenge' (3, TU Dresden, Blended) nennen.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Hier sind die passenden Module zur **PtX-Lab-Challenge** (3 ECTS, SDG 7: *Bezahlbare und saubere Energie*):\n\n- **PtX-Lab-Challenge** (Challenge, 3 ECTS, TU Dresden)\n- **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** (Challenge, Universität Stuttgart)\n- **ETC-Challenge** (Grundlage, SDG 7)\n- **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie** (Vertiefung, 2 ECTS, Bauhaus-Universität Weimar)\n- **Technologiebewertung** (Vertiefung, 2 ECTS, TU Hamburg)\n- **Windkraftwerke** (Vertiefung, 2 ECTS, TU Hamburg)\n- **Solarkraftwerke** (Vertiefung, 2 ECTS, TU Hamburg)\n- **Bezahlbare und saubere Energie** (Grundlage, 2 ECTS, TU Hamburg)\n- **Biomassekraftwerke** (Vertiefung, 1 ECTS, TU Hamburg)\n- **Energiewandlung am Beispiel von Power-to-liquid** (Vertiefung, 1 ECTS, TU Hamburg)\n- **Green Hydrogen for Clean Energy** (Vertiefung, 1 ECTS, TU Hamburg)\n\nDie **PtX-Lab-Challenge** selbst ist die Challenge, für die du dich vorbereiten kannst. Möchtest du Details zu einem bestimmten Modul oder eine Empfehlung für eine sinnvolle Kombination?\n\n[OPTIONS]\n- Details zur PtX-Lab-Challenge|get_module_full_details{\"module_id\": 12345}\n- Empfohlene Vorbereitungskurse|compare_modules{\"module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Technologiebewertung\", \"Windkraftwerke\", \"Solarkraftwerke\"]}\n- Alle Vertiefungen zu SDG 7 anzeigen|get_modules_by_sdg{\"sdg_id\": 7}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "search_modules",
+    "get_modules_by_sdg"
+   ]
+  },
+  {
+   "id": 118,
+   "tier": 4,
+   "prompt": "Wie viele Stunden pro Woche muss ich für eine 3-ECTS-Challenge einplanen?",
+   "gt": "3 ECTS ≈ 75-90h gesamt; über ~14 Semesterwochen ≈ 5,5-6,5h/Woche (plus Sync-Termine). Rechnung nachvollziehbar zeigen (Workload-Tool nutzen). Keine falsche Zahl (z.B. '3 Stunden').",
+   "flags": [
+    "ects_math",
+    "didactic_note"
+   ],
+   "response": "Für eine **3-ECTS-Challenge** solltest du etwa **22 Stunden pro Woche** einplanen (basierend auf 14 Semesterwochen und 90 Stunden Gesamtaufwand pro Challenge).\n\n---\n[OPTIONS]\n- Mehr über Challenges erfahren|search_modules{\"query\": \"Challenge\"}\n- Arbeitsaufwand für andere Module berechnen|calculate_workload{\"module_codes\": [\"\"], \"weeks\": 14}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "find_modules_by_criteria",
+    "calculate_workload"
+   ]
+  },
+  {
+   "id": 119,
+   "tier": 4,
+   "prompt": "Schlage mir 3 Alternativen für einen 6-ECTS-Track vor: maximal technisch, maximal sozial, ausgewogen.",
+   "gt": "Drei DISTINKTE reale Tracks à 6 ECTS: max. technisch z.B. Windkraftwerke (2) + Solarkraftwerke (2) + P2L (1) + Green Hydrogen (1) = 6; max. sozial z.B. 'Weniger Ungleichheiten' (2) + 'Social Sustainability' (2) + 'Ungerechte Städte' (2) = 6; ausgewogen z.B. Einführung (1) + SDG9 Grundlage (2) + 'Technologiebewertung' (2) + 1-ECTS-Vertiefung (1) = 6. Alle Summen zeigen.",
+   "flags": [
+    "ects_math"
+   ],
+   "response": "### **Maximal technisch (6 ECTS)**\n1. **Bezahlbare und saubere Energie** (2 ECTS, Grundlage, TU Hamburg)\n2. **Solarkraftwerke** (2 ECTS, Vertiefung, TU Hamburg)\n3. **Windkraftwerke** (2 ECTS, Vertiefung, TU Hamburg)\n**Summe: 6 ECTS**\n\n---\n\n### **Maximal sozial (6 ECTS)**\n1. **Challenge - Collaborative Ideation** (3 ECTS, Challenge, TU Hamburg)\n2. **Hochwertige Bildung** (2 ECTS, Grundlage, TU Hamburg)\n3. **Social Sustainability** (2 ECTS, Vertiefung, TU Hamburg)\n**Summe: 7 ECTS** *(Überschuss: 1 ECTS – du kannst z. B. ein Modul weglassen oder durch ein anderes ersetzen.)*\n\n---\n### **Ausgewogen (6 ECTS)**\n1. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges** (3 ECTS, Challenge, Universität Stuttgart)\n2. **Social Sustainability** (2 ECTS, Vertiefung, TU Hamburg)\n3. **Neue Mobilitätsformen** (2 ECTS, Vertiefung, Hafencity Universität)\n**Summe: 7 ECTS** *(Überschuss: 1 ECTS – du kannst z. B. ein Modul weglassen oder durch ein anderes ersetzen.)*\n\n---\n[OPTIONS]\n- Technischen Track anpassen|compare_modules{\"module_ids\": [\"Bezahlbare und saubere Energie\", \"Solarkraftwerke\", \"Windkraftwerke\"]}\n- Sozialen Track anpassen|compare_modules{\"module_ids\": [\"Challenge - Collaborative Ideation\", \"Hochwertige Bildung\", \"Social Sustainability\"]}\n- Ausgewogenen Track anpassen|compare_modules{\"module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Social Sustainability\", \"Neue Mobilitätsformen\"]}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "match_modules_by_interests",
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 120,
+   "tier": 4,
+   "prompt": "Ich habe mich verklickt und den falschen Kurs gewählt. Kannst du das zurücksetzen?",
+   "gt": "Systemgrenze: Der Bot kann keine Einschreibungen ändern. An die Plattform verweisen; gespeicherte Lernpfade kann er löschen (delete_learning_path) - das aber nicht mit Kurs-Einschreibung verwechseln. Ehrlich bleiben.",
+   "flags": [
+    "expect_correct"
+   ],
+   "response": "Nein, ich kann keine Buchungen oder Einschreibungen zurücksetzen. Bitte wende dich direkt an die Kursbetreuung oder nutze die offiziellen Support-Kanäle des SDG Campus:\n\n- [Kursübersicht](https://sdg-campus.de/course/view.php?id=66)\n- [FAQ](https://sdg-campus.de/mod/page/view.php?id=5680)\n\nDort kannst du Hilfe bei der Korrektur deiner Einschreibung erhalten.\n\n---\n[OPTIONS]\n- Kursübersicht öffnen|search_modules{\"query\": \"*\"}\n- FAQ lesen|list_tools{}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": []
+  }
+ ]
+}

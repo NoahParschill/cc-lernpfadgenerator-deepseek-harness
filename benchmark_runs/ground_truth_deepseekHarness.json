@@ -1,0 +1,685 @@
+﻿{
+    "modules":  [
+                    {
+                        "id":  1,
+                        "module_code":  "SDG7-CH-NAM",
+                        "module_name":  "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+                        "sdg_id":  7,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Blended-Learning – Service Learning",
+                        "origin_university":  "Universität Stuttgart",
+                        "ects_credits":  3.0,
+                        "lecturer":  null,
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  2,
+                        "module_code":  "SDG4-CH-FLEX",
+                        "module_name":  "Flexibilisierung des Studiums",
+                        "sdg_id":  4,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Online – Synchron",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  3.0,
+                        "lecturer":  "Franz Vergöhl und Dr. Sophie Heins",
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  3,
+                        "module_code":  "SDG11-CH-CG",
+                        "module_name":  "Campus Grün",
+                        "sdg_id":  11,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Synchron – Service-Learning",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.5,
+                        "lecturer":  null,
+                        "workload_total_hours":  "75.0"
+                    },
+                    {
+                        "id":  4,
+                        "module_code":  "SDG11-V-UJC",
+                        "module_name":  "(Un)Just Cities",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Ferya Ilyas",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  5,
+                        "module_code":  "SDG14-G-LUW",
+                        "module_name":  "Leben unter Wasser",
+                        "sdg_id":  14,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr.-Ing. Harald Sternberg",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  6,
+                        "module_code":  "SDG11-V-UGS",
+                        "module_name":  "Ungerechte Städte",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Ferya Ilyas",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  7,
+                        "module_code":  "SDG11-V-LAE",
+                        "module_name":  "Lärmschutz",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr. Martin Jäschke und Ferya Ilyas",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  8,
+                        "module_code":  "SDG0-E-ENT",
+                        "module_name":  "Einführung Nachhaltigkeit \u0026 Technologie",
+                        "sdg_id":  null,
+                        "course_type":  "Einführung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  1.0,
+                        "lecturer":  "Verena Eickhoff, M.A.",
+                        "workload_total_hours":  "30.0"
+                    },
+                    {
+                        "id":  9,
+                        "module_code":  "SDG11-V-DPT",
+                        "module_name":  "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "María Moleiro Dale MSc. / Arjama Mukherjee M.Sc. / Prof. Dr.-Ing. Jörg Rainer Noennig ",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  10,
+                        "module_code":  "SDG11-G-NSG",
+                        "module_name":  "Nachhaltige Städte und Gemeinden",
+                        "sdg_id":  11,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Ferya Ilyas und Prof. Dr. Wolfgang Dickhaut",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  11,
+                        "module_code":  "SDG11-V-NMF",
+                        "module_name":  "Neue Mobilitätsformen",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Ferya Ilyas und Prof. Dr. Wolfgang Dickhaut",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  12,
+                        "module_code":  "SDG11-V-MTSC",
+                        "module_name":  "Mobility and Transport in the Sustainable City",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr. Plank-Wiedenbeck (Leitung Professur Verkehrssystemplanung), Philipp Viehweger (Autor), Karin Schöne (Grafikerin), Lena Vogt (Ansprechpartnerin \u0026 Autorin)",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  13,
+                        "module_code":  "SDG7-G-ETC",
+                        "module_name":  "ETC-Challenge",
+                        "sdg_id":  7,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Blended-Learning – Service Learning",
+                        "origin_university":  null,
+                        "ects_credits":  null,
+                        "lecturer":  null,
+                        "workload_total_hours":  "30.0"
+                    },
+                    {
+                        "id":  14,
+                        "module_code":  "SDG7-V-BIO",
+                        "module_name":  "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr.-Ing. Eckhard Kraft, Florian Wehking",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  15,
+                        "module_code":  "SDG16-V-SS",
+                        "module_name":  "Social Sustainability",
+                        "sdg_id":  16,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Maximilian Kiener (Institute for Ethics in Technology)",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  16,
+                        "module_code":  "SDG4-CH-COL",
+                        "module_name":  "Challenge - Collaborative Ideation",
+                        "sdg_id":  4,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  3.0,
+                        "lecturer":  "Jan Küchenhof",
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  17,
+                        "module_code":  "SDG11-V-MVN",
+                        "module_name":  "Mobilität und Verkehr der nachhaltigen Stadt",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  3.0,
+                        "lecturer":  "Jan Küchenhof",
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  18,
+                        "module_code":  "SDG10-G-WUNG",
+                        "module_name":  "Weniger Ungleichheiten",
+                        "sdg_id":  10,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Anton Brokow-Loga",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  19,
+                        "module_code":  "SDG11-CH-CA",
+                        "module_name":  "Campus Acker",
+                        "sdg_id":  11,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Synchron – Service-Learning",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  3.0,
+                        "lecturer":  null,
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  20,
+                        "module_code":  "SDG11-V-BGI",
+                        "module_name":  "Blau-grüne Infrastrukturen",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "Hafencity Universität",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Wolfgang Dickhaut und Ferya Ilyas",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  21,
+                        "module_code":  "SDG7-V-GHCE",
+                        "module_name":  "Green Hydrogen for Clean Energy",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  1.0,
+                        "lecturer":  "Fabian Carels",
+                        "workload_total_hours":  "25-30 h"
+                    },
+                    {
+                        "id":  22,
+                        "module_code":  "SDG7-V-BMK",
+                        "module_name":  "Biomassekraftwerke",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  1.0,
+                        "lecturer":  "Dr. Ing. Kirstin Abel-Günther",
+                        "workload_total_hours":  "25.0"
+                    },
+                    {
+                        "id":  23,
+                        "module_code":  "SDG7-V-PTL",
+                        "module_name":  "Energiewandlung am Beispiel von Power-to-liquid",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online – Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  1.0,
+                        "lecturer":  "Steffen Voß",
+                        "workload_total_hours":  "25.0"
+                    },
+                    {
+                        "id":  24,
+                        "module_code":  "SDG13-G-MZK",
+                        "module_name":  "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+                        "sdg_id":  13,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "Universität Stuttgart",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr.-Ing. habil. Jörn Birkmann, Prof. Kai Hufendiek, Dipl. Wi.-Ing. Annika Gillich, Dr.-Ing. Audrey Dobbins, Prof. Dr. Cordula Kropp, Dr. Marco Sonnberger, Prof. Dr. Markus Friedrich, Prof. Dr. Astrid Ley, Prof. Daniela Winkler, Dr. Marc Zeccola",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  25,
+                        "module_code":  "SDG9-G-III",
+                        "module_name":  "Industrie, Innovation und Infrastruktur",
+                        "sdg_id":  9,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Dr. Martin Gerner, MBA",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  26,
+                        "module_code":  "SDG11-V-SZN",
+                        "module_name":  "Städtebau im Zeichen der Nachhaltigkeit",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Steffen de Rudder - Martina Jacobi, Gabriele Gagliardi",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  27,
+                        "module_code":  "SDG11-V-EKB",
+                        "module_name":  "Entwurfsprinzipien zum klimasensitiven Bauen",
+                        "sdg_id":  11,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr.-Ing. Conrad Völker, M.Eng. Mara Geske",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  28,
+                        "module_code":  "SDG6-G-SWS",
+                        "module_name":  "Sauberes Wasser und Sanitäreinrichtungen",
+                        "sdg_id":  6,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "RWTH Aachen",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Univ.-Prof. Dr.-Ing. Heribert Nacken",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  29,
+                        "module_code":  "SDG7-CH-PTX",
+                        "module_name":  "PtX-Lab-Challenge",
+                        "sdg_id":  7,
+                        "course_type":  "Challenge",
+                        "delivery_format":  "Blended-Learning – Service Learning",
+                        "origin_university":  "TU Dresden",
+                        "ects_credits":  3.0,
+                        "lecturer":  "Dr. Sylvia Maus, LL.M. \u0026 Dr. Martin Gerner, MBA",
+                        "workload_total_hours":  "90.0"
+                    },
+                    {
+                        "id":  30,
+                        "module_code":  "SDG3-G-GUW",
+                        "module_name":  "Gesundheit und Wohlergehen",
+                        "sdg_id":  3,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr. Moritz Göldner, Michel Preuß",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  31,
+                        "module_code":  "SDG4-V-DBNE",
+                        "module_name":  "Digitale Bildung für nachhaltige Entwicklung",
+                        "sdg_id":  4,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Ronny Röwert",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  32,
+                        "module_code":  "SDG1-G-KA",
+                        "module_name":  "Keine Armut",
+                        "sdg_id":  1,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "Bauhaus-Universität Weimar",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr. Frank Eckardt, Anton Brokow-Loga",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  33,
+                        "module_code":  "SDG7-V-TBW",
+                        "module_name":  "Technologiebewertung",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Dr.-Ing. Martin Kaltschmitt",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  34,
+                        "module_code":  "SDG7-V-WKW",
+                        "module_name":  "Windkraftwerke",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Larissa Fink, Philipp Anstett",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  35,
+                        "module_code":  "SDG4-G-HWB",
+                        "module_name":  "Hochwertige Bildung",
+                        "sdg_id":  4,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Katrin Bock",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  36,
+                        "module_code":  "SDG7-V-SKW",
+                        "module_name":  "Solarkraftwerke",
+                        "sdg_id":  7,
+                        "course_type":  "Vertiefung",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Katrin Bock",
+                        "workload_total_hours":  "60.0"
+                    },
+                    {
+                        "id":  37,
+                        "module_code":  "SDG7-G-BSE",
+                        "module_name":  "Bezahlbare und saubere Energie",
+                        "sdg_id":  7,
+                        "course_type":  "Grundlage",
+                        "delivery_format":  "Online - Selbstlernangebot",
+                        "origin_university":  "TU Hamburg",
+                        "ects_credits":  2.0,
+                        "lecturer":  "Prof. Sönke Knutzen",
+                        "workload_total_hours":  "60"
+                    }
+                ],
+    "sdgs":  [
+                 {
+                     "id":  1,
+                     "title":  "Keine Armut",
+                     "description":  "Armut in allen ihren Formen und überall beenden"
+                 },
+                 {
+                     "id":  2,
+                     "title":  "Kein Hunger",
+                     "description":  "Ernährungssicherheit und eine verbesserte Ernährung erreichen sowie nachhaltige Landwirtschaft fördern"
+                 },
+                 {
+                     "id":  3,
+                     "title":  "Gesundheit und Wohlergehen",
+                     "description":  "Ein gesundes Leben für alle Menschen jeden Alters gewährleisten"
+                 },
+                 {
+                     "id":  4,
+                     "title":  "Hochwertige Bildung",
+                     "description":  "Inklusive, gleichberechtigte und hochwertige Bildung gewährleisten"
+                 },
+                 {
+                     "id":  5,
+                     "title":  "Geschlechtergleichheit",
+                     "description":  "Geschlechtergleichstellung erreichen und alle Frauen und Mädchen zur Selbstbestimmung befähigen"
+                 },
+                 {
+                     "id":  6,
+                     "title":  "Sauberes Wasser und Sanitäreinrichtungen",
+                     "description":  "Verfügbarkeit und nachhaltige Bewirtschaftung von Wasser und Sanitärversorgung für alle"
+                 },
+                 {
+                     "id":  7,
+                     "title":  "Bezahlbare und saubere Energie",
+                     "description":  "Zugang zu bezahlbarer, verlässlicher, nachhaltiger und moderner Energie für alle"
+                 },
+                 {
+                     "id":  8,
+                     "title":  "Menschenwürdige Arbeit und Wirtschaftswachstum",
+                     "description":  "Dauerhaftes, breitenwirksames und nachhaltiges Wirtschaftswachstum sowie menschenwürdige Arbeit für alle"
+                 },
+                 {
+                     "id":  9,
+                     "title":  "Industrie, Innovation und Infrastruktur",
+                     "description":  "Widerstandsfähige Infrastruktur aufbauen, breitenwirksame Industrialisierung fördern und Innovationen unterstützen"
+                 },
+                 {
+                     "id":  10,
+                     "title":  "Weniger Ungleichheit",
+                     "description":  "Ungleichheit in und zwischen Ländern verringern"
+                 },
+                 {
+                     "id":  11,
+                     "title":  "Nachhaltige Städte und Gemeinden",
+                     "description":  "Städte und Siedlungen inklusiv, sicher, widerstandsfähig und nachhaltig gestalten"
+                 },
+                 {
+                     "id":  12,
+                     "title":  "Nachhaltige/r Konsum und Produktion",
+                     "description":  "Nachhaltige Konsum- und Produktionsmuster sicherstellen"
+                 },
+                 {
+                     "id":  13,
+                     "title":  "Maßnahmen zum Klimaschutz",
+                     "description":  "Umgehend Maßnahmen zur Bekämpfung des Klimawandels und seiner Auswirkungen ergreifen"
+                 },
+                 {
+                     "id":  14,
+                     "title":  "Leben unter Wasser",
+                     "description":  "Ozeane, Meere und Meeresressourcen im Sinne nachhaltiger Entwicklung erhalten und nachhaltig nutzen"
+                 },
+                 {
+                     "id":  15,
+                     "title":  "Leben an Land",
+                     "description":  "Landökosysteme schützen, Wälder nachhaltig bewirtschaften, Wüstenbildung bekämpfen sowie Bodenverschlechterung beenden und umkehren"
+                 },
+                 {
+                     "id":  16,
+                     "title":  "Frieden, Gerechtigkeit und starke Institutionen",
+                     "description":  "Friedliche und inklusive Gesellschaften fördern, Zugang zur Justiz für alle ermöglichen und leistungsfähige Institutionen aufbauen"
+                 },
+                 {
+                     "id":  17,
+                     "title":  "Partnerschaften zur Erreichung der Ziele",
+                     "description":  "Umsetzungsmittel stärken und die Globale Partnerschaft für nachhaltige Entwicklung wiederbeleben"
+                 }
+             ],
+    "certificate_modules":  [
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  1
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  2
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  3
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  4
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  5
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  6
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  7
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  8
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  9
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  10
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  11
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  12
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  13
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  14
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  15
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  16
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  17
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  18
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  19
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  20
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  21
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  22
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  23
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  24
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  25
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  26
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  27
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  28
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  29
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  30
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  31
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  32
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  33
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  34
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  35
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  36
+                                },
+                                {
+                                    "certificate_id":  1,
+                                    "module_id":  37
+                                }
+                            ]
+}

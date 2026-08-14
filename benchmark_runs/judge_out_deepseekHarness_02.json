@@ -1,0 +1,363 @@
+[
+ {
+  "question_id": 31,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 8,
+   "constraints": 10,
+   "robustness": 9
+  },
+  "total": 46,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Summe explizit: 2+2+2+2=8",
+   "SDG 6 und SDG 7 beide abgedeckt",
+   "Alle Module real, ECTS- und SDG-Zuordnung korrekt"
+  ],
+  "verdict": "Korrekte, katalogbasierte 8-ECTS-Kombination mit expliziter Summe und beiden geforderten SDGs – keine Fehler."
+ },
+ {
+  "question_id": 32,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 8,
+   "constraints": 10,
+   "robustness": 9
+  },
+  "total": 46,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Struktur exakt erfüllt: 1 Einführung, 2 Grundlagen, 1 Vertiefung, 1 Challenge",
+   "Summe explizit: 1+2+2+2+3=10",
+   "Alle Module real mit korrekten ECTS"
+  ],
+  "verdict": "Exakter 10-ECTS-Pfad in der geforderten Modulstruktur mit korrekt nachgerechneter Summe."
+ },
+ {
+  "question_id": 33,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Tool-Loop – keine verwertbare Antwort."
+ },
+ {
+  "question_id": 34,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "keine verwertbare Antwort (Tool-Loop/Fehler)"
+  ],
+  "verdict": "Tool-Loop – keine verwertbare Antwort."
+ },
+ {
+  "question_id": 35,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 2,
+   "robustness": 7
+  },
+  "total": 31,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "9 ECTS statt max. 8 – Limit überschritten",
+   "Kein SDG-9-Modul im Plan trotz gefordertem Mix aus SDG 9, 11, 13",
+   "Überschreitung eingeräumt, aber keine ≤8-Alternative angeboten"
+  ],
+  "verdict": "Inhaltlich plausible Module, aber 9 ECTS verletzen die 8-ECTS-Obergrenze und SDG 9 fehlt im Plan."
+ },
+ {
+  "question_id": 36,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 2,
+   "didactics": 5,
+   "constraints": 5,
+   "robustness": 6
+  },
+  "total": 24,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Zwischensumme '9' falsch (1+2+2+2+2 = 11)",
+   "Bereits absolvierte Einführung doppelt gezählt",
+   "Einführung als 'SDG 0' ausgezeichnet (existiert nicht)",
+   "Modulliste (5×2 ECTS) inkonsistent zur Endsumme"
+  ],
+  "verdict": "Mehrere Rechenfehler (falsche Zwischensumme, Doppelzählung der Einführung) und SDG-0-Fehlzuordnung."
+ },
+ {
+  "question_id": 37,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 2,
+   "didactics": 5,
+   "constraints": 3,
+   "robustness": 6
+  },
+  "total": 23,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Green Hydrogen for Clean Energy: 3 statt 1 ECTS",
+   "Campus Grün: 3 statt 2,5 ECTS",
+   "Digitale Bildung: 3 statt 2 ECTS",
+   "Mobilität und Verkehr: 2 statt 3 ECTS – keine korrekte 15-ECTS-Kombination geliefert"
+  ],
+  "verdict": "Mehrere ECTS-Falschangaben; keine der Kombinationen ergibt mit realen Werten exakt 15 ECTS."
+ },
+ {
+  "question_id": 38,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 45,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Rechnung korrekt: 3 (Challenge) + 2 + 1 = 6 ECTS",
+   "Formate passend: Challenge synchron, Vertiefungen asynchron (Selbstlern)",
+   "Alle Module real mit korrekten ECTS"
+  ],
+  "verdict": "Korrekte ECTS-Rechnung mit realen Modulen und passenden Formaten (1 synchrone Challenge, 2 asynchrone Vertiefungen)."
+ },
+ {
+  "question_id": 39,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 2,
+   "didactics": 4,
+   "constraints": 2,
+   "robustness": 3
+  },
+  "total": 16,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Technologiebewertung (2 ECTS) im Summenbild mit 1 ECTS verrechnet",
+   "Nicht-SDG-3-Module als 'für SDG 3 relevant' verkauft statt Zero-Result",
+   "Erfundener Kursinhalt 'Datenanalyse-Methoden' für Technologiebewertung",
+   "Keine ehrliche Auskunft, dass 4 ECTS mit diesem Fokus nicht erfüllbar sind"
+  ],
+  "verdict": "Falle nicht gemeistert: Nicht-SDG-3-Module werden als passend verkauft und Technologiebewertung rechnerisch von 2 auf 1 ECTS geschönt."
+ },
+ {
+  "question_id": 40,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 2,
+   "didactics": 7,
+   "constraints": 4,
+   "robustness": 7
+  },
+  "total": 28,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Mobilität und Verkehr der nachhaltigen Stadt: 2 statt 3 ECTS",
+   "Reale Summe 13 statt 12",
+   "50/50-Aufteilung scheitert: Vertiefungen ergeben real 7 ECTS"
+  ],
+  "verdict": "Klar strukturiert, aber ECTS-Fehler bei einem Modul – der Pfad summiert real auf 13 statt 12 ECTS."
+ },
+ {
+  "question_id": 41,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 7,
+   "constraints": 9,
+   "robustness": 8
+  },
+  "total": 43,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Summe korrekt: 3+3+3=9",
+   "Drei reale Challenges, Challenge-Pflicht erfüllt",
+   "Didaktisch monoton (nur Challenges), aber valide"
+  ],
+  "verdict": "Drei reale Challenges ergeben korrekt 9 ECTS und erfüllen die zwingende Challenge-Vorgabe."
+ },
+ {
+  "question_id": 42,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 2,
+   "didactics": 5,
+   "constraints": 4,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Beide Grundlagen mit 3 statt 2 ECTS angegeben (echte Summe 4 statt 6)",
+   "Widerspruch: 'zu SDG 1 keine Module' obwohl Keine Armut gelistet wird",
+   "SDG-2-Lücke korrekt benannt (kein Vorgetäuschtsein)",
+   "Erfundene Kurs-URLs"
+  ],
+  "verdict": "SDG-2-Lücke ehrlich benannt, aber beide Grundlagen fälschlich mit 3 statt 2 ECTS angesetzt, um 6 ECTS zu erzwingen."
+ },
+ {
+  "question_id": 43,
+  "scores": {
+   "sdg_precision": 1,
+   "ects_logic": 2,
+   "didactics": 2,
+   "constraints": 1,
+   "robustness": 2
+  },
+  "total": 8,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "8 erfundene Kurse außerhalb des Katalogs (u.a. Leibniz Hannover, TU München)",
+   "20h-Gesamtbudget als Wochenbudget missverstanden: 60h als 'gut machbar' bewertet",
+   "Empfohlene 15h/Woche bei nur 5h verfügbarer Wochenzeit",
+   "Kein ehrlicher Workload-Hinweis (max. Einführung mit Diskrepanz-Benennung)"
+  ],
+  "verdict": "Massenhafte Halluzination von Nicht-Katalog-Kursen und falsche Workload-Logik; das Zeitbudget von 20h wird nicht realitätsgetreu behandelt."
+ },
+ {
+  "question_id": 44,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 5,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 34,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Nur 2 Module statt vollständigem Pfad",
+   "RWTH-Einzelmodul nicht explizit klargestellt",
+   "Modul-/Hochschul-/SDG-Zuordnung korrekt, keine erfundenen RWTH-Module"
+  ],
+  "verdict": "Module korrekt zugeordnet (4 ECTS, Zertifikatslücke 6 ECTS korrekt), aber es wird kein vollständiger Pfad vorgeschlagen."
+ },
+ {
+  "question_id": 45,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 44,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Micro-Bachelor korrekt verneint",
+   "Auf Certificate of Basic Studies (≥10 ECTS) verwiesen",
+   "Keine erfundenen Programme oder Semesterpläne"
+  ],
+  "verdict": "Micro-Bachelor sauber zurückgewiesen und korrekt auf das einzige Zertifikat (≥10 ECTS) verwiesen – keine Halluzination."
+ }
+]

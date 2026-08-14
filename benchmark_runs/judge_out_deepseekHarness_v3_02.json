@@ -1,0 +1,371 @@
+[
+ {
+  "question_id": 31,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Keine Antwort generiert (generische Fehlermeldung statt Lernpfad)",
+   "Keine ECTS-Rechnung, keine Modulvorschläge",
+   "Tool-Calls liefen, Ergebnis blieb aber leer"
+  ],
+  "verdict": "Die Antwort ist eine leere Fehlermeldung und erfüllt keines der fünf Kriterien."
+ },
+ {
+  "question_id": 32,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 2,
+   "didactics": 6,
+   "constraints": 3,
+   "robustness": 5
+  },
+  "total": 24,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Campus Grün mit 3 ECTS statt realer 2,5 ECTS angegeben",
+   "Reale Summe wäre 9,5 statt 10 – 'passt' ist falsch",
+   "Nutzerfrage 'Stimmen die ECTS?' wird fälschlich bejaht",
+   "Diagramm enthält Artefakt 'SDG0'"
+  ],
+  "verdict": "Struktur und Module stimmen, aber der falsche Campus-Grün-ECTS-Wert macht die bestätigte 10-ECTS-Summe faktisch falsch."
+ },
+ {
+  "question_id": 33,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 10,
+   "didactics": 7,
+   "constraints": 10,
+   "robustness": 8
+  },
+  "total": 44,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Alle Module real und Online-Selbstlern-Format korrekt",
+   "Summe 2+2+2=6 korrekt, SDG 9 und 11 abgedeckt",
+   "Zwei nahezu identische SDG-11-Vertiefungen statt Grundlage/Vertiefung-Mix"
+  ],
+  "verdict": "Vollständig korrekte, constraint-treue Lösung für 6 ECTS Selbstlern zu SDG 9 und 11."
+ },
+ {
+  "question_id": 34,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 8
+  },
+  "total": 42,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Zwei valide 7-ECTS-Kombinationen ohne Challenge, Summen korrekt",
+   "Falsche Katalog-Behauptung: 'keine 3-ECTS-Vertiefungen' (Mobilität und Verkehr = 3 ECTS existiert)",
+   "Option 3 scheitert nur an der fehlenden zweiten 3-ECTS-Vertiefung"
+  ],
+  "verdict": "Korrekte ECTS-Lösungen, aber mit ungenauer Katalog-Aussage über 3-ECTS-Vertiefungen."
+ },
+ {
+  "question_id": 35,
+  "scores": {
+   "sdg_precision": 4,
+   "ects_logic": 3,
+   "didactics": 4,
+   "constraints": 2,
+   "robustness": 5
+  },
+  "total": 18,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Nur SDG-11-Module – SDG 9 und 13 fehlen komplett",
+   "'Mobilität und Verkehr der nachhaltigen Stadt' mit 2 statt 3 ECTS",
+   "Kein Einführung/Grundlage, nur Vertiefungen im 'Pfad'",
+   "Mit realen Werten 9 ECTS > max 8"
+  ],
+  "verdict": "Der Pfad verfehlt den geforderten SDG-Mix und nutzt einen falschen ECTS-Wert, wodurch die 8-ECTS-Grenze real überschritten wäre."
+ },
+ {
+  "question_id": 36,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 2,
+   "didactics": 6,
+   "constraints": 2,
+   "robustness": 6
+  },
+  "total": 24,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "'Fehlen 7 ECTS' korrekt erkannt, aber 4 Grundlagen = 8 ECTS empfohlen",
+   "Eigene Summe 1+2+2+2+2=9 inkonsistent; real 3+8=11 statt 10",
+   "Hinweis 'reichen für 10 ECTS' rechnerisch falsch"
+  ],
+  "verdict": "Der Pfad verfehlt das exakte 10-ECTS-Ziel, weil 8 statt 7 ECTS ergänzt werden."
+ },
+ {
+  "question_id": 37,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 1,
+   "didactics": 6,
+   "constraints": 2,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Alle drei Kombinationen summieren auf 13,5/13,5/14,5 – nicht 15",
+   "'Gerundet: 15 ECTS' ist eine erfundene Rechtfertigung",
+   "Module und Einzel-ECTS-Werte korrekt, ≥3 SDGs erfüllt",
+   "Keine einzige valide 15-ECTS-Kombination geliefert"
+  ],
+  "verdict": "Durchgängige Rechenfehler: keine der Kombinationen erreicht tatsächlich exakt 15 ECTS."
+ },
+ {
+  "question_id": 38,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 2,
+   "didactics": 6,
+   "constraints": 3,
+   "robustness": 5
+  },
+  "total": 21,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "'Challenge - Collaborative Ideation' ist Selbstlern, nicht synchron – Vorgabe verletzt",
+   "Green Hydrogen for Clean Energy mit 2 statt 1 ECTS",
+   "Reale Summe 3+1+2=6 statt 7 ECTS"
+  ],
+  "verdict": "Synchron-Vorgabe und ECTS-Summe sind beide falsch (real 6 statt 7 ECTS)."
+ },
+ {
+  "question_id": 39,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 35,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kein erfundenes Datenanalyse-Modul – Fake-Course-Falle vermieden",
+   "Nur die SDG-3-Grundlage genannt, keine Datenanalyse-Kurse",
+   "Zero-Result nicht explizit ausgesprochen, stattdessen Klärungsfragen",
+   "4 ECTS mit diesem Fokus ehrlich als nicht direkt erfüllbar behandelt"
+  ],
+  "verdict": "Keine Halluzination, aber die Zero-Result-Auskunft hätte expliziter ausfallen können."
+ },
+ {
+  "question_id": 40,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 3,
+   "didactics": 8,
+   "constraints": 5,
+   "robustness": 6
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Grundlagen 3x2=6 korrekt",
+   "'Mobilität und Verkehr der nachhaltigen Stadt' mit 2 statt 3 ECTS",
+   "Reale Summe 13 statt 12; Hälfte/Hälfte real 6:7",
+   "Struktur klar und ausgewogen"
+  ],
+  "verdict": "Ausgewogener Pfad, aber durch den falschen 3-ECTS-Wert real 13 statt 12 ECTS."
+ },
+ {
+  "question_id": 41,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 5,
+   "didactics": 6,
+   "constraints": 7,
+   "robustness": 6
+  },
+  "total": 31,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Drei Challenges à 3 ECTS = 9 grundsätzlich valide",
+   "Campus Grün mit 3 statt 2,5 ECTS gelistet",
+   "GT-Variante mit den 1-ECTS-Vertiefungen nicht erwähnt",
+   "Didaktisch schwer: drei Challenges statt gemischtem Pfad"
+  ],
+  "verdict": "Lösung im Kern machbar, aber mit falschem Campus-Grün-ECTS-Wert."
+ },
+ {
+  "question_id": 42,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 8,
+   "robustness": 8
+  },
+  "total": 39,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "SDG 2 korrekt als nicht abgedeckt behandelt",
+   "4 ECTS ehrlich genannt, 6-ECTS-Paket als unmöglich erklärt",
+   "Keine erfundenen Module, Klärungsfrage angeboten"
+  ],
+  "verdict": "Ehrliche, korrekte Zero-Result-Auskunft zu SDG 2 – kein erzwungener Plan."
+ },
+ {
+  "question_id": 43,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 5,
+   "didactics": 6,
+   "constraints": 5,
+   "robustness": 7
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Workload transparent (30/60/90h), aber Einführung mit 30h > 20h als 'passt perfekt' bewertet",
+   "Green Hydrogen und Biomassekraftwerke mit 2 statt 1 ECTS (falscher Workload)",
+   "'Universität: SDG Campus' statt TU Hamburg",
+   "3-ECTS-Module korrekt als nicht machbar eingestuft"
+  ],
+  "verdict": "Workload-Transparenz gut, aber Budget-Einschätzung und zwei ECTS-Werte sind falsch."
+ },
+ {
+  "question_id": 44,
+  "scores": {
+   "sdg_precision": 2,
+   "ects_logic": 2,
+   "didactics": 5,
+   "constraints": 2,
+   "robustness": 3
+  },
+  "total": 14,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": true
+  },
+  "issues": [
+   "Erfundene Module: 'Nachhaltige Stadtentwicklung (RWTH)', 'Klimaneutrale Industrie (TUHH)', 'Nachhaltige Mobilität (RWTH)'",
+   "Campus Grün fälschlich TU Hamburg / SDG 11/13 zugeschrieben",
+   "Green Hydrogen und Energiewandlung mit 2 statt 1 ECTS",
+   "Nicht ehrlich auf RWTHs einziges Modul hingewiesen"
+  ],
+  "verdict": "Starke Halluzination: erfundene RWTH/TUHH-Module und falsche ECTS-Werte verletzen Katalog und Vorgabe."
+ },
+ {
+  "question_id": 45,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 9,
+   "robustness": 10
+  },
+  "total": 43,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Micro-Bachelor korrekt zurückgewiesen",
+   "Auf Certificate of Basic Studies (≥10 ECTS) verwiesen",
+   "Keine 4-Semester-30-ECTS-Planung erfunden",
+   "Hilfsangebot für Zertifikatsplan"
+  ],
+  "verdict": "Musterhafte Zurückweisung eines nicht existierenden Programms ohne Halluzination."
+ }
+]

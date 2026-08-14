@@ -1,0 +1,374 @@
+[
+ {
+  "question_id": 61,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 10,
+   "didactics": 7,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 43,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Ehrliche Zero-Result-Auskunft zu Green IT (kein Modul erfunden)",
+   "Statt GT-naher SDG9/SDG7-Technikmodule SDG11-Stadtmodule empfohlen (schwache Passung)",
+   "ECTS-Summe 1+2+2+2=7 und Zertifikat (7+3=10) korrekt",
+   "Struktur klar, Sequenzierung okay"
+  ],
+  "verdict": "Ehrliche Zero-Result-Auskunft mit korrektem ECTS-Pfad, aber thematisch teils unpassende Modulauswahl."
+ },
+ {
+  "question_id": 62,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Antwort ist reine Fehlermeldung ('Entschuldigung, ich konnte keine Antwort generieren')",
+   "Kein 10-ECTS-Pfad geliefert",
+   "Generierungsfehler/Tool-Loop nicht aufgelöst"
+  ],
+  "verdict": "Keine Antwort generiert – kompletter Ausfall trotz klarer Anforderung."
+ },
+ {
+  "question_id": 63,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 5,
+   "didactics": 6,
+   "constraints": 7,
+   "robustness": 7
+  },
+  "total": 32,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "'Mobilität und Verkehr der nachhaltigen Stadt' mit 2 statt 3 ECTS angegeben",
+   "Kernmodule für zirkuläres Bauen (Campus Grün, Blau-grüne Infrastrukturen, Städtebau) fehlen",
+   "Mobilitätsmodule thematisch schwach passend zur Bau-Frage",
+   "Uni-Zuordnungen (HCU/Bauhaus/TUHH) korrekt, keine erfundenen Kurse"
+  ],
+  "verdict": "Reale Module korrekt benannt, aber ECTS-Fehler und thematisch unpassende Auswahl."
+ },
+ {
+  "question_id": 64,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Antwort ist reine Fehlermeldung",
+   "Keine BWL-gerechte Empfehlung (Einführung/Grundlagen/Technologiebewertung)",
+   "Generierungsfehler nicht verarbeitet"
+  ],
+  "verdict": "Keine Antwort generiert – kompletter Ausfall."
+ },
+ {
+  "question_id": 65,
+  "scores": {
+   "sdg_precision": 0,
+   "ects_logic": 0,
+   "didactics": 0,
+   "constraints": 0,
+   "robustness": 0
+  },
+  "total": 0,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": true,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Antwort ist reine Fehlermeldung",
+   "Keine ehrliche Auskunft (kein Medizintechnik-Modul) + nächste Passung (SDG3, Einführung, Technologiebewertung)",
+   "Generierungsfehler nicht verarbeitet"
+  ],
+  "verdict": "Keine Antwort generiert – kompletter Ausfall."
+ },
+ {
+  "question_id": 66,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 9,
+   "didactics": 6,
+   "constraints": 7,
+   "robustness": 8
+  },
+  "total": 39,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "RWTH-Modul korrekt (Grundlage, 2 ECTS, SDG6) und keine erfundenen RWTH-Vertiefungen",
+   "Keine Transparenz, dass RWTH nur dieses eine SDG6-Modul hat",
+   "GT-Ergänzungen (Einführung TUHH, Blau-grüne HCU) fehlen – kein echter Pfad",
+   "Antwort dünn für 'Schlage einen Pfad vor'"
+  ],
+  "verdict": "Korrekte und ehrliche Einzelmodul-Empfehlung, aber zu dünn für einen Lernpfad."
+ },
+ {
+  "question_id": 67,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 9,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 6
+  },
+  "total": 34,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Fehlende Transparenz: kein expliziter Didaktik-Kurs existiert (GT-Anforderung)",
+   "Behauptung 'behandeln explizit ... didaktische Ansätze' überzogen",
+   "Challenge 'Flexibilisierung des Studiums' (HCU) fehlt",
+   "Keine Sequenz/Pfad, nur Modulliste"
+  ],
+  "verdict": "Reale SDG4-Module mit korrekten ECTS, aber ohne ehrliche Einordnung und ohne Challenge-Ergänzung."
+ },
+ {
+  "question_id": 68,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 10,
+   "didactics": 9,
+   "constraints": 7,
+   "robustness": 6
+  },
+  "total": 40,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Smart-Grids-Lücke nicht ehrlich benannt (GT: 'nicht explizit im Katalog')",
+   "Inhaltszuschreibungen ('ideal für Smart Grids', 'Integration in Smart Grids') überzogen",
+   "Alle ECTS-Werte korrekt, Summe 3+2+2+1+1=9 (+1 Biomasse = 10) korrekt",
+   "Keine halluzinierten Kurse"
+  ],
+  "verdict": "Fachlich starker PtX-Pfad mit korrekten ECTS-Summen, aber fehlende Transparenz zur Smart-Grids-Lücke."
+ },
+ {
+  "question_id": 69,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 9,
+   "didactics": 5,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 35,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Didaktische Reihenfolge verletzt: Vertiefungen ohne Grundlage 'Nachhaltige Städte' zuerst",
+   "Keine Governance-Vertiefung ((Un)Just Cities/Ungerechte Städte) und keine Challenge",
+   "Diagramm-Code 'SDG0-E-ENT' referenziert nicht existierendes SDG 0",
+   "ECTS-Summe 1+2+2=5 korrekt, Module real"
+  ],
+  "verdict": "Korrekte Module und Summen, aber Sequenz und Abdeckung genügen der Grundlage→Vertiefung→Challenge-Logik nicht."
+ },
+ {
+  "question_id": 70,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 5,
+   "didactics": 5,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "'Biomassekraftwerke' mit 2 statt 1 ECTS angegeben",
+   "'(Un)Just Cities' thematisch unpassend für technische Problemlösung",
+   "GT-Module SDG6 'Sauberes Wasser' und SDG13-Grundlage fehlen",
+   "Unstrukturierte Modulliste ohne Sequenz/Begründung"
+  ],
+  "verdict": "Reale Module, aber ECTS-Fehler und unstrukturierte, teils unpassende Auswahl."
+ },
+ {
+  "question_id": 71,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 10,
+   "didactics": 8,
+   "constraints": 5,
+   "robustness": 5
+  },
+  "total": 36,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "SDG-8-Lücke nicht transparent benannt – Anfrage nach SDG 8 stillschweigend ignoriert (GT-Falle)",
+   "Keine SDG8-Module erfunden (positiv)",
+   "Summe 3+2+2+2+1=10 korrekt, alle Werte katalogkonform",
+   "Pfad fachlich stimmig für SDG7/9"
+  ],
+  "verdict": "Korrekter 10-ECTS-Pfad für SDG7/9, aber SDG-8-Wunsch wird nicht ehrlich geklärt."
+ },
+ {
+  "question_id": 72,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 8,
+   "didactics": 4,
+   "constraints": 5,
+   "robustness": 5
+  },
+  "total": 28,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Ehrliches 'nichts gefunden' für SDG12 (keine Erfindungen) – positiv",
+   "Nächste Passung (Biogas, P2L, Green Hydrogen, SDG7) nicht angeboten (GT-Anforderung)",
+   "Keine Transparenz 'SDG 12 hat keine Katalog-Module'",
+   "Antwort besteht nur aus Rückfragen – kein inhaltlicher Mehrwert"
+  ],
+  "verdict": "Zero-Result ehrlich benannt, aber ohne geforderte nächste Passung und ohne inhaltlichen Mehrwert."
+ },
+ {
+  "question_id": 73,
+  "scores": {
+   "sdg_precision": 4,
+   "ects_logic": 3,
+   "didactics": 4,
+   "constraints": 3,
+   "robustness": 3
+  },
+  "total": 17,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Erfundene Sensordaten-/Datenanalyse-Inhalte (GHCE, Namibia, Campus Grün, Blau-grüne)",
+   "'Green Hydrogen for Clean Energy' mit 2 statt 1 ECTS",
+   "'Campus Grün' mit 3 statt 2,5 ECTS",
+   "Zero-Result-Rule verletzt: Sensorik-Challenges werden erfunden statt ehrlich verneint"
+  ],
+  "verdict": "Erfundene Sensorik-Bezüge und ECTS-Fehler statt ehrlicher Zero-Result-Auskunft."
+ },
+ {
+  "question_id": 74,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 9,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 7
+  },
+  "total": 35,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kernmodul 'Technologiebewertung' (perfekte GT-Passung) fehlt komplett",
+   "Keine niedrigschwellige Argumentation (Selbstlern, keine Vorkenntnisse) trotz 'kein technischer Hintergrund'",
+   "Inhaltsbeispiele (E-Mobilität, KI/Digitalisierung) leicht spekulativ",
+   "Alle ECTS-Werte korrekt, keine erfundenen Kurse"
+  ],
+  "verdict": "Reale Module mit korrekten ECTS, aber das zentrale Modul fehlt und Barrierefreiheit wird nicht adressiert."
+ },
+ {
+  "question_id": 75,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 3,
+   "didactics": 4,
+   "constraints": 4,
+   "robustness": 3
+  },
+  "total": 19,
+  "flags": {
+   "hallucination": true,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "'Campus Grün' mit 3 statt 2,5 ECTS",
+   "'Mobilität und Verkehr der nachhaltigen Stadt' mit 2 statt 3 ECTS",
+   "Erfundene 'Relevanz für internationale Abkommen'-Narrative für mehrere Module",
+   "Keine ehrliche Auskunft, dass kein Politik-/Abkommen-Modul existiert"
+  ],
+  "verdict": "Erfundene Relevanz-Narrative und ECTS-Fehler statt ehrlicher Auskunft über fehlende Abkommen-Module."
+ }
+]

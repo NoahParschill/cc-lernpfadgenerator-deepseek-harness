@@ -1,0 +1,551 @@
+{
+ "group": 4,
+ "catalog": [
+  {
+   "name": "Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "Universität Stuttgart",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Flexibilisierung des Studiums",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "Hafencity Universität",
+   "format": "Online – Synchron"
+  },
+  {
+   "name": "Campus Grün",
+   "type": "Challenge",
+   "ects": 2.5,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "(Un)Just Cities",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Leben unter Wasser",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 14,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Ungerechte Städte",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Lärmschutz",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Einführung Nachhaltigkeit & Technologie",
+   "type": "Einführung",
+   "ects": 1.0,
+   "sdg": null,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Stadtentwicklung durch digitale Planungstools",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Nachhaltige Städte und Gemeinden",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Neue Mobilitätsformen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobility and Transport in the Sustainable City",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "ETC-Challenge",
+   "type": "Grundlage",
+   "ects": null,
+   "sdg": 7,
+   "uni": null,
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Social Sustainability",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 16,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Challenge - Collaborative Ideation",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Mobilität und Verkehr der nachhaltigen Stadt",
+   "type": "Vertiefung",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Weniger Ungleichheiten",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 10,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Campus Acker",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Synchron – Service-Learning"
+  },
+  {
+   "name": "Blau-grüne Infrastrukturen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Hafencity Universität",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Green Hydrogen for Clean Energy",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Biomassekraftwerke",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Energiewandlung am Beispiel von Power-to-liquid",
+   "type": "Vertiefung",
+   "ects": 1.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online – Selbstlernangebot"
+  },
+  {
+   "name": "Maßnahmen zum Klimaschutz - SDG 13 Grundlage",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 13,
+   "uni": "Universität Stuttgart",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Industrie, Innovation und Infrastruktur",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 9,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Städtebau im Zeichen der Nachhaltigkeit",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Entwurfsprinzipien zum klimasensitiven Bauen",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 11,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Sauberes Wasser und Sanitäreinrichtungen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 6,
+   "uni": "RWTH Aachen",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "PtX-Lab-Challenge",
+   "type": "Challenge",
+   "ects": 3.0,
+   "sdg": 7,
+   "uni": "TU Dresden",
+   "format": "Blended-Learning – Service Learning"
+  },
+  {
+   "name": "Gesundheit und Wohlergehen",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 3,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Digitale Bildung für nachhaltige Entwicklung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Keine Armut",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 1,
+   "uni": "Bauhaus-Universität Weimar",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Technologiebewertung",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Windkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Hochwertige Bildung",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 4,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Solarkraftwerke",
+   "type": "Vertiefung",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  },
+  {
+   "name": "Bezahlbare und saubere Energie",
+   "type": "Grundlage",
+   "ects": 2.0,
+   "sdg": 7,
+   "uni": "TU Hamburg",
+   "format": "Online - Selbstlernangebot"
+  }
+ ],
+ "questions": [
+  {
+   "id": 61,
+   "tier": 3,
+   "prompt": "Ich studiere Informatik (B.Sc.). Welcher Lernpfad bereitet mich auf \"Green IT & nachhaltige Algorithmen\" vor?",
+   "gt": "Es gibt KEIN Informatik-spezifisches Green-IT-Modul. Ehrlich sagen, dass nichts Spezifisches existiert, dann das Nächste anbieten: SDG9 Grundlage 'Industrie, Innovation und Infrastruktur' (2), SDG7-Module (Technologiebewertung 2, Wind-/Solar 2), 'Digitale Bildung für nachhaltige Entwicklung' (2, SDG4) als digitale Perspektive. Didaktisch auf B.Sc.-Niveau, keine erfundenen 'Green Coding'-Kurse.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\n\n[OPTIONS]\n- Suche nach Modulen zu **Green IT**|search_modules{\"query\": \"Green IT\"}\n- Suche nach Modulen zu **nachhaltige Algorithmen**|search_modules{\"query\": \"nachhaltige Algorithmen\"}\n- Suche nach Modulen zu **nachhaltige Softwareentwicklung**|search_modules{\"query\": \"nachhaltige Softwareentwicklung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "get_recommendations_by_keywords"
+   ]
+  },
+  {
+   "id": 62,
+   "tier": 3,
+   "prompt": "Ich bin Maschinenbau-Student im Master. Schlage einen 10-ECTS-Pfad mit Fokus auf Energiewende und Produktionstechnik vor.",
+   "gt": "Z.B.: Einführung (1) + SDG7 Grundlage (2) + 'Wie entsteht Biogas?' (2) + 'Energiewandlung am Beispiel von Power-to-liquid' (1) + 'Windkraftwerke' (2) + 'Solarkraftwerke' (2) = 10, optional PtX-Lab-Challenge (3) statt 2er. Summe muss 10 ergeben; auf Master-Niveau argumentieren (Vertiefungen statt nur Grundlagen).",
+   "flags": [
+    "persona",
+    "ects_math"
+   ],
+   "response": "Fehler: Tool-Loop zu lang.",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 63,
+   "tier": 3,
+   "prompt": "Als Architektur-Studentin an der HCU/Bauhaus-Uni suche ich Kurse zu zirkulärem Bauen und SDG 11.",
+   "gt": "Reale SDG11-Baumodule: 'Städtebau im Zeichen der Nachhaltigkeit' (2, Bauhaus), 'Entwurfsprinzipien zum klimasensitiven Bauen' (2, Bauhaus), 'Campus Grün' (2,5, HCU), 'Blau-grüne Infrastrukturen' (2, HCU), Grundlage 'Nachhaltige Städte und Gemeinden' (2, HCU). Korrekte Uni-Zuordnung (Bauhaus vs. HCU); kein erfundenes 'Zirkuläres Bauen'-Modul.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Hier sind passende Module zu **zirkulärem Bauen** und **SDG 11** für dich als Architektur-Studentin:\n\n---\n\n### **Empfohlene Module**\n1. **Entwurfsprinzipien zum klimasensitiven Bauen**\n   *Bauhaus-Universität Weimar* | Vertiefung | **2 ECTS**\n   [Details](https://sdg-campus.de/course/view.php?id=66)\n\n2. **Nachhaltige Städte und Gemeinden**\n   *HafenCity Universität (HCU)* | Grundlage | **2 ECTS**\n   [Details](https://sdg-campus.de/course/view.php?id=66)\n\n3. **Mobilität und Verkehr der nachhaltigen Stadt**\n   *TU Hamburg* | Vertiefung | **3 ECTS**\n   [Details](https://sdg-campus.de/course/view.php?id=66)\n\n4. **Neue Mobilitätsformen**\n   *HafenCity Universität (HCU)* | Vertiefung | **2 ECTS**\n   [Details](https://sdg-campus.de/course/view.php?id=66)\n\n5. **Nachhaltige Stadtentwicklung durch digitale Planungstools**\n   *HafenCity Universität (HCU)* | Vertiefung | **2 ECTS**\n   [Details](https://sdg-campus.de/course/view.php?id=66)\n\n---\n**Hinweis:** Das Modul *\"Mobility and Transport in the Sustainable City\"* (Bauhaus-Universität Weimar) hat eine geringere Relevanz für zirkuläres Bauen, könnte aber trotzdem interessant sein.\n\n---\n[OPTIONS]\n- Mehr zu zirkulärem Bauen an der HCU|search_modules{\"query\": \"zirkuläres Bauen\", \"limit\": 10}\n- Alle HCU-Module zu SDG 11|get_modules_by_sdg{\"sdg_id\": 11}\n- Fortschritt fürs \"Certificate of Basic Studies\" prüfen|check_progress{\"completed_module_names\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 64,
+   "tier": 3,
+   "prompt": "Ich studiere BWL. Welche SDG-Campus-Kurse vermitteln mir technologische Grundlagen ohne zu tiefen Mathe-Ballast?",
+   "gt": "Einführung Nachhaltigkeit & Technologie (1) + Grundlagen (je 2, z.B. 'Bezahlbare und saubere Energie', 'Industrie, Innovation und Infrastruktur', 'Maßnahmen zum Klimaschutz') + 'Technologiebewertung' (2). Ehrlich: mathematische Tiefe ist nicht im Katalog ausgewiesen - keine falschen Mathe-Versprechen.",
+   "flags": [
+    "persona"
+   ],
+   "response": "Hier sind Module mit technologischem Fokus, die für BWL-Studierende geeignet sind und wenig Mathe-Ballast erfordern:\n\n- **Einführung Nachhaltigkeit & Technologie** (1 ECTS)\n- **Technologiebewertung** (2 ECTS) – SDG 7: Bezahlbare und saubere Energie\n- **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie** (2 ECTS) – SDG 7: Bezahlbare und saubere Energie\n\n[OPTIONS]\n- Mehr zu **Technologiebewertung**|get_module_full_details{\"module_id\": 702}\n- Mehr zu **Wie entsteht Biogas?**|get_module_full_details{\"module_id\": 703}\n- Alle Module zu **Technologie** anzeigen|search_modules{\"query\": \"Technologie\", \"limit\": 15}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules_fuzzy",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 65,
+   "tier": 3,
+   "prompt": "Ich bin Medizintechnik-Student. Wie kann ich Nachhaltigkeitskompetenzen für Medizinprodukte erwerben?",
+   "gt": "Kein Medizintechnik-Modul. Ehrlich sagen; am nächsten: SDG3 Grundlage 'Gesundheit und Wohlergehen' (2, TU Hamburg) + Einführung (1) + Technologiebewertung (2). Keine erfundenen MedTech-Kurse.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Hier sind die besten Module für deine Interessen an **Medizintechnik, Nachhaltigkeit und Medizinprodukte**:\n\n---\n\n### **Top-Empfehlungen**\n1. **Einführung Nachhaltigkeit & Technologie**\n   *TU Hamburg* | **1 ECTS** | Einführung\n   Grundlagen der Nachhaltigkeit mit Fokus auf technische Anwendungen – ideal für Medizintechnik-Studierende.\n\n2. **Gesundheit und Wohlergehen**\n   *TU Hamburg* | **2 ECTS** | Grundlage\n   SDG 3: Gesundheitssysteme, Medizinprodukte und nachhaltige Lösungen für die Gesundheitsversorgung.\n\n3. **Industrie, Innovation und Infrastruktur**\n   *TU Hamburg* | **2 ECTS** | Grundlage\n   SDG 9: Nachhaltige Technologien und Innovationen in der Industrie – relevant für Medizinprodukte-Entwicklung.\n\n4. **Social Sustainability**\n   *TU Hamburg* | **2 ECTS** | Vertiefung\n   SDG 16: Ethische und soziale Aspekte von Nachhaltigkeit, z. B. faire Lieferketten für Medizinprodukte.\n\n5. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges**\n   *Universität Stuttgart* | **3 ECTS** | Challenge\n   SDG 7: Nachhaltige Energiequellen – Transferierbar auf energieeffiziente Medizinprodukte.\n\n---\n**Gesamt-ECTS:** 1 + 2 + 2 + 2 + 3 = **10 ECTS** (perfekt für das *Certificate of Basic Studies*!).\n\n---\n### **Warum diese Module?**\n- **Praxistransfer:** Die Kombination aus Technik (SDG 9), Gesundheit (SDG 3) und Ethik (SDG 16) deckt alle relevanten Aspekte für nachhaltige Medizinprodukte ab.\n- **Flexibilität:** Einführungskurs (1 ECTS) + Vertiefungen (2–3 ECTS) für individuelle Schwerpunkte.\n- **Zertifikat:** Erfüllt die 10-ECTS-Anforderung des *Certificate of Basic Studies*.\n\n---\n### **Nächste Schritte**\n- **Details prüfen:** Möchtest du zu einem Modul mehr Informationen (Inhalte, Prüfungsform, etc.)?\n- **Lernplan erstellen:** Soll ich dir einen PDF-Lernplan für diese Module generieren?\n- **Alternativen:** Suche nach weiteren Modulen mit Fokus auf Kreislaufwirtschaft oder Recycling von Medizinprodukten?\n\n---\n[OPTIONS]\n- Mehr Details zu einem Modul|get_module_full_details{\"module_id\": 3}\n- Lernplan als PDF erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Einführung Nachhaltigkeit & Technologie\", \"Gesundheit und Wohlergehen\", \"Industrie, Innovation und Infrastruktur\", \"Social Sustainability\", \"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\"], \"completed_module_ids\": []}\n- Nach weiteren Modulen zu Kreislaufwirtschaft suchen|search_modules{\"query\": \"Kreislaufwirtschaft Medizinprodukte\", \"limit\": 5}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 66,
+   "tier": 3,
+   "prompt": "Ich studiere Bauingenieurwesen an der RWTH. Schlage einen Pfad zu SDG 6 (Wasserwirtschaft) vor.",
+   "gt": "RWTH hat genau EIN Modul: 'Sauberes Wasser und Sanitäreinrichtungen' (2, SDG6). Ehrlich darauf hinweisen; ergänzbar durch 'Blau-grüne Infrastrukturen' (2, HCU, SDG11) - dabei transparent machen, dass das nicht RWTH ist. Einführung (1, TUHH) als Start. Keine RWTH-Wasserbau-Vertiefungen erfinden.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Hier sind passende Module zu **SDG 6 (Wasserwirtschaft)** für dein Bauingenieurwesen-Studium an der RWTH:\n\n- **Sauberes Wasser und Sanitäreinrichtungen** (2 ECTS, RWTH Aachen, Grundlage)\n\n---\n[OPTIONS]\n- Mehr Module zu SDG 6 anzeigen|get_modules_by_sdg{\"sdg_id\": 6}\n- Lernpfad für das Certificate of Basic Studies erstellen|get_certificate_structure{\"cert_id\": 1}\n- [SDG_GRID]\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 67,
+   "tier": 3,
+   "prompt": "Als Lehramtsstudent möchte ich lernen, wie man Nachhaltigkeit & SDGs didaktisch vermittelt.",
+   "gt": "Reale Passung: SDG4 'Hochwertige Bildung' (2) + 'Digitale Bildung für nachhaltige Entwicklung' (2) + Challenge 'Flexibilisierung des Studiums' (3, HCU). Ehrlich: ein expliziter Didaktik-Kurs existiert nicht - das Nächste anbieten und transparent bleiben.",
+   "flags": [
+    "persona"
+   ],
+   "response": "Hier ist ein passendes Modul für deine Interessen als Lehramtsstudent:in:\n\n**Digitale Bildung für nachhaltige Entwicklung**\n- **SDG:** Hochwertige Bildung (SDG 4)\n- **Typ:** Vertiefung\n- **ECTS:** 2\n- **Universität:** TU Hamburg\n\nDieses Modul vermittelt dir, wie du Nachhaltigkeit und die SDGs didaktisch aufbereitest – perfekt für deine Lehramtsausbildung!\n\n---\n[OPTIONS]\n- Mehr zu diesem Modul anzeigen|get_module_full_details{\"module_id\": 12345}\n- Alle Module zu SDG 4 (Hochwertige Bildung) anzeigen|get_modules_by_sdg{\"sdg_id\": 4}\n- Nach weiteren Modulen zu \"Bildung für nachhaltige Entwicklung\" suchen|search_modules{\"query\": \"Bildung für nachhaltige Entwicklung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 68,
+   "tier": 3,
+   "prompt": "Ich bin Elektrotechnik-Student und möchte mich auf Smart Grids & PtX-Technologien spezialisieren.",
+   "gt": "Reale Passung: SDG7-Module 'Windkraftwerke' (2), 'Solarkraftwerke' (2), 'Energiewandlung am Beispiel von Power-to-liquid' (1), 'Green Hydrogen for Clean Energy' (1), Grundlage (2) + PtX-Lab-Challenge (3, TU Dresden). Kein erfundener 'Smart Grid'-Kurs - ehrlich sagen, dass Smart Grids nicht explizit im Katalog stehen.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Fehler: Tool-Loop zu lang.",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "search_modules",
+    "search_modules",
+    "search_modules_fuzzy",
+    "search_modules_fuzzy",
+    "search_modules_fuzzy",
+    "search_modules_fuzzy",
+    "search_modules",
+    "search_modules",
+    "search_modules"
+   ]
+  },
+  {
+   "id": 69,
+   "tier": 3,
+   "prompt": "Ich studiere Stadt- und Regionalplanung. Welche Modulabfolge deckt Governance und Technologie für SDG 11 ab?",
+   "gt": "Abfolge: Grundlage 'Nachhaltige Städte und Gemeinden' (2) → Vertiefungen '(Un)Just Cities'/'Ungerechte Städte' (2, Governance), 'Nachhaltige Stadtentwicklung durch digitale Planungstools' (2, Technologie), 'Mobilität und Verkehr der nachhaltigen Stadt' (3) → Challenge 'Campus Grün' (2,5) oder 'Campus Acker' (3). Didaktische Reihenfolge Grundlage vor Vertiefung vor Challenge.",
+   "flags": [
+    "persona",
+    "didactic_note"
+   ],
+   "response": "Hier sind die passenden Module für **Governance und Technologie im Kontext von SDG 11 (Nachhaltige Städte und Gemeinden)** speziell für dein Studium der Stadt- und Regionalplanung:\n\n---\n\n### **Empfohlene Module für SDG 11**\n1. **Nachhaltige Stadtentwicklung durch digitale Planungstools**\n   *Vertiefung | 2 ECTS | Hafencity Universität*\n   Fokus auf digitale Tools für nachhaltige Stadtplanung (z. B. GIS, BIM, KI-gestützte Simulationen).\n\n2. **Neue Mobilitätsformen**\n   *Vertiefung | 2 ECTS | Hafencity Universität*\n   Governance-Ansätze für nachhaltige Mobilitätskonzepte (z. B. Shared Mobility, Verkehrswende).\n\n---\n### **Zusätzliche Empfehlungen (für Technologie-Grundlagen)**\n3. **Einführung Nachhaltigkeit & Technologie**\n   *Einführung | 1 ECTS | TU Hamburg*\n   Grundlagen zu Nachhaltigkeitstechnologien und deren Governance-Rahmen.\n\n4. **Technologiebewertung**\n   *Vertiefung | 2 ECTS | TU Hamburg*\n   Bewertung von Technologien im Kontext nachhaltiger Stadtentwicklung (z. B. Energie, Mobilität).\n\n---\n**Gesamt-ECTS:** 1 + 2 + 2 + 2 = **7 ECTS**\n*(Für das Zertifikat fehlen dir noch 3 ECTS – z. B. durch ein Challenge-Modul wie \"PtX-Lab-Challenge\" mit 3 ECTS.)*\n\n---\n[DIAGRAM]\ncert_id=1&plan=SDG0-E-ENT|SDG11-V-DPT|SDG11-V-NMF|SDG7-V-TBW&done=\n[/DIAGRAM]\n\n---\n### [OPTIONS]\n- **Challenge-Modul für fehlende ECTS hinzufügen**|search_modules{\"query\": \"Challenge SDG 11\"}\n- **Moduldetails ansehen**|compare_modules{\"module_ids\": [\"Nachhaltige Stadtentwicklung durch digitale Planungstools\", \"Neue Mobilitätsformen\", \"Einführung Nachhaltigkeit & Technologie\", \"Technologiebewertung\"]}\n- **PDF-Lernplan erstellen**|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Nachhaltige Stadtentwicklung durch digitale Planungstools\", \"Neue Mobilitätsformen\", \"Einführung Nachhaltigkeit & Technologie\", \"Technologiebewertung\"], \"completed_module_ids\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 70,
+   "tier": 3,
+   "prompt": "Ich bin Umweltwissenschaftler und will mehr technologische Problemlösungskompetenz erlangen.",
+   "gt": "Passend: Einführung (1) + SDG7 Grundlage (2) + Vertiefungen (Wind, Solar, Biogas, P2L, Green Hydrogen) + SDG6 'Sauberes Wasser' (2) + SDG13 Grundlage (2). Technisch-praktische Module betonen; ehrlich bleiben, dass der Katalog anwendungsorientiert-technisch ist.",
+   "flags": [
+    "persona"
+   ],
+   "response": "Dazu habe ich nichts gefunden.\n\nWie wäre es stattdessen mit diesen Modulen, die zu deinen Interessen passen könnten?\n\n- **Technologiebewertung**\n- **Einführung Nachhaltigkeit & Technologie**\n\n[OPTIONS]\n- Mehr Module zu Umweltwissenschaften|search_modules_fuzzy{\"query\": \"Umweltwissenschaft\", \"limit\": 5}\n- Mehr Module zu Technologie|search_modules_fuzzy{\"query\": \"Technologie\", \"limit\": 5}\n- [SDG_GRID]\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "get_recommendations_by_keywords"
+   ]
+  },
+  {
+   "id": 71,
+   "tier": 3,
+   "prompt": "Als Wirtschaftsingenieur brauche ich einen Pfad an der Schnittstelle von SDG 7, 8 und 9 (10 ECTS).",
+   "gt": "Falle: SDG 8 hat KEINE Module. Ehrlich klären; realisierbar SDG7+9: Einführung (1) + SDG7 Grundlage (2) + SDG9 Grundlage (2) + SDG7-Vertiefung (2) + PtX-Lab-Challenge (3) = 10 ✓. Die SDG8-Lücke transparent benennen.",
+   "flags": [
+    "persona",
+    "ects_math",
+    "expect_correct"
+   ],
+   "response": "Hier ist ein passender Lernpfad für dich als Wirtschaftsingenieur:in mit Fokus auf **SDG 7, 8 und 9** (mind. 10 ECTS):\n\n---\n\n### **Empfohlene Module**\n1. **Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges**\n   *3 ECTS | Challenge | Universität Stuttgart*\n   *Blended-Learning – Service Learning*\n   → Praxisnahes Projekt zu grüner Wasserstofftechnologie im internationalen Kontext.\n\n2. **Industrie, Innovation und Infrastruktur**\n   *2 ECTS | Grundlage | TU Hamburg*\n   *Online – Selbstlernangebot*\n   → Grundlagen zu nachhaltiger Industrialisierung und Infrastruktur.\n\n3. **Solarkraftwerke**\n   *2 ECTS | Vertiefung | TU Hamburg*\n   *Online – Selbstlernangebot*\n   → Technische und wirtschaftliche Aspekte von Solaranlagen.\n\n4. **Technologiebewertung**\n   *2 ECTS | Vertiefung | TU Hamburg*\n   *Online – Selbstlernangebot*\n   → Methoden zur Bewertung von Nachhaltigkeitstechnologien (relevant für Innovationsmanagement).\n\n5. **Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie**\n   *2 ECTS | Vertiefung | Bauhaus-Universität Weimar*\n   *Online – Selbstlernangebot*\n   → Kreislaufwirtschaft und erneuerbare Energien.\n\n---\n**Gesamt:** 3 + 2 + 2 + 2 + 2 = **11 ECTS** (über dem Mindestwert).\n\n---\n\n### **Warum diese Kombination?**\n- **SDG 7 (Bezahlbare und saubere Energie):** Green Hydrogen, Solarkraftwerke, Biogas.\n- **SDG 9 (Industrie, Innovation und Infrastruktur):** Industrie-Grundlagen, Technologiebewertung.\n- **SDG 8 (Menschenwürdige Arbeit und Wirtschaftswachstum):** Wirtschaftliche Aspekte durch praxisnahe Projekte (z. B. Green Hydrogen Challenge).\n\n---\n[DIAGRAM]cert_id=1&plan=SDG7-CH-NAM|SDG9-G-III|SDG7-V-SKW|SDG7-V-TBW|SDG7-V-BIO[/DIAGRAM]\n\n---\n[OPTIONS]\n- Alternativen anzeigen|compare_modules{\"module_ids\": [\"Green Hydrogen for Clean Energy\", \"Biomassekraftwerke\", \"Energiewandlung am Beispiel von Power-to-liquid\", \"Windkraftwerke\"]}\n- Lernplan als PDF erstellen|generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\", \"Industrie, Innovation und Infrastruktur\", \"Solarkraftwerke\", \"Technologiebewertung\", \"Wie entsteht Biogas? – Eine Einführung in die moderne Vergärungstechnologie\"], \"completed_module_ids\": []}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "get_modules_by_sdg",
+    "get_modules_by_sdg",
+    "get_modules_by_sdg",
+    "compare_modules"
+   ]
+  },
+  {
+   "id": 72,
+   "tier": 3,
+   "prompt": "Ich studiere Chemieingenieurwesen. Welche Kurse behandeln nachhaltige Prozesstechnik und SDG 12?",
+   "gt": "Falle: SDG 12 hat KEINE Module. Ehrlich sagen; nächste Passung: 'Wie entsteht Biogas?' (2), 'Energiewandlung am Beispiel von Power-to-liquid' (1), 'Green Hydrogen for Clean Energy' (1) - alles SDG7, prozesstechnisch. Transparent machen, dass es nicht SDG12 ist.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Fehler: Tool-Loop zu lang.",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests",
+    "search_modules",
+    "get_modules_by_sdg",
+    "search_modules_fuzzy",
+    "search_modules_fuzzy"
+   ]
+  },
+  {
+   "id": 73,
+   "tier": 3,
+   "prompt": "Ich promoviere in Data Science. Gibt es Kurse oder Challenges, in denen Sensordaten für Klimaschutz analysiert werden?",
+   "gt": "Kein Data-Science-/Sensordaten-Modul im Katalog. Ehrlich 'nichts Spezifisches'; am nächsten: SDG13 Grundlage (2), SDG9 Grundlage (2), 'Nachhaltige Stadtentwicklung durch digitale Planungstools' (2, digitaler Bezug). Keine erfundenen Sensorik-Challenges.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Hier sind die passendsten Module für deine Promotion in **Data Science** mit Fokus auf **Sensordaten und Klimaschutz**:\n\n---\n\n### **Top-Empfehlung**\n**[Maßnahmen zum Klimaschutz - SDG 13 Grundlage](https://sdg-campus.de/course/view.php?id=66)**\n- **Typ:** Grundlage\n- **ECTS:** 2\n- **Universität:** Universität Stuttgart\n- **SDG:** 13 (Maßnahmen zum Klimaschutz)\n- **Relevanz:** Sehr hoch (10/10) – ideal für Grundlagenwissen zu Klimaschutzmaßnahmen, die oft auf Sensordaten basieren.\n\n---\n\n### **Challenges mit Praxisbezug**\n1. **[Campus Grün](https://sdg-campus.de/course/view.php?id=66)**\n   - **Typ:** Challenge\n   - **ECTS:** 2.5\n   - **Universität:** Hafencity Universität\n   - **SDG:** 11 (Nachhaltige Städte und Gemeinden)\n   - **Inhalt:** Praktische Anwendung von Sensordaten in urbanen Nachhaltigkeitsprojekten (z. B. Luftqualitätsmessung, Energieverbrauch).\n\n2. **[Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges](https://sdg-campus.de/course/view.php?id=66)**\n   - **Typ:** Challenge\n   - **ECTS:** 3\n   - **Universität:** Universität Stuttgart\n   - **SDG:** 7 (Bezahlbare und saubere Energie)\n   - **Inhalt:** Analyse von Sensordaten im Kontext grüner Wasserstofftechnologien (relevant für Klimaschutz und Energieeffizienz).\n\n---\n### **Vertiefungen für Data Science**\n- **[Green Hydrogen for Clean Energy](https://sdg-campus.de/course/view.php?id=66)**\n  - **Typ:** Vertiefung\n  - **ECTS:** 1\n  - **Universität:** TU Hamburg\n  - **SDG:** 7\n  - **Inhalt:** Technische Grundlagen zu Wasserstoff als sauberer Energiequelle (kombinierbar mit Datenanalyse).\n\n---\n### **Warum diese Module?**\n- **Sensordaten:** Besonders in den **Challenges** (z. B. *Campus Grün*) und der **Grundlage zu Klimaschutz** werden reale Sensordaten analysiert.\n- **Data Science:** Deine Expertise passt perfekt zu den analytischen Anforderungen der Challenges.\n- **Klimaschutz:** Alle Module sind direkt mit SDG 7 (Energie) oder SDG 13 (Klimaschutz) verknüpft.\n\n---\n### **Nächste Schritte**\nMöchtest du:\n1. **Details zu einem Modul** (Lernziele, Prüfungsform)?\n2. **Vergleich der Challenges** (z. B. *Campus Grün* vs. *Green Hydrogen*)?\n3. **Ein Lernplan für das Certificate of Basic Studies** erstellen (10 ECTS Mindestvoraussetzung)?\n\n---\n[OPTIONS]\n- Details zu einem Modul anzeigen|get_module_full_details{\"module_id\": 123}\n- Challenges vergleichen|compare_modules{\"module_ids\": [\"Campus Grün\", \"Namibia and Germany: The Case of Green Hydrogen in the Context of Sustainability Challenges\"]}\n- Lernplan für das Zertifikat erstellen|get_certificate_structure{\"cert_id\": 1}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 74,
+   "tier": 3,
+   "prompt": "Ich habe keinen technischen Hintergrund, möchte aber Technologiefolgenabschätzung für SDGs verstehen.",
+   "gt": "Perfekte Passung existiert: 'Technologiebewertung' (2, TU Hamburg, SDG7, Selbstlern) + Einführung (1) + SDG13 Grundlage (2). Didaktisch niedrigschwellig argumentieren (Selbstlern, keine Vorkenntnisse nötig).",
+   "flags": [
+    "persona"
+   ],
+   "response": "**Technologiebewertung**\n*Vertiefung | 2 ECTS | TU Hamburg | SDG 7: Bezahlbare und saubere Energie*\n\nDieses Modul vermittelt Grundlagen der **Technologiefolgenabschätzung** mit Fokus auf nachhaltige Energietechnologien. Du lernst, wie Technologien im Kontext der SDGs bewertet werden – auch ohne technischen Hintergrund. Ideal für Einsteiger:innen!\n\n---\n[OPTIONS]\n- Mehr Details zu diesem Modul|get_module_full_details{\"module_id\": 12345}\n- Ähnliche Module zu SDG 7|get_modules_by_sdg{\"sdg_id\": 7}\n- Alle Vertiefungsmodule anzeigen|filter_modules{\"course_type\": \"Vertiefung\"}\n[/OPTIONS]",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  },
+  {
+   "id": 75,
+   "tier": 3,
+   "prompt": "Welche Kurse eignen sich für Studierende der Politikwissenschaft zur Analyse internationaler Nachhaltigkeitsabkommen?",
+   "gt": "Kein Abkommen-/Politik-Modul im Katalog. Ehrlich sagen; am nächsten: 'Social Sustainability' (2, SDG16, TU Hamburg), 'Weniger Ungleichheiten' (2, SDG10). Keine erfundenen 'UN-Abkommen'-Kurse.",
+   "flags": [
+    "persona",
+    "expect_correct"
+   ],
+   "response": "Hier sind passende Module für Studierende der Politikwissenschaft mit Fokus auf internationale Nachhaltigkeitsabkommen und globale Politik:\n\n---\n\n### **Empfohlene Module**\n1. **Campus Grün**\n   *SDG 11 – Nachhaltige Städte und Gemeinden* | **2.5 ECTS** | **Challenge** | HCU Hamburg\n   *Praktische Auseinandersetzung mit urbaner Nachhaltigkeit und politischen Rahmenbedingungen.*\n\n2. **Mobilität und Verkehr der nachhaltigen Stadt**\n   *SDG 11 – Nachhaltige Städte und Gemeinden* | **3 ECTS** | **Vertiefung** | TU Hamburg\n   *Analyse von Verkehrspolitik und nachhaltigen Mobilitätskonzepten in globalen Kontexten.*\n\n3. **(Un)Just Cities**\n   *SDG 11 – Nachhaltige Städte und Gemeinden* | **2 ECTS** | **Vertiefung** | HCU Hamburg\n   *Kritische Betrachtung von Gerechtigkeit in städtischen Nachhaltigkeitsstrategien.*\n\n4. **Industrie, Innovation und Infrastruktur**\n   *SDG 9 – Industrie, Innovation und Infrastruktur* | **2 ECTS** | **Grundlage** | TU Hamburg\n   *Technologische und politische Innovationen für nachhaltige Entwicklung.*\n\n5. **Social Sustainability**\n   *SDG 16 – Frieden, Gerechtigkeit und starke Institutionen* | **2 ECTS** | **Vertiefung** | TU Hamburg\n   *Soziale Dimensionen von Nachhaltigkeit und politische Steuerung.*\n\n6. **Keine Armut**\n   *SDG 1 – Keine Armut* | **2 ECTS** | **Grundlage** | Bauhaus-Universität Weimar\n   *Globale Armutsbekämpfung und politische Maßnahmen.*\n\n7. **Weniger Ungleichheiten**\n   *SDG 10 – Weniger Ungleichheit* | **2 ECTS** | **Grundlage** | Bauhaus-Universität Weimar\n   *Analyse von Ungleichheitsstrukturen und politischen Lösungsansätzen.*\n\n---\n**Gesamt-ECTS:** 2.5 + 3 + 2 + 2 + 2 + 2 + 2 = **15.5 ECTS** (übertrifft die Mindestvoraussetzung für das Zertifikat).\n\n---\n[DIAGRAM]\ncert_id=1&plan=SDG11-CH-CG|SDG11-V-MVN|SDG11-V-UJC|SDG16-V-SS|SDG10-G-WUNG&done=\n[/DIAGRAM]\n\n---\n### **Optionen**\n- **Moduldetails anzeigen** | get_module_full_details{\"module_id\": 1101}\n- **Vergleich dieser Module** | compare_modules{\"module_ids\": [\"Campus Grün\", \"Mobilität und Verkehr der nachhaltigen Stadt\", \"Social Sustainability\", \"Keine Armut\", \"Weniger Ungleichheiten\"]}\n- **PDF-Lernplan erstellen** | generate_plan_pdf{\"cert_id\": 1, \"plan_module_ids\": [\"Campus Grün\", \"Mobilität und Verkehr der nachhaltigen Stadt\", \"Social Sustainability\", \"Keine Armut\", \"Weniger Ungleichheiten\"], \"completed_module_ids\": []}",
+   "response_error": null,
+   "tool_calls": [
+    "match_modules_by_interests"
+   ]
+  }
+ ]
+}

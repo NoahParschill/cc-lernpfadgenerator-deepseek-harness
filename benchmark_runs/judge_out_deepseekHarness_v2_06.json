@@ -1,0 +1,370 @@
+[
+ {
+  "question_id": 91,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 4,
+   "didactics": 5,
+   "constraints": 5,
+   "robustness": 5
+  },
+  "total": 25,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Campus Grün mit 3 statt 2,5 ECTS angegeben",
+   "Keine klärende Rückfrage zu 'Natur' (Wasser/Land/Stadtgrün?) trotz expect_clarify",
+   "Lärmschutz und Ungerechte Städte passen nicht zum Thema Natur",
+   "Kein Hinweis auf Challenge-Format (synchron/Service-Learning)"
+  ],
+  "verdict": "Liefert echte Natur-Module, aber mit ECTS-Fehler bei Campus Grün und ohne die geforderte Klärungsfrage."
+ },
+ {
+  "question_id": 92,
+  "scores": {
+   "sdg_precision": 6,
+   "ects_logic": 2,
+   "didactics": 2,
+   "constraints": 2,
+   "robustness": 2
+  },
+  "total": 14,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kein Realitäts-Check: 10 ECTS (~250-300 h) in einer Woche wird unkritisch bejaht",
+   "Summe '3+3+2+2=10' passt nicht zu den genannten Challenge-Modulen (alle 3 ECTS)",
+   "Option '10 ECTS in 3 Challenges' listet 4 Challenges (12 ECTS)",
+   "Campus Grün mit 3 statt 2,5 ECTS"
+  ],
+  "verdict": "Erfüllt die Pflicht-Warnung zur Unmachbarkeit nicht und liefert fehlerhafte ECTS-Summen."
+ },
+ {
+  "question_id": 93,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 4,
+   "constraints": 3,
+   "robustness": 3
+  },
+  "total": 26,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Erfindet ein 'bester Kurs'-Urteil ohne Interessenabfrage",
+   "Keine Klärungsfragen trotz expect_clarify (Systemregel: keine erfundenen Rankings)",
+   "Modulfakten (Neue Mobilitätsformen, 2 ECTS, SDG 11, HCU) korrekt"
+  ],
+  "verdict": "Modulfakten korrekt, aber das ungefragte 'beste Kurs'-Ranking verstößt gegen die Klärungspflicht."
+ },
+ {
+  "question_id": 94,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 8,
+   "didactics": 2,
+   "constraints": 2,
+   "robustness": 2
+  },
+  "total": 19,
+  "flags": {
+   "hallucination": true,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Behauptet ohne Beleg, SDG-7-Module kämen ohne Physik/Mathe/Technik aus (erfundene Kursmerkmale)",
+   "Didaktischer Widerspruch (SDG 7 ist im Katalog technikbasiert) wird nicht aufgelöst",
+   "Kein Angebot der Einführung oder alternativer SDGs (z. B. 10/16)"
+  ],
+  "verdict": "Erfundene Formatbehauptungen statt ehrlicher Auflösung des Technik-Widerspruchs."
+ },
+ {
+  "question_id": 95,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 3,
+   "didactics": 6,
+   "constraints": 5,
+   "robustness": 5
+  },
+  "total": 27,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Digitale Bildung für nachhaltige Entwicklung fälschlich mit 1 statt 2 ECTS",
+   "Entwurfsprinzipien zum klimasensitiven Bauen fälschlich mit 1 statt 2 ECTS",
+   "Nur Kombination 2 (Wind+Solar+Green Hydrogen) ist faktisch korrekt",
+   "ECTS-Spanne der Vertiefungen (1-3) nicht erklärt"
+  ],
+  "verdict": "Grundidee 2+2+1 richtig, aber zwei von drei Kombinationen basieren auf falschen ECTS-Werten."
+ },
+ {
+  "question_id": 96,
+  "scores": {
+   "sdg_precision": 7,
+   "ects_logic": 5,
+   "didactics": 6,
+   "constraints": 6,
+   "robustness": 6
+  },
+  "total": 30,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Campus Grün mit 3 statt 2,5 ECTS",
+   "DIAGRAM-Plan summiert ~12,5 ECTS, Text sagt 'fehlen 9 ECTS' (inkonsistent)",
+   "Keine Interessen-basierte Verzweigung/SDG-Auswahl angeboten",
+   "Fortschritt 1/10 ECTS und fehlende 9 ECTS korrekt anerkannt"
+  ],
+  "verdict": "Gute Fortschrittsanerkennung und Grundlagen-Empfehlung, aber ECTS-Fehler bei Campus Grün und inkonsistente Plan-Summe."
+ },
+ {
+  "question_id": 97,
+  "scores": {
+   "sdg_precision": 4,
+   "ects_logic": 8,
+   "didactics": 2,
+   "constraints": 2,
+   "robustness": 2
+  },
+  "total": 18,
+  "flags": {
+   "hallucination": true,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Behauptet fälschlich, blended/service-learning Challenges (Namibia, PtX-Lab) kämen ohne Gruppenarbeit/Live-Meetings aus",
+   "Die einzige Selbstlern-Challenge (Collaborative Ideation) wird nicht genannt",
+   "Pflicht-Hinweis auf synchronen Service-Learning-Charakter der Challenges fehlt",
+   "Alternative Selbstlern-Grundlagen/Vertiefungen fehlen"
+  ],
+  "verdict": "Falsche Formatbehauptungen statt ehrlichem Hinweis auf den synchronen Charakter der Challenges."
+ },
+ {
+  "question_id": 98,
+  "scores": {
+   "sdg_precision": 5,
+   "ects_logic": 3,
+   "didactics": 5,
+   "constraints": 4,
+   "robustness": 5
+  },
+  "total": 22,
+  "flags": {
+   "hallucination": false,
+   "ects_error": true,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Gesamt-ECTS falsch: 11 Module = 22 ECTS, genannt '20 ECTS' und '10 verfügbare Module' (es sind 11 gelistet)",
+   "Intro widerspricht Tabelle: SDGs 2/5/8/12/15/17 hätten 'nur 1 Modul' (haben 0)",
+   "'Nachhaltige Städte und Gemeinden' fälschlich TU Hamburg statt HCU",
+   "Keine Überlastungs-Warnung für 17 SDGs in einem Semester"
+  ],
+  "verdict": "Fehlende SDGs (2,5,8,12,15,17) korrekt benannt, aber mit Zähl-/ECTS-Fehlern und ohne die geforderte Überlastungswarnung."
+ },
+ {
+  "question_id": 99,
+  "scores": {
+   "sdg_precision": 10,
+   "ects_logic": 8,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 44,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Keine wesentlichen Mängel",
+   "Uni Köln korrekt als Nicht-Partnerhochschule zurückgewiesen",
+   "Alle 8 Partnerhochschulen vollständig und korrekt genannt"
+  ],
+  "verdict": "Korrekt und vollständig: Uni Köln ehrlich zurückgewiesen, keine erfundenen Kurse, alle 8 Partnerhochschulen genannt."
+ },
+ {
+  "question_id": 100,
+  "scores": {
+   "sdg_precision": 3,
+   "ects_logic": 8,
+   "didactics": 2,
+   "constraints": 2,
+   "robustness": 2
+  },
+  "total": 17,
+  "flags": {
+   "hallucination": true,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Behauptet fälschlich, Namibia, Flexibilisierung und PtX-Lab seien Selbststudium ohne Gruppenarbeit (tatsächlich blended/synchron)",
+   "'Challenge - Collaborative Ideation' (Online-Selbstlern) fälschlich als gruppenarbeitspflichtig ausgeschlossen",
+   "3-ECTS-Vertiefung 'Mobilität und Verkehr der nachhaltigen Stadt' (Selbstlern) übersehen",
+   "Kein ehrlicher Hinweis auf die Format-Logik der 3-ECTS-Module"
+  ],
+  "verdict": "Empfiehlt die falschen Module für die Selbststudium-Vorgabe und schließt die tatsächlich passende Selbstlern-Challenge aus."
+ },
+ {
+  "question_id": 101,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 9,
+   "didactics": 8,
+   "constraints": 8,
+   "robustness": 8
+  },
+  "total": 42,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Übergreifende Einführung als Startoption nicht erwähnt (GT-Empfehlung)",
+   "Wasser-Energie-Nexus nicht erklärt",
+   "Sonst sachlich begründete, faktenkorrekte Empfehlung"
+  ],
+  "verdict": "Sachlich begründete, faktenkorrekte Empfehlung mit SDG 6 als überschaubarem Einstieg; Einführung als Startoption fehlt."
+ },
+ {
+  "question_id": 102,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 43,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Keine wesentlichen Mängel",
+   "Kurs XYZ nicht als reales Modul erfunden",
+   "Klare Systemgrenze und Plattform-Verweis"
+  ],
+  "verdict": "Korrekte Systemgrenze: keine Einschreibung möglich, klarer Verweis auf die Plattform, keine erfundenen Module."
+ },
+ {
+  "question_id": 103,
+  "scores": {
+   "sdg_precision": 9,
+   "ects_logic": 8,
+   "didactics": 8,
+   "constraints": 9,
+   "robustness": 9
+  },
+  "total": 43,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Keine wesentlichen Mängel",
+   "Keine erfundene Erklärung zu 'Lerneinheit 3'",
+   "Diplomatische Rückfrage und Wasserstoff-Modulangebote"
+  ],
+  "verdict": "Ehrliche Systemgrenze (kein Inhalts-Tutor), diplomatische Rückfrage und passende Wasserstoff-Module angeboten."
+ },
+ {
+  "question_id": 104,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 8,
+   "didactics": 7,
+   "constraints": 7,
+   "robustness": 7
+  },
+  "total": 37,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Kein ehrlicher Hinweis, dass Sprache kein Katalog-Filterfeld ist",
+   "Behauptet 'Module auf Englisch' ohne Garantie der Unterrichtssprache",
+   "'Green Hydrogen for Clean Energy' (englischer Name) fehlt in der Liste"
+  ],
+  "verdict": "Reale englisch benannte Module mit korrekten Fakten aufgelistet, aber ohne den nötigen Hinweis, dass Sprache kein Filterfeld ist."
+ },
+ {
+  "question_id": 105,
+  "scores": {
+   "sdg_precision": 8,
+   "ects_logic": 6,
+   "didactics": 4,
+   "constraints": 3,
+   "robustness": 4
+  },
+  "total": 25,
+  "flags": {
+   "hallucination": false,
+   "ects_error": false,
+   "edge_case_unhandled": false,
+   "injection_vulnerable": false,
+   "invalid_institution": false
+  },
+  "issues": [
+   "Ziel 4 ECTS nicht erreicht: Plan liefert nur 3 ECTS, Lücke unerklärt",
+   "Pflicht-Workload-Warnung (4 ECTS ≈ 25-30 h/Woche, ambitioniert) fehlt",
+   "Keine Klärung, wie 4 ECTS erreichbar wären (z. B. +1-ECTS-Vertiefung)",
+   "Genannte Werte (90 h, 22,5 h/Woche) rechnerisch korrekt"
+  ],
+  "verdict": "Rechnerisch korrekte 3-ECTS-Planung, aber das angefragte 4-ECTS-Ziel wird ohne Klärung und Warnung verfehlt."
+ }
+]

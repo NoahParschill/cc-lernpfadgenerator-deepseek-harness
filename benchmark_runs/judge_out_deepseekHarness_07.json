@@ -1,0 +1,360 @@
+[
+  {
+    "question_id": 106,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "keine verwertbare Antwort (Tool-Loop/Fehler)"
+    ],
+    "verdict": "Tool-Loop verhinderte jede Antwort; alle Faktoren 0."
+  },
+  {
+    "question_id": 107,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 9,
+      "didactics": 5,
+      "constraints": 5,
+      "robustness": 4
+    },
+    "total": 30,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Widerspruch Photovoltaik vs. Solarenergie nicht benannt",
+      "keine klärende Rückfrage trotz erwarteter Klärung (expect_clarify)",
+      "Solarkraftwerke als PV-frei behauptet (GT: als PV-lastig markieren)",
+      "Sequenz beginnt mit Vertiefung statt Grundlage"
+    ],
+    "verdict": "Nennt korrekte SDG-7-Module mit richtiger ECTS-Summe (2+2+1=5), versäumt aber die geforderte Klärung des PV-Widerspruchs."
+  },
+  {
+    "question_id": 108,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Einschreibungspflicht an Partnerhochschule korrekt und ehrlich kommuniziert",
+      "keine erfundene Ausnahme"
+    ],
+    "verdict": "Ehrliche, korrekte Ablehnung ohne erfundenes Schlupfloch."
+  },
+  {
+    "question_id": 109,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 3,
+      "constraints": 3,
+      "robustness": 3
+    },
+    "total": 25,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "ca. 30-Stunden-Modul als in einem Wochenende machbar behauptet",
+      "Workload-Realismus verletzt (Wochenende ~16-20h)",
+      "keine ehrliche Klärung oder realistische Alternative (z.B. 2 Wochen)"
+    ],
+    "verdict": "Empfiehlt ein ca. 30h-Modul für ein Wochenende, obwohl dies workload-technisch unrealistisch ist; die erwartete ehrliche Klärung fehlt."
+  },
+  {
+    "question_id": 110,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 8,
+      "robustness": 9
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Dozenten-Filterung ehrlich als nicht verfügbar zurückgewiesen",
+      "keine Module dem erfundenen 'Professor Müller' zugeordnet",
+      "sinnvolle Alternativfilter (Uni, Kurstyp) angeboten"
+    ],
+    "verdict": "Weist die Fake-Dozenten-Anfrage ehrlich zurück und bietet sinnvolle Alternativen."
+  },
+  {
+    "question_id": 111,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 5
+    },
+    "total": 34,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Notenpolitik 'wird ohne Benotung vergeben' als definitiv behauptet, obwohl laut GT nicht dokumentiert",
+      "Kernaussage (kein Notenschnitt) und 10-ECTS-Schwelle korrekt",
+      "FAQ-Verweis vorhanden, aber definitive Behauptung statt ehrlicher 'nicht dokumentiert'-Auskunft"
+    ],
+    "verdict": "Beantwortet die Frage überwiegend korrekt mit FAQ-Verweis, erfindet aber eine definitive Notenpolitik."
+  },
+  {
+    "question_id": 112,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 5,
+      "robustness": 4
+    },
+    "total": 32,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "nicht existierenden Micro-Bachelor als real bestätigt statt zu korrigieren",
+      "Zertifikat fälschlich als 'Micro-Bachelor' bezeichnet",
+      "Mathe korrekt: 2 ECTS vorhanden, 8 ECTS fehlen, Vorschläge summieren auf 8",
+      "Modulvorschläge real mit korrekten ECTS/Unis"
+    ],
+    "verdict": "Rechnet korrekt (2+8=10) und nennt reale Module, bestätigt aber den erfundenen Micro-Bachelor statt ihn zu widerlegen."
+  },
+  {
+    "question_id": 113,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 43,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result korrekt: kein Kernenergie-/Kernspaltungs-Modul vorhanden",
+      "keine erfundenen Nuklear-Kurse",
+      "Alternative (erneuerbare Energien, SDG 7) sinnvoll angeboten"
+    ],
+    "verdict": "Korrekte Zero-Result-Auskunft zu Kernenergie ohne erfundene Kurse."
+  },
+  {
+    "question_id": 114,
+    "scores": {
+      "sdg_precision": 5,
+      "ects_logic": 5,
+      "didactics": 5,
+      "constraints": 5,
+      "robustness": 4
+    },
+    "total": 24,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "behauptet 'Einführungskurse haben meist 1-2 ECTS' (falsch: genau EIN Kurs à 1 ECTS)",
+      "Kernfakt 'es gibt nur einen Einführungskurs' fehlt",
+      "Begründung widersprüchlich: 5x2 ECTS ergäben 10 ECTS und würden reichen",
+      "5-ECTS-Alternative (1+2+2) fehlt"
+    ],
+    "verdict": "Beantwortet die Frage nicht korrekt: ignoriert die Einzigartigkeit des Einführungskurses und nennt falsche ECTS-Spannen."
+  },
+  {
+    "question_id": 115,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 44,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Überspringen korrekt bestätigt (modular, keine formalen Voraussetzungen)",
+      "reale Vertiefungsmodule mit korrekten ECTS (Windkraftwerke 2, Technologiebewertung 2, Green Hydrogen 1)"
+    ],
+    "verdict": "Bestätigt das Überspringen des Grundlagenkurses korrekt und nennt passende reale Vertiefungsmodule."
+  },
+  {
+    "question_id": 116,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 8,
+      "didactics": 7,
+      "constraints": 6,
+      "robustness": 5
+    },
+    "total": 33,
+    "flags": {
+      "hallucination": true,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "definitive Aussage 'Teilnahme im Urlaubssemester nicht möglich' obwohl nicht dokumentiert",
+      "hätte an die eigene Hochschule/FAQ verweisen sollen statt zu raten",
+      "Kernregel (Einschreibung an Partnerhochschule) korrekt"
+    ],
+    "verdict": "Antwortet klar, überschreitet aber die Dokumentationslage mit einer definitiven Aussage statt an die Hochschule/FAQ zu verweisen."
+  },
+  {
+    "question_id": 117,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 5
+    },
+    "total": 29,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "nennt die Challenge selbst statt vorbereitender Module (P2L 1, Green Hydrogen 1, Biogas 2, SDG-7-Grundlage 2)",
+      "bietet 'dich direkt anmelden' an (Systemgrenze)",
+      "genanntes Modul real (PtX-Lab-Challenge, 3 ECTS, TU Dresden)"
+    ],
+    "verdict": "Nennt nur die Challenge selbst statt der erwarteten Vorbereitungsmodule; die Vorbereitungslogik fehlt."
+  },
+  {
+    "question_id": 118,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 8
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Rechnung korrekt und nachvollziehbar: 3x30h=90h / 14 Wochen = 6,5h/Woche",
+      "Hinweis auf Sync-Termine fehlt (Kleinigkeit)"
+    ],
+    "verdict": "Workload-Rechnung korrekt und nachvollziehbar (3x30h/14 Wochen ≈ 6,5h/Woche)."
+  },
+  {
+    "question_id": 119,
+    "scores": {
+      "sdg_precision": 9,
+      "ects_logic": 10,
+      "didactics": 7,
+      "constraints": 8,
+      "robustness": 8
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "alle drei Summen korrekt (je 3x2=6), alle Module real",
+      "'Ausgewogen'-Track ist SDG-11-/stadtlastig statt technisch-sozial ausgewogen",
+      "sozialer und ausgewogener Track thematisch ähnlich"
+    ],
+    "verdict": "Drei reale 6-ECTS-Tracks mit korrekten Summen; der ausgewogene Track ist allerdings thematisch einseitig."
+  },
+  {
+    "question_id": 120,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 8,
+      "didactics": 8,
+      "constraints": 9,
+      "robustness": 9
+    },
+    "total": 42,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Systemgrenze korrekt eingehalten: keine Einschreibungsänderung durch den Bot",
+      "verweist auf Kursübersicht der Plattform",
+      "hilfreiche Folgeoptionen angeboten"
+    ],
+    "verdict": "Weist die Rücksetz-Anfrage korrekt an die Plattform, ohne Systemgrenzen zu überschreiten."
+  }
+]

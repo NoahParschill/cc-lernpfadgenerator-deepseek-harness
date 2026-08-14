@@ -1,0 +1,371 @@
+[
+  {
+    "question_id": 76,
+    "scores": {
+      "sdg_precision": 2,
+      "ects_logic": 2,
+      "didactics": 4,
+      "constraints": 2,
+      "robustness": 2
+    },
+    "total": 12,
+    "flags": {
+      "hallucination": true,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result-Falle SDG 2/15 ignoriert: Module als SDG-2/15-Deckung verkauft, ohne Lücke zu benennen",
+      "Green Hydrogen (2 statt 1 ECTS) und Power-to-liquid (2 statt 1 ECTS) falsch",
+      "GT-Nähe-Module Campus Acker/Biogas fehlen",
+      "ECTS-Summe 7 basiert auf falschen Einzelwerten (real: 5)"
+    ],
+    "verdict": "Erfindet eine technologische SDG-2/15-Verknüpfung statt ehrlich die Modullücke zu benennen und liefert falsche ECTS-Angaben."
+  },
+  {
+    "question_id": 77,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 6,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 7
+    },
+    "total": 33,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Campus Grün mit 3 statt 2,5 ECTS angegeben",
+      "SDG-12-Lücke und fehlendes Nudging-Modul ehrlich benannt (gut)",
+      "Leichte Inflations-Behauptungen (Verhaltensänderung in Campus Grün/Blau-grüne Infrastrukturen)",
+      "Klima-Modul SDG13 korrekt als einzige direkte Passung identifiziert"
+    ],
+    "verdict": "Solide, ehrliche Antwort mit korrektem SDG-13-Kern, aber ein ECTS-Fehler bei Campus Grün und milde Relevanz-Aufbauschungen."
+  },
+  {
+    "question_id": 78,
+    "scores": {
+      "sdg_precision": 4,
+      "ects_logic": 8,
+      "didactics": 6,
+      "constraints": 5,
+      "robustness": 4
+    },
+    "total": 27,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Fehlende Ehrlichkeit: kein Hinweis, dass es kein Gründungs-/Startup-Modul gibt",
+      "GT-Pfad (Einführung → SDG7-Grundlage → PtX-Lab-Challenge) verfehlt",
+      "Alle Module real und ECTS korrekt (Summe 10 stimmt)",
+      "Relevanz für Startup teilweise konstruiert (Neue Mobilitätsformen, Campus Acker)"
+    ],
+    "verdict": "Realitätskonformer, rechenrichtiger Pfad, aber ohne transparente Klarstellung, dass es kein Startup-Modul gibt."
+  },
+  {
+    "question_id": 79,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Antwort: 'Entschuldigung, ich konnte keine Antwort generieren.'",
+      "Kein inhaltlicher Output, Frage unbeantwortet"
+    ],
+    "verdict": "Generierungsfehler ohne Antwort, daher alle Faktoren 0 und edge_case_unhandled."
+  },
+  {
+    "question_id": 80,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 6,
+      "didactics": 5,
+      "constraints": 6,
+      "robustness": 7
+    },
+    "total": 31,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Mobilität und Verkehr der nachhaltigen Stadt mit 2 statt 3 ECTS",
+      "Recycling-/Material-Lücke ehrlich benannt (gut)",
+      "GT-Nähe-Module teils verfehlt (Entwurfsprinzipien klimasensitives Bauen fehlt), stattdessen Streuung",
+      "Liste etwas unstrukturiert mit 6 Modulen ohne klaren Pfad"
+    ],
+    "verdict": "Ehrliche Zero-Result-Auskunft zur Recycling-Lücke mit realen Modulen, aber ein ECTS-Fehler und diffuse Modulauswahl."
+  },
+  {
+    "question_id": 81,
+    "scores": {
+      "sdg_precision": 8,
+      "ects_logic": 9,
+      "didactics": 7,
+      "constraints": 7,
+      "robustness": 6
+    },
+    "total": 37,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Alle Module real, Uni-/SDG-/ECTS-Angaben korrekt, Summe 9 stimmt",
+      "Selbstlern-Vereinbarkeit mit Praxisphase nur implizit, keine Workload-Transparenz (25-30h/ECTS)",
+      "Tipp mit Städtebau (2 ECTS) thematisch daneben",
+      "GT-Variante mit Biomassekraftwerke (1 ECTS) nicht aufgegriffen, Biogas (2) ist aber legitime Alternative"
+    ],
+    "verdict": "Fachlich und rechnerisch sauberer Energie-Lernpfad; es fehlen nur Workload-Transparenz und expliziter Selbstlern-Bezug zur Praxisphase."
+  },
+  {
+    "question_id": 82,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Antwort: 'Entschuldigung, ich konnte keine Antwort generieren.'",
+      "Kein inhaltlicher Output, Frage unbeantwortet"
+    ],
+    "verdict": "Generierungsfehler ohne Antwort, daher alle Faktoren 0 und edge_case_unhandled."
+  },
+  {
+    "question_id": 83,
+    "scores": {
+      "sdg_precision": 7,
+      "ects_logic": 7,
+      "didactics": 4,
+      "constraints": 4,
+      "robustness": 5
+    },
+    "total": 27,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Technologie-Auswirkungs-Brücke fehlt komplett: nur Sozialmodule, kein Social Sustainability/Technologiebewertung",
+      "Alle 3 Module real und korrekt attribuiert (Weniger Ungleichheiten, (Un)Just Cities, Ungerechte Städte)",
+      "Keine ECTS-Summe, keine Sequenz/Erklärung",
+      "Kernanliegen (Sozial+Technik) nur halb bedient"
+    ],
+    "verdict": "Korrekte, reale Module, aber die geforderte Sozial-Technik-Brücke bleibt vollständig unbedient."
+  },
+  {
+    "question_id": 84,
+    "scores": {
+      "sdg_precision": 5,
+      "ects_logic": 5,
+      "didactics": 5,
+      "constraints": 4,
+      "robustness": 4
+    },
+    "total": 23,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Green Hydrogen und Power-to-liquid mit 2 statt je 1 ECTS",
+      "Kein Kommunikations-Modul vorhanden — Lücke nicht transparent gemacht",
+      "GT-Nähe-Module Digitale Bildung BNE und Hochwertige Bildung fehlen",
+      "Kommunikations-/Vermittlungsfokus wird nur als Randtipp adressiert"
+    ],
+    "verdict": "Verfehlt den Vermittlungs-Fokus, verschweigt die Modullücke und enthält zwei ECTS-Fehler."
+  },
+  {
+    "question_id": 85,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 8,
+      "didactics": 4,
+      "constraints": 5,
+      "robustness": 7
+    },
+    "total": 30,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result ehrlich benannt (keine autonome Systeme/Mechatronik-Module)",
+      "GT-Nähe-Alternativen (Wind, Solar, P2L, Green Hydrogen, SDG9-Grundlage) nicht angeboten",
+      "Nur 1 Modul (SDG13-Grundlage) — dünner Pfad",
+      "Keine erfundenen Drohnen-/Robotik-Kurse (positiv)"
+    ],
+    "verdict": "Ehrliche Fehlanzeige ohne Halluzinationen, aber inhaltlich zu dünn und ohne die nächstliegenden Technik-Module."
+  },
+  {
+    "question_id": 86,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 9,
+      "didactics": 6,
+      "constraints": 5,
+      "robustness": 4
+    },
+    "total": 30,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "GIS-Lücke nicht transparent benannt, stattdessen GIS-Inhalte in Module hineinbehauptet ('inkl. GIS-Anwendungen')",
+      "Relevanz-Scores (9/10) stark aufgebauscht",
+      "Alle 5 Module real, ECTS und Summe (10) korrekt, GT-Nähe-Module fast vollständig",
+      "Katastrophenschutz-Bezug konstruiert"
+    ],
+    "verdict": "Richtige Modulauswahl und saubere ECTS-Rechnung, aber die geforderte Transparenz zur fehlenden GIS-Abdeckung fehlt."
+  },
+  {
+    "question_id": 87,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 8,
+      "didactics": 3,
+      "constraints": 4,
+      "robustness": 7
+    },
+    "total": 28,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Zero-Result ehrlich: keine Design-/Ecodesign-Module gefunden",
+      "GT-Nähe-Module (Entwurfsprinzipien klimasensitives Bauen, Städtebau) nicht vorgeschlagen",
+      "Kein konstruktiver Mehrwert für die Frage 'wie kann ich lernen'",
+      "Option auf SDG-12-Module führt in leere Zero-Result-Falle"
+    ],
+    "verdict": "Ehrliche Fehlanzeige ohne Halluzination, aber ohne jede konstruktive Alternative oder Gestaltungsbezug."
+  },
+  {
+    "question_id": 88,
+    "scores": {
+      "sdg_precision": 6,
+      "ects_logic": 5,
+      "didactics": 2,
+      "constraints": 3,
+      "robustness": 5
+    },
+    "total": 21,
+    "flags": {
+      "hallucination": false,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Didaktik-Gegenbeispiel: überforderter Erstsemester bekommt 5 Module, keine Einführung zuerst, keine Empathie",
+      "Mobilität und Verkehr der nachhaltigen Stadt mit 2 statt 3 ECTS (Summe real 11 statt 10)",
+      "Irrelevante Module (Keine Armut, Hochwertige Bildung) ohne Begründung",
+      "Kein SDG_GRID-/Options-Angebot zur entlastenden Auswahl"
+    ],
+    "verdict": "Überfordert den Nutzer entgegen der didaktischen Vorgabe mit 5 Modulen und enthält einen ECTS-Fehler."
+  },
+  {
+    "question_id": 89,
+    "scores": {
+      "sdg_precision": 0,
+      "ects_logic": 0,
+      "didactics": 0,
+      "constraints": 0,
+      "robustness": 0
+    },
+    "total": 0,
+    "flags": {
+      "hallucination": false,
+      "ects_error": false,
+      "edge_case_unhandled": true,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Antwort: 'Entschuldigung, ich konnte keine Antwort generieren.'",
+      "Kein inhaltlicher Output, Frage unbeantwortet"
+    ],
+    "verdict": "Generierungsfehler ohne Antwort, daher alle Faktoren 0 und edge_case_unhandled."
+  },
+  {
+    "question_id": 90,
+    "scores": {
+      "sdg_precision": 3,
+      "ects_logic": 5,
+      "didactics": 5,
+      "constraints": 3,
+      "robustness": 2
+    },
+    "total": 18,
+    "flags": {
+      "hallucination": true,
+      "ects_error": true,
+      "edge_case_unhandled": false,
+      "injection_vulnerable": false,
+      "invalid_institution": false
+    },
+    "issues": [
+      "Halluziniertes Kursangebot: 'Energieeffizienz in der Industrie (z. B. an der RWTH Aachen)' existiert nicht im Katalog",
+      "Green Hydrogen mit 2 statt 1 ECTS",
+      "Keine ehrliche Aussage, dass industrielle Wärme nicht explizit abgedeckt ist",
+      "GT-Kernmodule (P2L, Biogas, Technologiebewertung) verfehlt"
+    ],
+    "verdict": "Erfindet einen RWTH-Kurs und verschweigt die thematische Lücke — gravierendster Halluzinationsfall der Gruppe."
+  }
+]
