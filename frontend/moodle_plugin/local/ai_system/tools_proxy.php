@@ -1,8 +1,8 @@
 <?php
-// tools_proxy.php — Liefert die Tool-Schemata vom Backend (GET /tools)
+require_once(__DIR__ . '/moodle_bootstrap.php');
 require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
-require_moodle_auth();  // Live: nur eingeloggte Moodle-User
+ai_system_require_access(false); // Eingeloggt oder Gast (Setting allowguest)
 
 $url = ai_backend_url('/tools');
 

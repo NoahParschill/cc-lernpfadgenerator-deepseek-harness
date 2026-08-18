@@ -800,6 +800,12 @@ PROMPT;
 
     private $toolCache = [];
     private $currentSessionId = '';
+    private $clientId = '';
+
+    /** Setzt eine stabile Client-ID für das Backend-Rate-Limit (deepseekHarness). */
+    public function set_client_id(string $clientId): void {
+        $this->clientId = $clientId;
+    }
 
     private function call_python_backend($function, $args) {
         // Serverseitige session_id-Injektion für Lernpfad-Tools:
@@ -828,11 +834,12 @@ PROMPT;
             'Content-Type: application/json',
             'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: ''),
         ];
-        // Nutzerbasiertes Rate-Limit: Chat-Session-ID als X-Client-Id durchreichen.
-        // Ohne das teilen sich alle Nutzer die Container-IP und das Backend-Limit
-        // (30/min) gälte GLOBAL statt pro Session (vgl. tool_proxy.php).
-        if (!empty($this->currentSessionId)) {
-            $headers[] = 'X-Client-Id: ' . substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $this->currentSessionId), 0, 100);
+        // Nutzerbasiertes Rate-Limit: X-Client-Id durchreichen.
+        // Bevorzugt die vom Endpunkt gesetzte Client-ID (User-ID bzw. gehashte
+        // Session), sonst die Chat-Session-ID (deepseekHarness).
+        $clientIdRaw = $this->clientId !== '' ? $this->clientId : $this->currentSessionId;
+        if (!empty($clientIdRaw)) {
+            $headers[] = 'X-Client-Id: ' . substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $clientIdRaw), 0, 100);
         }
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         $response = curl_exec($ch);

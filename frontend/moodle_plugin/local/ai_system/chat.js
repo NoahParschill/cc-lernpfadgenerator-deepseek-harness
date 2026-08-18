@@ -269,8 +269,43 @@ function sendMessage() {
   var fullResponse = '';
   chatBox.scrollTop = chatBox.scrollHeight;
 
-  // History wird serverseitig aus PHP-Session geladen – kein GET-Geschwafel
-  activeStream = new EventSource('sse_endpoint.php?session_id='+encodeURIComponent(currentChatId)+'&message='+encodeURIComponent(msg));
+  // History wird serverseitig aus PHP-Session geladen.
+  // POST-Streaming mit sesskey-CSRF (Moodle) statt EventSource-GET (deepseekHarness).
+  activeStream = { _closed:false, close:function(){ this._closed = true; } };
+  (function(stream, sid, m){
+    var sesskey = (window.AI_CHAT_CONFIG && AI_CHAT_CONFIG.sesskey) ? AI_CHAT_CONFIG.sesskey : '';
+    fetch('sse_endpoint.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: 'session_id='+encodeURIComponent(sid)+'&message='+encodeURIComponent(m)+'&sesskey='+encodeURIComponent(sesskey)
+    }).then(function(resp){
+      if(!resp.ok || !resp.body){ throw new Error('HTTP '+resp.status); }
+      var reader = resp.body.getReader();
+      var dec = new TextDecoder();
+      var buffer = '';
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){ return; }
+          buffer += dec.decode(r.value, {stream:true});
+          var parts = buffer.split('\n\n');
+          buffer = parts.pop();
+          parts.forEach(function(blk){
+            blk.split('\n').forEach(function(ln){
+              if(ln.indexOf('data: ')===0){
+                var ev = ln.slice(6).trim();
+                if(ev && stream.onmessage){ stream.onmessage({data: ev}); }
+              }
+            });
+          });
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function(err){
+      if(stream.onmessage){ stream.onmessage({data: JSON.stringify({error:'Verbindungsfehler: '+(err&&err.message?err.message:'unbekannt')})}); }
+    });
+  })(activeStream, currentChatId, msg);
   activeStreamContent = '';
   activeStreamBotDiv = botDiv;
   activeStream.onmessage = function(e) {
@@ -1028,7 +1063,8 @@ function renderTimeline(certId, parentEl) {
     }
   };
   xhr.onerror = function() { wrap.innerHTML = '<div class="timeline-error">Verbindungsfehler.</div>'; };
-  xhr.send(JSON.stringify({function:'get_certificate_structure', arguments:{cert_id:certId}}));
+  var sesskey2 = (window.AI_CHAT_CONFIG && AI_CHAT_CONFIG.sesskey) ? AI_CHAT_CONFIG.sesskey : '';
+  xhr.send(JSON.stringify({function:'get_certificate_structure', arguments:{cert_id:certId}, sesskey: sesskey2}));
 }
 
 function renderTimelineSteps(wrap, certId, modules) {

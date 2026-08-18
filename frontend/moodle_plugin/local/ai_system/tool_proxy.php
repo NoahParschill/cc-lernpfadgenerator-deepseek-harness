@@ -1,12 +1,24 @@
 <?php
-// tool_proxy.php — Proxy für Backend-Tool-Aufrufe vom Client
+// tool_proxy.php — Proxy für Backend-Tool-Aufrufe vom Client (deepseekHarness)
+// Moodle-konform: Zugriffspolitik (eingeloggt oder Gast per Setting) + sesskey-CSRF.
+require_once(__DIR__ . '/moodle_bootstrap.php');
 require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
-require_moodle_auth();  // Live: nur eingeloggte Moodle-User
+ai_system_require_access(false);
+
 $data = json_decode(file_get_contents('php://input'), true);
 if (!$data || empty($data['function'])) {
     http_response_code(400);
     echo json_encode(['error' => 'Missing function']);
+    exit;
+}
+
+// CSRF: sesskey aus dem JSON-Body (chat.js sendet ihn mit).
+$sesskey = isset($data['sesskey']) ? (string)$data['sesskey'] : '';
+unset($data['sesskey']);
+if ($sesskey === '' || !function_exists('confirm_sesskey') || !confirm_sesskey($sesskey)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Ungültige Session. Bitte Seite neu laden.']);
     exit;
 }
 

@@ -1,8 +1,8 @@
 <?php
-// diagram_proxy.php — Lädt SVG-Lernpfad-Diagramm vom Backend und serviert es als image/svg+xml
+require_once(__DIR__ . '/moodle_bootstrap.php');
 require_once(__DIR__ . '/backend_config.php');
 require_once(__DIR__ . '/auth_helper.php');
-require_moodle_auth();  // Live: nur eingeloggte Moodle-User
+ai_system_require_access(false); // Eingeloggt oder Gast (Setting allowguest)
 @add_auth_header_if_available();
 $cert_id = intval($_GET['cert_id'] ?? 0);
 $plan = preg_replace('/[^a-zA-Z0-9|_-]/', '', urldecode(str_replace(',', '|', $_GET['plan'] ?? '')));

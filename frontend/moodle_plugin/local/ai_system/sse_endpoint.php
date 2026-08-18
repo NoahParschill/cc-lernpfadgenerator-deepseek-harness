@@ -1,108 +1,99 @@
 <?php
-// frontend/moodle_plugin/local/ai_system/sse_endpoint.php
-require_once(__DIR__ . '/backend_config.php');
+// sse_endpoint.php — Chat-Streaming-Endpunkt (deepseekHarness, Moodle-konform)
+//
+// Klassisches Moodle-Muster:
+//  - Moodle-Bootstrap (config.php via auth_helper)
+//  - Zugriffspolitik: eingeloggt oder Gast (Setting local_ai_system/allowguest)
+//  - CSRF: confirm_sesskey() (Moodle) — POST-only
+//  - Rate-Limit pro IP aus Plugin-Setting (Kostenschutz)
+//  - Backend bleibt getrennt: Keys/Secret nur serverseitig, X-Client-Id pro Session
+
+require_once(__DIR__ . '/moodle_bootstrap.php');
 require_once(__DIR__ . '/auth_helper.php');
+require_once(__DIR__ . '/backend_config.php');
 
-// Session MUSS vor jedem Header-Output gestartet werden — wird weiter unten
-// für den Session-Fingerprint (session_id()) benötigt.
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// ─── Moodle-Bootstrap + Zugriffspolitik (Gäste erlaubt per Setting) ───
+ai_system_require_access(false);
 
-require_moodle_auth();  // Live: nur eingeloggte Moodle-User (LLM-Kosten-Schutz)
-
-// PHP-seitiges Rate-Limit (LLM-Kosten-Schutz): max X Requests/min pro IP.
-// Zusätzlich zum Backend-Limit — das Backend sieht nur die Container-IP,
-// hier zählen wir die echte Client-IP.
-$rlFile = rtrim(sys_get_temp_dir(), '/\\') . '/ai_system_rl_' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown') . '.json';
-$rlLimit = (int)(getenv('AI_RATE_LIMIT_PER_MINUTE') ?: 15);
-$rlWindow = 60;
-$rlNow = time();
-$rlData = ['count' => 0, 'window_start' => $rlNow];
-if (is_file($rlFile)) {
-    $cached = @json_decode(@file_get_contents($rlFile), true);
-    if (is_array($cached)) {
-        $rlData = $cached;
-        if (($rlNow - $rlData['window_start']) >= $rlWindow) {
-            $rlData = ['count' => 0, 'window_start' => $rlNow];
-        }
-    }
-}
-$rlData['count']++;
-if ($rlData['count'] > $rlLimit) {
-    http_response_code(429);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
     header('Content-Type: application/json');
-    echo json_encode(['error' => 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.']);
+    echo json_encode(['error' => 'Method not allowed']);
     exit;
 }
-@file_put_contents($rlFile, json_encode($rlData));
 
-@add_auth_header_if_available();
+// ─── CSRF-Schutz über Moodle-sesskey ───
+$sesskey = optional_param('sesskey', '', PARAM_ALPHANUM);
+if ($sesskey === '' || !function_exists('confirm_sesskey') || !confirm_sesskey($sesskey)) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['error' => 'Ungültige Session. Bitte Seite neu laden.']);
+    exit;
+}
+
+// ─── PHP-seitiges Rate-Limit (Kostenschutz) pro Client-IP ───
+$rlLimit = 15;
+if (function_exists('get_config')) {
+    $rlLimit = (int)(get_config('local_ai_system', 'ratelimit_per_minute') ?: 15);
+}
+if ($rlLimit > 0) {
+    $rlFile = rtrim(sys_get_temp_dir(), '/\\') . '/ai_system_rl_' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown') . '.json';
+    $rlWindow = 60;
+    $rlNow = time();
+    $rlData = ['count' => 0, 'window_start' => $rlNow];
+    if (is_file($rlFile)) {
+        $cached = @json_decode(@file_get_contents($rlFile), true);
+        if (is_array($cached)) {
+            $rlData = $cached;
+            if (($rlNow - $rlData['window_start']) >= $rlWindow) {
+                $rlData = ['count' => 0, 'window_start' => $rlNow];
+            }
+        }
+    }
+    $rlData['count']++;
+    if ($rlData['count'] > $rlLimit) {
+        http_response_code(429);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.']);
+        exit;
+    }
+    @file_put_contents($rlFile, json_encode($rlData));
+}
+
+// ─── Session fürs Streaming freigeben (Moodle-Session) ───
+if (function_exists('session_write_close')) {
+    session_write_close();
+}
+
+$session_id = optional_param('session_id', '', PARAM_RAW);
+$message = trim((string)($_POST['message'] ?? ''));
+if ($message === '') {
+    http_response_code(400);
+    header('Content-Type: application/json');
+    echo json_encode(['error' => 'Nachricht fehlt']);
+    exit;
+}
+if (mb_strlen($message) > 4000) {
+    http_response_code(400);
+    header('Content-Type: application/json');
+    echo json_encode(['error' => 'Nachricht zu lang (max. 4000 Zeichen).']);
+    exit;
+}
 
 header('Content-Type: text/event-stream');
 header('Cache-Control: no-cache');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 header('Content-Encoding: identity');
-// Apache mod_deflate für SSE deaktivieren (sonst buffert er)
 @apache_setenv('no-gzip', '1');
 @ini_set('zlib.output_compression', '0');
-// Jegliche Ausgabepufferung ausschalten
 @ini_set('output_buffering', '0');
-@ini_set('zlib.output_compression', '0');
-@ob_end_flush();
 while (ob_get_level() > 0) { @ob_end_clean(); }
 ob_implicit_flush(true);
-// Ersten Flush, damit Header sofort gesendet werden
 if (ob_get_level()) ob_flush();
 flush();
 
-define('MAX_MESSAGE_LENGTH', 4000);
-
-
-// translate_response: NICHT MEHR GENUTZT — die KI antwortet direkt in der
-// Sprache des Nutzers (Post-Translation abgeschafft). Funktion bleibt als
-// Fallback-Utility erhalten (wird nirgends aufgerufen).
-function translate_response($text, $target_lang) {
-    $url = ai_backend_url('/execute');
-    $payload = json_encode([
-        'function' => 'translate_text',
-        'arguments' => ['text' => $text, 'target_lang' => $target_lang]
-    ]);
-    
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'Content-Type: application/json',
-        'X-Backend-Secret: ' . (getenv('BACKEND_SECRET') ?: '')
-    ]);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    
-    $response = curl_exec($ch);
-    curl_close($ch);
-    
-    $data = json_decode($response, true);
-    if (isset($data['data']['translated'])) {
-        return $data['data']['translated'];
-    }
-    return null;
-}
-
-// CSRF-Schutz: Nur Requests vom selben Origin erlauben
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$referer = $_SERVER['HTTP_REFERER'] ?? '';
-$host = $_SERVER['HTTP_HOST'] ?? '';
-if ($origin !== '' && !str_contains($origin, $host) && !str_contains($origin, 'localhost') && !str_contains($origin, 'sdg-campus.de')) {
-    echo "data: " . json_encode(["error" => "CSRF-Schutz: Origin nicht erlaubt"]) . "\n\n";
-    exit;
-}
-
-$session_id = $_GET['session_id'] ?? '';
-
-// Session-Hijacking-Schutz: Verbesserter Fingerprint
-// Kombiniert IP+UA (schwach allein) mit einem Server-seitigen Random Token
+// Session-Hijacking-Schutz: Fingerprint (IP+UA+Session)
 $lockDir = sys_get_temp_dir() . '/sdg_sessions';
 @mkdir($lockDir, 0600, true);
 $lockFile = $lockDir . '/' . md5($session_id) . '.lock';
@@ -117,46 +108,9 @@ if (file_exists($lockFile)) {
     @file_put_contents($lockFile, $fingerprint);
 }
 
-$message = $_POST['message'] ?? $_GET['message'] ?? '';
-$message = trim($message);
-
-if (empty($message)) {
-    echo "data: " . json_encode(["error" => "Nachricht fehlt"]) . "\n\n";
-    exit;
-}
-
-if (mb_strlen($message) > MAX_MESSAGE_LENGTH) {
-    echo "data: " . json_encode(["error" => "Nachricht zu lang (max. " . MAX_MESSAGE_LENGTH . " Zeichen)"]) . "\n\n";
-    exit;
-}
-
-// KEIN htmlspecialchars hier! Die Nachricht geht an die KI (muss unverändert
-// sein) und wird später im Frontend per DOMPurify beim Rendern escaped.
-$message = trim($message);
-
 require_once(__DIR__ . '/api_client.php');
 
-// Chat-History aus URL-Parameter laden (vom Frontend gesendet)
-$historyParam = $_GET['history'] ?? '';
-if ($historyParam !== '' && $session_id !== '') {
-    $decoded = json_decode(urldecode($historyParam), true);
-    if (is_array($decoded) && count($decoded) > 0) {
-        // SECURITY: Filter role:system aus history — nur user/assistant erlaubt
-        $safeHistory = [];
-        foreach ($decoded as $msg) {
-            if (isset($msg['role']) && in_array($msg['role'], ['user', 'assistant'], true)) {
-                $safeHistory[] = $msg;
-            }
-        }
-        if (count($safeHistory) > 0) {
-            $client = new api_client();
-            $client->set_history($session_id, $safeHistory);
-            unset($client);
-        }
-    }
-}
-
-// Moodle-DB-Speicherung (optional, fehlertolerant)
+// Chat-History: eingeloggte Nutzer aus Moodle-DB, sonst PHP-Session
 if ($session_id !== '') {
     @include_once(__DIR__ . '/chat_history.php');
     if (function_exists('is_moodle_user_logged_in') && @is_moodle_user_logged_in()) {
@@ -170,26 +124,22 @@ if ($session_id !== '') {
     }
 }
 
-// Session lock released BEFORE streaming
-set_time_limit(120);  // Max 2 min für Streaming
-session_write_close();
-
 $client = new api_client();
 $model_override = $_GET['model'] ?? '';
 $allowed_models = ['gpt-5.4-mini', 'gpt-5.5', 'gpt-5.5_none', 'mistral-small-4-119b-2603'];
 if ($model_override !== '' && in_array($model_override, $allowed_models, true)) {
     $client->set_model($model_override);
 }
-// "Überrasch mich" / "surprise me" — zufaelligen SDG-Seed einfuegen
+// X-Client-Id fürs Backend-Rate-Limit (User-ID oder gehashte Session)
+$client->set_client_id(ai_system_client_id());
+
+// "Überrasch mich"-SDG-Seed
 if (preg_match('/überrasch|surprise|random|irgendwas|show me something/i', $message)) {
     $message .= ' [SDG-SEED:' . rand(1, 17) . ']';
 }
 
-// Sprach-Erkennung ist NICHT mehr nötig für Post-Translation:
-// Die KI antwortet direkt in der Sprache des Nutzers (siehe System-Prompt).
 $full_response = $client->send_to_ai_stream($message, $session_id);
 
-// Fallback: wenn keine Antwort generiert wurde (leer oder nur Whitespace)
 if (empty(trim($full_response ?? ''))) {
     $fallbackMsg = "Entschuldigung, ich konnte keine Antwort generieren. "
         . "Bitte versuche es erneut oder stelle eine spezifischere Frage.";
@@ -200,7 +150,7 @@ if (empty(trim($full_response ?? ''))) {
     $full_response = $fallbackMsg;
 }
 
-// Assistant-Antwort in DB speichern (wenn eingeloggt)
+// Assistant-Antwort in Moodle-DB speichern (nur eingeloggte Nutzer)
 if ($session_id !== '' && !empty($full_response)) {
     if (function_exists('is_moodle_user_logged_in') && @is_moodle_user_logged_in()) {
         @save_message_db($session_id, 'assistant', $full_response);

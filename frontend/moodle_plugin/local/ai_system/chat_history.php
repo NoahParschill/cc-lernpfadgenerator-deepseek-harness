@@ -48,6 +48,8 @@ function save_message_db($session_id, $role, $content) {
     $record->role = $role;
     $record->content = $content;
     $record->timecreated = time();
+    global $USER;
+    $record->userid = (!empty($USER) && !empty($USER->id)) ? (int)$USER->id : 0;
     $db->insert_record('local_ai_mcp_messages', $record);
 }
 
